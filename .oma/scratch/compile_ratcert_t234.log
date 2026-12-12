@@ -1,0 +1,9 @@
+RatCertX200.lean:117:65: error: unsolved goals
+⊢ 206973709412807 / 291053787606720 ≤ ratB
+RatCertX200.lean:129:53: error: unsolved goals
+q : ℕ
+hq : 7 ≤ q
+hq1 : 1 < ↑q
+hpos : 0 < ↑q / (↑q - 1)
+h : Real.log (↑q / (↑q - 1)) ≤ ↑q / (↑q - 1) - 1
+⊢ ↑q / (↑q - 1) - 1 = 1 / (↑q - 1)
