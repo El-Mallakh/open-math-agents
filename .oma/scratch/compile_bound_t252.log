@@ -1,0 +1,63 @@
+BridgeMass250.lean:282:5: warning: Variable name `hPmem` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hPmem
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+BridgeMass250.lean:322:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeMass250.lean:322:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BridgeMass250.lean:331:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeMass250.lean:331:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BridgeMass250.lean:339:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeMass250.lean:339:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BridgeMass250.lean:493:2: error: Tactic `decide` failed for proposition
+  ∀ i ∈ List.range 43, ∀ kv ∈ incMAt i, kv.2 = D200.getD kv.1 0
+because its `Decidable` instance
+  List.decidableBAll (fun i => ∀ kv ∈ incMAt i, kv.2 = D200.getD kv.1 0) (List.range 43)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, `List.decidableBAll`, and `instDecidableEqRat.decEq`, reduction got stuck at the `Decidable` instance
+  match (Rat.mul 18472906404941 (Rat.inv 1000000000000000)).num,
+    (Rat.mul 18472906404941 (Rat.inv 1000000000000000)).num with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+BridgeMass250.lean:505:2: error: Tactic `decide` failed for proposition
+  ∀ i ∈ List.range 43, WX2at i ≤ nodeSumM i
+because its `Decidable` instance
+  List.decidableBAll (fun i => WX2at i ≤ nodeSumM i) (List.range 43)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, `List.decidableBAll`, and `Rat.instDecidableLe`, reduction got stuck at the `Decidable` instance
+  match (nodeSumM 0).blt (WX2at 0), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+BridgeMass250.lean:539:44: error: Application type mismatch: The argument
+  hkv
+has type
+  kv ∈ collectM S
+but is expected to have type
+  ?m.203 ∈ List.map Prod.fst (collectM ?m.204)
+in the application
+  mem_collectM.mp hkv
