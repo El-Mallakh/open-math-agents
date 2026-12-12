@@ -1,0 +1,20 @@
+{
+ "statement": "gate ladder: v2(5m+1) = 2 + sum_q v2(q-1) >= 2 + omega(m) for any solution m (m odd squarefree, 12*phi(m)=5m+1); t227 MWIS frontier omega >= 35217 => 2^35219 | 5m+1 => m = -5^-1 mod 2^35219 (explicit residue below)",
+ "K": 35219,
+ "bit_length": 35218,
+ "decimal_digits": 10602,
+ "hex_head": "0x3333333333333333333333333333333333333333333333333333333333333333",
+ "hex_tail": "333333333333333333333333333333333333333333333333",
+ "hex_is_periodic_3": true,
+ "checks": {
+  "5*gate+1 == 0 mod 2^K": true,
+  "gate mod 2^98 == C98 (cross-check t220/t224)": true,
+  "C98 gate valid: 5*C98+1 == 0 mod 2^98": true,
+  "gate % 32 == 19 (G1: m=19 mod 96)": true,
+  "gate % 128 == 51 (G2: m=51 mod 128)": true,
+  "gate % 4 == 3 (l6/G3 mod-4 consistency)": true
+ },
+ "all_pass": true,
+ "c98_vehicle_gate_mod_2pow98": 253530120045645880299340641075,
+ "cross_check_note": "gate mod 2^98 == C98 exactly: the t220/t224 vehicle gate is the mod-2^98 truncation of the frontier-strengthened gate; ladder consistent end-to-end"
+}

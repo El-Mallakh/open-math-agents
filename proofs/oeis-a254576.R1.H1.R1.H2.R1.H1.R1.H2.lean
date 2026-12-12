@@ -827,6 +827,107 @@ lemma core_split_m (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
     omega
   exact ⟨heq', hD, hdvd⟩
 
+-- ===================== t228 gate-ladder additions (kernel-proven): the
+-- Lean half of the frontier-strengthened 2-adic gate + a descent parity fact =====================
+
+/-- m is ODD under (*) alone: if m were even, 5*m+1 would be odd while
+    12*phi(m) is even - contradiction. (bridge_m_world feeds m % 2 = 1 as a
+    hypothesis; this shows it needs no external input.) PROVEN t228. -/
+lemma m_odd_of_eq (m : ℕ) (heq : 12 * m.totient = 5 * m + 1) : m % 2 = 1 := by
+  by_contra h
+  have h0 : m % 2 = 0 := by omega
+  have hodd : (5 * m + 1) % 2 = 1 := by omega
+  have heven : (12 * m.totient) % 2 = 0 := by
+    rw [Nat.mul_mod]
+    have h12 : 12 % 2 = 0 := by decide
+    omega
+  rw [heq] at heven
+  omega
+
+/-- Every prime factor of m is ODD under (*): q = 2 would make m even,
+    contradicting m_odd_of_eq. PROVEN t228. -/
+lemma primeFactors_odd (m : ℕ) (heq : 12 * m.totient = 5 * m + 1) :
+    ∀ q ∈ m.primeFactors, q % 2 = 1 := by
+  intro q hq
+  have hqd : q ∣ m := Nat.dvd_of_mem_primeFactors hq
+  have hq2 : q.Prime := Nat.prime_of_mem_primeFactors hq
+  rcases hq2.eq_two_or_odd with h2 | hodd_q
+  · exfalso
+    have h2m : 2 ∣ m := by rw [← h2]; exact hqd
+    have hme : m % 2 = 0 := Nat.mod_eq_zero_of_dvd h2m
+    have hmo : m % 2 = 1 := m_odd_of_eq m heq
+    omega
+  · exact hodd_q
+
+/-- A product of odd factors is odd mod 2 (Finset induction; same revert-hf
+    pattern as padicValNat_finset_prod above). PROVEN t228. -/
+lemma prod_mod_two_of_odd (s : Finset ℕ) (f : ℕ → ℕ) (hf : ∀ x ∈ s, f x % 2 = 1) :
+    (∏ x ∈ s, f x) % 2 = 1 := by
+  classical
+  revert hf
+  refine Finset.induction_on s ?base ?step
+  · intro _
+    simp
+  · intro a s ha ih hf
+    have h1 : f a % 2 = 1 := hf a (Finset.mem_insert_self a s)
+    have h2 : (∏ x ∈ s, f x) % 2 = 1 := ih (fun x hx => hf x (Finset.mem_insert_of_mem hx))
+    rw [Finset.prod_insert ha, Nat.mul_mod, h1, h2]
+
+/-- Gate-ladder step (t228): under (*), v2(5*m+1) >= 2 + omega(m). Each
+    q - 1 with q ∈ m.primeFactors is even (primeFactors_odd), so every
+    padicValNat 2 (q - 1) >= 1; g3_v2_eq turns the sum into the exact
+    identity. This is the shape the FRONTIER-STRENGTHENED 2-ADIC GATE needs:
+    the t227 MWIS frontier omega >= 35,217 gives 2^35,219 ∣ 5*m+1, i.e.
+    m = -5^-1 mod 2^35,219 (explicit residue: lts/gate2pow35219_t228.json;
+    its mod-2^98 truncation is exactly the t220/t224 gate C98 =
+    253530120045645880299340641075 - cross-checked t228, and the residue
+    is the periodic 2-adic 0x3333...3 = (16^n-1)/5 pattern). PROVEN t228. -/
+theorem v2_5m1_ge_two_add_card (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1) :
+    2 + m.primeFactors.card ≤ padicValNat 2 (5 * m + 1) := by
+  have hterm : ∀ q ∈ m.primeFactors, 1 ≤ padicValNat 2 (q - 1) := by
+    intro q hq
+    have hq_odd : q % 2 = 1 := primeFactors_odd m heq q hq
+    have h2 : 2 ∣ q - 1 := by omega
+    have hq10 : q - 1 ≠ 0 := by
+      have h1q : 1 < q := (Nat.prime_of_mem_primeFactors hq).one_lt
+      omega
+    obtain ⟨k, hk⟩ := h2
+    have hk0 : k ≠ 0 := by
+      intro hzero
+      rw [hzero] at hk
+      omega
+    have : Fact (2 : ℕ).Prime := ⟨by decide⟩
+    have hmul : padicValNat 2 (2 * k) = 1 + padicValNat 2 k := by
+      rw [padicValNat.mul (by norm_num) hk0, padicValNat_self]
+    have hq1 : padicValNat 2 (q - 1) = padicValNat 2 (2 * k) := by rw [hk]
+    omega
+  have hcard : m.primeFactors.card = ∑ q ∈ m.primeFactors, 1 := by
+    rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id, mul_one]
+  have hsum : ∑ q ∈ m.primeFactors, 1 ≤ ∑ q ∈ m.primeFactors, padicValNat 2 (q - 1) :=
+    Finset.sum_le_sum hterm
+  have hg3 := g3_v2_eq m hm0 hsq heq
+  omega
+
+/-- Descent parity fact (t228): in EVERY core_split_m split, the excess
+    D = 12*M - 5*R is ODD - 12*M is even and 5*R is odd (R is a product of
+    odd prime factors, primeFactors_odd). No cardinality hypothesis needed
+    (the earlier v2(12M) >= 97 route was overkill). A new structural fact
+    about the descent: core_split_m itself only proves 1 <= D. PROVEN t228. -/
+theorem core_split_D_odd (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1)
+    (r : ℕ) (hr : r ∈ m.primeFactors) :
+    Odd (12 * (∏ q ∈ m.primeFactors.erase r, (q - 1)) - 5 * (∏ q ∈ m.primeFactors.erase r, q)) := by
+  have hR : (∏ q ∈ m.primeFactors.erase r, q) % 2 = 1 :=
+    prod_mod_two_of_odd _ _ (fun q hq => primeFactors_odd m heq q (Finset.mem_of_mem_erase hq))
+  obtain ⟨_h1, h2, _h3⟩ := core_split_m m hm0 hsq heq r hr
+  have h12M : (12 * ∏ q ∈ m.primeFactors.erase r, (q - 1)) % 2 = 0 := by
+    rw [Nat.mul_mod]
+    have h12 : 12 % 2 = 0 := by decide
+    omega
+  simp only [Nat.odd_iff]
+  omega
+
 -- ===================== assembly skeleton (t225: the wire is kernel-proven;
 --   the isolated open core rigid_kill_m carries the single sorry) =====================
 
