@@ -1,0 +1,7 @@
+BridgeWD.lean:56:67: error: unexpected token 'set_option'; expected 'lemma'
+BridgeWD.lean:70:10: error: Type mismatch
+  add_le_add_right (edge_mass_le y E S hy hcount) ?m.195
+has type
+  ?m.195 + ∑ i ∈ S, ∑ e ∈ E with e.1 = i ∨ e.2 = i, y e ≤ ?m.195 + ∑ e ∈ E, y e
+but is expected to have type
+  ∑ i ∈ S, ∑ e ∈ E with e.1 = i ∨ e.2 = i, y e + ∑ i ∈ S, z i ≤ ∑ e ∈ E, y e + ∑ i ∈ S, z i

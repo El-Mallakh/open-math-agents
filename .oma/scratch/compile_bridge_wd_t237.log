@@ -1,0 +1,11 @@
+BridgeWD.lean:48:70: error: Type mismatch
+  Finset.sum_const
+has type
+  ∀ (b : ?m.271), ∑ _x ∈ ?m.272, b = Finset.card ?m.272 • b
+but is expected to have type
+  ∑ i ∈ S with e.1 = i ∨ e.2 = i, y e = {i ∈ S | e.1 = i ∨ e.2 = i}.card • y e
+BridgeWD.lean:68:10: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
