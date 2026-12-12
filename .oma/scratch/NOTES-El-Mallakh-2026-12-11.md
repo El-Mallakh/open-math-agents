@@ -2811,3 +2811,17 @@ TURN-212-213 (M lane, research + formalization - LANDED): t212 ONE-RESIDUE STREN
 - **The bridge is now complete modulo one ~20-line derivation**: hchar (t250) + edge_dvd (t248) + the leaf's L1 hypothesis give hshared; collect_nodup (t249) gives hPnd; instant_all (t247) then yields the bound. Every ingredient is a kernel theorem; what is left is writing the derivation itself.
 - Files: bridge_mass_t250.lean (base + the characterisation namespace OMA.A254576CharT250), RC=0, 0 errors.
 - NEXT (t251): shared_of_L1 (hchar + edge_dvd + L1 => hshared, with the index bound reproved by decide), then the first end-to-end application at a leaf-shaped S.
+
+## Turn 251 (2026-12-12 ~22:35-23:10Z) - BRIDGE CLOSED END TO END: shared_of_L1 / hshared_of_L1 are kernel theorems (RC=0 0 errors) - L1 independence now yields instant_all's hPnd through collect_nodup
+- **hshared_of_L1**: from the leaf's L1 hypothesis (`∀ i ≠ j ∈ S, ¬ PX[i] ∣ PX[j] − 1`), two distinct nodes of S cannot list the same edge. Proof (shared_of_L1): rewrite k₂ to k₁; get `k₁ < 26` from the decide-proved sharedImpliesEdge; apply the t250 characterisation to both nodes to learn that the edge k₁ names BOTH i and j as endpoints; then edge_dvd (t248) gives a divisibility between their primes, contradicting L1 in one of the two directions (the other two case branches collapse to i = j). Four-way case analysis, `rcases … <;> rcases …`.
+- **A FALSE lemma caught by decide**: the naive companion "every incidence index is < 26" is FALSE - `decide` reported the proposition false, because the MERGED incidence lists carry the virtual node-dual indices 26 + zpos (up to 40). The correct statement is the one that matters: two DISTINCT nodes sharing an index forces a real edge index (virtual indices are node-specific). That is sharedImpliesEdge, proved by decide over the bounded 43 × 43 statement.
+- **The bridge is now complete as a chain of kernel theorems**:
+    log_le_w (t234) → certificates + node certs (t234/t236/t245/t247)
+    → weak_duality_independent / weak_duality_listed (t237-t242)
+    → listed_mass counting step (t244) → instant_all (t247)
+    → instance soundness: node_prime/node_ge7/edge_dvd/edge_ne (t248)
+    → collect_nodup assembly (t249) → incMem_char (t250)
+    → sharedImpliesEdge + shared_of_L1 + hshared_of_L1 (t251).
+  The only thing between this and a leaf kill is plumbing: map a solution's prime factors to node indices S, supply hrel/hconsP/hPbd/hnode at the application site, and instantiate instant_all.
+- Compile: r1 4 errors (the false incIdx_bound; `simpa` failing to convert `i < PX.length` to `i < 43` because PX.length stays an atom), r2 3 errors (edge_dvd wants `k < E200.length`, and two `simpa [h1,h2]` rewrites that did not fire), r3 **RC=0, 0 errors** after adding `have hElen : E200.length = 26 := by rfl` + omega, and replacing the simpa rewrites with explicit `rw [← h1, ← h2]`.
+- NEXT (t252): the application-site plumbing - a lemma turning a leaf's prime-factor set into the node list S plus the four hypotheses of instant_all - and then the merged treatment at X = 1000.
