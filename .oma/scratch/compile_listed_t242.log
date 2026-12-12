@@ -1,0 +1,195 @@
+BridgeListed.lean:34:15: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.37 ∈ ?m.37 :: ?m.38
+
+Note: Expected a function because this term is being applied to the argument
+  a
+BridgeListed.lean:55:36: error: Application type mismatch: The argument
+  k
+has type
+  ℚ
+but is expected to have type
+  ℕ
+in the application
+  hY k
+BridgeListed.lean:55:39: error(lean.unknownIdentifier): Unknown constant `List.lt_length`
+BridgeListed.lean:68:8: error: Type mismatch
+  hYsum
+has type
+  0 ≤ Y.sum
+but is expected to have type
+  0 ≤ Y.sum - (List.map (fun k => Y.getD k 0) used).sum
+BridgeListed.lean:73:28: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.224 ∈ ?m.224 :: ?m.225
+
+Note: Expected a function because this term is being applied to the argument
+  i
+BridgeListed.lean:74:10: error: Type mismatch
+  this
+has type
+  ∀ kv ∈ inc i, kv.1 ∉ used
+but is expected to have type
+  False
+BridgeListed.lean:76:34: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.244 ∈ ?m.244 :: ?m.245
+
+Note: Expected a function because this term is being applied to the argument
+  i
+BridgeListed.lean:87:30: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.347 ∈ ?m.347 :: ?m.348
+
+Note: Expected a function because this term is being applied to the argument
+  i
+BridgeListed.lean:89:14: error: Function expected at
+  List.mem_map_of_mem ?m.366
+but this term has type
+  ?m.363 ?m.362 ∈ List.map ?m.363 ?m.361
+
+Note: Expected a function because this term is being applied to the argument
+  h
+BridgeListed.lean:89:34: error: Application type mismatch: The argument
+  Prod.fst
+has type
+  ?m.364 × ?m.365 → ?m.364
+of sort `Type (max ?u.303 ?u.304)` but is expected to have type
+  ?m.362 ∈ ?m.361
+of sort `Prop` in the application
+  List.mem_map_of_mem Prod.fst
+BridgeListed.lean:108:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  List.map (?m.528 ∘ ?m.529) ?m.530
+in the target expression
+  (List.map (fun k => Y.getD k 0) (List.map Prod.fst (inc i))).sum = (List.map (fun kv => Y.getD kv.1 0) (inc i)).sum
+
+inc : ℕ → List (ℕ × ℚ)
+Y : List ℚ
+S : List ℕ
+hY : ∀ k < Y.length, 0 ≤ Y.getD k 0
+hcons : ∀ i ∈ S, ∀ kv ∈ inc i, kv.2 = Y.getD kv.1 0
+hbound : ∀ i ∈ S, ∀ kv ∈ inc i, kv.1 < Y.length
+hdisj : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ kv₁ ∈ inc i, ∀ kv₂ ∈ inc j, kv₁.1 ≠ kv₂.1
+hYsum : 0 ≤ Y.sum
+i : ℕ
+S' : List ℕ
+ih :
+  ∀ (used : List ℕ),
+    (∀ i ∈ S', ∀ j ∈ S', i ≠ j → ∀ kv₁ ∈ inc i, ∀ kv₂ ∈ inc j, kv₁.1 ≠ kv₂.1) →
+      (∀ i ∈ S', ∀ kv ∈ inc i, kv.1 ∉ used) →
+        (∀ i ∈ S', ∀ kv ∈ inc i, kv.2 = Y.getD kv.1 0) →
+          (List.map (fun i => (List.map Prod.snd (inc i)).sum) S').sum ≤
+            Y.sum - (List.map (fun k => Y.getD k 0) used).sum
+used : List ℕ
+hdisj' : ∀ i_1 ∈ i :: S', ∀ j ∈ i :: S', i_1 ≠ j → ∀ kv₁ ∈ inc i_1, ∀ kv₂ ∈ inc j, kv₁.1 ≠ kv₂.1
+hfresh : ∀ i_1 ∈ i :: S', ∀ kv ∈ inc i_1, kv.1 ∉ used
+hcons' : ∀ i_1 ∈ i :: S', ∀ kv ∈ inc i_1, kv.2 = Y.getD kv.1 0
+hm : i ∉ S'
+hi : ∀ kv ∈ inc i, kv.2 = Y.getD kv.1 0
+incSum_i : (List.map Prod.snd (inc i)).sum = (List.map (fun kv => Y.getD kv.1 0) (inc i)).sum
+hfresh' : ∀ j ∈ S', ∀ kv ∈ inc j, kv.1 ∉ used ++ List.map Prod.fst (inc i)
+hconsS' : ∀ j ∈ S', ∀ kv ∈ inc j, kv.2 = Y.getD kv.1 0
+hdisjS' : ∀ j ∈ S', ∀ k ∈ S', j ≠ k → ∀ kv₁ ∈ inc j, ∀ kv₂ ∈ inc k, kv₁.1 ≠ kv₂.1
+this :
+  (List.map (fun i => (List.map Prod.snd (inc i)).sum) S').sum ≤
+    Y.sum - (List.map (fun k => Y.getD k 0) (used ++ List.map Prod.fst (inc i))).sum
+hsplit :
+  (List.map (fun k => Y.getD k 0) (used ++ List.map Prod.fst (inc i))).sum =
+    (List.map (fun k => Y.getD k 0) used).sum + (List.map (fun k => Y.getD k 0) (List.map Prod.fst (inc i))).sum
+⊢ (List.map (fun k => Y.getD k 0) (List.map Prod.fst (inc i))).sum = (List.map (fun kv => Y.getD kv.1 0) (inc i)).sum
+BridgeListed.lean:113:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (List.map Prod.snd (inc i)).sum
+in the target expression
+  (List.map (fun i => (List.map Prod.snd (inc i)).sum) S').sum ≤
+    Y.sum - (List.map (fun k => Y.getD k 0) (used ++ List.map Prod.fst (inc i))).sum
+
+case cons
+inc : ℕ → List (ℕ × ℚ)
+Y : List ℚ
+S : List ℕ
+hY : ∀ k < Y.length, 0 ≤ Y.getD k 0
+hcons : ∀ i ∈ S, ∀ kv ∈ inc i, kv.2 = Y.getD kv.1 0
+hbound : ∀ i ∈ S, ∀ kv ∈ inc i, kv.1 < Y.length
+hdisj : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ kv₁ ∈ inc i, ∀ kv₂ ∈ inc j, kv₁.1 ≠ kv₂.1
+hYsum : 0 ≤ Y.sum
+i : ℕ
+S' : List ℕ
+ih :
+  ∀ (used : List ℕ),
+    (∀ i ∈ S', ∀ j ∈ S', i ≠ j → ∀ kv₁ ∈ inc i, ∀ kv₂ ∈ inc j, kv₁.1 ≠ kv₂.1) →
+      (∀ i ∈ S', ∀ kv ∈ inc i, kv.1 ∉ used) →
+        (∀ i ∈ S', ∀ kv ∈ inc i, kv.2 = Y.getD kv.1 0) →
+          (List.map (fun i => (List.map Prod.snd (inc i)).sum) S').sum ≤
+            Y.sum - (List.map (fun k => Y.getD k 0) used).sum
+used : List ℕ
+hdisj' : ∀ i_1 ∈ i :: S', ∀ j ∈ i :: S', i_1 ≠ j → ∀ kv₁ ∈ inc i_1, ∀ kv₂ ∈ inc j, kv₁.1 ≠ kv₂.1
+hfresh : ∀ i_1 ∈ i :: S', ∀ kv ∈ inc i_1, kv.1 ∉ used
+hcons' : ∀ i_1 ∈ i :: S', ∀ kv ∈ inc i_1, kv.2 = Y.getD kv.1 0
+hm : i ∉ S'
+hi : ∀ kv ∈ inc i, kv.2 = Y.getD kv.1 0
+incSum_i : (List.map Prod.snd (inc i)).sum = (List.map (fun kv => Y.getD kv.1 0) (inc i)).sum
+hfresh' : ∀ j ∈ S', ∀ kv ∈ inc j, kv.1 ∉ used ++ List.map Prod.fst (inc i)
+hconsS' : ∀ j ∈ S', ∀ kv ∈ inc j, kv.2 = Y.getD kv.1 0
+hdisjS' : ∀ j ∈ S', ∀ k ∈ S', j ≠ k → ∀ kv₁ ∈ inc j, ∀ kv₂ ∈ inc k, kv₁.1 ≠ kv₂.1
+this :
+  (List.map (fun i => (List.map Prod.snd (inc i)).sum) S').sum ≤
+    Y.sum - (List.map (fun k => Y.getD k 0) (used ++ List.map Prod.fst (inc i))).sum
+hsplit :
+  (List.map (fun k => Y.getD k 0) (used ++ List.map Prod.fst (inc i))).sum =
+    (List.map (fun k => Y.getD k 0) used).sum + (List.map (fun k => Y.getD k 0) (List.map Prod.fst (inc i))).sum
+hcomp :
+  (List.map (fun k => Y.getD k 0) (List.map Prod.fst (inc i))).sum = (List.map (fun kv => Y.getD kv.1 0) (inc i)).sum
+⊢ (List.map Prod.snd (inc i)).sum + (List.map (fun i => (List.map Prod.snd (inc i)).sum) S').sum ≤
+    Y.sum - (List.map (fun k => Y.getD k 0) used).sum
+BridgeListed.lean:116:63: error: Tactic `assumption` failed
+
+inc : ℕ → List (ℕ × ℚ)
+Y : List ℚ
+S : List ℕ
+hY : ∀ k < Y.length, 0 ≤ Y.getD k 0
+hcons : ∀ i ∈ S, ∀ kv ∈ inc i, kv.2 = Y.getD kv.1 0
+hbound : ∀ i ∈ S, ∀ kv ∈ inc i, kv.1 < Y.length
+hdisj : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ∀ kv₁ ∈ inc i, ∀ kv₂ ∈ inc j, kv₁.1 ≠ kv₂.1
+hYsum : 0 ≤ Y.sum
+key :
+  ∀ (S' used : List ℕ),
+    (∀ i ∈ S', ∀ j ∈ S', i ≠ j → ∀ kv₁ ∈ inc i, ∀ kv₂ ∈ inc j, kv₁.1 ≠ kv₂.1) →
+      (∀ i ∈ S', ∀ kv ∈ inc i, kv.1 ∉ used) →
+        (∀ i ∈ S', ∀ kv ∈ inc i, kv.2 = Y.getD kv.1 0) →
+          (List.map (fun i => (List.map Prod.snd (inc i)).sum) S').sum ≤
+            Y.sum - (List.map (fun k => Y.getD k 0) used).sum
+x✝⁷ : ℕ
+x✝⁶ : x✝⁷ ∈ S
+x✝⁵ : ℕ
+x✝⁴ : x✝⁵ ∈ S
+x✝³ : x✝⁷ ≠ x✝⁵
+x✝² : ℕ × ℚ
+x✝¹ : x✝² ∈ inc x✝⁷
+x✝ : ℕ × ℚ
+⊢ x✝⁵ ≠ x✝⁵
+BridgeListed.lean:117:49: error: `simp` made no progress
+BridgeListed.lean:67:47: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_nil, List.sum_nil]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BridgeListed.lean:134:19: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.104 ∈ ?m.104 :: ?m.105
+
+Note: Expected a function because this term is being applied to the argument
+  i
+BridgeListed.lean:137:33: error: Function expected at
+  hnode j (List.mem_cons_of_mem i hj)
+but this term has type
+  W j ≤ (List.map Prod.snd (inc j)).sum + z j
+
+Note: Expected a function because this term is being applied to the argument
+  kv
