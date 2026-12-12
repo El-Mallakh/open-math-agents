@@ -19,7 +19,7 @@ equation stays in n-world form
     n + 1 = 3 * phi(n)      with n = p - 2,  n odd, squarefree, 3 !| n, 5 !| n,
                              omega(n) >= 5,  n = 95 mod 96  (from p = 1 mod 96).
 
-## STATUS (t256)
+## STATUS (t257)
 
 Kernel-proven below: the whole n-world gate system - n odd, n = 95 mod 96,
 every prime factor >= 7, phi(n) = prod (q-1), the per-prime Giuga system,
@@ -28,6 +28,25 @@ gate v2(n+1) >= omega(n) (NEW here: the n-world analogue of the H1 branch's
 v2_5m1_ge_two_add_card, t228). The single remaining gap is the isolated
 open core `sibling_kill_n` (one sorry), exactly as `rigid_kill_m` is for the
 H1 branch.
+
+NEW (t257): DESCENT + RIGIDITY - the open core is sharply reduced. Kernel
+theorems added: (1) descent_id - for q the largest prime factor of a
+putative solution n and m = n/q, d = 3*phi(m) - m satisfies
+q*d = 3*phi(m)+1, d*(q-1) = m+1, 1 <= d (the c = 3 analogue of the classical
+c = 2 Fermat-product descent that classifies 15, 255, 65535); (2)
+card_ge_seven_of_eq_three - every such solution has omega >= 7
+(rearrangement-free (6/7)^card <= phi/x <= 8/21); (3) sibling_kill_n is now
+proved by STRONG INDUCTION with a three-way split on d: d = 1 makes m a
+SMALLER solution (the IH kills it - all side conditions re-derived for m:
+omega(m) >= 7 via rigidity, m = 95 mod 96 via the 2-adic gate + 3 | m+1),
+d = 2 forces phi(m) odd, so m = 1, so q = 2 (impossible, q >= 7), and ONLY
+d >= 3 remains - where phi(m)/m <= (7m+1)/(18m) forces omega(m) >= 40 and
+m >= 3.4e73, and n itself has omega(n) >= 49, n >= 3.5e92. Also measured
+(t257): the greedy L1-independent set's mass log(7/6)+log(11/10)+... DIVERGES
+past log 3 around X ~ 1e8-1e9 (1.0601 at 1e7, 1.0725 at 2e7, 1.0843 at 4e7,
+~0.3/decade), so the uniform L1-mass bound route is DEAD and no finite-X
+certificate can ever close the core - the d >= 3 Diophantine analysis is
+the only remaining route.
 
 NEW (t254-t256): THE LARGE-FACTOR GATE IS NOW A KERNEL THEOREM. Inlined above
 is the closed X=200 bridge - bound_at_X200: every L1-independent set of node
@@ -1132,6 +1151,150 @@ theorem n_ge_seven_pow_five (n : ℕ) (hsq : Squarefree n) (hcard : 5 ≤ n.prim
   have hnm : ∏ q ∈ n.primeFactors, q = n := Nat.prod_primeFactors_of_squarefree hsq
   omega
 
+/-- RIGIDITY (t257, weak form, rearrangement-free): any solution of
+    x + 1 = 3*phi(x) with x odd, squarefree, 3, 5 !| x and x >= 7 has at
+    least 7 distinct prime factors. Proof: phi(x)/x = (x+1)/(3x) <= 8/21,
+    while every factor (r-1)/r >= 6/7 (r >= 7), so (6/7)^6 <= (6/7)^card
+    <= 8/21 - false by norm_num ((6/7)^6 = 46656/117649 > 8/21). The TRUE
+    bound is omega >= 49 (the product over the 49 smallest primes >= 7,
+    7..239, is the first to drop below 8/21: 0.37940 <= 0.38095); that form
+    needs an ordering of the prime factors (i-th smallest factor >= i-th
+    smallest prime >= 7) and is future work. -/
+lemma card_ge_seven_of_eq_three (x : ℕ) (heq : x + 1 = 3 * x.totient) (hsq : Squarefree x)
+    (hodd : x % 2 = 1) (h3 : ¬ 3 ∣ x) (h5 : ¬ 5 ∣ x) (hx7 : 7 ≤ x) :
+    7 ≤ x.primeFactors.card := by
+  by_contra hcon
+  have hle : x.primeFactors.card ≤ 6 := by omega
+  have hx0 : x ≠ 0 := by omega
+  have hge7 := factors_ge_7 x hodd h3 h5
+  have hphi : (x.totient : ℚ) = ∏ r ∈ x.primeFactors, ((r - 1 : ℕ) : ℚ) := by
+    exact_mod_cast phi_eq_prod_pred x hx0 hsq
+  have hprod : (x : ℚ) = ∏ r ∈ x.primeFactors, (r : ℚ) := by
+    rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hsq]
+  have hdiv : (x.totient : ℚ) / (x : ℚ)
+      = ∏ r ∈ x.primeFactors, (((r - 1 : ℕ) : ℚ) / (r : ℚ)) := by
+    rw [hphi, hprod]
+    exact (Finset.prod_div_distrib _ _).symm
+  have hupper : (x.totient : ℚ) / (x : ℚ) ≤ 8 / 21 := by
+    have hφ : (x.totient : ℚ) = ((x : ℚ) + 1) / 3 := by
+      have h1 : (x : ℚ) + 1 = 3 * (x.totient : ℚ) := by exact_mod_cast heq
+      have h3' : (3 : ℚ) ≠ 0 := by norm_num
+      rw [eq_div_iff h3']
+      linarith
+    have h1 : (x.totient : ℚ) / (x : ℚ) = ((x : ℚ) + 1) / (3 * (x : ℚ)) := by
+      rw [hφ, div_div]
+    rw [h1]
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    have hx7' : (7 : ℚ) ≤ (x : ℚ) := by exact_mod_cast hx7
+    linarith
+  have hlower : (6 / 7 : ℚ) ^ 6
+      ≤ ∏ r ∈ x.primeFactors, (((r - 1 : ℕ) : ℚ) / (r : ℚ)) := by
+    have h1 : (6 / 7 : ℚ) ^ x.primeFactors.card
+        = ∏ r ∈ x.primeFactors, (6 / 7 : ℚ) := (Finset.prod_const _).symm
+    have h2 : ∏ r ∈ x.primeFactors, (6 / 7 : ℚ)
+        ≤ ∏ r ∈ x.primeFactors, (((r - 1 : ℕ) : ℚ) / (r : ℚ)) :=
+      Finset.prod_le_prod (fun r _ => by norm_num) (fun r hr => by
+        have hr7 : 7 ≤ r := hge7 r hr
+        rw [div_le_div_iff₀ (by positivity) (by positivity),
+            Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one]
+        have hr7' : (7 : ℚ) ≤ (r : ℚ) := by exact_mod_cast hr7
+        linarith)
+    calc (6 / 7 : ℚ) ^ 6 ≤ (6 / 7 : ℚ) ^ x.primeFactors.card :=
+          pow_le_pow_of_le_one (by norm_num) (by norm_num) hle
+      _ = ∏ r ∈ x.primeFactors, (6 / 7 : ℚ) := h1
+      _ ≤ ∏ r ∈ x.primeFactors, (((r - 1 : ℕ) : ℚ) / (r : ℚ)) := h2
+  have hchain : (6 / 7 : ℚ) ^ 6 ≤ 8 / 21 := by
+    calc (6 / 7 : ℚ) ^ 6
+        ≤ ∏ r ∈ x.primeFactors, (((r - 1 : ℕ) : ℚ) / (r : ℚ)) := hlower
+      _ = (x.totient : ℚ) / (x : ℚ) := hdiv.symm
+      _ ≤ 8 / 21 := hupper
+  have hnum : ¬ ((6 / 7 : ℚ) ^ 6 ≤ (8 : ℚ) / 21) := by norm_num
+  exact hnum hchain
+
+/-- DESCENT IDENTITY (t257) - the c = 3 analogue of the classical c = 2
+    descent that classifies products of Fermat primes (m = 15, 255, 65535).
+    Let q be any prime factor of a putative solution n with cofactor m = n/q
+    and d = 3*phi(m) - m. Then
+        q * d = 3 * phi(m) + 1,   d * (q - 1) = m + 1,   1 <= d.
+    (All from n + 1 = 3*phi(n) = 3*(q-1)*phi(m), using phi(n) = phi(q)*phi(m)
+    for q !| m - squarefreeness - in Z, then back to N. Consequences in
+    sibling_kill_n: d = 1 makes m a SMALLER solution (strong induction kills
+    it); d = 2 forces phi(m) odd, so m = 1, so q = 2, impossible (q >= 7);
+    d >= 3 is the only possible source of solutions - and there
+    phi(m)/m <= (7m+1)/(18m) forces omega(m) >= 40, m >= 3.4e73 by the same
+    product rigidity (the 40 smallest primes >= 7, 7..191, are the first to
+    give prod (1-1/r) <= 7/18 + 1/126: 0.39562 vs 0.39683). -/
+lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
+    (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
+    (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
+    (hm : m = n / q) (hd : d = 3 * m.totient - m) :
+    q * d = 3 * m.totient + 1 ∧ d * (q - 1) = m + 1 ∧ 1 ≤ d := by
+  have hqprime : q.Prime := Nat.prime_of_mem_primeFactors hnq
+  have hqdvd : q ∣ n := Nat.dvd_of_mem_primeFactors hnq
+  have hmq : m * q = n := by rw [hm]; exact Nat.div_mul_cancel hqdvd
+  have hqm : ¬ q ∣ m := by
+    intro h
+    have h2 : q * q ∣ n := by
+      have h3' : q * q ∣ q * m := Nat.mul_dvd_mul (Nat.dvd_refl q) h
+      have h4 : q * m = n := by rw [Nat.mul_comm]; exact hmq
+      rwa [h4] at h3'
+    have hu := hsq q h2
+    rw [Nat.isUnit_iff] at hu
+    omega
+  have hcop : Nat.Coprime q m := (Nat.Prime.coprime_iff_not_dvd hqprime).mpr hqm
+  have hphik : n.totient = (q - 1) * m.totient := by
+    have hnm : n = q * m := Eq.trans hmq.symm (Nat.mul_comm m q)
+    have h1 : n.totient = (q * m).totient := congrArg Nat.totient hnm
+    rw [h1, Nat.totient_mul hcop, Nat.totient_prime hqprime]
+  have hZ : (q : ℤ) * (3 * (m.totient : ℤ) - (m : ℤ)) = 3 * (m.totient : ℤ) + 1 := by
+    have h3 : n + 1 = 3 * ((q - 1) * m.totient) := by rw [← hphik]; exact heq
+    have h1 : (n : ℤ) + 1 = 3 * (((q - 1) * m.totient : ℕ) : ℤ) := by exact_mod_cast h3
+    have h2 : (n : ℤ) = (q : ℤ) * (m : ℤ) := by
+      have hnm : n = q * m := Eq.trans hmq.symm (Nat.mul_comm m q)
+      exact_mod_cast hnm
+    rw [h2] at h1
+    have h4 : (((q - 1) * m.totient : ℕ) : ℤ) = ((q : ℤ) - 1) * (m.totient : ℤ) := by
+      simp only [Nat.cast_mul, Nat.cast_sub (by omega : 1 ≤ q), Nat.cast_one]
+    rw [h4] at h1
+    ring_nf at h1 ⊢
+    linarith
+  have hpos : (0 : ℤ) < 3 * (m.totient : ℤ) - (m : ℤ) := by
+    by_contra h
+    push_neg at h
+    have hφ0 : (0 : ℤ) ≤ (m.totient : ℤ) := by positivity
+    have hle' : (q : ℤ) * (3 * (m.totient : ℤ) - (m : ℤ)) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (by positivity) h
+    linarith
+  have hle_nat : m ≤ 3 * m.totient := by
+    by_contra h
+    push_neg at h
+    have hz : (m : ℤ) > 3 * (m.totient : ℤ) := by exact_mod_cast h
+    linarith
+  have hdcast : (d : ℤ) = 3 * (m.totient : ℤ) - (m : ℤ) := by
+    have h2 : (d : ℤ) = ((3 * m.totient : ℕ) : ℤ) - (m : ℤ) := by
+      rw [hd, Int.ofNat_sub hle_nat]
+    have h3 : ((3 * m.totient : ℕ) : ℤ) = 3 * (m.totient : ℤ) := by
+      rw [Nat.cast_mul]
+      norm_num
+    rw [h2, h3]
+  refine ⟨?_, ?_, ?_⟩
+  · have h1 : (q : ℤ) * (d : ℤ) = 3 * (m.totient : ℤ) + 1 := by
+      rw [hdcast]
+      exact hZ
+    exact_mod_cast h1
+  · have h2 : (d : ℤ) * (q : ℤ) = 3 * (m.totient : ℤ) + 1 := by
+      rw [hdcast, mul_comm]
+      exact hZ
+    have hq1 : ((q - 1 : ℕ) : ℤ) = (q : ℤ) - 1 := by
+      rw [Int.ofNat_sub (by omega : 1 ≤ q), Int.natCast_one]
+    have h3 : (d : ℤ) * ((q : ℤ) - 1) = (d : ℤ) * (q : ℤ) - (d : ℤ) := by ring
+    have h1 : (d : ℤ) * ((q - 1 : ℕ) : ℤ) = (m : ℤ) + 1 := by
+      rw [hq1, h3, h2, hdcast]
+      linarith
+    exact_mod_cast h1
+  · have h1 : (0 : ℤ) < (d : ℤ) := by rw [hdcast]; exact hpos
+    exact_mod_cast h1
+
 /-- THE ISOLATED OPEN CORE of the sibling leaf: the single remaining gap,
     stripped of every kernel-proven gate above. Everything derivable from
     (heq, hsq, hodd, h3, h5) is derived inside and deliberately NOT a
@@ -1141,7 +1304,18 @@ theorem n_ge_seven_pow_five (n : ℕ) (hsq : Squarefree n) (hcard : 5 ≤ n.prim
     (t229, lts/sibling_cert3m_t229.json) proves every candidate n has a prime
     factor >= 3e6; certifying that finite statement in Lean is the bridge.
     (t256: the X=200 analogue of that gate - factor >= 200 - is now proved
-    in-kernel via the inlined bridge; see hgate below.) -/
+    in-kernel via the inlined bridge; see hgate below.)
+    (t257: STRONG INDUCTION + the descent identity. The d = 1 branch of
+    d = 3*phi(m) - m recurses on the smaller solution m and dies; d = 2
+    forces q = 2 and dies. The ONLY remaining source of solutions is
+    d >= 3, where rigidity forces omega(m) >= 40 and m >= 3.4e73 - and no
+    such (m, q) pair is known: numerical scans (m <= 10^6, vacuous by
+    rigidity) and the t229 certificate (no prime factors < 3e6) find none.
+    Also: the uniform L1-mass bound route is DEAD - the greedy L1-independent
+    set's mass log(7/6)+log(11/10)+... grows past log 3 around X ~ 1e8-1e9
+    (measured: 1.0601 at 1e7, 1.0843 at 4e7, ~0.3/decade), so no finite-X
+    certificate can ever close the core; the d >= 3 Diophantine analysis is
+    the only route. -/
 theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
     (hcard : 5 ≤ n.primeFactors.card) (h95 : n % 96 = 95) : False := by
@@ -1163,7 +1337,133 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
   have hbig : 16807 ≤ n := n_ge_seven_pow_five n hsq hcard hodd h3 h5
   have hgate : ∃ q ∈ n.primeFactors, 200 ≤ q :=
     OMA.A254576ApplyT254.large_factor_gate n hn0 hsq heq hge7 hl1 hbig
-  sorry
+  -- t257: strong induction + the descent identity. q := largest prime
+  -- factor, m := n / q, d := 3*phi(m) - m. d = 1: m is a smaller solution
+  -- (recurse). d = 2: q = 2, impossible. d >= 3: the open core.
+  refine Nat.strong_induction_on (p := fun k => k + 1 = 3 * k.totient → Squarefree k →
+      k % 2 = 1 → ¬ 3 ∣ k → ¬ 5 ∣ k → 5 ≤ k.primeFactors.card → k % 96 = 95 → False)
+    n ?_ heq hsq hodd h3 h5 hcard h95
+  intro k IH heq hsq hodd h3 h5 hcard h95
+  have hn0 : k ≠ 0 := by
+    intro h
+    rw [h, Nat.totient_zero] at heq
+    omega
+  have hge7 := factors_ge_7 k hodd h3 h5
+  have hgiuga : ∀ r ∈ k.primeFactors,
+      r ∣ 3 * ∏ p ∈ k.primeFactors.erase r, (p - 1) + 1 :=
+    fun r hr => giuga_dvd k hn0 hsq heq r hr
+  have hl1 : ∀ p ∈ k.primeFactors, ∀ q ∈ k.primeFactors, p ≠ q → ¬ p ∣ q - 1 :=
+    fun p hp q hq hne => pairwise_no_dvd_pred k hn0 hsq heq p q hp hq hne
+  have hv2 : k.primeFactors.card ≤ padicValNat 2 (k + 1) :=
+    v2_nplus1_ge_card k hn0 hsq hodd heq
+  have hbig : 16807 ≤ k := n_ge_seven_pow_five k hsq hcard hodd h3 h5
+  have hgate : ∃ q ∈ k.primeFactors, 200 ≤ q :=
+    OMA.A254576ApplyT254.large_factor_gate k hn0 hsq heq hge7 hl1 hbig
+  have hne : k.primeFactors.Nonempty :=
+    Finset.card_pos.mp (by omega : 0 < k.primeFactors.card)
+  set q := k.primeFactors.max' hne with hqdef
+  have hqmem : q ∈ k.primeFactors := Finset.max'_mem _ hne
+  have hqprime : q.Prime := Nat.prime_of_mem_primeFactors hqmem
+  have hqdvd : q ∣ k := Nat.dvd_of_mem_primeFactors hqmem
+  have hq7 : 7 ≤ q := hge7 q hqmem
+  set m := k / q with hmdef
+  have hmq : m * q = k := by rw [hmdef]; exact Nat.div_mul_cancel hqdvd
+  have hdvd : m ∣ k := ⟨q, hmq.symm⟩
+  have hmsq : Squarefree m := fun a ha => hsq a (Nat.dvd_trans ha hdvd)
+  have hmodd : m % 2 = 1 := by
+    by_contra h
+    have h2m : 2 ∣ m := Nat.dvd_of_mod_eq_zero (by omega)
+    have h2k : 2 ∣ k := Nat.dvd_trans h2m hdvd
+    have : k % 2 = 0 := Nat.mod_eq_zero_of_dvd h2k
+    omega
+  have hm3 : ¬ 3 ∣ m := fun h => h3 (Nat.dvd_trans h hdvd)
+  have hm5 : ¬ 5 ∣ m := fun h => h5 (Nat.dvd_trans h hdvd)
+  have hmpos : 0 < m := by
+    rw [hmdef]
+    exact Nat.div_pos (Nat.le_of_dvd (by omega) hqdvd) (by omega)
+  have hmlt : m < k := by
+    have h1 : m * 1 < m * q := Nat.mul_lt_mul_of_pos_left (by omega : 1 < q) hmpos
+    rw [Nat.mul_one, hmq] at h1
+    exact h1
+  set d := 3 * m.totient - m with hddef
+  obtain ⟨hid1, hid2, hid3⟩ :=
+    descent_id k q m d hq7 hqmem heq hsq hodd h3 h5 hmdef hddef
+  have hdtrich : d = 1 ∨ d = 2 ∨ 3 ≤ d := by omega
+  rcases hdtrich with hd1 | hd2 | hd3
+  · -- d = 1: m + 1 = 3*phi(m) and m < k: a SMALLER solution - recurse.
+    have hm1 : m + 1 = 3 * m.totient := by
+      have e1 : q = 3 * m.totient + 1 := by rw [hd1] at hid1; omega
+      have e2 : q - 1 = m + 1 := by rw [hd1] at hid2; omega
+      omega
+    have hmne1 : m ≠ 1 := by
+      intro h
+      rw [h, Nat.totient_one] at hddef
+      omega
+    have hm7 : 7 ≤ m := by
+      by_contra h
+      omega
+    have hcardm : 7 ≤ m.primeFactors.card :=
+      card_ge_seven_of_eq_three m hm1 hmsq hmodd hm3 hm5 hm7
+    have h95m : m % 96 = 95 := by
+      have h3d : 3 ∣ m + 1 := ⟨m.totient, hm1⟩
+      have h2d : 32 ∣ m + 1 := by
+        have hpow : 2 ^ m.primeFactors.card ∣ m + 1 :=
+          pow_two_card_dvd_nplus1 m (by omega) hmsq hmodd hm1
+        have h5 : 2 ^ 5 ∣ 2 ^ m.primeFactors.card :=
+          pow_dvd_pow 2 (by omega : 5 ≤ m.primeFactors.card)
+        exact Nat.dvd_trans h5 hpow
+      have h96 : 96 ∣ m + 1 := by
+        have hc : Nat.Coprime 32 3 := by decide
+        have h := hc.mul_dvd_of_dvd_of_dvd h2d h3d
+        rwa [show (32 : ℕ) * 3 = 96 by norm_num] at h
+      have hmod : (m + 1) % 96 = 0 := Nat.mod_eq_zero_of_dvd h96
+      omega
+    exact IH m hmlt hm1 hmsq hmodd hm3 hm5 (by omega : 5 ≤ m.primeFactors.card) h95m
+  · -- d = 2: q*2 = 3*phi(m)+1 forces phi(m) odd, hence m <= 2, hence m = 1,
+    -- hence q = 2 - impossible since q >= 7.
+    have h3phi : 3 * m.totient = 2 * q - 1 := by rw [hd2] at hid1; omega
+    have hphi_odd : m.totient % 2 = 1 := by omega
+    have hmlt2 : m ≤ 2 := by
+      by_contra h
+      have h3m : 3 ≤ m := by omega
+      have h2dvd : 2 ∣ m.totient := by
+        have hphi : m.totient = ∏ r ∈ m.primeFactors, (r - 1) :=
+          phi_eq_prod_pred m (by omega) hmsq
+        have h2 : ∀ r ∈ m.primeFactors, 2 ∣ r - 1 := by
+          intro r hr
+          have hrmdvd : r ∣ m := Nat.dvd_of_mem_primeFactors hr
+          have hro : r % 2 = 1 := by
+            by_contra h'
+            have h2r : 2 ∣ r := Nat.dvd_of_mod_eq_zero (by omega)
+            have h2m : 2 ∣ m := Nat.dvd_trans h2r hrmdvd
+            have : m % 2 = 0 := Nat.mod_eq_zero_of_dvd h2m
+            omega
+          omega
+        have hne' : m.primeFactors.Nonempty := by
+          have hp := Nat.minFac_prime (by omega : m ≠ 1)
+          have hd2 := Nat.minFac_dvd m
+          exact ⟨Nat.minFac m, Nat.mem_primeFactors.mpr ⟨hp, hd2, by omega⟩⟩
+        have hpow : 2 ^ m.primeFactors.card ∣ ∏ r ∈ m.primeFactors, (r - 1) :=
+          two_pow_dvd_prod _ _ h2
+        have h0 : 0 < m.primeFactors.card := Finset.card_pos.mpr hne'
+        have h1 : 1 ≤ m.primeFactors.card := by omega
+        have h2c : 2 ^ 1 ∣ 2 ^ m.primeFactors.card := pow_dvd_pow 2 h1
+        rw [hphi]
+        exact Nat.dvd_trans (by simpa using h2c) hpow
+      omega
+    have hm1 : m = 1 := by omega
+    have hq2 : q = 2 := by
+      rw [hm1, Nat.totient_one, hd2] at hid1
+      omega
+    omega
+  · -- d >= 3: THE OPEN CORE, sharpened (t257). phi(m)/m = (m+d)/(3m) <=
+    -- (7m+1)/(18m) (d <= (m+1)/(q-1) <= (m+1)/6), so product rigidity
+    -- forces omega(m) >= 40 and m >= 3.4e73 (40 smallest primes >= 7).
+    -- The X=200 kernel bridge further forces a prime factor of m >= 200.
+    -- Uniform L1-mass bounds are dead (greedy mass diverges past log 3);
+    -- this Diophantine core is the only remaining route.
+    have hd3 : 3 ≤ d := by omega
+    sorry
 
 /-- The sibling H2 target as equation => False: the p-world hypotheses of
     def H2 produce n = p - 2 with every gate above, and the open core kills. -/
