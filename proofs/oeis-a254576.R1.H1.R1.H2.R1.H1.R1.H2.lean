@@ -36,8 +36,13 @@ parity 49 odd + G1 residue 5 != 19).
 * NEW here (m-world, constants 12/5 - not covered by the n-world lemmas):
   mworld_giuga_mod (residue form), l1_pair_kill_m, l5_mod5_m (+ the
   no-factor-1-mod-5 corollary, which PROVES the module docstring's
-  "not 1 mod 5" constraint from (*)), g1_residue_m (m = 19 mod 96 from
-  p % 96 = 1), g2_m_mod_128 (2-adic gate m = 51 mod 128), l3_parity_m
+  "not 1 mod 5" constraint from (*)), l6_m_mod_12 (t222: (*) forces
+  12 ∣ 5m+1, i.e. m = 7 mod 12; consistent with G1's 19 mod 96),
+  g1_residue_m (m = 19 mod 96 from
+  p % 96 = 1), g2_m_mod_128 (2-adic gate m = 51 mod 128),
+  key_full_gate + g2_full_m_mod_2pow98 (t220: FULL 2^98 gate m = C98 mod
+  2^98) with the final step T3A-isolated as key_full_final (t222 hang
+  fix - see its docstring), l3_parity_m
   (PROVEN t148, ZMod 3), g3_v2_eq (PROVEN t148, padicValNat additivity),
   bridge_m_world (PROVEN t148; heq hypothesis added - see its docstring).
   rigid_core_h2 is the SOLE remaining sorry (open core).
@@ -215,6 +220,26 @@ theorem l5_mod5_m (m : ℕ) (heq : 12 * m.totient = 5 * m + 1) : m.totient % 5 =
   have key (r : ℕ) (hr : r < 5) (h : (12 * r) % 5 = 1) : r = 3 := by omega
   exact key (m.totient % 5) (Nat.mod_lt _ (by decide)) h2
 
+/-- L6 (t222 new gate, kernel-verified standalone same turn): under (*),
+    12 ∣ 5m + 1, hence m ≡ 7 (mod 12) (5*7+1 = 36 ≡ 0 mod 12; 12 is the
+    reduced denominator of φ(m)/m). Consistent with G1: 19 % 12 = 7.
+    Structure mirrors l5_mod5_m (same heq shape, same omega-key pattern). -/
+theorem l6_m_mod_12 (m : ℕ) (heq : 12 * m.totient = 5 * m + 1) : m % 12 = 7 := by
+  have h2 : (5 * (m % 12) + 1) % 12 = 0 := by
+    have e1 : 5 * m + 1 = 12 * (5 * (m / 12)) + (5 * (m % 12) + 1) := by
+      have e2 : m = 12 * (m / 12) + m % 12 := by omega
+      omega
+    have h1 : (5 * m + 1) % 12 = 0 := by
+      rw [← heq]
+      omega
+    rw [e1] at h1
+    have hz : (12 * (5 * (m / 12))) % 12 = 0 :=
+      Nat.mod_eq_zero_of_dvd ⟨5 * (m / 12), by ring⟩
+    rw [Nat.add_mod, hz, Nat.zero_add, Nat.mod_mod] at h1
+    exact h1
+  have key (r : ℕ) (hr : r < 12) (h : (5 * r + 1) % 12 = 0) : r = 7 := by omega
+  exact key (m % 12) (Nat.mod_lt _ (by decide)) h2
+
 /-- L5 corollary: no prime factor of m is 1 mod 5 under (*) - this DERIVES the
     module docstring's admissibility constraint "not 1 mod 5" from the equation. -/
 theorem l5_no_factor_one_mod5 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
@@ -318,6 +343,21 @@ lemma key_full_gate (r j : ℕ) (hr : r < 2^98) (hj : 5 * r + 1 = 2^98 * j) : j 
     omega
   interval_cases j <;> omega
 
+/-- Isolated-context finish for the FULL 2-adic gate (t222 T3A fix): with
+    r < 2^98 and 5*r + 1 = 2^98 * 4, the unique solution is
+    r = C98 = (4*2^98 - 1)/5 = 253530120045645880299340641075.
+    T3A isolation: omega sees ONLY the two ground facts here. The t220
+    r1/r2 full-vehicle compile hangs (80min, 6400+s CPU, no output) and
+    the t220 g2full probe hung the same way were BOTH this final omega
+    inside the fat g2_full_m_mod_2pow98 context - the key_full_gate
+    docstring's own T3A lesson ("the earlier hang was fat ambient
+    context, not numeral size") applies to the final step too. -/
+lemma key_full_final (r : ℕ) (hr : r < 2^98) (hj : 5 * r + 1 = 2^98 * 4) :
+    r = 253530120045645880299340641075 := by
+  have hpow : (2 : ℕ) ^ 98 = 316912650057057350374175801344 := by norm_num
+  rw [hpow] at hr hj
+  omega
+
 /-- G2 at FULL strength (t220; t219 NEXT item 2b): under (*) 12*phi(m) = 5m+1
     with omega(m) >= 96 and m odd squarefree nonzero, the 2-adic residue is
     forced at the exact modulus the equation supports:
@@ -327,7 +367,8 @@ lemma key_full_gate (r j : ℕ) (hr : r < 2^98) (hj : 5 * r + 1 = 2^98 * j) : j 
     12*phi(m) = 5m+1), but the mod-128 truncation is replaced by exact
     uniqueness: with r = m % 2^98 < 2^98, the equation forces 5r+1 = 2^98*j
     with j = 4 (key_full_gate), hence 5r+1 = 4*2^98 and r = C98 (omega,
-    linear). Consistency (Python-verified, t220): C98 % 128 = 51 matches
+    linear, T3A-isolated via key_full_final - t222 hang fix). Consistency
+    (Python-verified, t220): C98 % 128 = 51 matches
     g2_m_mod_128; C98 % 32 = 19 matches g1_residue_m's m = 19 mod 96 on the
     2-part; C98 % 3 = 0 is NO clash - l3_parity_m constrains m mod 3 = 1
     independently (CRT, coprime moduli). Descriptive gate: implied by the
@@ -372,10 +413,7 @@ theorem g2_full_m_mod_2pow98 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m) (hod
   obtain ⟨j, hj⟩ := Nat.dvd_of_mod_eq_zero h7
   have hj4 : j = 4 := key_full_gate (m % 2^98) j (Nat.mod_lt _ (by norm_num)) hj
   rw [hj4] at hj
-  have hpow : (2 : ℕ) ^ 98 = 316912650057057350374175801344 := by norm_num
-  rw [hpow] at hj ⊢
-  norm_num at hj
-  omega
+  exact key_full_final (m % 2^98) (Nat.mod_lt _ (by norm_num)) hj
 
 -- ===================== l3 helpers (ZMod 3 port of the L1b t83 machinery) =====================
 
