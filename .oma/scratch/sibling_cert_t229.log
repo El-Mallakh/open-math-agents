@@ -1,0 +1,8 @@
+nodes 135069 edges 245388 graph 0.5 s
+Btilde = 1.026571237621  (exact frac denominator 1000000000000 )
+exact check done 2.5 s ; nodes failing lhs>=U_q: 0
+worst slack (lhs - U_q): 9.99e-10 at q = 353147
+Btilde  = 1.026571237621
+log45/16 = 1.0340737675305385  floor12 = 1.03407376753
+MARGIN (Lfloor - Btilde) = 0.007502529909
+CERTIFIED: True

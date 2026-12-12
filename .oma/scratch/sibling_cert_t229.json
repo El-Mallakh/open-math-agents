@@ -1,0 +1,14 @@
+{
+ "X": 1800000,
+ "nodes": 135069,
+ "edges": 245388,
+ "Btilde_float": 1.026571237621,
+ "Btilde_num": "1026571237621",
+ "Btilde_den": "1000000000000",
+ "worst_slack": 9.99e-10,
+ "worst_q": 353147,
+ "nodes_failing": 0,
+ "log45_16": 1.0340737675305385,
+ "margin": 0.007502529909,
+ "CERTIFIED": true
+}

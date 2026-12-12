@@ -1,0 +1,13 @@
+{
+ "X": 3000000,
+ "nodes": 216813,
+ "edges": 402625,
+ "lp_obj": 1.0369620375787583,
+ "Btilde": 1.03717894909,
+ "threshold": 1.09860919579,
+ "NMIN": 323323,
+ "failing": 0,
+ "worst_slack": 9.99e-10,
+ "margin": 0.0614302467,
+ "CERTIFIED": true
+}

@@ -1,0 +1,5 @@
+threshold log(3n/(n+1)) >= 1.09860919579 for n >= 323323
+nodes 216813 edges 402625 build 3.1
+lp status 0 obj 1.0369620375787583 sec 70.7
+Btilde 1.03717894909 failing 0 worst_slack 9.99e-10 margin 0.0614302467
+CERTIFIED: True
