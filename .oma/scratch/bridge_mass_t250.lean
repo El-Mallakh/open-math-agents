@@ -415,3 +415,165 @@ lemma incMem_char :
   decide
 
 end OMA.A254576CharT250
+
+
+namespace OMA.A254576SharedT251
+open OMA.A254576CertSoundT248 OMA.A254576InstantX200b OMA.A254576CharT250
+/- SHARED-EDGE ELIMINATION (t251): the derivation that closes the bridge. With the
+incidence characterisation (t250), the edge soundness fact (t248) and the leaf's L1
+hypothesis, two distinct nodes of S cannot list the same edge - an edge listed by
+both names both as endpoints, hence is a divisibility between their primes,
+contradicting L1. collect_nodup (t249) then yields instant_all's hPnd. -/
+
+/-- Two DISTINCT nodes sharing an index forces a REAL edge index: the virtual
+node-dual indices (26 + zpos) are node-specific, so a shared index must be an
+edge. Bounded, by decide (t251: the naive "every incidence index < 26" is FALSE -
+the merged lists carry virtual indices up to 40). -/
+lemma sharedImpliesEdge :
+    ∀ i ∈ List.range 43, ∀ j ∈ List.range 43, i ≠ j →
+      ∀ k₁ ∈ (incMAt i).map Prod.fst, ∀ k₂ ∈ (incMAt j).map Prod.fst,
+        k₁ = k₂ → k₁ < 26 := by
+  decide
+
+/-- convert the bounded characterisation to the implication form -/
+lemma incMem_char' (i k : ℕ) (hi : i < 43) (hk : k < 26) :
+    (k ∈ (incMAt i).map Prod.fst ↔
+      (E200.getD k (0, 0)).1 = i ∨ (E200.getD k (0, 0)).2 = i) :=
+  (incMem_char i (List.mem_range.mpr hi) k (List.mem_range.mpr hk))
+
+/-- THE DERIVATION: L1 independence => no edge shared by two distinct nodes. -/
+lemma shared_of_L1 (S : List ℕ) (hS : ∀ i ∈ S, i < 43)
+    (hL1 : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ¬ PX.getD i 0 ∣ PX.getD j 0 - 1)
+    (i j : ℕ) (hi : i ∈ S) (hj : j ∈ S) (hne : i ≠ j)
+    (k₁ : ℕ) (hk₁ : k₁ ∈ (incMAt i).map Prod.fst)
+    (k₂ : ℕ) (hk₂ : k₂ ∈ (incMAt j).map Prod.fst) (heq : k₁ = k₂) : False := by
+  rw [← heq] at hk₂
+  have hk26 : k₁ < 26 :=
+    sharedImpliesEdge i (List.mem_range.mpr (hS i hi)) j (List.mem_range.mpr (hS j hj))
+      hne k₁ hk₁ k₁ hk₂ rfl
+  have hi' : i < 43 := hS i hi
+  have hj' : j < 43 := hS j hj
+  have hci := (incMem_char' i k₁ hi' hk26).mp hk₁
+  have hcj := (incMem_char' j k₁ hj' hk26).mp hk₂
+  have hElen : E200.length = 26 := by rfl
+  have hdvd : PX.getD ((E200.getD k₁ (0, 0)).1) 0 ∣ PX.getD ((E200.getD k₁ (0, 0)).2) 0 - 1 :=
+    edge_dvd k₁ (by omega)
+  rcases hci with h1 | h1 <;> rcases hcj with h2 | h2
+  · exact absurd (h1.symm.trans h2) hne
+  · exact hL1 i hi j hj hne (by rw [← h1, ← h2]; exact hdvd)
+  · exact hL1 j hj i hi (Ne.symm hne) (by rw [← h2, ← h1]; exact hdvd)
+  · exact absurd (h1.symm.trans h2) hne
+
+/-- hshared, the hypothesis collect_nodup needs, assembled from L1. -/
+lemma hshared_of_L1 (S : List ℕ) (hS : ∀ i ∈ S, i < 43)
+    (hL1 : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ¬ PX.getD i 0 ∣ PX.getD j 0 - 1) :
+    ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      ∀ k₁ ∈ (incMAt i).map Prod.fst, ∀ k₂ ∈ (incMAt j).map Prod.fst, k₁ ≠ k₂ := by
+  intro i hi j hj hne k₁ hk₁ k₂ hk₂ heq
+  exact shared_of_L1 S hS hL1 i j hi hj hne k₁ hk₁ k₂ hk₂ heq
+
+end OMA.A254576SharedT251
+
+
+namespace OMA.A254576BoundT252
+open OMA.A254576BridgeMass OMA.A254576InstantX200b OMA.A254576CertSoundT248
+     OMA.A254576ApplyT249 OMA.A254576CharT250 OMA.A254576SharedT251
+/- APPLICATION-SITE PLUMBING (t252) and THE THEOREM IT DELIVERS:
+
+    bound_at_X200 : every L1-independent set of node indices of the X=200 instance
+                    has summed rational weight at most Btilde = 0.711118419473773.
+
+L1-independent means: no two distinct nodes of S name primes r, s with r | s - 1,
+which is exactly what pairwise_no_dvd_pred gives for the prime factors of a putative
+solution. The bounded data facts are discharged by decide; the assembly is
+collect_nodup + listed_mass + instant_all's chain. -/
+
+/-- data fact: each node's incidence index list is Nodup -/
+lemma nodeNodup : ∀ i ∈ List.range 43, ((incMAt i).map Prod.fst).Nodup := by
+  decide
+
+/-- data fact: every incidence index is a valid position in the merged dual list -/
+lemma idxBoundAll : ∀ i ∈ List.range 43, ∀ k ∈ (incMAt i).map Prod.fst, k < 41 := by
+  decide
+
+lemma mem_collectM_pair {kv : ℕ × ℚ} {S : List ℕ} :
+    kv ∈ collectM S ↔ ∃ i ∈ S, kv ∈ incMAt i := by
+  induction S with
+  | nil => simp [collectM]
+  | cons i S' ih =>
+      simp only [collectM_cons, List.mem_append, ih]
+      constructor
+      · rintro (h | h)
+        · exact ⟨i, List.mem_cons_self, h⟩
+        · obtain ⟨j, hj, hj'⟩ := h
+          exact ⟨j, List.mem_cons_of_mem i hj, hj'⟩
+      · rintro ⟨j, hj, hj'⟩
+        rcases List.mem_cons.mp hj with rfl | hj
+        · exact Or.inl hj'
+        · exact Or.inr ⟨j, hj, hj'⟩
+
+/-- data fact (t253): each node's incidence index list is Nodup -/
+lemma nodeNodup2 : ∀ i ∈ List.range 43, ((incMAt i).map Prod.fst).Nodup := by
+  decide
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+/-- data fact (t253): every incidence pair's value is the merged dual at its index.
+Per node by interval_cases; the membership disjunction is consumed by
+List.forall-type reasoning through simp + norm_num on the concrete pairs. -/
+lemma consM : ∀ i ∈ List.range 43, ∀ kv ∈ incMAt i, kv.2 = D200.getD kv.1 0 := by
+  intro i hi kv hkv
+  have : i < 43 := List.mem_range.mp hi
+  interval_cases i
+  all_goals simp [incMAt, incM] at hkv
+  all_goals rcases hkv with (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> simp [D200] <;> norm_num
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+/-- data fact (t253): the per-node certificate on the merged data. -/
+lemma nodeCert2 : ∀ i ∈ List.range 43, WX2at i ≤ nodeSumM i := by
+  intro i hi
+  have : i < 43 := List.mem_range.mp hi
+  interval_cases i
+  all_goals simp [WX2at, WX2, nodeSumM, incMAt, incM, D200]
+  all_goals norm_num
+
+/-- the collected value sum equals the summed node bounds -/
+lemma collectM_sum (S : List ℕ) :
+    ((collectM S).map Prod.snd).sum = (S.map (fun i => ((incMAt i).map Prod.snd).sum)).sum := by
+  induction S with
+  | nil => simp [collectM]
+  | cons i S' ih =>
+      simp only [collectM_cons, List.map_append, List.sum_append, List.map_cons,
+        List.sum_cons]
+      linarith [ih]
+
+/-- THE THEOREM: every L1-independent set of node indices is bounded by Btilde. -/
+theorem bound_at_X200 (S : List ℕ) (hSn : S.Nodup) (hS : ∀ i ∈ S, i < 43)
+    (hL1 : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ¬ PX.getD i 0 ∣ PX.getD j 0 - 1)
+:
+    (S.map WX2at).sum ≤ B200b := by
+  have h1 : (S.map WX2at).sum ≤ (S.map nodeSumM).sum :=
+    map_sum_le2 WX2at nodeSumM S (fun i hi => nodeCert2 i (List.mem_range.mpr (hS i hi)))
+  have hnd : ∀ i ∈ S, ((incMAt i).map Prod.fst).Nodup :=
+    fun i hi => nodeNodup i (List.mem_range.mpr (hS i hi))
+  have hsh : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      ∀ k₁ ∈ (incMAt i).map Prod.fst, ∀ k₂ ∈ (incMAt j).map Prod.fst, k₁ ≠ k₂ :=
+    fun i hi j hj hne k₁ hk₁ k₂ hk₂ heq =>
+      shared_of_L1 S hS hL1 i j hi hj hne k₁ hk₁ k₂ hk₂ heq
+  have hpnd : ((collectM S).map Prod.fst).Nodup := collect_nodup S hSn hnd hsh
+  have hpbd : ∀ k ∈ (collectM S).map Prod.fst, k < D200.length := by
+    intro k hk
+    have hdl : D200.length = 41 := by rfl
+    obtain ⟨i, hi, hki⟩ := (mem_collectM.mp hk)
+    have := idxBoundAll i (List.mem_range.mpr (hS i hi)) k hki
+    omega
+  have hconsP : ∀ kv ∈ collectM S, kv.2 = D200.getD kv.1 0 := by
+    intro kv hkv
+    obtain ⟨i, hi, hki⟩ := (mem_collectM_pair.mp hkv)
+    exact consM i (List.mem_range.mpr (hS i hi)) kv hki
+  have h2 : (S.map nodeSumM).sum ≤ D200.sum :=
+    listed_mass D200 (collectM S) nodeSumM S Dnonneg hconsP hpnd hpbd (collectM_sum S)
+  linarith [Dsum, h1, h2]
+
+end OMA.A254576BoundT252
