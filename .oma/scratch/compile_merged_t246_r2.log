@@ -1,0 +1,42 @@
+BridgeMass.lean:282:35: error: Type mismatch
+  hnode j (List.mem_cons_of_mem i hj)
+has type
+  WX2at j ≤ nodeSum j
+but is expected to have type
+  j < incM.length
+BridgeMass.lean:283:8: error: linarith failed to find a contradiction
+case cons
+P : List (ℕ × ℚ)
+nodeSum : ℕ → ℚ
+hPnd : (List.map Prod.fst P).Nodup
+hPbd : ∀ k ∈ List.map Prod.fst P, k < D200.length
+i : ℕ
+S' : List ℕ
+ih :
+  (∀ i ∈ S', i < incM.length) →
+    (∀ kv ∈ P, ∃ i ∈ S', kv ∈ incMAt i) →
+      (List.map Prod.snd P).sum = (List.map nodeSum S').sum →
+        (∀ i ∈ S', WX2at i ≤ nodeSum i) → (List.map WX2at S').sum ≤ (List.map nodeSum S').sum
+hS : ∀ i_1 ∈ i :: S', i_1 < incM.length
+hPmem : ∀ kv ∈ P, ∃ i_1 ∈ i :: S', kv ∈ incMAt i_1
+hrel : (List.map Prod.snd P).sum = (List.map nodeSum (i :: S')).sum
+hnode : ∀ i_1 ∈ i :: S', WX2at i_1 ≤ nodeSum i_1
+hi : WX2at i ≤ nodeSum i
+hr :
+  (∀ kv ∈ P, ∃ i ∈ S', kv ∈ incMAt i) →
+    (List.map Prod.snd P).sum = (List.map nodeSum S').sum →
+      (∀ i ∈ S', WX2at i ≤ nodeSum i) → (List.map WX2at S').sum ≤ (List.map nodeSum S').sum
+a✝ : nodeSum i + (List.map nodeSum S').sum < WX2at i + (List.map WX2at S').sum
+⊢ False
+failed
+BridgeMass.lean:289:14: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+BridgeMass.lean:265:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
