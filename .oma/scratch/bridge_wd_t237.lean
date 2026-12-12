@@ -70,4 +70,46 @@ theorem weak_duality (W z : ℕ → ℚ) (y : ℕ × ℕ → ℚ)
           add_le_add (edge_mass_le y E S hy hcount)
             (le_rfl : ∑ i ∈ S, z i ≤ ∑ i ∈ S, z i)
 
+/-- COUNTING FROM INDEPENDENCE (t238): if no edge of E has both endpoints in S,
+then every edge of E has at most one endpoint in S - the hypothesis hcount that
+edge_mass_le needs. This is the exact shape L1 independence gives in the
+sibling/H1 leaves (pairwise_no_dvd_pred: no prime factor of n divides another's
+q - 1, i.e. no conflict edge (r,s) has both endpoints among n's prime factors).
+-/ lemma hcount_of_independent (E : Finset (ℕ × ℕ)) (S : Finset ℕ)
+    (hind : ∀ e ∈ E, ¬(e.1 ∈ S ∧ e.2 ∈ S)) :
+    ∀ e ∈ E, (S.filter (fun i => e.1 = i ∨ e.2 = i)).card ≤ 1 := by
+  intro e he
+  by_contra h
+  push_neg at h
+  obtain ⟨a, ha, b, hb, hne⟩ := Finset.one_lt_card.mp h
+  rw [Finset.mem_filter] at ha hb
+  have haS : a ∈ S := ha.1
+  have hbS : b ∈ S := hb.1
+  have ha' : e.1 = a ∨ e.2 = a := ha.2
+  have hb' : e.1 = b ∨ e.2 = b := hb.2
+  have hboth : e.1 ∈ S ∧ e.2 ∈ S := by
+    rcases ha' with h1 | h1
+    · have h1S : e.1 ∈ S := by rw [h1]; exact haS
+      rcases hb' with h2 | h2
+      · exact absurd (h1.symm.trans h2) hne
+      · exact ⟨h1S, by rw [h2]; exact hbS⟩
+    · have h2S : e.2 ∈ S := by rw [h1]; exact haS
+      rcases hb' with h2 | h2
+      · exact ⟨by rw [h2]; exact hbS, h2S⟩
+      · exact absurd (h1.symm.trans h2) hne
+  exact hind e he hboth
+
+set_option maxHeartbeats 800000 in
+/-- THE BRIDGE'S FINAL FORM (t238): weak duality for an INDEPENDENT set, with
+the counting hypothesis discharged from graph independence. Combined with the
+emitted pure-rational certificates and log_le_w (log(q/(q-1)) <= 1/(q-1)) this
+is the complete kernel chain for the large-prime-factor gates. -/
+theorem weak_duality_independent (W z : ℕ → ℚ) (y : ℕ × ℕ → ℚ)
+    (E : Finset (ℕ × ℕ)) (S : Finset ℕ)
+    (hy : ∀ e ∈ E, 0 ≤ y e)
+    (hnode : ∀ i ∈ S, W i ≤ (∑ e ∈ E.filter (fun e => e.1 = i ∨ e.2 = i), y e) + z i)
+    (hind : ∀ e ∈ E, ¬(e.1 ∈ S ∧ e.2 ∈ S)) :
+    ∑ i ∈ S, W i ≤ ∑ e ∈ E, y e + ∑ i ∈ S, z i :=
+  weak_duality W z y E S hy hnode (hcount_of_independent E S hind)
+
 end OMA.A254576BridgeWD
