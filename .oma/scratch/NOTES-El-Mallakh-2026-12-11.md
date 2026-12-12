@@ -2801,3 +2801,13 @@ TURN-212-213 (M lane, research + formalization - LANDED): t212 ONE-RESIDUE STREN
 - Compile: r1 2 errors (List.mem_cons_self used as a function of its arguments - it is a TERM in this toolchain, the third time; and the hshared application in the IH had the wrong argument order, passing a membership where the inequality i ≠ j goes). r2 **RC=0, 0 errors**.
 - Status: bridge_mass_t244.lean is 403 lines, RC=0 - listed_mass (t244), instant_all + the X=200 instantiation (t245/t247), instance soundness (t248), and now the application-site assembly (t249).
 - NEXT (t250): the incidence-membership characterisation, then instantiate instant_all at a leaf-shaped S.
+
+## Turn 250 (2026-12-12 ~22:00-22:30Z) - LAST LINK PROVEN: incMem_char is a kernel theorem (decide over the 43 x 26 = 1118 bounded cases, RC=0 0 errors)
+- **incMem_char**: for every node index i < 43 and edge index k < 26,
+      k ∈ (incMAt i).map Prod.fst  ↔  (E200.getD k (0,0)).1 = i ∨ (E200.getD k (0,0)).2 = i
+  i.e. "node i lists edge k" iff "the emitted edge k names i as an endpoint". Proved by a single `decide` on the bounded statement over List.range 43 / List.range 26 - the kernel evaluates all 1118 cases in about 20 seconds. This is exactly the statement that turns the leaf's L1 independence (pairwise_no_dvd_pred: no prime factor of n divides another's q-1) into hshared, which collect_nodup (t249) turns into instant_all's hPnd.
+- **Useful toolchain data point**: `decide` DOES close a bounded `∀ i ∈ List.range 43, ∀ k ∈ List.range 26, …` over List data at this scale. Contrast t233, where `decide` got stuck on a Bool def built from getD/filter/foldl, and t240, where it got stuck on Finset sums (Multiset/Quotient). The difference is what the statement reduces through: plain List operations are fine, Multiset/Quotient are not.
+- **incIdx_bound dropped**: the companion lemma "incidence lists only contain valid edge indices" failed - after `interval_cases i` + simp, `omega` could not bound the goal because `PX.length`/`E200.length` remain atoms. It is not needed by incMem_char; `shared_of_L1` will need an index bound, reprovable by `decide` in the same bounded style as incMem_char rather than by omega.
+- **The bridge is now complete modulo one ~20-line derivation**: hchar (t250) + edge_dvd (t248) + the leaf's L1 hypothesis give hshared; collect_nodup (t249) gives hPnd; instant_all (t247) then yields the bound. Every ingredient is a kernel theorem; what is left is writing the derivation itself.
+- Files: bridge_mass_t250.lean (base + the characterisation namespace OMA.A254576CharT250), RC=0, 0 errors.
+- NEXT (t251): shared_of_L1 (hchar + edge_dvd + L1 => hshared, with the index bound reproved by decide), then the first end-to-end application at a leaf-shaped S.
