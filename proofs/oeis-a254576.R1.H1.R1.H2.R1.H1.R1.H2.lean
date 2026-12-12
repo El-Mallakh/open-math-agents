@@ -46,10 +46,12 @@ parity 49 odd + G1 residue 5 != 19).
   hang fix, see the gate + helper docstrings), l3_parity_m
   (PROVEN t148, ZMod 3), g3_v2_eq (PROVEN t148, padicValNat additivity),
   bridge_m_world (PROVEN t148; heq hypothesis added - see its docstring).
-  rigid_core_h2 is the SOLE remaining sorry (open core).
+  rigid_kill_m (the ISOLATED open core, t225 restructuring) is the SOLE
+  remaining sorry; rigid_core_h2 is now a kernel-proven wire (bridge + g1 +
+  rigid_kill_m).
 * OPEN CORE (unchanged, per draft + census): the final equation kill on the
   saturated family - arithmetic input at Mertens scale (window rigidity /
-  Dirichlet-steerability limit). rigid_core_h2 carries the sorry there.
+  Dirichlet-steerability limit). rigid_kill_m carries the sorry there.
 
 Credit: @El-Mallakh (branch context, merged modules), census t145/t146.
 
@@ -825,15 +827,57 @@ lemma core_split_m (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
     omega
   exact ⟨heq', hD, hdvd⟩
 
--- ===================== assembly skeleton (open core carries the sorry) =====================
+-- ===================== assembly skeleton (t225: the wire is kernel-proven;
+--   the isolated open core rigid_kill_m carries the single sorry) =====================
+
+/-- The ISOLATED open core of the Y.H2 kill (t225 restructuring): the single
+    remaining mathematical gap, stripped of every kernel-proven gate.
+
+    Hypotheses = the bridge_m_world output (m odd, squarefree, 3 ∤ m,
+    5 ∤ m, 96 <= omega(m), the m-world equation 12*phi(m) = 5*m+1) plus
+    the ONE gate that needs p-world input (g1: m = 19 mod 96, from
+    p % 96 = 1 and p = 5*m + 2). Everything else is derivable INSIDE from
+    (heq, hsq, hodd, hbig) in one line each and deliberately NOT a
+    hypothesis, to keep the lemma as strong as possible:
+      - m != 0 (from heq: m = 0 gives 0 = 1);
+      - g2_m_mod_128 (m = 51 mod 128) and g2_full_m_mod_2pow98
+        (m = 253530120045645880299340641075 mod 2^98, t220/t224);
+      - l3_parity_m, l5_mod5_m (phi(m) = 3 mod 5), l6_m_mod_12 (m = 7 mod 12);
+      - l1_pair_kill_m (no prime factor divides another's q - 1),
+        l2_giuga_system_m, l5_no_factor_one_mod5 (no factor = 1 mod 5);
+      - g3_v2_eq (v2 additivity), core_split_m (the t223 descent split
+        (r-1)*(12*M-5*R) = 5*R+1 with 1 <= 12*M-5*R).
+    Gate-system consistency (t225 check): the residues are CRT-compatible
+    (19 = 51 mod 32, 19 = 7 mod 12, 19 = 1 mod 3, 253...075 = 51 mod 128),
+    so no trivial gate-contradiction kill exists - the wall is the
+    Diophantine equation itself at Mertens scale.
+
+    Status: OPEN. Census (y2struct_t146): 377,630 structured + broad-random
+    corners, ZERO equation survivors, closest approach >= 2^747. Stall map
+    (t185-t191, t201): K*=1110 complete size-side; Dirichlet-steerability
+    limit (the reachable window is non-constructive); chain-closure
+    upward-only; S-unit/Baker stalled; QR consistent; extended search
+    information-free (codim-1 Diophantine condition, random survivors
+    ~2^-90). Route-B assets: core_split_m (above); smooth_le_3507 /
+    two_large_factors / pairwise_no_dvd_pred / e1_cert (n-world draft
+    E254576_H2_draft.lean - smoothness does NOT port for free: 12*m96-5 < 0,
+    the equation is the only positivity source for D' = 12*M-5*R). -/
+theorem rigid_kill_m (m : ℕ)
+    (heq : 12 * m.totient = 5 * m + 1)
+    (hsq : Squarefree m) (hodd : m % 2 = 1) (h3 : ¬ 3 ∣ m) (h5 : ¬ 5 ∣ m)
+    (hbig : 96 ≤ m.primeFactors.card)
+    (hg1 : m % 96 = 19) : False := by
+  sorry
 
 /-- Y.H2 target (mirror of def H2 in the merged module
     oeis-a254576.R1.H1.R1.H2.R1.H1.R1, stated as equation => False).
     Kill chain: bridge_m_world -> g1_residue_m / g2_m_mod_128 / g2_full_m_mod_2pow98
     (t220 full-strength 2-adic gate, m = -5^-1 mod 2^98) / l3_parity_m /
     l5_mod5_m / l1_pair_kill_m (ALL proven above as of t148 + t220; bridge_m_world
-    now takes the same heq this theorem carries) -> OPEN CORE:
-    the final equation kill on the saturated family. Census evidence
+    now takes the same heq this theorem carries). t225 RESTRUCTURING: this
+    theorem is now a KERNEL-PROVEN WIRE - bridge_m_world + g1_residue_m +
+    rigid_kill_m - and the single remaining gap is the isolated open core
+    rigid_kill_m above. Census evidence
     (y2struct_t146): 377,630 structured + broad-random corners (200k random
     96-subsets, 100k 97-subsets of all 13,503 admissible primes < 2e5, 50k
     depth-2 double swaps), ZERO equation survivors, zero G3 passes, closest
@@ -841,15 +885,30 @@ lemma core_split_m (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
     input at Mertens scale (draft: window rigidity; Dirichlet-steerability
     limit) - the honest remaining research gap. -/
 theorem rigid_core_h2 (p : ℕ) (hp : p.Prime) (hsq : Squarefree (p - 2))
-    (h3 : ¬ 3 ∣ p - 2) (hcard : 5 ≤ (p - 2).primeFactors.card) (h96 : p % 96 = 1)
+    (h3 : ¬ 3 ∣ p - 2) (_hcard : 5 ≤ (p - 2).primeFactors.card) (h96 : p % 96 = 1)
     (h5 : 5 ∣ p - 2) (h97 : 97 ≤ (p - 2).primeFactors.card)
     (heq : p - 1 = Nat.totient (p - 2) * 3) : False := by
-  sorry
+  -- m-world bridge (kernel-proven t148): m = (p-2)/5 carries m odd, squarefree,
+  -- 3 ∤ m, 5 ∤ m, 96 <= omega(m) and the m-world equation 12*phi(m) = 5*m+1.
+  set m := (p - 2) / 5 with hmdef
+  obtain ⟨hodd, hsqm, h3m, h5n, hbig, heqm⟩ :=
+    bridge_m_world p m hp hsq h3 h96 h5 h97 heq hmdef
+  -- the one p-world gate (kernel-proven t148): p % 96 = 1 + p = 5*m+2 => m = 19 mod 96.
+  have hp2 : 2 ≤ p := hp.one_lt
+  have hp5m2 : p = 5 * m + 2 := by
+    have h1 : p - 2 = 5 * m := by
+      rw [hmdef]
+      exact (Nat.mul_div_cancel' h5).symm
+    omega
+  have hg1 : m % 96 = 19 := g1_residue_m p m h96 hp5m2
+  -- the isolated open core (t225): every other gate is derivable inside rigid_kill_m.
+  exact rigid_kill_m m heqm hsqm hodd h3m h5n hbig hg1
 
 /-- Main: the H2 hypothesis of the merged reduction (module def H2, stated
 equation => False via the kill chain). bridge_m_world + every gate is kernel-
-proven (t148); the final Diophantine kill is rigid_core_h2 - the SOLE sorry,
-the Mertens-scale open core documented in the header. -/
+proven (t148); rigid_core_h2 is a kernel-proven wire since t225; the final
+Diophantine kill is rigid_kill_m - the SOLE sorry, the Mertens-scale open
+core documented in the header. -/
 theorem main : OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H1_R1.H2 :=
   fun p hp hsq h3 hcard h96 h5 h97 heq =>
     rigid_core_h2 p hp hsq h3 hcard h96 h5 h97 heq
