@@ -42,7 +42,8 @@ parity 49 odd + G1 residue 5 != 19).
   p % 96 = 1), g2_m_mod_128 (2-adic gate m = 51 mod 128),
   key_full_gate + g2_full_m_mod_2pow98 (t220: FULL 2^98 gate m = C98 mod
   2^98) with the final step T3A-isolated as key_full_final (t222 hang
-  fix - see its docstring), l3_parity_m
+  fix - see its docstring); gate PROOF replaced t224 - omega-context
+  hang fix, see the gate + helper docstrings), l3_parity_m
   (PROVEN t148, ZMod 3), g3_v2_eq (PROVEN t148, padicValNat additivity),
   bridge_m_world (PROVEN t148; heq hypothesis added - see its docstring).
   rigid_core_h2 is the SOLE remaining sorry (open core).
@@ -329,19 +330,62 @@ theorem g2_m_mod_128 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m) (hodd : m % 
   rw [Nat.add_mod, hz, Nat.zero_add, Nat.mod_mod] at h7
   exact key_mod_128 (m % 128) (Nat.mod_lt _ (by decide)) h7
 
-/-- Isolated-context uniqueness for the FULL 2-adic gate (t220): if
+/-- Uniqueness for the FULL 2-adic gate (t220; proof REPLACED t224): if
     5*r+1 = 2^98*j with r < 2^98 then j = 4 (the exact quotient is
-    (4*2^98 - 1)/5). t147 T3A pattern: omega in an ISOLATED context is
-    instant even with 99-bit coefficients - the earlier hang was fat
-    ambient context, not numeral size. The 2^98 is normalized to its
-    literal first so omega only ever sees ground numerals. -/
+    (4*2^98 - 1)/5).
+    t224 omega-context lesson (bisect P1-P11): omega scans ALL local
+    hypotheses in scope, and it hangs when any of them is a product of a
+    VARIABLE with a ~96-bit literal (P = 2^98 = 316912650057057350374175801344
+    here). The t220 gate proof (by_contra+omega for j<=4, then
+    interval_cases j <;> omega) NEVER terminated: every omega inside
+    key_full_gate saw hj : 5*r+1 = P*j in context, and a nested
+    `have ... := by omega` inherits the enclosing lemma's parameters too.
+    Ground-literal omega is instant (key_full_final's hj : 5*r+1 = P*4,
+    probe P1 RC=0). Fix: the gate is now proved omega-free - mod-5 residue
+    via Nat.mul_mod rewrites + size bound via Nat.mul_le_mul_left/ring/
+    norm_num chains (gate_size_case) - and the two tiny omega steps live in
+    TOP-LEVEL clean-context lemmas (gate_mod5_case, gate_final_case).
+    Whole chain (deps + gate + final + g2_full) kernel-verified in
+    probe_p11_t224.lean, RC=0 in 16s. -/
+lemma gate_mod5_case (x : ℕ) (h1 : 1 = (4 * x) % 5) (hx : x < 5) : x = 4 := by
+  omega
+
+lemma gate_final_case (a : ℕ) (ha : a % 5 = 4) (hb : a ≤ 4) : a = 4 := by
+  omega
+
+lemma gate_size_case (r j : ℕ) (hr : r < 2^98) (hj : 5 * r + 1 = 2^98 * j) : j ≤ 4 := by
+  have hpow : (2 : ℕ) ^ 98 = 316912650057057350374175801344 := by norm_num
+  rw [hpow] at hr hj
+  have h1 : r + 1 ≤ 316912650057057350374175801344 := Nat.succ_le_of_lt hr
+  have h2 : 5 * (r + 1) ≤ 5 * 316912650057057350374175801344 :=
+    Nat.mul_le_mul_left 5 h1
+  have h3 : 5 * r + 5 ≤ 5 * 316912650057057350374175801344 := by
+    have e : 5 * (r + 1) = 5 * r + 5 := by ring
+    rwa [e] at h2
+  have h4 : 5 * r + 1 < 5 * 316912650057057350374175801344 :=
+    Nat.lt_of_lt_of_le (Nat.add_lt_add_left (by norm_num : (1 : ℕ) < 5) (5 * r)) h3
+  by_contra hc
+  have hge : 5 ≤ j := Nat.succ_le_of_lt (not_le.mp hc)
+  have h5 : 316912650057057350374175801344 * 5 ≤ 316912650057057350374175801344 * j :=
+    Nat.mul_le_mul_left _ hge
+  have e1 : 316912650057057350374175801344 * 5 = 5 * 316912650057057350374175801344 := by ring
+  have e2 : 316912650057057350374175801344 * j = 5 * r + 1 := hj.symm
+  rw [e1, e2] at h5
+  exact (not_le.mpr h4) h5
+
 lemma key_full_gate (r j : ℕ) (hr : r < 2^98) (hj : 5 * r + 1 = 2^98 * j) : j = 4 := by
   have hpow : (2 : ℕ) ^ 98 = 316912650057057350374175801344 := by norm_num
   rw [hpow] at hr hj
-  have hj4 : j ≤ 4 := by
-    by_contra hc
-    omega
-  interval_cases j <;> omega
+  have hP5 : (316912650057057350374175801344 : ℕ) % 5 = 4 := by norm_num
+  have hL : (5 * r + 1) % 5 = 1 := by
+    rw [Nat.add_mod, Nat.mul_mod]
+    simp
+  have h1 := congrArg (· % 5) hj
+  rw [Nat.mul_mod, hP5] at h1
+  rw [hL] at h1
+  have hmod : j % 5 = 4 := gate_mod5_case (j % 5) h1 (Nat.mod_lt j (by norm_num))
+  have hle : j ≤ 4 := gate_size_case r j hr hj
+  exact gate_final_case j hmod hle
 
 /-- Isolated-context finish for the FULL 2-adic gate (t222 T3A fix): with
     r < 2^98 and 5*r + 1 = 2^98 * 4, the unique solution is
@@ -351,7 +395,10 @@ lemma key_full_gate (r j : ℕ) (hr : r < 2^98) (hj : 5 * r + 1 = 2^98 * j) : j 
     the t220 g2full probe hung the same way were BOTH this final omega
     inside the fat g2_full_m_mod_2pow98 context - the key_full_gate
     docstring's own T3A lesson ("the earlier hang was fat ambient
-    context, not numeral size") applies to the final step too. -/
+    context, not numeral size") applies to the final step too.
+    t224 correction: the hangs were actually the GATE's omega (variable x
+    96-bit-literal products in context - see key_full_gate docstring);
+    this final step was always fine (probe P1 RC=0). Both facts kept. -/
 lemma key_full_final (r : ℕ) (hr : r < 2^98) (hj : 5 * r + 1 = 2^98 * 4) :
     r = 253530120045645880299340641075 := by
   have hpow : (2 : ℕ) ^ 98 = 316912650057057350374175801344 := by norm_num
