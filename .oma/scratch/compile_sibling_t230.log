@@ -1,0 +1,42 @@
+sibling_t230.lean:169:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+sibling_t230.lean:217:10: error: Tactic `apply` failed: could not unify the conclusion of `@sum_le_sum`
+  ∑ i ∈ ?s, ?f i ≤ ∑ i ∈ ?s, ?g i
+with the goal
+  ∑ q ∈ n.primeFactors, 1 = ∑ q ∈ n.primeFactors, padicValNat 2 (q - 1)
+
+Note: The full type of `@sum_le_sum` is
+  ∀ {ι : Type ?u.172} {N : Type ?u.171} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f g : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i
+
+n : ℕ
+hn0 : n ≠ 0
+hsq : Squarefree n
+hodd : n % 2 = 1
+heq : n + 1 = 3 * n.totient
+hphi : n.totient = ∏ q ∈ n.primeFactors, (q - 1)
+hq0 : ∀ q ∈ n.primeFactors, q - 1 ≠ 0
+hne : ∏ q ∈ n.primeFactors, (q - 1) ≠ 0
+hphi0 : n.totient ≠ 0
+h3v : padicValNat 2 3 = 0
+⊢ ∑ q ∈ n.primeFactors, 1 = ∑ q ∈ n.primeFactors, padicValNat 2 (q - 1)
+sibling_t230.lean:233:62: error: Expected type must not contain metavariables
+  ?m.220 ≠ 0
+sibling_t230.lean:244:8: warning: declaration uses `sorry`
+sibling_t230.lean:272:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  32*c - d ≤ -33
+  91 ≤ 5*b - 96*c ≤ 94
+  a ≥ 5
+where
+ a := ↑(#n.primeFactors)
+ b := ↑n / 5
+ c := ↑n / 96
+ d := ↑(p - 2).totient

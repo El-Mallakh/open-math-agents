@@ -1,0 +1,36 @@
+sibling_t230.lean:169:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+sibling_t230.lean:223:37: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 1
+  a ≥ 1
+where
+ a := Lean.Omega.bmod_div_term 3 [0, 2, -3] (Lean.Omega.Coeffs.ofList [↑n, ↑n / 2, ↑n.totient])
+sibling_t230.lean:228:10: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 1
+  a ≥ 1
+  a ≥ 1
+where
+ a := Lean.Omega.bmod_div_term 3 [0, 2, -3] (Lean.Omega.Coeffs.ofList [↑n, ↑n / 2, ↑n.totient])
+ b := ↑k
+ c := ↑(padicValNat 2 k)
+sibling_t230.lean:246:8: warning: declaration uses `sorry`
+sibling_t230.lean:274:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  32*c - d ≤ -33
+  91 ≤ 5*b - 96*c ≤ 94
+  a ≥ 5
+where
+ a := ↑(#n.primeFactors)
+ b := ↑n / 5
+ c := ↑n / 96
+ d := ↑(p - 2).totient

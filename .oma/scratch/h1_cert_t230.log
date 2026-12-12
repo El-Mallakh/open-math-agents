@@ -1,0 +1,9 @@
+threshold T = 0.875467737353 (= log(12/5) - 1e-6; log(12/5) = 0.8754687373539 )
+greedy X=  500000 |S|= 12100 w=0.82963901 over_T=False
+greedy X= 1800000 |S|= 38441 w=0.85590420 over_T=False
+greedy X= 3600000 |S|= 72087 w=0.86891247 over_T=False
+greedy X= 7200000 |S|=136121 w=0.88129256 over_T=True
+nodes 101325 edges 142857
+lp status 0 obj 0.8559041976917208 sec 3.5
+Btilde 0.85600537936 failing 0 worst_slack 9.99e-10 margin_T 0.019462357993
+CERTIFIED: True
