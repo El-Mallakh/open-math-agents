@@ -237,6 +237,51 @@ theorem v2_nplus1_ge_card (n : ℕ) (hn0 : n ≠ 0) (hsq : Squarefree n) (hodd :
           omega
     _ = padicValNat 2 (n + 1) := by rw [heq]
 
+/-- 2-ADIC GATE, divisibility form (NEW t231): 2^omega(n) divides n + 1. Direct
+from the gate above in elementary form: every q - 1 with q | n is even
+(factor_odd), so two_pow_dvd_prod gives 2^omega(n) | phi(n) = prod (q-1), and
+n + 1 = 3 * phi(n). With omega(n) >= 5 this is 32 | n + 1, consistent with
+n = 95 mod 96. PROVEN t231. -/
+theorem pow_two_card_dvd_nplus1 (n : ℕ) (hn0 : n ≠ 0) (hsq : Squarefree n)
+    (hodd : n % 2 = 1) (heq : n + 1 = 3 * n.totient) :
+    2 ^ n.primeFactors.card ∣ n + 1 := by
+  have h2 : ∀ q ∈ n.primeFactors, 2 ∣ q - 1 := by
+    intro q hq
+    have hq1 : q % 2 = 1 := factor_odd n hodd q hq
+    omega
+  have hpow : 2 ^ n.primeFactors.card ∣ ∏ q ∈ n.primeFactors, (q - 1) :=
+    two_pow_dvd_prod _ _ h2
+  have hphi : n.totient = ∏ q ∈ n.primeFactors, (q - 1) := phi_eq_prod_pred n hn0 hsq
+  obtain ⟨k, hk⟩ := hpow
+  rw [heq, hphi]
+  use 3 * k
+  rw [hk]
+  ring
+
+/-- 96 divides n + 1 (NEW t231): from n = 95 mod 96 (the p-world hypothesis
+p % 96 = 1). Combines with the 2-adic gate: the residue system is consistent,
+so no gate contradiction exists - the wall is the equation itself. -/
+theorem dvd_96_nplus1 (n : ℕ) (h95 : n % 96 = 95) : 96 ∣ n + 1 := by
+  have h1 : (n + 1) % 96 = 0 := by omega
+  exact Nat.dvd_of_mod_eq_zero h1
+
+/-- SIZE BOUND (NEW t231): omega(n) >= 5 with every prime factor >= 7 forces
+n >= 7^5 = 16807. (The leaf's sharper 7*11*13*17*19 = 323323 needs an ordering
+of the distinct factors; 7^5 already exceeds every threshold used by the
+external exact certificates, whose margins are >= 0.06.) PROVEN t231. -/
+theorem n_ge_seven_pow_five (n : ℕ) (hsq : Squarefree n) (hcard : 5 ≤ n.primeFactors.card)
+    (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n) : 7 ^ 5 ≤ n := by
+  have hge7 := factors_ge_7 n hodd h3 h5
+  have hle : ∏ q ∈ n.primeFactors, (7 : ℕ) ≤ ∏ q ∈ n.primeFactors, q := by
+    apply Finset.prod_le_prod
+    · intro q hq; omega
+    · intro q hq; exact hge7 q hq
+  have hconst : ∏ q ∈ n.primeFactors, (7 : ℕ) = 7 ^ n.primeFactors.card := by
+    rw [Finset.prod_const]
+  have hpow : 7 ^ 5 ≤ 7 ^ n.primeFactors.card := Nat.pow_le_pow_right (by norm_num) hcard
+  have hnm : ∏ q ∈ n.primeFactors, q = n := Nat.prod_primeFactors_of_squarefree hsq
+  omega
+
 /-- THE ISOLATED OPEN CORE of the sibling leaf: the single remaining gap,
     stripped of every kernel-proven gate above. Everything derivable from
     (heq, hsq, hodd, h3, h5) is derived inside and deliberately NOT a

@@ -1,0 +1,38 @@
+sibling_t230.lean:169:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+sibling_t230.lean:256:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ q ∈ n.primeFactors, (q - 1)
+in the target expression
+  2 ^ #n.primeFactors ∣ 3 * n.totient
+
+n : ℕ
+hn0 : n ≠ 0
+hsq : Squarefree n
+hodd : n % 2 = 1
+heq : n + 1 = 3 * n.totient
+h2 : ∀ q ∈ n.primeFactors, 2 ∣ q - 1
+hphi : n.totient = ∏ q ∈ n.primeFactors, (q - 1)
+k : ℕ
+hk : ∏ q ∈ n.primeFactors, (q - 1) = 2 ^ #n.primeFactors * k
+⊢ 2 ^ #n.primeFactors ∣ 3 * n.totient
+sibling_t230.lean:275:31: error: Function expected at
+  exists_subset_card_eq ?m.47
+but this term has type
+  ∃ t ⊆ ?m.45, #t = ?m.46
+
+Note: Expected a function because this term is being applied to the argument
+  5
+sibling_t230.lean:275:60: error: Application type mismatch: The argument
+  n.primeFactors
+has type
+  Finset ℕ
+of sort `Type` but is expected to have type
+  ?m.46 ≤ #?m.45
+of sort `Prop` in the application
+  exists_subset_card_eq n.primeFactors
+sibling_t230.lean:297:8: warning: declaration uses `sorry`

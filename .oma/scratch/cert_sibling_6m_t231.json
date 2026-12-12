@@ -1,0 +1,13 @@
+{
+ "tag": "sibling_6m",
+ "X": 6000000,
+ "nodes": 412846,
+ "edges": 788253,
+ "lp_obj": 1.0505405984030856,
+ "Btilde": 1.050953632915,
+ "threshold": 1.09860919579,
+ "failing": 0,
+ "worst_slack": 9.99e-10,
+ "margin": 0.047655562875,
+ "CERTIFIED": true
+}

@@ -1,0 +1,13 @@
+{
+ "tag": "h1_3p6m",
+ "X": 3600000,
+ "nodes": 192588,
+ "edges": 279203,
+ "lp_obj": 0.8689124709716662,
+ "Btilde": 0.869104778229,
+ "threshold": 0.875467737353,
+ "failing": 0,
+ "worst_slack": 9.99e-10,
+ "margin": 0.006362959124,
+ "CERTIFIED": true
+}
