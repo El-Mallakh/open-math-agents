@@ -133,4 +133,32 @@ lemma log_le_w (q : ℕ) (hq : 7 ≤ q) :
   rw [hsub] at h
   exact h
 
+/-- THE ASSEMBLY CHAIN, VERIFIED END-TO-END ON THE GREEDY SET (t235).
+Step 1: sum of the weights is <= sum of the node bounds (node_cert, per node).
+Step 2: sum of the node bounds EQUALS ratB - complementary slackness: the greedy
+set is an optimal LP solution, so the dual certificate is tight on it and the
+bound is EXACT for this instance. (For contrast, the sum of lhsOf over ALL 43
+nodes is 1.1229... > ratB, so the independence hypothesis is doing real work.) -/
+example : (greedySet.map (fun i => ratW.getD i 0)).sum
+    ≤ (greedySet.map lhsOf).sum := by
+  simp [greedySet, ratW, lhsOf, zAt, ratInc, ratZ]
+  norm_num
+
+example : (greedySet.map lhsOf).sum = ratB := by
+  simp [greedySet, lhsOf, zAt, ratInc, ratZ, ratB]
+  norm_num
+
+/-- the node count -/
+lemma len_rat : ratPrimes.length = 43 := by rfl
+
+/-- THE USABLE PER-NODE CERTIFICATE (t235): for every node index i < 43,
+    w_i <= lhsOf i. This is the conjunction rat_node_cert in the form the
+    assembly theorem can actually consume (proved by interval_cases + norm_num;
+    the data is concrete, so each case is a rational comparison). -/
+lemma node_cert (i : ℕ) (hi : i < ratPrimes.length) : ratW.getD i 0 ≤ lhsOf i := by
+  rw [len_rat] at hi
+  interval_cases i
+  all_goals simp [lhsOf, zAt, ratInc, ratZ, ratW]
+  all_goals norm_num
+
 end OMA.A254576RatCertX200
