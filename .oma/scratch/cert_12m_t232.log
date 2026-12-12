@@ -1,1 +1,4 @@
 [sibling_12m] X=12000000 nodes=788057 edges=1543566 build=7.7s thr=1.09860919579
+[sibling_12m] lp status=0 obj=1.0601228053 sec=2163.3
+[sibling_12m] Btilde=1.06078769063 failing=123477 worst_slack=-1.00e-07 margin=0.037822 CERTIFIED=False
+DONE

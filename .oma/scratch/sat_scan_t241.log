@@ -1,0 +1,4 @@
+sieve 0.2
+X=  6000000 |S|=125420 log_w=1.050541 rat_w=1.076730 thr=1.098609 log_over=False rat_over=False (6s)
+X= 10000000 |S|=200241 log_w=1.060122 rat_w=1.086312 thr=1.098609 log_over=False rat_over=False (11s)
+X= 20000000 |S|=378452 log_w=1.072514 rat_w=1.098704 thr=1.098609 log_over=False rat_over=True (27s)
