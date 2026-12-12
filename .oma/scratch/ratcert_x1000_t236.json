@@ -1,0 +1,11 @@
+{
+ "X": 1000,
+ "nodes": 165,
+ "edges": 151,
+ "Btilde": 0.8067557526042995,
+ "failing": 0,
+ "worst_slack": 9.997407407407408e-16,
+ "lp_obj": 0.8067557526041357,
+ "sibling_threshold": 1.0986091957905428,
+ "B_below_threshold": true
+}
