@@ -1,0 +1,44 @@
+InstantT243.lean:23:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ k ∈ Finset.range (?n + 1), ?f k
+in the target expression
+  ∑ k ∈ Finset.range (a :: l).length, (a :: l).getD k 0 = (a :: l).sum
+
+case cons
+a : ℚ
+l : List ℚ
+ih : ∑ k ∈ Finset.range l.length, l.getD k 0 = l.sum
+hlen : (a :: l).length = l.length + 1
+⊢ ∑ k ∈ Finset.range (a :: l).length, (a :: l).getD k 0 = (a :: l).sum
+InstantT243.lean:71:17: warning: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+InstantT243.lean:75:17: warning: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+InstantT243.lean:79:17: warning: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+InstantT243.lean:83:17: warning: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+InstantT243.lean:87:17: warning: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+InstantT243.lean:90:77: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
