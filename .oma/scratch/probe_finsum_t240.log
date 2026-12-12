@@ -1,0 +1,55 @@
+ProbeFinsum.lean:4:82: error: unexpected token 'namespace'; expected 'lemma'
+ProbeFinsum.lean:21:2: error: Tactic `decide` failed for proposition
+  ∑ e ∈ EAt with e.1 = 0 ∨ e.2 = 0, yAt e = 15415068583 / 100000000000
+because its `Decidable` instance
+  instDecidableEqRat (∑ e ∈ EAt with e.1 = 0 ∨ e.2 = 0, yAt e) (15415068583 / 100000000000)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decEq`, `instDecidableEqNat`, `instDecidableEqProd`, `instDecidableEqRat`, `instDecidableNot`, `instDecidableOr`, `Int.decEq`, `Int.instDecidableEq`, `List.decidableBAll`, `Nat.decEq`, and `instDecidableEqRat.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    (((fun e => yAt e) (0, 6)).add
+        (List.foldr (fun x1 x2 => x1 + x2) 0
+          (List.map (fun e => yAt e)
+            (List.filter (fun b => decide ((fun e => e.1 = 0 ∨ e.2 = 0) b))
+              (List.foldr (fun x IH => if ∀ y ∈ IH, (fun x1 x2 => x1 ≠ x2) x y then x :: IH else IH) []
+                [(0, 10), (5, 11), (2, 12), (6, 13), (1, 15), (0, 16), (2, 18), (9, 19), (1, 20), (3, 23), (12, 24),
+                  (0, 26), (0, 27), (2, 28), (3, 29), (5, 30), (8, 31), (2, 33), (19, 35), (10, 36), (20, 37), (4, 39),
+                  (0, 41), (1, 42)]))))).num,
+    (Rat.mul 15415068583 (Rat.inv 100000000000)).num with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+ProbeFinsum.lean:24:2: error: Tactic `decide` failed for proposition
+  ∑ e ∈ EAt with e.1 = 10 ∨ e.2 = 10, yAt e = 105883081637 / 1000000000000
+because its `Decidable` instance
+  instDecidableEqRat (∑ e ∈ EAt with e.1 = 10 ∨ e.2 = 10, yAt e) (105883081637 / 1000000000000)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `decEq`, `instDecidableEqNat`, `instDecidableEqProd`, `instDecidableEqRat`, `instDecidableNot`, `instDecidableOr`, `Int.decEq`, `Int.instDecidableEq`, `List.decidableBAll`, `Nat.decEq`, and `instDecidableEqRat.decEq`, reduction got stuck at the `Decidable` instance
+  match
+    (((fun e => yAt e) (0, 10)).add
+        (List.foldr (fun x1 x2 => x1 + x2) 0
+          (List.map (fun e => yAt e)
+            (List.filter (fun b => decide ((fun e => e.1 = 10 ∨ e.2 = 10) b))
+              (List.foldr (fun x IH => if ∀ y ∈ IH, (fun x1 x2 => x1 ≠ x2) x y then x :: IH else IH) []
+                [(5, 11), (2, 12), (6, 13), (1, 15), (0, 16), (2, 18), (9, 19), (1, 20), (3, 23), (12, 24), (0, 26),
+                  (0, 27), (2, 28), (3, 29), (5, 30), (8, 31), (2, 33), (19, 35), (10, 36), (20, 37), (4, 39), (0, 41),
+                  (1, 42)]))))).num,
+    (Rat.mul 105883081637 (Rat.inv 1000000000000)).num with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
