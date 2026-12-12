@@ -113,3 +113,72 @@ theorem weak_duality_independent (W z : ℕ → ℚ) (y : ℕ × ℕ → ℚ)
   weak_duality W z y E S hy hnode (hcount_of_independent E S hind)
 
 end OMA.A254576BridgeWD
+
+
+namespace OMA.A254576BridgeTiny
+open OMA.A254576BridgeWD
+
+/-!
+# Instantiation on a genuine tiny certificate (t239)
+
+Nodes 0 and 1 stand for the primes 7 and 43; the single conflict edge is
+7 | 43 - 1. Weights are the rational MWIS weights 1/(q-1): 1/6 and 1/42. The
+certificate below is the LP dual of that 2-node instance and is TIGHT
+(Btilde = 1/42 + 1/7 = 1/6 = the LP optimum). Everything is explicit, so the
+three hypotheses of weak_duality_independent are discharged by norm_num and a
+two-case split - this is exactly the plumbing that the X=1000 emission needs
+(a correspondence lemma replacing the explicit case splits).
+-/
+
+def yTiny : ℕ × ℕ → ℚ := fun e => if e = (0, 1) then 1 / 42 else 0
+def zTiny : ℕ → ℚ := fun i => if i = 0 then 1 / 7 else 0
+def wTiny : ℕ → ℚ := fun i => if i = 0 then 1 / 6 else 1 / 42
+def ETiny : Finset (ℕ × ℕ) := {(0, 1)}
+def STiny : Finset ℕ := {0, 1}
+
+lemma tiny_mem (i : ℕ) (hi : i ∈ STiny) : i = 0 ∨ i = 1 := by
+  simp [STiny] at hi
+  exact hi
+
+/-- node certificate (tight at both nodes) -/
+theorem tiny_node_cert (i : ℕ) (hi : i ∈ STiny) :
+    wTiny i ≤ (∑ e ∈ ETiny.filter (fun e => e.1 = i ∨ e.2 = i), yTiny e) + zTiny i := by
+  rcases tiny_mem i hi with rfl | rfl
+  · simp [wTiny, zTiny, yTiny, ETiny] <;> norm_num
+  · simp [wTiny, zTiny, yTiny, ETiny] <;> norm_num
+
+/-- nonnegative edge dual -/
+theorem tiny_hy : ∀ e ∈ ETiny, 0 ≤ yTiny e := by
+  intro e he
+  have : e = (0, 1) := by
+    simp [ETiny] at he
+    exact he
+  subst this
+  simp [yTiny] <;> norm_num
+
+/-- no edge has both endpoints in an independent set (here: {0,1} is not
+independent, so hind rules S = STiny out; any proper subset is fine) -/
+theorem tiny_assembly (S : Finset ℕ) (hS : S ⊆ STiny)
+    (hind : ∀ e ∈ ETiny, ¬(e.1 ∈ S ∧ e.2 ∈ S)) :
+    ∑ i ∈ S, wTiny i ≤ ∑ e ∈ ETiny, yTiny e + ∑ i ∈ S, zTiny i :=
+  weak_duality_independent wTiny zTiny yTiny ETiny S tiny_hy
+    (fun i hi => tiny_node_cert i (hS hi)) hind
+
+/-- the certificate's bound -/
+lemma tiny_B : (∑ e ∈ ETiny, yTiny e) + ∑ i ∈ STiny, zTiny i = (1 : ℚ) / 6 := by
+  simp [ETiny, yTiny, zTiny, STiny] <;> norm_num
+
+/-- THE INSTANTIATED BOUND on the concrete independent set {0}:
+    w(7) = 1/6 <= Btilde = 1/6, with equality - the bound is tight. -/
+example : ∑ i ∈ ({0} : Finset ℕ), wTiny i ≤ (1 : ℚ) / 6 := by
+  have h := tiny_assembly ({0} : Finset ℕ) (by simp [STiny]) (by
+    intro e he
+    have : e = (0, 1) := by simp [ETiny] at he; exact he
+    subst this
+    simp)
+  have hsum : (∑ e ∈ ETiny, yTiny e) + ∑ i ∈ ({0} : Finset ℕ), zTiny i = (1 : ℚ) / 6 := by
+    simp [ETiny, yTiny, zTiny] <;> norm_num
+  rw [hsum] at h
+  simpa using h
+
+end OMA.A254576BridgeTiny
