@@ -1817,6 +1817,223 @@ lemma prod_ge_P40_of_card_ge (S : Finset ℕ)
       (fun i hi _ => by have h7 := (hS i hi).2; omega)
   omega
 
+/-! ## t261: the SMALL-FACTOR case of the open core is DEAD (the m-gate).
+
+    G 43 = prod (1 - 1/p) over ALL 43 primes 7..199 is the minimum of
+    phi(m)/m over squarefree odd m with 3,5 !| m and every prime factor
+    < 200 (factors >= 7 come from hodd/3/5; the FULL set minimizes since
+    each f7 p < 1, so any proper subset has a larger product). With the
+    descent identities q*d = 3*phi(m)+1 and d*(q-1) = m+1, 3 <= d, 7 <= q,
+    the bound phi/m >= G 43 forces:
+      * q <= 7:  if q >= 8 then d*(q - 3*G43*(q-1)) >= 1 - 3*G43 with
+        d >= 3 collapses the chain to G 43 <= 23/60, false (G 43 > 23/60,
+        margin +6.3e-3);
+      * q = 7:  m = 6d - 1, and d >= 14 collapses to G 43 <= 97/249,
+        false (G 43 > 97/249, margin +4.7e-5 - the thin one);
+      * d <= 13, so m = 6d - 1 <= 77 - contradicting m >= P 40 = 3.4e73.
+    Every surviving descent pair in the d >= 3 branch therefore has a
+    prime factor of m >= 200: the m-gate, kernel-proved. -/
+
+set_option maxRecDepth 100000 in
+lemma G43_val : G 43
+    = (18392170094743899501225060817405022942503278477312000000000000 : ℚ)
+      / 47207235513753656979626880173334817417470530133964196593860667 := by
+  norm_num [G, f7, primeList49]
+
+-- The five exact thresholds that kill the small-factor case, in order of
+-- use. Margins (exact rational, norm_num-verified):
+--   G 43 - 1/3   = +5.63e-2   (sign of 1 - 3*G43)
+--   G 43 - 7/18  = +7.16e-4   (q = 7, d <= 13 step)
+--   G 43 - 97/249 = +4.67e-5  (the thin one)
+--   G 43 - 8/21  = +8.65e-3   (q >= 8 collapse)
+--   G 43 - 23/60 = +6.27e-3   (q >= 8 collapse, final)
+lemma G43_gt_third : (1 : ℚ) / 3 < G 43 := by
+  rw [G43_val]; norm_num
+
+lemma G43_gt_7_18 : (7 : ℚ) / 18 < G 43 := by
+  rw [G43_val]; norm_num
+
+lemma G43_gt_97_249 : (97 : ℚ) / 249 < G 43 := by
+  rw [G43_val]; norm_num
+
+lemma G43_gt_8_21 : (8 : ℚ) / 21 < G 43 := by
+  rw [G43_val]; norm_num
+
+lemma G43_gt_23_60 : (23 : ℚ) / 60 < G 43 := by
+  rw [G43_val]; norm_num
+
+set_option maxRecDepth 200000 in
+lemma getD43_prime (j : ℕ) (hj : j < 43) : Nat.Prime (primeList49.getD j 0) := by
+  interval_cases j <;> decide
+
+-- Antitone of the f7-product under set inclusion (each f7 p <= 1): the
+-- LARGER set has the SMALLER product.
+lemma f7_prod_anti {S T : Finset ℕ} (h : S ⊆ T) :
+    ∏ r ∈ T, f7 r ≤ ∏ r ∈ S, f7 r := by
+  have h1 : ∏ r ∈ T, f7 r = (∏ r ∈ S, f7 r) * (∏ r ∈ T \ S, f7 r) :=
+    (Finset.prod_sdiff h).symm.trans (mul_comm _ _)
+  have h2 : ∏ r ∈ T \ S, f7 r ≤ 1 :=
+    Finset.prod_le_one (fun r _ => f7_nonneg_total r) (fun r _ => f7_le_one_total r)
+  have h3 : (0 : ℚ) ≤ ∏ r ∈ S, f7 r :=
+    Finset.prod_nonneg (fun r _ => f7_nonneg_total r)
+  calc ∏ r ∈ T, f7 r = (∏ r ∈ S, f7 r) * (∏ r ∈ T \ S, f7 r) := h1
+    _ ≤ (∏ r ∈ S, f7 r) * 1 := mul_le_mul_of_nonneg_left h2 h3
+    _ = ∏ r ∈ S, f7 r := by ring
+
+/-- THE SMALL-FACTOR CASE OF THE CORE IS DEAD. If a descent pair
+    (m, q, d) - q*d = 3*phi(m)+1, d*(q-1) = m+1, 3 <= d, 7 <= q - had every
+    prime factor of m below 200, then phi(m)/m >= G 43 (the minimum over
+    squarefree odd m, 3,5 !| m, with factors in the 43 primes 7..199) would
+    force q = 7 and d <= 13, hence m = 6d - 1 <= 77, contradicting
+    m >= P 40 = 3.4e73. So m has a prime factor >= 200 (m_gate_of_core).
+    The remaining open core is confined to m with a LARGE prime factor. -/
+lemma core_small_factors_dead (m q d : ℕ)
+    (hid1 : q * d = 3 * m.totient + 1) (hid2 : d * (q - 1) = m + 1)
+    (hd3 : 3 ≤ d) (hq7 : 7 ≤ q) (hm0 : 0 < m)
+    (hmsq : Squarefree m) (hmodd : m % 2 = 1) (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m)
+    (hbig : P 40 ≤ m) (hsmall : ∀ p ∈ m.primeFactors, p < 200) : False := by
+  have hge7 := factors_ge_7 m hmodd hm3 hm5
+  -- phi(m)/m = prod f7 over the prime factors (t259 pattern)
+  have hm0' : m ≠ 0 := Nat.ne_of_gt hm0
+  have hphi : (m.totient : ℚ) = ∏ r ∈ m.primeFactors, ((r - 1 : ℕ) : ℚ) := by
+    exact_mod_cast phi_eq_prod_pred m hm0' hmsq
+  have hprod : (m : ℚ) = ∏ r ∈ m.primeFactors, (r : ℚ) := by
+    rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hmsq]
+  have hdiv : (m.totient : ℚ) / (m : ℚ) = ∏ r ∈ m.primeFactors, f7 (r : ℕ) := by
+    rw [hphi, hprod, ← Finset.prod_div_distrib]
+    refine Finset.prod_congr rfl (fun r hr => ?_)
+    have hr7 : 7 ≤ r := hge7 r hr
+    have hcast : ((r - 1 : ℕ) : ℚ) = (r : ℚ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one]
+    rw [hcast]
+    show ((r : ℚ) - 1) / (r : ℚ) = f7 r
+    simp only [f7]
+    have hr0 : (r : ℚ) ≠ 0 := by positivity
+    field_simp
+  -- G 43 <= phi(m)/m: primeFactors sits inside the 43 primes 7..199, and
+  -- the full-set product is the minimum.
+  have hlower : G 43 ≤ (m.totient : ℚ) / (m : ℚ) := by
+    have hT43card : ((primeList49.take 43).toFinset).card = 43 :=
+      card_take_toFinset 43 (by omega)
+    have hT43 : ∀ r ∈ (primeList49.take 43).toFinset, Nat.Prime r ∧ 7 ≤ r := by
+      intro r hr
+      rw [List.mem_toFinset, mem_take_iff 43 (by omega)] at hr
+      obtain ⟨j, hj, hjr⟩ := hr
+      have hj43 : j < 43 := Finset.mem_range.mp hj
+      exact ⟨by rw [← hjr]; exact getD43_prime j hj43,
+        by rw [← hjr]; exact getD_ge7 j (by omega)⟩
+    have hsub : m.primeFactors ⊆ (primeList49.take 43).toFinset := by
+      intro p hp
+      have hplt : p < primeList49.getD 43 0 := by
+        have h211 : primeList49.getD 43 0 = 211 := by rfl
+        have := hsmall p hp
+        rw [h211]; omega
+      rw [List.mem_toFinset]
+      exact list_minimal 43 (by omega) p (hge7 p hp)
+        (Nat.prime_of_mem_primeFactors hp) hplt
+    calc G 43
+        ≤ ∏ r ∈ (primeList49.take 43).toFinset, f7 r :=
+          prod_ge_G 43 (by omega) _ hT43 hT43card
+      _ ≤ ∏ r ∈ m.primeFactors, f7 r := f7_prod_anti hsub
+      _ = (m.totient : ℚ) / (m : ℚ) := hdiv.symm
+  -- phi/m = (q*d - 1)/(3*m) from hid1; hence 3*G43*m <= q*d - 1
+  have hid1Q : (q : ℚ) * (d : ℚ) = 3 * (m.totient : ℚ) + 1 := by
+    exact_mod_cast hid1
+  have hid2Q : (d : ℚ) * ((q : ℚ) - 1) = (m : ℚ) + 1 := by
+    have hq1 : ((q - 1 : ℕ) : ℚ) = (q : ℚ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ q), Nat.cast_one]
+    have hcast : ((d * (q - 1) : ℕ) : ℚ) = ((m + 1 : ℕ) : ℚ) := by
+      exact_mod_cast hid2
+    rw [Nat.cast_mul, hq1, Nat.cast_add, Nat.cast_one] at hcast
+    exact hcast
+  have hmQ : (m : ℚ) = (d : ℚ) * ((q : ℚ) - 1) - 1 := by linarith [hid2Q]
+  have hmposQ : (0 : ℚ) < (m : ℚ) := by exact_mod_cast hm0
+  have h3m : (0 : ℚ) < 3 * (m : ℚ) := by linarith
+  have h6 : 3 * G 43 * (m : ℚ) ≤ (q : ℚ) * (d : ℚ) - 1 := by
+    have hphi_eq : (m.totient : ℚ) = ((q : ℚ) * (d : ℚ) - 1) / 3 := by
+      linarith [hid1Q]
+    have hdiv2 : (m.totient : ℚ) / (m : ℚ)
+        = ((q : ℚ) * (d : ℚ) - 1) / (3 * (m : ℚ)) := by
+      rw [hphi_eq, div_div]
+    rw [hdiv2] at hlower
+    rw [le_div_iff₀ h3m] at hlower
+    linarith [hlower]
+  -- q >= 8 is impossible: the chain collapses to G 43 <= 23/60
+  have hqle7 : q ≤ 7 := by
+    by_contra hq8
+    push_neg at hq8
+    have hq8' : (8 : ℚ) ≤ (q : ℚ) := by exact_mod_cast (by omega : 8 ≤ q)
+    have hX : (q : ℚ) - 3 * G 43 * ((q : ℚ) - 1) ≤ 8 - 21 * G 43 := by
+      have hid : (q : ℚ) - 3 * G 43 * ((q : ℚ) - 1)
+          = (q : ℚ) * (1 - 3 * G 43) + 3 * G 43 := by ring
+      rw [hid]
+      have hmul : (q : ℚ) * (1 - 3 * G 43) ≤ 8 * (1 - 3 * G 43) :=
+        mul_le_mul_of_nonpos_right hq8'
+          (by linarith [G43_gt_third] : (1 : ℚ) - 3 * G 43 ≤ 0)
+      linarith
+    have hXneg : (q : ℚ) - 3 * G 43 * ((q : ℚ) - 1) < 0 := by
+      linarith [G43_gt_8_21]
+    have hdX : (d : ℚ) * ((q : ℚ) - 3 * G 43 * ((q : ℚ) - 1))
+        ≤ 3 * ((q : ℚ) - 3 * G 43 * ((q : ℚ) - 1)) := by
+      have hdm : ((d : ℚ) - 3)
+          * ((q : ℚ) - 3 * G 43 * ((q : ℚ) - 1)) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos
+          (sub_nonneg.mpr (by exact_mod_cast hd3) : 0 ≤ (d : ℚ) - 3)
+          (by linarith [hXneg])
+      linarith
+    have h6' : (d : ℚ) * ((q : ℚ) - 3 * G 43 * ((q : ℚ) - 1)) ≥ 1 - 3 * G 43 := by
+      have h6m : 3 * G 43 * (m : ℚ)
+          = 3 * G 43 * ((d : ℚ) * ((q : ℚ) - 1)) - 3 * G 43 := by
+        rw [hmQ]; ring
+      rw [h6m] at h6
+      linarith [h6]
+    have hstep : (1 : ℚ) - 3 * G 43 ≤ 3 * (8 - 21 * G 43) := by
+      linarith [hdX, h6', hX]
+    have hfin : G 43 ≤ 23 / 60 := by linarith [hstep]
+    linarith [G43_gt_23_60]
+  -- so q = 7, m = 6d - 1, and d >= 14 collapses to G 43 <= 97/249
+  have hq7' : q = 7 := by omega
+  subst hq7'
+  norm_num at hid1 hid2 h6 hmQ ⊢
+  have hm6 : m = 6 * d - 1 := by omega
+  have hd13 : d ≤ 13 := by
+    by_contra hd14
+    push_neg at hd14
+    have hd14' : (14 : ℚ) ≤ (d : ℚ) := by exact_mod_cast hd14
+    have hX7 : (7 : ℚ) - 18 * G 43 < 0 := by linarith [G43_gt_7_18]
+    have h6' : (d : ℚ) * (7 - 18 * G 43) ≥ 1 - 3 * G 43 := by
+      have h6m : 3 * G 43 * (m : ℚ) = 18 * G 43 * (d : ℚ) - 3 * G 43 := by
+        rw [hmQ]; ring
+      rw [h6m] at h6
+      linarith [h6]
+    have hdX : (d : ℚ) * (7 - 18 * G 43) ≤ 14 * (7 - 18 * G 43) :=
+      mul_le_mul_of_nonpos_right hd14' (by linarith [hX7])
+    have hfin : G 43 ≤ 97 / 249 := by linarith [h6', hdX]
+    linarith [G43_gt_97_249]
+  have hm77 : m ≤ 77 := by
+    rw [hm6]; omega
+  have hPbig :
+      (34363104730862000283318696294522479033287461609986365839758890517342644313 : ℕ) ≤ m := by
+    rw [← P40_val]; exact hbig
+  have hcontra :
+      (34363104730862000283318696294522479033287461609986365839758890517342644313 : ℕ) ≤ 77 :=
+    Nat.le_trans hPbig hm77
+  norm_num at hcontra
+
+/-- THE m-GATE (t261): every surviving descent pair of the d >= 3 branch
+    has a prime factor of m >= 200. This is the gate the inlined bridge
+    wanted for m (t259 re-scoped it as needing real-log plumbing; the G 43
+    minimum-product route makes it exact-rational instead). -/
+lemma m_gate_of_core (m q d : ℕ)
+    (hid1 : q * d = 3 * m.totient + 1) (hid2 : d * (q - 1) = m + 1)
+    (hd3 : 3 ≤ d) (hq7 : 7 ≤ q) (hm0 : 0 < m)
+    (hmsq : Squarefree m) (hmodd : m % 2 = 1) (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m)
+    (hbig : P 40 ≤ m) : ∃ p ∈ m.primeFactors, 200 ≤ p := by
+  by_contra hcon
+  push_neg at hcon
+  exact core_small_factors_dead m q d hid1 hid2 hd3 hq7 hm0 hmsq hmodd
+    hm3 hm5 hbig hcon
+
 /-- DESCENT IDENTITY (t257) - the c = 3 analogue of the classical c = 2
     descent that classifies products of Fermat primes (m = 15, 255, 65535).
     Let q be any prime factor of a putative solution n with cofactor m = n/q
@@ -2120,6 +2337,14 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
       have h1 : P 40 ≤ ∏ p ∈ m.primeFactors, p := hP40le
       rw [P40_val, Nat.prod_primeFactors_of_squarefree hmsq] at h1
       exact h1
+    -- t261: THE m-GATE - the small-factor case is dead
+    -- (core_small_factors_dead): phi/m >= G 43 + the descent identities
+    -- force q = 7, d <= 13, m = 6d-1 <= 77 < P 40. Any surviving descent
+    -- pair has a prime factor of m >= 200.
+    have hbigP : P 40 ≤ m := by
+      rw [P40_val]; exact hmsharp
+    have hmgate : ∃ p ∈ m.primeFactors, 200 ≤ p :=
+      m_gate_of_core m q d hid1 hid2 hd3 hq7 hmpos hmsq hmodd hm3 hm5 hbigP
     -- The core itself: OPEN (no such (m, q) pair known: omega(m) >= 40,
     -- m >= P 40 ~ 3.4e73, kernel gates above; the t229 artifact pushes the
     -- largest prime factor of n past 3e6).
