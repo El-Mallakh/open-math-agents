@@ -108,7 +108,7 @@ then has omega(m) <= 1, contradicting core_q7_card44's omega(m) >= 44
 (core_q7_dead). The entire t263 q = 7 congruence / 2-adic package is now
 VACUOUS on the core - there is no q = 7 core left to constrain. Symmetrically
 the m-gate strengthens in the q >= 8 world: the primes of [7, 233] are
-exactly primeList49.take 48 (card 48), so all factors <= 233 would force
+exactly primeList100.take 48 (card 48), so all factors <= 233 would force
 omega(m) <= 48 - dead by core_q8_card49 (core_q8_gate239) - and by
 maximality q >= 234, q prime gives q >= 239 (234..238 composite,
 not_prime_234_238). The open core is now: q >= 239, omega(m) >= 49, m >=
@@ -118,8 +118,25 @@ sympy-checked): in the q >= 239 world phi/m = (qm+1)/(3m(q-1)) <= (239m+1)/
 = 0.334734 at G 94 (the first 94 primes >= 7, 7..509): G 93 = 0.335368 >
 target > G 94 = 0.334710 (margins +6.3e-4 / 2.4e-5, and the 1/(714m)
 correction at m >= P 49 is negligible) - so omega(m) >= 94 is the next
-threshold, which needs the G-table (primeList49, G, prod_ge_G) extended
+threshold, which needs the G-table (primeList100, G, prod_ge_G) extended
 past k = 49.
+
+NEW (t265): THE SHARP CARDINALITY JUMP - omega(m) >= 94 AND m >= P 94.
+The prime table is extended to the first 100 primes >= 7 (7..563,
+primeList100) and the whole toolkit (G, prod_ge_G, prod_ge_P, list_minimal,
+card_take_toFinset, G_anti_le) is generalized to k <= 100. In the q >= 239
+world (t264) phi/m = (qm+1)/(3m(q-1)) <= (239m+1)/(714m) = 239/714 +
+1/(714m) (exact ring difference 3(q-239)(m+1) >= 0), and G 93 =
+0.335368... exceeds 239/714 + 1/(714*P 49) by +6.3e-4 (G93_val/G93_gt,
+exact 158-digit fraction, norm_num-verified), so omega(m) >= 94 is FORCED
+(core_q239_card94) and m >= P 94 = 1.0654...e211 (P94_val +
+prod_ge_P94_of_card_ge, 211-digit exact product). SHARP for the greedy
+method: G 94 (7..509) = 0.334709... is the FIRST greedy product below
+239/714 = 0.334733... (margin -2.4e-5), and the 1/(714m) correction
+vanishes as m grows - so no prod_ge_G argument can pass 94; the method is
+SATURATED. The 2-adic gate generalizes (core_two_adic_95): omega(m) >= 94
+plus q odd give 2^95 | q*m + 1. The open core is now: q >= 239, omega(m)
+>= 94, m >= P 94, a prime factor of m >= 234, and 2^95 | q*m+1.
 
 NEW (t254-t256): THE LARGE-FACTOR GATE IS NOW A KERNEL THEOREM. Inlined above
 is the closed X=200 bridge - bound_at_X200: every L1-independent set of node
@@ -1288,22 +1305,32 @@ lemma card_ge_seven_of_eq_three (x : ℕ) (heq : x + 1 = 3 * x.totient) (hsq : S
 
 
 /-! # t258 rigidity toolkit: omega(x) >= 49 for solutions of x+1 = 3*phi(x).
-Hardcoded first-49-primes list, greedy product G (structural recursion so the
-kernel can compute it), gap certificates, minimality/order lemmas, master
+Hardcoded first-100-primes list (t265: extended from 49 to reach the G 93
+threshold of the q >= 239 world), greedy product G (structural recursion so
+the kernel can compute it), gap certificates, minimality/order lemmas, master
 bound prod_ge_G, exact numeric comparison G 48 > 8/21. -/
 
 
-/-- The first 49 primes >= 7 (7 .. 239). -/
-def primeList49 : List ℕ :=
-  [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97,
-   101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191,
-   193, 197, 199, 211, 223, 227, 229, 233, 239]
+/-- The first 100 primes >= 7 (7 .. 563). t265: extended from the first 49
+(7 .. 239) so the greedy table G and the product bounds prod_ge_G /
+prod_ge_P reach k <= 100 - the G 93 threshold of the q >= 239 world. -/
+def primeList100 : List ℕ :=
+  [7, 11, 13, 17, 19, 23, 29, 31, 37, 41,
+   43, 47, 53, 59, 61, 67, 71, 73, 79, 83,
+   89, 97, 101, 103, 107, 109, 113, 127, 131, 137,
+   139, 149, 151, 157, 163, 167, 173, 179, 181, 191,
+   193, 197, 199, 211, 223, 227, 229, 233, 239, 241,
+   251, 257, 263, 269, 271, 277, 281, 283, 293, 307,
+   311, 313, 317, 331, 337, 347, 349, 353, 359, 367,
+   373, 379, 383, 389, 397, 401, 409, 419, 421, 431,
+   433, 439, 443, 449, 457, 461, 463, 467, 479, 487,
+   491, 499, 503, 509, 521, 523, 541, 547, 557, 563]
 
-@[simp] lemma primeList49_length : primeList49.length = 49 := by rfl
+@[simp] lemma primeList100_length : primeList100.length = 100 := by rfl
 
-lemma primeList49_pairwise : primeList49.Pairwise (· < ·) := by decide
+lemma primeList100_pairwise : primeList100.Pairwise (· < ·) := by decide
 
-lemma primeList49_ge7 : ∀ q ∈ primeList49, 7 ≤ q := by decide
+lemma primeList100_ge7 : ∀ q ∈ primeList100, 7 ≤ q := by decide
 
 /-! ## Order facts (getElem level) -/
 
@@ -1335,30 +1362,30 @@ lemma pairwise_getElem_lt : ∀ (l : List ℕ), l.Pairwise (· < ·) → ∀ (i 
           rw [h1, h2]
           exact ih hptail i' j'' (by omega) (by omega) (by omega)
 
-lemma primeList49_lt (i j : ℕ) (hi : i < 49) (hj : j < 49) (hij : i < j) :
-    primeList49[i]'(by simp only [primeList49_length]; omega)
-      < primeList49[j]'(by simp only [primeList49_length]; omega) :=
-  pairwise_getElem_lt primeList49 primeList49_pairwise i j
-    (by rw [primeList49_length]; exact hi)
-    (by rw [primeList49_length]; exact hj) hij
+lemma primeList100_lt (i j : ℕ) (hi : i < 100) (hj : j < 100) (hij : i < j) :
+    primeList100[i]'(by simp only [primeList100_length]; omega)
+      < primeList100[j]'(by simp only [primeList100_length]; omega) :=
+  pairwise_getElem_lt primeList100 primeList100_pairwise i j
+    (by rw [primeList100_length]; exact hi)
+    (by rw [primeList100_length]; exact hj) hij
 
-lemma primeList49_getD_lt (i j : ℕ) (hi : i < 49) (hj : j < 49) (hij : i < j) :
-    primeList49.getD i 0 < primeList49.getD j 0 := by
-  have hb1 : primeList49.getD i 0
-      = primeList49[i]'(by simp only [primeList49_length]; omega) :=
-    List.getD_eq_getElem primeList49 0 (by simp only [primeList49_length]; omega)
-  have hb2 : primeList49.getD j 0
-      = primeList49[j]'(by simp only [primeList49_length]; omega) :=
-    List.getD_eq_getElem primeList49 0 (by simp only [primeList49_length]; omega)
+lemma primeList100_getD_lt (i j : ℕ) (hi : i < 100) (hj : j < 100) (hij : i < j) :
+    primeList100.getD i 0 < primeList100.getD j 0 := by
+  have hb1 : primeList100.getD i 0
+      = primeList100[i]'(by simp only [primeList100_length]; omega) :=
+    List.getD_eq_getElem primeList100 0 (by simp only [primeList100_length]; omega)
+  have hb2 : primeList100.getD j 0
+      = primeList100[j]'(by simp only [primeList100_length]; omega) :=
+    List.getD_eq_getElem primeList100 0 (by simp only [primeList100_length]; omega)
   rw [hb1, hb2]
-  exact primeList49_lt i j hi hj hij
+  exact primeList100_lt i j hi hj hij
 
-lemma getD_ge7 (i : ℕ) (hi : i < 49) : 7 ≤ primeList49.getD i 0 := by
+lemma getD_ge7 (i : ℕ) (hi : i < 100) : 7 ≤ primeList100.getD i 0 := by
   rcases i with _ | i'
   · exact le_rfl
-  · have h0 : (7 : ℕ) = primeList49.getD 0 0 := by rfl
+  · have h0 : (7 : ℕ) = primeList100.getD 0 0 := by rfl
     rw [h0]
-    exact le_of_lt (primeList49_getD_lt 0 (i' + 1) (by omega) (by omega) (by omega))
+    exact le_of_lt (primeList100_getD_lt 0 (i' + 1) (by omega) (by omega) (by omega))
 
 /-! ## take recursion -/
 
@@ -1377,10 +1404,10 @@ lemma take_succ' (l : List ℕ) (k : ℕ) (hk : k < l.length) :
             List.getElem_cons_succ a l j (by simpa using hk)
           rw [h1, h2, h3, ih j hj, ← List.cons_append]
 
-lemma take_succ'_getD (k : ℕ) (hk : k < 49) :
-    primeList49.take (k + 1) = primeList49.take k ++ [primeList49.getD k 0] := by
-  rw [take_succ' primeList49 k (by rw [primeList49_length]; exact hk),
-    ← List.getD_eq_getElem primeList49 0 (by rw [primeList49_length]; exact hk)]
+lemma take_succ'_getD (k : ℕ) (hk : k < 100) :
+    primeList100.take (k + 1) = primeList100.take k ++ [primeList100.getD k 0] := by
+  rw [take_succ' primeList100 k (by rw [primeList100_length]; exact hk),
+    ← List.getD_eq_getElem primeList100 0 (by rw [primeList100_length]; exact hk)]
 
 /-! ## The greedy product G (structural recursion: kernel-computable) -/
 
@@ -1391,11 +1418,11 @@ def f7 (q : ℕ) : ℚ := 1 - 1 / (q : ℚ)
 Defined by structural recursion so that the kernel can evaluate G at literals. -/
 def G : ℕ → ℚ
   | 0 => 1
-  | k + 1 => G k * f7 (primeList49.getD k 0)
+  | k + 1 => G k * f7 (primeList100.getD k 0)
 
 lemma G_zero : G 0 = 1 := rfl
 
-lemma G_succ (k : ℕ) : G (k + 1) = G k * f7 (primeList49.getD k 0) := rfl
+lemma G_succ (k : ℕ) : G (k + 1) = G k * f7 (primeList100.getD k 0) := rfl
 
 lemma f7_mono (x y : ℕ) (hx : 7 ≤ x) (hxy : x ≤ y) : f7 x ≤ f7 y := by
   have hx' : (0 : ℚ) < x := by exact_mod_cast (by omega : 0 < x)
@@ -1433,11 +1460,11 @@ lemma G_nonneg (k : ℕ) : 0 ≤ G k := by
 
 lemma G_mono_step (k : ℕ) : G (k + 1) ≤ G k := by
   rw [G_succ]
-  calc G k * f7 (primeList49.getD k 0)
+  calc G k * f7 (primeList100.getD k 0)
       ≤ G k * 1 := mul_le_mul_of_nonneg_left (f7_le_one_total _) (G_nonneg k)
     _ = G k := by ring
 
-lemma G_anti_le : ∀ (j : ℕ), j ≤ 49 → ∀ (i : ℕ), i ≤ j → G j ≤ G i := by
+lemma G_anti_le : ∀ (j : ℕ), j ≤ 100 → ∀ (i : ℕ), i ≤ j → G j ≤ G i := by
   intro j
   induction j with
   | zero =>
@@ -1457,32 +1484,32 @@ lemma G_anti_le : ∀ (j : ℕ), j ≤ 49 → ∀ (i : ℕ), i ≤ j → G j ≤
 /-! ## Gap certificates: no prime strictly between consecutive list entries. -/
 
 set_option maxRecDepth 200000 in
-lemma gap_not_prime (i : ℕ) (hi : i < 48) (q : ℕ)
-    (h1 : primeList49.getD i 0 < q)
-    (h2 : q < primeList49.getD (i + 1) 0) : ¬ Nat.Prime q := by
-  have hc : ∀ x ∈ Finset.Ico (primeList49.getD i 0 + 1)
-      (primeList49.getD (i + 1) 0), ¬ Nat.Prime x := by
+lemma gap_not_prime (i : ℕ) (hi : i < 99) (q : ℕ)
+    (h1 : primeList100.getD i 0 < q)
+    (h2 : q < primeList100.getD (i + 1) 0) : ¬ Nat.Prime q := by
+  have hc : ∀ x ∈ Finset.Ico (primeList100.getD i 0 + 1)
+      (primeList100.getD (i + 1) 0), ¬ Nat.Prime x := by
     interval_cases i <;> decide
   exact hc q (Finset.mem_Ico.mpr ⟨Nat.succ_le_of_lt h1, h2⟩)
 
 /-! ## Minimality: every prime q with 7 <= q < list[i] is among the first i. -/
 
-lemma list_minimal : ∀ (i : ℕ), i < 49 → ∀ (q : ℕ), 7 ≤ q → Nat.Prime q →
-    q < primeList49.getD i 0 → q ∈ primeList49.take i := by
+lemma list_minimal : ∀ (i : ℕ), i < 100 → ∀ (q : ℕ), 7 ≤ q → Nat.Prime q →
+    q < primeList100.getD i 0 → q ∈ primeList100.take i := by
   intro i
   induction i with
   | zero =>
       intro hi q hq7 hq h
-      have h7 : primeList49.getD 0 0 = (7 : ℕ) := by rfl
+      have h7 : primeList100.getD 0 0 = (7 : ℕ) := by rfl
       rw [h7] at h
       omega
   | succ i ih =>
       intro hi q hq7 hq h
-      have hi' : i < 49 := by omega
-      have ht : primeList49.take (i + 1)
-          = primeList49.take i ++ [primeList49.getD i 0] :=
+      have hi' : i < 100 := by omega
+      have ht : primeList100.take (i + 1)
+          = primeList100.take i ++ [primeList100.getD i 0] :=
         take_succ'_getD i (by omega)
-      rcases Nat.lt_trichotomy q (primeList49.getD i 0) with hlt | heq | hgt
+      rcases Nat.lt_trichotomy q (primeList100.getD i 0) with hlt | heq | hgt
       · have := ih hi' q hq7 hq hlt
         rw [ht]
         exact List.mem_append.mpr (Or.inl this)
@@ -1493,8 +1520,8 @@ lemma list_minimal : ∀ (i : ℕ), i < 49 → ∀ (q : ℕ), 7 ≤ q → Nat.Pr
 
 /-! ## Membership in take, and the cardinality of (take k).toFinset. -/
 
-lemma mem_take_iff : ∀ (k : ℕ), k ≤ 49 → ∀ (q : ℕ),
-    q ∈ primeList49.take k ↔ ∃ j ∈ Finset.range k, primeList49.getD j 0 = q := by
+lemma mem_take_iff : ∀ (k : ℕ), k ≤ 100 → ∀ (q : ℕ),
+    q ∈ primeList100.take k ↔ ∃ j ∈ Finset.range k, primeList100.getD j 0 = q := by
   intro k
   induction k with
   | zero =>
@@ -1502,8 +1529,8 @@ lemma mem_take_iff : ∀ (k : ℕ), k ≤ 49 → ∀ (q : ℕ),
       simp
   | succ k ih =>
       intro hk q
-      have ht : primeList49.take (k + 1)
-          = primeList49.take k ++ [primeList49.getD k 0] :=
+      have ht : primeList100.take (k + 1)
+          = primeList100.take k ++ [primeList100.getD k 0] :=
         take_succ'_getD k (by omega)
       rw [ht, List.mem_append, List.mem_singleton, ih (by omega) q]
       constructor
@@ -1523,28 +1550,28 @@ lemma mem_take_iff : ∀ (k : ℕ), k ≤ 49 → ∀ (q : ℕ),
         · exact Or.inl ⟨j, Finset.mem_range.mpr (by omega), hjq⟩
         · exact Or.inr (by rw [h] at hjq; exact hjq.symm)
 
-lemma notMem_take_self (k : ℕ) (hk : k < 49) :
-    primeList49.getD k 0 ∉ primeList49.take k := by
+lemma notMem_take_self (k : ℕ) (hk : k < 100) :
+    primeList100.getD k 0 ∉ primeList100.take k := by
   intro h
   rw [mem_take_iff k (by omega)] at h
   obtain ⟨j, hj, hjq⟩ := h
   have hjk : j < k := Finset.mem_range.mp hj
-  have hlt : primeList49.getD j 0 < primeList49.getD k 0 :=
-    primeList49_getD_lt j k (by omega) (by omega) hjk
+  have hlt : primeList100.getD j 0 < primeList100.getD k 0 :=
+    primeList100_getD_lt j k (by omega) (by omega) hjk
   rw [hjq] at hlt
   exact lt_irrefl _ hlt
 
-lemma card_take_toFinset : ∀ (k : ℕ), k ≤ 49 → (primeList49.take k).toFinset.card = k := by
+lemma card_take_toFinset : ∀ (k : ℕ), k ≤ 100 → (primeList100.take k).toFinset.card = k := by
   intro k
   induction k with
   | zero => intro hk; simp
   | succ k ih =>
       intro hk
-      have ht : primeList49.take (k + 1)
-          = primeList49.take k ++ [primeList49.getD k 0] :=
+      have ht : primeList100.take (k + 1)
+          = primeList100.take k ++ [primeList100.getD k 0] :=
         take_succ'_getD k (by omega)
-      have hext : (primeList49.take k ++ [primeList49.getD k 0]).toFinset
-          = insert (primeList49.getD k 0) (primeList49.take k).toFinset := by
+      have hext : (primeList100.take k ++ [primeList100.getD k 0]).toFinset
+          = insert (primeList100.getD k 0) (primeList100.take k).toFinset := by
         ext y
         simp [List.mem_toFinset]
       rw [ht, hext, Finset.card_insert_of_notMem, ih (by omega)]
@@ -1553,7 +1580,7 @@ lemma card_take_toFinset : ∀ (k : ℕ), k ≤ 49 → (primeList49.take k).toFi
 
 /-! ## The master bound. -/
 
-lemma prod_ge_G : ∀ (k : ℕ), k ≤ 49 → ∀ (S : Finset ℕ),
+lemma prod_ge_G : ∀ (k : ℕ), k ≤ 100 → ∀ (S : Finset ℕ),
     (∀ q ∈ S, Nat.Prime q ∧ 7 ≤ q) → S.card = k →
     (G k : ℚ) ≤ ∏ q ∈ S, f7 q := by
   intro k
@@ -1565,7 +1592,7 @@ lemma prod_ge_G : ∀ (k : ℕ), k ≤ 49 → ∀ (S : Finset ℕ),
       simp [G_zero]
   | succ k ih =>
       intro hk S hS hcard
-      have hk49 : k < 49 := by omega
+      have hk49 : k < 100 := by omega
       have hne : S.Nonempty := Finset.card_pos.mp (by omega : 0 < S.card)
       set M := S.max' hne with hMdef
       have hM : M ∈ S := Finset.max'_mem S hne
@@ -1577,11 +1604,11 @@ lemma prod_ge_G : ∀ (k : ℕ), k ≤ 49 → ∀ (S : Finset ℕ),
       have ihE : (G k : ℚ) ≤ ∏ q ∈ S.erase M, f7 q :=
         ih (by omega) (S.erase M) hSe hcardE
       -- M >= list[k]
-      have hMk : primeList49.getD k 0 ≤ M := by
+      have hMk : primeList100.getD k 0 ≤ M := by
         by_contra hcon
         push_neg at hcon
         have hleM : ∀ q ∈ S, q ≤ M := fun q hq => Finset.le_max' S q hq
-        have hsub : S ⊆ (primeList49.take k).toFinset := by
+        have hsub : S ⊆ (primeList100.take k).toFinset := by
           intro q hq
           have hq' := hS q hq
           rw [List.mem_toFinset]
@@ -1591,10 +1618,10 @@ lemma prod_ge_G : ∀ (k : ℕ), k ≤ 49 → ∀ (S : Finset ℕ),
         rw [card_take_toFinset k (by omega)] at hle
         omega
       -- the factors
-      have hfac : f7 (primeList49.getD k 0) ≤ f7 M :=
+      have hfac : f7 (primeList100.getD k 0) ≤ f7 M :=
         f7_mono _ _ (getD_ge7 k (by omega)) hMk
       calc (G (k + 1) : ℚ)
-          = G k * f7 (primeList49.getD k 0) := G_succ k
+          = G k * f7 (primeList100.getD k 0) := G_succ k
         _ ≤ G k * f7 M :=
             mul_le_mul_of_nonneg_left hfac (G_nonneg k)
         _ ≤ (∏ q ∈ S.erase M, f7 q) * f7 M :=
@@ -1610,7 +1637,7 @@ set_option maxRecDepth 100000 in
 lemma G48_val : G 48
     = (90710606662875895239486508176842806164154764725638901268480000000000000 : ℚ)
       / 238086463450250188245834006273489738076956097821295506137951559171078953 := by
-  norm_num [G, f7, primeList49]
+  norm_num [G, f7, primeList100]
 
 lemma G48_gt : (8 : ℚ) / 21 < G 48 := by
   rw [G48_val]
@@ -1679,7 +1706,7 @@ set_option maxRecDepth 100000 in
 lemma G39_val : G 39
     = (246837127851966458553770335387852576338739200000000000 : ℚ)
       / 620657761502001576826198640368281620691914805329187157 := by
-  norm_num [G, f7, primeList49]
+  norm_num [G, f7, primeList100]
 
 /-- The rigidity threshold for the d >= 3 core: 25/63 = 0.396825... sits
     STRICTLY BELOW G 39 = 0.397702... (exact margin +8.77e-4). -/
@@ -1695,7 +1722,7 @@ set_option maxRecDepth 100000 in
 lemma G40_val : G 40
     = (2468371278519664585537703353878525763387392000000000000 : ℚ)
       / 6239243812993805324937049490017988923797669885151302473 := by
-  norm_num [G, f7, primeList49]
+  norm_num [G, f7, primeList100]
 
 set_option maxRecDepth 100000 in
 lemma G40_le : G 40 ≤ (25 : ℚ) / 63 := by
@@ -1792,45 +1819,46 @@ lemma card_ge_forty_of_core (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m +
       _ ≤ 25/63 := hupper
   exact lt_irrefl _ hcontra
 
-/-- P k = product of the first k primes >= 7 (primeList49.take k). Structural
+/-- P k = product of the first k primes >= 7 (primeList100.take k). Structural
 recursion - List.prod does not reduce in this toolchain (t258 lesson).
 P 40 = 34363...4313 (74 digits) is the SHARP lower bound for m with
 omega(m) >= 40 and all factors >= 7: the product of the 40 smallest such
 primes, 7..191 (t260); t263 adds P 44 (7..211) and P 49 (7..239) for the
-per-case q-split size bounds. -/
+per-case q-split size bounds; t265 adds P 94 (7..509) for the q >= 239
+world. -/
 def P : ℕ → ℕ
   | 0 => 1
-  | k + 1 => P k * primeList49.getD k 0
+  | k + 1 => P k * primeList100.getD k 0
 
 lemma P_zero : P 0 = 1 := by rfl
-lemma P_succ (k : ℕ) : P (k + 1) = P k * primeList49.getD k 0 := by rfl
+lemma P_succ (k : ℕ) : P (k + 1) = P k * primeList100.getD k 0 := by rfl
 
 set_option maxRecDepth 200000 in
 lemma P40_val : P 40 =
     34363104730862000283318696294522479033287461609986365839758890517342644313 := by
-  norm_num [P, primeList49]
+  norm_num [P, primeList100]
 
 -- t263: P 44 = product of the 44 smallest primes >= 7 (7..211), 83 digits,
 -- ~ 5.5e82 - the sharp size bound for omega(m) >= 44.
 set_option maxRecDepth 200000 in
 lemma P44_val : P 44 =
     54859451693173679591186033714519690932705577422321641647154328406575197804358395697 := by
-  norm_num [P, primeList49]
+  norm_num [P, primeList100]
 
 -- t263: P 49 = product of the 49 smallest primes >= 7 (7..239), 95 digits,
 -- ~ 3.5e94 - the sharp size bound for omega(m) >= 49.
 set_option maxRecDepth 200000 in
 lemma P49_val : P 49 =
     35413714942668410657414951661187456707543373720393231011910729795009808824387486376775168065351 := by
-  norm_num [P, primeList49]
+  norm_num [P, primeList100]
 
 /-- MAX-PEELING product bound (DUAL of prod_ge_G, t260; generalized to
-k <= 49 in t263 - the body already only needed j < 49): any Finset S of
-primes >= 7 with card k <= 49 has prod S >= P k. Peels the MAX M: if
+k <= 100 in t265 - the body only needed j < the list length): any Finset S
+of primes >= 7 with card k <= 100 has prod S >= P k. Peels the MAX M: if
 M < getD j then S fits inside take j (cardinality contradiction via
 list_minimal + card_take_toFinset); else getD j <= M and the IH on
 S.erase M closes by Nat.mul_le_mul. -/
-lemma prod_ge_P : ∀ (k : ℕ), k ≤ 49 → ∀ (S : Finset ℕ),
+lemma prod_ge_P : ∀ (k : ℕ), k ≤ 100 → ∀ (S : Finset ℕ),
     (∀ q ∈ S, Nat.Prime q ∧ 7 ≤ q) → S.card = k →
     P k ≤ ∏ q ∈ S, q := by
   intro k
@@ -1842,7 +1870,7 @@ lemma prod_ge_P : ∀ (k : ℕ), k ≤ 49 → ∀ (S : Finset ℕ),
       simp [P_zero]
   | succ j ih =>
       intro hj S hS hcard
-      have hj49 : j < 49 := by omega
+      have hj49 : j < 100 := by omega
       have hne : S.Nonempty := Finset.card_pos.mp (by omega : 0 < S.card)
       set M := S.max' hne with hMdef
       have hM : M ∈ S := Finset.max'_mem S hne
@@ -1852,12 +1880,12 @@ lemma prod_ge_P : ∀ (k : ℕ), k ≤ 49 → ∀ (S : Finset ℕ),
       have hSe : ∀ q ∈ S.erase M, Nat.Prime q ∧ 7 ≤ q :=
         fun q hq => hS q (Finset.mem_of_mem_erase hq)
       have ihE : P j ≤ ∏ q ∈ S.erase M, q := ih (by omega) (S.erase M) hSe hcardE
-      -- M >= primeList49.getD j 0
-      have hMk : primeList49.getD j 0 ≤ M := by
+      -- M >= primeList100.getD j 0
+      have hMk : primeList100.getD j 0 ≤ M := by
         by_contra hcon
         push_neg at hcon
         have hleM : ∀ q ∈ S, q ≤ M := fun q hq => Finset.le_max' S q hq
-        have hsub : S ⊆ (primeList49.take j).toFinset := by
+        have hsub : S ⊆ (primeList100.take j).toFinset := by
           intro q hq
           have hq' := hS q hq
           rw [List.mem_toFinset]
@@ -1866,7 +1894,7 @@ lemma prod_ge_P : ∀ (k : ℕ), k ≤ 49 → ∀ (S : Finset ℕ),
         have hle := Finset.card_le_card hsub
         rw [card_take_toFinset j (by omega)] at hle
         omega
-      calc P (j + 1) = P j * primeList49.getD j 0 := P_succ j
+      calc P (j + 1) = P j * primeList100.getD j 0 := P_succ j
         _ ≤ P j * M := Nat.mul_le_mul (Nat.le_refl _) hMk
         _ ≤ (∏ q ∈ S.erase M, q) * M := Nat.mul_le_mul ihE (Nat.le_refl M)
         _ = M * ∏ q ∈ S.erase M, q := by ring
@@ -1917,6 +1945,185 @@ lemma prod_ge_P49_of_card_ge (S : Finset ℕ)
       (fun i hi _ => by have h7 := (hS i hi).2; omega)
   omega
 
+/-! ## t265: THE q >= 239 WORLD - SHARP CARDINALITY JUMP TO omega(m) >= 94.
+
+    In the q >= 8 world the m-gate gives a prime factor of m >= 234, hence
+    q >= 239 (t264). Now feed that back: phi(m)/m = (qm+1)/(3m(q-1)) is
+    decreasing in q, so q >= 239 gives
+        phi(m)/m <= (239*m+1)/(714*m) = 239/714 + 1/(714*m),
+    the exact ring difference 3(q-1)(239m+1) - 714(qm+1) = 3(q-239)(m+1)
+    >= 0. The greedy product first drops below 239/714 at G 94 (primes
+    7..509, exact margin -2.43e-5), while G 93 = 0.335368... exceeds
+    239/714 by +6.35e-4 - still above after the 1/(714*P 49) ~ 4e-98
+    correction at m >= P 49. So omega(m) >= 94 is FORCED
+    (core_q239_card94), and the size bound sharpens to m >= P 94 =
+    1.0654...e211 (prod_ge_P94_of_card_ge). SHARP for this method: G 94 <
+    239/714 already, and the correction 1/(714m) SHRINKS as m grows, so no
+    prod_ge_G argument can pass 94 - the next rigidity must come from the
+    Diophantine identity itself. First step of that kind (core_two_adic_95):
+    omega(m) >= 94 makes every factor p-1 of phi(m) even, so 2^94 | phi(m),
+    and q odd gives v2(q-1) >= 1, hence 2^95 | q*m + 1 - the surviving
+    cofactor lives in a single residue class mod 2^95. -/
+
+set_option maxRecDepth 400000 in
+lemma G93_val : G 93
+    = (31267221709195237442081384820853354793623367080394666218834440329295056892500483587946416148656426133677707772068357163054056603648000000000000000000000000000 : ℚ)
+      / 93232448845804396240009088833090128117459636357126119788651973902306022179528527764105970283517271353294780338248314095174060749080659809018117332049919329227 := by
+  norm_num [G, f7, primeList100]
+
+-- The exact threshold of the q >= 239 world: 239/714 + 1/(714 * P 49) <
+-- G 93 (margin +6.3e-4; the correction term is ~4e-98 at m >= P 49).
+set_option maxRecDepth 400000 in
+lemma G93_gt : (239 : ℚ) / 714 + 1 / (714 * (P 49 : ℚ)) < G 93 := by
+  rw [G93_val, P49_val]
+  norm_num
+
+-- t265: P 94 = product of the 94 smallest primes >= 7 (7..509), 211 digits,
+-- ~ 1.065e211 - the sharp size bound for omega(m) >= 94.
+set_option maxRecDepth 200000 in
+lemma P94_val : P 94 =
+    1065469376239896285154691417675798323760186639648045766984054539414355599427602591426295100993597726606903562857276446751395378991953056647069689258639588897670183048990845023964702457431166168069738473510704801 := by
+  norm_num [P, primeList100]
+
+/-- omega >= 94 version (t265): any set of primes >= 7 with card >= 94 has
+prod >= P 94 = the product of the 94 smallest such primes, 7..509. -/
+lemma prod_ge_P94_of_card_ge (S : Finset ℕ)
+    (hS : ∀ q ∈ S, Nat.Prime q ∧ 7 ≤ q) (hcard : 94 ≤ S.card) :
+    P 94 ≤ ∏ q ∈ S, q := by
+  obtain ⟨T, hTsub, hTcard⟩ := Finset.exists_subset_card_eq hcard
+  have hT : ∀ q ∈ T, Nat.Prime q ∧ 7 ≤ q := fun q hq => hS q (hTsub hq)
+  have hP : P 94 ≤ ∏ q ∈ T, q :=
+    prod_ge_P 94 (by omega) T hT (by omega)
+  have hle : ∏ q ∈ T, q ≤ ∏ q ∈ S, q :=
+    Finset.prod_le_prod_of_subset_of_one_le' hTsub
+      (fun i hi _ => by have h7 := (hS i hi).2; omega)
+  omega
+
+/-- t265: THE SHARP CARDINALITY JUMP of the q >= 239 world. The descent
+identity 3*phi(m)*(q-1) = q*m+1 with q >= 239 gives
+    phi(m)/m = (qm+1)/(3m(q-1)) <= (239m+1)/(714m) = 239/714 + 1/(714m),
+the exact difference being 3(q-239)(m+1) >= 0, and m >= P 49 kills the
+correction: 1/(714m) <= 1/(714*P 49) ~ 4e-98. The greedy product G 93
+exceeds 239/714 + 1/(714*P 49) by +6.3e-4 (G93_gt), while G is antitone
+and prod_ge_G bounds phi/m below by G omega(m): omega(m) <= 93 would give
+G 93 <= phi/m <= 239/714 + 1/(714*P 49) < G 93. Sharp: G 94 (primes
+7..509) is the FIRST greedy product below 239/714 (0.334709... <
+0.334733..., margin -2.4e-5), so 94 is the true threshold of this method. -/
+lemma core_q239_card94 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq239 : 239 ≤ q) (hmsq : Squarefree m) (hmodd : m % 2 = 1)
+    (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m) (hmP49 : P 49 ≤ m) :
+    94 ≤ m.primeFactors.card := by
+  by_contra hcon
+  push_neg at hcon
+  have hle : m.primeFactors.card ≤ 93 := by omega
+  have hm0 : m ≠ 0 := by omega
+  have hge7 := factors_ge_7 m hmodd hm3 hm5
+  have hphi : (m.totient : ℚ) = ∏ r ∈ m.primeFactors, ((r - 1 : ℕ) : ℚ) := by
+    exact_mod_cast phi_eq_prod_pred m hm0 hmsq
+  have hprod : (m : ℚ) = ∏ r ∈ m.primeFactors, (r : ℚ) := by
+    rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hmsq]
+  have hdiv : (m.totient : ℚ) / (m : ℚ) = ∏ r ∈ m.primeFactors, f7 (r : ℕ) := by
+    rw [hphi, hprod, ← Finset.prod_div_distrib]
+    refine Finset.prod_congr rfl (fun r hr => ?_)
+    have hr7 : 7 ≤ r := hge7 r hr
+    have hcast : ((r - 1 : ℕ) : ℚ) = (r : ℚ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one]
+    rw [hcast]
+    show ((r : ℚ) - 1) / (r : ℚ) = f7 r
+    simp only [f7]
+    have hr0 : (r : ℚ) ≠ 0 := by positivity
+    field_simp
+  -- the upper bound: the exact difference is 3*(q-239)*(m+1) >= 0
+  have hq239' : (239 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq239
+  have hφQ : (3 : ℚ) * (m.totient : ℚ) * ((q : ℚ) - 1) = (q : ℚ) * (m : ℚ) + 1 := by
+    have hcast := congrArg (Nat.cast (R := ℚ)) heq
+    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat,
+      Nat.cast_sub (by omega : 1 ≤ q)] at hcast
+    exact hcast
+  have h2 : (714 : ℚ) * (m.totient : ℚ) ≤ 239 * (m : ℚ) + 1 := by
+    have hq1 : (0 : ℚ) < (q : ℚ) - 1 := by linarith
+    have h3 : (714 : ℚ) * (m.totient : ℚ) * ((q : ℚ) - 1)
+        = 238 * ((q : ℚ) * (m : ℚ) + 1) := by
+      calc (714 : ℚ) * (m.totient : ℚ) * ((q : ℚ) - 1)
+          = 238 * ((3 : ℚ) * (m.totient : ℚ) * ((q : ℚ) - 1)) := by ring
+        _ = 238 * ((q : ℚ) * (m : ℚ) + 1) := by rw [hφQ]
+    have h4 : 238 * ((q : ℚ) * (m : ℚ) + 1) ≤ (239 * (m : ℚ) + 1) * ((q : ℚ) - 1) := by
+      have hid : (239 * (m : ℚ) + 1) * ((q : ℚ) - 1) - 238 * ((q : ℚ) * (m : ℚ) + 1)
+          = ((m : ℚ) + 1) * ((q : ℚ) - 239) := by ring
+      have hnn : (0 : ℚ) ≤ ((m : ℚ) + 1) * ((q : ℚ) - 239) :=
+        mul_nonneg (by linarith) (by linarith)
+      linarith
+    by_contra hcon2
+    push_neg at hcon2
+    have hlt : (239 * (m : ℚ) + 1) * ((q : ℚ) - 1)
+        < (714 : ℚ) * (m.totient : ℚ) * ((q : ℚ) - 1) :=
+      mul_lt_mul_of_pos_right hcon2 hq1
+    linarith
+  have hm0' : (0 : ℚ) < (m : ℚ) := by
+    have : 0 < m := by omega
+    exact_mod_cast this
+  have hupper : (m.totient : ℚ) / (m : ℚ) ≤ (239 * (m : ℚ) + 1) / (714 * (m : ℚ)) := by
+    rw [div_le_div_iff₀ hm0' (mul_pos (by norm_num) hm0')]
+    have hrw : (m.totient : ℚ) * (714 * (m : ℚ)) = (714 * (m.totient : ℚ)) * (m : ℚ) := by ring
+    rw [hrw]
+    exact mul_le_mul_of_nonneg_right h2 (by positivity)
+  have hlower : (G 93 : ℚ) ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) := by
+    have h1 : (G m.primeFactors.card : ℚ) ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) :=
+      prod_ge_G m.primeFactors.card (by omega) m.primeFactors
+        (fun r hr => ⟨Nat.prime_of_mem_primeFactors hr, hge7 r hr⟩) rfl
+    have hG : (G 93 : ℚ) ≤ G m.primeFactors.card :=
+      G_anti_le 93 (by omega) m.primeFactors.card (by omega)
+    linarith
+  have hchain : (G 93 : ℚ) ≤ (239 * (m : ℚ) + 1) / (714 * (m : ℚ)) := by
+    calc (G 93 : ℚ) ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) := hlower
+      _ = (m.totient : ℚ) / (m : ℚ) := hdiv.symm
+      _ ≤ (239 * (m : ℚ) + 1) / (714 * (m : ℚ)) := hupper
+  have hsplit : (239 * (m : ℚ) + 1) / (714 * (m : ℚ))
+      = 239 / 714 + 1 / (714 * (m : ℚ)) := by
+    have hm0'' : (m : ℚ) ≠ 0 := ne_of_gt hm0'
+    field_simp
+  rw [hsplit] at hchain
+  have hP49pos : (0 : ℚ) < (P 49 : ℚ) := by
+    have h : 0 < P 49 := by rw [P49_val]; omega
+    exact_mod_cast h
+  have hsmall : (1 : ℚ) / (714 * (m : ℚ)) ≤ 1 / (714 * (P 49 : ℚ)) := by
+    apply one_div_le_one_div_of_le
+    · exact mul_pos (by norm_num) hP49pos
+    · exact mul_le_mul_of_nonneg_left (by exact_mod_cast hmP49) (by norm_num)
+  have hfin : (G 93 : ℚ) ≤ 239 / 714 + 1 / (714 * (P 49 : ℚ)) := by linarith
+  exact absurd hfin (not_le.mpr G93_gt)
+
+/-- t265: 2-ADIC GATE of the q >= 239 world (the analogue of the now-vacuous
+q = 7 gate q7_two_adic_gate). omega(m) >= 94 makes every factor p - 1 of
+phi(m) = prod (p-1) even, so 2^94 | phi(m); q odd (q >= 239 prime) gives
+2 | q - 1. Hence 2^95 | 3*phi(m)*(q-1) = q*m + 1: the surviving cofactor
+lives in a single residue class mod 2^95. -/
+lemma core_two_adic_95 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hmsq : Squarefree m) (hmodd : m % 2 = 1) (hcard : 94 ≤ m.primeFactors.card)
+    (hqodd : q % 2 = 1) : 2 ^ 95 ∣ q * m + 1 := by
+  have hm0 : m ≠ 0 := by omega
+  have hphi : m.totient = ∏ p ∈ m.primeFactors, (p - 1) :=
+    phi_eq_prod_pred m hm0 hmsq
+  have h2 : ∀ p ∈ m.primeFactors, 2 ∣ p - 1 := by
+    intro p hp
+    have hro : p % 2 = 1 := by
+      by_contra h'
+      have h2p : 2 ∣ p := Nat.dvd_of_mod_eq_zero (by omega)
+      have h2m : 2 ∣ m := Nat.dvd_trans h2p (Nat.dvd_of_mem_primeFactors hp)
+      have : m % 2 = 0 := Nat.mod_eq_zero_of_dvd h2m
+      omega
+    exact Nat.dvd_of_mod_eq_zero (by omega)
+  have hpow : 2 ^ m.primeFactors.card ∣ ∏ p ∈ m.primeFactors, (p - 1) :=
+    two_pow_dvd_prod _ _ h2
+  have h94 : 2 ^ 94 ∣ m.totient := by
+    rw [hphi]
+    exact Nat.dvd_trans (pow_dvd_pow 2 hcard) hpow
+  obtain ⟨t, ht⟩ := h94
+  have h2q : 2 ∣ q - 1 := Nat.dvd_of_mod_eq_zero (by omega)
+  obtain ⟨s, hs⟩ := h2q
+  rw [← heq, ht, hs]
+  exact ⟨3 * t * s, by ring⟩
+
 /-! ## t261: the SMALL-FACTOR case of the open core is DEAD (the m-gate).
 
     G 43 = prod (1 - 1/p) over ALL 43 primes 7..199 is the minimum of
@@ -1938,7 +2145,7 @@ set_option maxRecDepth 100000 in
 lemma G43_val : G 43
     = (18392170094743899501225060817405022942503278477312000000000000 : ℚ)
       / 47207235513753656979626880173334817417470530133964196593860667 := by
-  norm_num [G, f7, primeList49]
+  norm_num [G, f7, primeList100]
 
 -- The five exact thresholds that kill the small-factor case, in order of
 -- use. Margins (exact rational, norm_num-verified):
@@ -1963,7 +2170,7 @@ lemma G43_gt_23_60 : (23 : ℚ) / 60 < G 43 := by
   rw [G43_val]; norm_num
 
 set_option maxRecDepth 200000 in
-lemma getD43_prime (j : ℕ) (hj : j < 43) : Nat.Prime (primeList49.getD j 0) := by
+lemma getD43_prime (j : ℕ) (hj : j < 43) : Nat.Prime (primeList100.getD j 0) := by
   interval_cases j <;> decide
 
 -- Antitone of the f7-product under set inclusion (each f7 p <= 1): the
@@ -2013,26 +2220,26 @@ lemma core_small_factors_dead (m q d : ℕ)
   -- G 43 <= phi(m)/m: primeFactors sits inside the 43 primes 7..199, and
   -- the full-set product is the minimum.
   have hlower : G 43 ≤ (m.totient : ℚ) / (m : ℚ) := by
-    have hT43card : ((primeList49.take 43).toFinset).card = 43 :=
+    have hT43card : ((primeList100.take 43).toFinset).card = 43 :=
       card_take_toFinset 43 (by omega)
-    have hT43 : ∀ r ∈ (primeList49.take 43).toFinset, Nat.Prime r ∧ 7 ≤ r := by
+    have hT43 : ∀ r ∈ (primeList100.take 43).toFinset, Nat.Prime r ∧ 7 ≤ r := by
       intro r hr
       rw [List.mem_toFinset, mem_take_iff 43 (by omega)] at hr
       obtain ⟨j, hj, hjr⟩ := hr
       have hj43 : j < 43 := Finset.mem_range.mp hj
       exact ⟨by rw [← hjr]; exact getD43_prime j hj43,
         by rw [← hjr]; exact getD_ge7 j (by omega)⟩
-    have hsub : m.primeFactors ⊆ (primeList49.take 43).toFinset := by
+    have hsub : m.primeFactors ⊆ (primeList100.take 43).toFinset := by
       intro p hp
-      have hplt : p < primeList49.getD 43 0 := by
-        have h211 : primeList49.getD 43 0 = 211 := by rfl
+      have hplt : p < primeList100.getD 43 0 := by
+        have h211 : primeList100.getD 43 0 = 211 := by rfl
         have := hsmall p hp
         rw [h211]; omega
       rw [List.mem_toFinset]
       exact list_minimal 43 (by omega) p (hge7 p hp)
         (Nat.prime_of_mem_primeFactors hp) hplt
     calc G 43
-        ≤ ∏ r ∈ (primeList49.take 43).toFinset, f7 r :=
+        ≤ ∏ r ∈ (primeList100.take 43).toFinset, f7 r :=
           prod_ge_G 43 (by omega) _ hT43 hT43card
       _ ≤ ∏ r ∈ m.primeFactors, f7 r := f7_prod_anti hsub
       _ = (m.totient : ℚ) / (m : ℚ) := hdiv.symm
@@ -2410,7 +2617,7 @@ lemma q7_two_adic_gate (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
 -- squarefree then has omega(m) <= 1, contradicting core_q7_card44's
 -- omega(m) >= 44 (core_q7_dead). The t263 congruence / 2-adic package for
 -- q = 7 is now VACUOUS on the core. Symmetrically, the primes of [7, 233]
--- are exactly the first 48 of primeList49, so in the q >= 8 world all
+-- are exactly the first 48 of primeList100, so in the q >= 8 world all
 -- factors <= 233 would force omega(m) <= 48 - dead by core_q8_card49
 -- (core_q8_gate239) - and by maximality q >= 234, q prime gives q >= 239
 -- (234..238 are composite, not_prime_234_238).
@@ -2451,7 +2658,7 @@ lemma core_q7_dead (k q m : ℕ) (hk0 : k ≠ 0) (hmk : m ∣ k)
   omega
 
 /-- t264: STRENGTHENED m-GATE, q >= 8 world. The primes of [7, 233] are
-exactly the first 48 of primeList49 (list_minimal + card_take_toFinset), so
+exactly the first 48 of primeList100 (list_minimal + card_take_toFinset), so
 all prime factors <= 233 would force omega(m) <= 48 - dead by core_q8_card49
 (omega >= 49, sharp threshold G 48 > 8/21). Hence m carries a prime factor
 >= 234. (The t261 gate stopped at 200 only because its q >= 8 collapse used
@@ -2463,16 +2670,16 @@ lemma core_q8_gate239 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
     ∃ p ∈ m.primeFactors, 234 ≤ p := by
   by_contra hcon
   push_neg at hcon
-  have h239 : primeList49.getD 48 0 = 239 := by decide
-  have hsub : m.primeFactors ⊆ (primeList49.take 48).toFinset := by
+  have h239 : primeList100.getD 48 0 = 239 := by decide
+  have hsub : m.primeFactors ⊆ (primeList100.take 48).toFinset := by
     intro p hp
     have hp7 : 7 ≤ p := factors_ge_7 m hmodd hm3 hm5 p hp
     have hppr : p.Prime := Nat.prime_of_mem_primeFactors hp
     have hp234 : p < 234 := hcon p hp
-    have hlt : p < primeList49.getD 48 0 := by rw [h239]; omega
+    have hlt : p < primeList100.getD 48 0 := by rw [h239]; omega
     exact List.mem_toFinset.mpr (list_minimal 48 (by omega) p hp7 hppr hlt)
   have hcard : m.primeFactors.card ≤ 48 := by
-    calc m.primeFactors.card ≤ ((primeList49.take 48).toFinset).card :=
+    calc m.primeFactors.card ≤ ((primeList100.take 48).toFinset).card :=
         Finset.card_le_card hsub
       _ = 48 := card_take_toFinset 48 (by omega)
   have h49 : 49 ≤ m.primeFactors.card :=
@@ -2518,7 +2725,11 @@ lemma core_card_upgrade (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
     LARGEST prime factor of k, so q = 7 forces every prime factor of m to be
     7, omega(m) <= 1, against core_q7_card44's omega(m) >= 44 (core_q7_dead)
     - and the q >= 8 world carries a prime factor of m >= 234, hence
-    q >= 239 (core_q8_gate239 / not_prime_234_238). -/
+    q >= 239 (core_q8_gate239 / not_prime_234_238). t265: the q >= 239
+    world sharpens further - omega(m) >= 94 (SHARP: G 94 is the first
+    greedy product below 239/714, so the greedy method saturates at 94),
+    m >= P 94 ~ 1.07e211, and 2^95 | q*m+1 (core_q239_card94 /
+    P94_val / core_two_adic_95). -/
 lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
@@ -2615,7 +2826,9 @@ lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     the only route. (t264: within d >= 3, q = 7 is DEAD - q is the largest
     prime factor of k, so q = 7 forces omega(m) <= 1 against core_q7_card44's
     omega(m) >= 44 (core_q7_dead) - and the q >= 8 case now carries q >= 239,
-    omega(m) >= 49, m >= P 49 and a prime factor of m >= 234.) -/
+    omega(m) >= 49, m >= P 49 and a prime factor of m >= 234. t265: q >= 239
+    forces omega(m) >= 94 - SHARP for greedy products, which saturate here -
+    m >= P 94 ~ 1.07e211 and 2^95 | q*m+1.) -/
 theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
     (hcard : 5 ≤ n.primeFactors.card) (h95 : n % 96 = 95) : False := by
@@ -2842,7 +3055,7 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
     · -- q >= 8 world: omega(m) >= 49 (core_q8_card49, SHARP), m >= P 49
       -- (core_q8_mP49), and the STRENGTHENED gate: m carries a prime factor
       -- >= 234 (core_q8_gate239 - the primes of [7, 233] are exactly the
-      -- first 48 of primeList49, so all factors <= 233 force omega <= 48).
+      -- first 48 of primeList100, so all factors <= 233 force omega <= 48).
       -- By maximality that factor is <= q, and q prime with 234 <= q would
       -- need 234..238 prime - they are not (not_prime_234_238), so q >= 239.
       have hmgate234 : ∃ p ∈ m.primeFactors, 234 ≤ p :=
@@ -2858,14 +3071,41 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
         by_contra hcon
         push_neg at hcon
         exact not_prime_234_238 hqprime h234 (by omega)
-      -- The core itself: OPEN, now confined to q >= 239 with omega(m) >= 49
-      -- (core_q8_card49), m >= P 49 ~ 3.5e94 (core_q8_mP49) and a prime
-      -- factor of m >= 234 (above). t265 data (exact Fractions): here
-      -- phi/m = (qm+1)/(3m(q-1)) <= (239m+1)/(714m) (decreasing in q), and
-      -- the greedy product first drops below 239/714 = 0.334734 at G 94
-      -- (first 94 primes >= 7, 7..509): G 93 = 0.335368 > target > G 94 =
-      -- 0.334710 - so omega(m) >= 94 is the next threshold; it needs the
-      -- G-table (primeList49, G, prod_ge_G) extended past k = 49.
+      -- t265: THE SHARP CARDINALITY JUMP. q >= 239 gives phi/m <= 239/714 +
+      -- 1/(714m) (exact ring difference 3(q-239)(m+1) >= 0), and G 93
+      -- exceeds 239/714 + 1/(714*P 49) by +6.3e-4 (G93_val/G93_gt over the
+      -- t265-extended primeList100), so omega(m) >= 94 - SHARP for the
+      -- greedy method: G 94 (primes 7..509) is the FIRST greedy product
+      -- below 239/714 (margin -2.4e-5), and the 1/(714m) correction shrinks
+      -- as m grows, so no prod_ge_G argument can pass 94.
+      have hmP49le : P 49 ≤ m :=
+        core_q8_mP49 m q hid3q hq8 hmsq hmodd hm3 hm5 hbigP
+      have hcard94 : 94 ≤ m.primeFactors.card :=
+        core_q239_card94 m q hid3q hq239 hmsq hmodd hm3 hm5 hmP49le
+      -- and the size bound sharpens: m >= P 94 = 1.065e211 (7..509).
+      have hmP94 : P 94 ≤ m := by
+        have h1 : P 94 ≤ ∏ p ∈ m.primeFactors, p :=
+          prod_ge_P94_of_card_ge m.primeFactors hfac7 hcard94
+        rw [P94_val, Nat.prod_primeFactors_of_squarefree hmsq] at h1
+        exact h1
+      -- t265: the 2-adic gate of this world: 2^95 | q*m + 1 (omega(m) >= 94
+      -- makes 2^94 | phi(m); q >= 239 prime is odd, so 2 | q - 1).
+      have hqodd : q % 2 = 1 := by
+        rcases hqprime.eq_two_or_odd with h2 | hodd
+        · omega
+        · exact hodd
+      have htwo95 : 2 ^ 95 ∣ q * m + 1 :=
+        core_two_adic_95 m q hid3q hmsq hmodd hcard94 hqodd
+      -- The core itself: OPEN. Confinement now: q >= 239, omega(m) >= 94
+      -- (SHARP for greedy products), m >= P 94 ~ 1.07e211, a prime factor
+      -- of m >= 234 (hence >= 239), and 2^95 | q*m+1. The greedy-product
+      -- method is SATURATED at 94 (G 94 < 239/714 already, and the
+      -- 1/(714m) correction vanishes as m grows): the next rigidity must
+      -- come from the Diophantine identity itself - the 2^95 gate above is
+      -- the first step; candidates: the maximality of q over the factors
+      -- of m (all <= q, and a factor equal to q is excluded by squarefree
+      -- n = q*m), the mod-3/9 structure of q*m+1 = 3*phi(m)*(q-1), or a
+      -- finite certification below the Mertens wall.
       sorry
     · have hq7 : q = 7 := by omega
       exact hq7dead hq7
