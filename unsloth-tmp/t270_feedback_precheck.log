@@ -1,0 +1,44 @@
+[OK ] getD 92 = 503 (got 503)
+[OK ] getD 93 = 509 (got 509)
+[OK ] getD 94 = 521 (got 521)
+[OK ] getD 95 = 523 (got 523)
+[OK ] getD 96 = 541 (got 541)
+[OK ] 504..508 all composite 
+[OK ] 510..520 all composite 
+[OK ] 524..540 all composite 
+[OK ] 509 prime 
+[OK ] 521 prime 
+[OK ] 523 prime 
+[OK ] 541 prime 
+[OK ] 522 composite 
+[OK ] G93_val extracted from leaf 
+[OK ] P94_val extracted from leaf 
+[OK ] P94 computed == leaf literal 
+[OK ] G93 leaf == N93/D93 unreduced (reduced num digits 158, den digits 158)
+G93 = 0.335368448391907  G94 = 0.334709571283082  G95 = 0.334067134485993  G96 = 0.333428382794816
+P93 digits 208, P94 digits 211, P95 digits 213, P96 digits 216
+P95 = 555109545020985964565594228609090926679057239256631844598692415034879267301780950133099747617664415562196756248641028757476992454807542513123308103751225815686165368524230257485609980321637573564333744699077201321
+P96 = 290322292045975659467805781562554554653146936131218454725116133063241856798831436919611168004038489339028903518039258040160467053864344734363490138261891101603864487738172424664974019708216450974146548477617376290883
+[OK ] A3 margin: G94 > 521/1560 + 1/(1560*P94) (margin 7.352e-04)
+[OK ] A6 margin: G95 > 523/1566 + 1/(1566*P95) (margin 9.523e-05)
+[OK ] stall: G96 <= 541/1620 + 1/(1620*P96) (iteration stops at 96) (G96 - bound = -5.222e-04)
+[OK ] count gate: r>=509 whenever >=93 primes in [7,r) (bad [])
+[OK ] count gate: r>=521 whenever >=94 primes in [7,r) (bad [])
+[OK ] count gate: r>=523 whenever >=95 primes in [7,r) (bad [])
+[OK ] ID identity: (r-1)((j+1)x+1) = j(rx+d) over random configs 
+[OK ] (dag) + bracket over 3767 consistent configs (n=3767)
+[OK ] j>=120 bracket arithmetic (r=239 worst case) (B(119,239) = 119, RHS = -57001)
+[OK ] r<=521 bracket arithmetic (r=522 worst case) (B(164,522) = 72, RHS = -124876)
+[OK ] j % 6 in {0,4} classification (x%3 in {1,2}, j even) 
+[OK ] v2(3*phi*(q-1)) = v2(phi) + v2(q-1) over 500 pairs 
+[OK ] 3 | phi(m) <-> exists p | m, p == 1 [MOD 3] (squarefree, 3000 samples) 
+[INFO] r=523, x=P95 (omega(x)=95 forced): C digits 211, divides: False, j_floor 454, j%6 4
+[OK ] r=523 census: C does NOT divide x+1 
+[OK ] avail96 = 96 primes [7,541) 
+[OK ] r=541 census: 0/97 configs satisfy (STAR) (checked 97)
+[OK ] avail97 = 97 primes [7,547) 
+[OK ] r=547 census: 0/398 configs satisfy (STAR) (checked 398)
+[INFO] r=523/x=P95: exact rational j = 454.255669 (window [120, 521], mod-6 in {0,4})
+[OK ] r=523 j_floor = 454 (in [120, r-2], mod-6 class 4 - killed only by exact non-divisibility) 
+
+TOTAL FAILURES: 0
