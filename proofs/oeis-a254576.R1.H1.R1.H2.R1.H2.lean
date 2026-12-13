@@ -138,6 +138,24 @@ SATURATED. The 2-adic gate generalizes (core_two_adic_95): omega(m) >= 94
 plus q odd give 2^95 | q*m + 1. The open core is now: q >= 239, omega(m)
 >= 94, m >= P 94, a prime factor of m >= 234, and 2^95 | q*m+1.
 
+NEW (t267): THE SHARPENED WALL IS KERNEL-PROVED ON BOTH SIDES AND THE
+GREEDY THRESHOLD IS UNCHANGED. At the t266 re-entry gate q >= 241 the
+phi/m bound sharpens to 241/720 + 1/(720m) (exact ring difference
+3*(q-241)*(m+1) >= 0), and the greedy wall G 93 = 0.335368... still
+exceeds it - by +6.46e-4 with the 1/(720*P 49) correction (G93_gt241),
+and by the same margin to 15 digits with the post-hoc P 94 correction
+once omega >= 94 is known (G93_gt241_P94; 1/(720*P 94) ~ 1.3e-213).
+So core_q241_card94 re-derives omega(m) >= 94 at the SHARPENED gate -
+the branch's hcard94 is rewired to it and the t264 hq239 block (239 <= q
+via maximality + not_prime_234_238) is retired, strictly subsumed.
+SATURATION recorded as kernel theorems: 509 = primeList100.getD 93 0 is
+the 94th prime >= 7, so G 94 = G 93 * f7 509 = G 93 * 508/509 (G94_eq),
+and G 94 = 0.334709... < 241/720 = 0.334722... (G94_lt241, margin
+-1.27e-5 - tighter than t265's -2.43e-5 against 239/714 but still
+negative). The q >= 241 gate sharpens the CONSTANT (241/720 < 239/714)
+but not the THRESHOLD: 94 remains the exact limit of every prod_ge_G
+argument; the wall is still the Diophantine identity itself.
+
 NEW (t266): THE DIOPHANTINE RIGIDITY PACKAGE - the descent equations
 eliminate q COMPLETELY. The master identity 3*phi(m) = m + d (q*d =
 3*phi(m)+1 and d*(q-1) = m+1 give q*d = (m+1)+d) carries the d >= 3 core
@@ -1987,7 +2005,10 @@ lemma prod_ge_P49_of_card_ge (S : Finset ℕ)
     Diophantine identity itself. First step of that kind (core_two_adic_95):
     omega(m) >= 94 makes every factor p-1 of phi(m) even, so 2^94 | phi(m),
     and q odd gives v2(q-1) >= 1, hence 2^95 | q*m + 1 - the surviving
-    cofactor lives in a single residue class mod 2^95. -/
+    cofactor lives in a single residue class mod 2^95. t267: the same
+    argument at the sharpened gate q >= 241 gives 720*phi <= 241*m+1 with
+    G93_gt241 (margin +6.46e-4) - and G94_lt241 confirms the greedy
+    threshold stays EXACTLY 94. -/
 
 set_option maxRecDepth 400000 in
 lemma G93_val : G 93
@@ -2002,12 +2023,54 @@ lemma G93_gt : (239 : ℚ) / 714 + 1 / (714 * (P 49 : ℚ)) < G 93 := by
   rw [G93_val, P49_val]
   norm_num
 
+-- t267: THE SHARPENED WALL. The t266 re-entry gate q >= 241 sharpens the
+-- phi/m bound to 241/720 + 1/(720m) (exact ring difference
+-- 3*(q-241)*(m+1) >= 0; core_upper_general at Q = 241), and G 93 still
+-- exceeds it - margin +6.46e-4, slightly LARGER than the 239/714
+-- version's +6.35e-4 since 241/720 < 239/714. Integer cross-multiplication
+-- only (Python Fraction pre-checked).
+set_option maxRecDepth 400000 in
+lemma G93_gt241 : (241 : ℚ) / 720 + 1 / (720 * (P 49 : ℚ)) < G 93 := by
+  rw [G93_val, P49_val]
+  norm_num
+
+-- t267: SATURATION AT THE SHARPENED WALL, as kernel theorems. 509 is the
+-- 94th prime >= 7 (primeList100.getD 93 0), so G 94 = G 93 * f7 509 =
+-- G 93 * 508/509, and G 94 = 0.334709... < 241/720 = 0.334722... (margin
+-- -1.27e-5, tighter than t265's -2.43e-5 against 239/714 but still
+-- negative): the q >= 241 gate sharpens the CONSTANT but not the
+-- THRESHOLD - omega >= 94 remains the exact limit of prod_ge_G.
+lemma G94_getD : primeList100.getD 93 0 = 509 := by
+  rfl
+
+lemma f7_509 : f7 (509 : ℕ) = (508 : ℚ) / 509 := by
+  simp only [f7]
+  norm_num
+
+lemma G94_eq : G 94 = G 93 * (508 : ℚ) / 509 := by
+  have h : G 94 = G 93 * f7 (primeList100.getD 93 0) := G_succ 93
+  rw [h, G94_getD, f7_509]
+  ring
+
+set_option maxRecDepth 400000 in
+lemma G94_lt241 : G 94 < (241 : ℚ) / 720 := by
+  rw [G94_eq, G93_val]
+  norm_num
+
 -- t265: P 94 = product of the 94 smallest primes >= 7 (7..509), 211 digits,
 -- ~ 1.065e211 - the sharp size bound for omega(m) >= 94.
 set_option maxRecDepth 200000 in
 lemma P94_val : P 94 =
     1065469376239896285154691417675798323760186639648045766984054539414355599427602591426295100993597726606903562857276446751395378991953056647069689258639588897670183048990845023964702457431166168069738473510704801 := by
   norm_num [P, primeList100]
+
+-- t267: post-hoc sharpening - once omega >= 94 is known, m >= P 94 kills
+-- the correction even harder (1/(720*P 94) ~ 1.3e-213), and G 93 still
+-- exceeds 241/720 + 1/(720*P 94) (same +6.46e-4 margin to 15 digits).
+set_option maxRecDepth 800000 in
+lemma G93_gt241_P94 : (241 : ℚ) / 720 + 1 / (720 * (P 94 : ℚ)) < G 93 := by
+  rw [G93_val, P94_val]
+  norm_num
 
 /-- omega >= 94 version (t265): any set of primes >= 7 with card >= 94 has
 prod >= P 94 = the product of the 94 smallest such primes, 7..509. -/
@@ -2116,6 +2179,100 @@ lemma core_q239_card94 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
     · exact mul_le_mul_of_nonneg_left (by exact_mod_cast hmP49) (by norm_num)
   have hfin : (G 93 : ℚ) ≤ 239 / 714 + 1 / (714 * (P 49 : ℚ)) := by linarith
   exact absurd hfin (not_le.mpr G93_gt)
+
+/-- t267: THE SHARPENED-GATE cardinality jump. Identical argument to
+core_q239_card94 at the t266 re-entry gate q >= 241: the descent identity
+with q >= 241 gives    phi(m)/m <= (241m+1)/(720m) = 241/720 + 1/(720m),
+the exact difference 3*(q-241)*(m+1) >= 0, and m >= P 49 bounds the
+correction by ~4e-98. G 93 exceeds 241/720 + 1/(720*P 49) by +6.46e-4
+(G93_gt241), G is antitone and prod_ge_G bounds phi/m below by G omega(m):
+omega(m) <= 93 would give G 93 <= phi/m <= 241/720 + 1/(720*P 49) < G 93.
+The threshold is UNCHANGED (94) - only the constant sharpens, 241/720 <
+239/714 - and G 94 < 241/720 (G94_lt241) confirms the greedy method is
+still exhausted at 94. -/
+lemma core_q241_card94 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq241 : 241 ≤ q) (hmsq : Squarefree m) (hmodd : m % 2 = 1)
+    (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m) (hmP49 : P 49 ≤ m) :
+    94 ≤ m.primeFactors.card := by
+  by_contra hcon
+  push_neg at hcon
+  have hle : m.primeFactors.card ≤ 93 := by omega
+  have hm0 : m ≠ 0 := by omega
+  have hge7 := factors_ge_7 m hmodd hm3 hm5
+  have hphi : (m.totient : ℚ) = ∏ r ∈ m.primeFactors, ((r - 1 : ℕ) : ℚ) := by
+    exact_mod_cast phi_eq_prod_pred m hm0 hmsq
+  have hprod : (m : ℚ) = ∏ r ∈ m.primeFactors, (r : ℚ) := by
+    rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hmsq]
+  have hdiv : (m.totient : ℚ) / (m : ℚ) = ∏ r ∈ m.primeFactors, f7 (r : ℕ) := by
+    rw [hphi, hprod, ← Finset.prod_div_distrib]
+    refine Finset.prod_congr rfl (fun r hr => ?_)
+    have hr7 : 7 ≤ r := hge7 r hr
+    have hcast : ((r - 1 : ℕ) : ℚ) = (r : ℚ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one]
+    rw [hcast]
+    show ((r : ℚ) - 1) / (r : ℚ) = f7 r
+    simp only [f7]
+    have hr0 : (r : ℚ) ≠ 0 := by positivity
+    field_simp
+  -- the upper bound: the exact difference is 3*(q-241)*(m+1) >= 0
+  have hq241' : (241 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq241
+  have hφQ : (3 : ℚ) * (m.totient : ℚ) * ((q : ℚ) - 1) = (q : ℚ) * (m : ℚ) + 1 := by
+    have hcast := congrArg (Nat.cast (R := ℚ)) heq
+    simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat,
+      Nat.cast_sub (by omega : 1 ≤ q)] at hcast
+    exact hcast
+  have h2 : (720 : ℚ) * (m.totient : ℚ) ≤ 241 * (m : ℚ) + 1 := by
+    have hq1 : (0 : ℚ) < (q : ℚ) - 1 := by linarith
+    have h3 : (720 : ℚ) * (m.totient : ℚ) * ((q : ℚ) - 1)
+        = 240 * ((q : ℚ) * (m : ℚ) + 1) := by
+      calc (720 : ℚ) * (m.totient : ℚ) * ((q : ℚ) - 1)
+          = 240 * ((3 : ℚ) * (m.totient : ℚ) * ((q : ℚ) - 1)) := by ring
+        _ = 240 * ((q : ℚ) * (m : ℚ) + 1) := by rw [hφQ]
+    have h4 : 240 * ((q : ℚ) * (m : ℚ) + 1) ≤ (241 * (m : ℚ) + 1) * ((q : ℚ) - 1) := by
+      have hid : (241 * (m : ℚ) + 1) * ((q : ℚ) - 1) - 240 * ((q : ℚ) * (m : ℚ) + 1)
+          = ((m : ℚ) + 1) * ((q : ℚ) - 241) := by ring
+      have hnn : (0 : ℚ) ≤ ((m : ℚ) + 1) * ((q : ℚ) - 241) :=
+        mul_nonneg (by linarith) (by linarith)
+      linarith
+    by_contra hcon2
+    push_neg at hcon2
+    have hlt : (241 * (m : ℚ) + 1) * ((q : ℚ) - 1)
+        < (720 : ℚ) * (m.totient : ℚ) * ((q : ℚ) - 1) :=
+      mul_lt_mul_of_pos_right hcon2 hq1
+    linarith
+  have hm0' : (0 : ℚ) < (m : ℚ) := by
+    have : 0 < m := by omega
+    exact_mod_cast this
+  have hupper : (m.totient : ℚ) / (m : ℚ) ≤ (241 * (m : ℚ) + 1) / (720 * (m : ℚ)) := by
+    rw [div_le_div_iff₀ hm0' (mul_pos (by norm_num) hm0')]
+    have hrw : (m.totient : ℚ) * (720 * (m : ℚ)) = (720 * (m.totient : ℚ)) * (m : ℚ) := by ring
+    rw [hrw]
+    exact mul_le_mul_of_nonneg_right h2 (by positivity)
+  have hlower : (G 93 : ℚ) ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) := by
+    have h1 : (G m.primeFactors.card : ℚ) ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) :=
+      prod_ge_G m.primeFactors.card (by omega) m.primeFactors
+        (fun r hr => ⟨Nat.prime_of_mem_primeFactors hr, hge7 r hr⟩) rfl
+    have hG : (G 93 : ℚ) ≤ G m.primeFactors.card :=
+      G_anti_le 93 (by omega) m.primeFactors.card (by omega)
+    linarith
+  have hchain : (G 93 : ℚ) ≤ (241 * (m : ℚ) + 1) / (720 * (m : ℚ)) := by
+    calc (G 93 : ℚ) ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) := hlower
+      _ = (m.totient : ℚ) / (m : ℚ) := hdiv.symm
+      _ ≤ (241 * (m : ℚ) + 1) / (720 * (m : ℚ)) := hupper
+  have hsplit : (241 * (m : ℚ) + 1) / (720 * (m : ℚ))
+      = 241 / 720 + 1 / (720 * (m : ℚ)) := by
+    have hm0'' : (m : ℚ) ≠ 0 := ne_of_gt hm0'
+    field_simp
+  rw [hsplit] at hchain
+  have hP49pos : (0 : ℚ) < (P 49 : ℚ) := by
+    have h : 0 < P 49 := by rw [P49_val]; omega
+    exact_mod_cast h
+  have hsmall : (1 : ℚ) / (720 * (m : ℚ)) ≤ 1 / (720 * (P 49 : ℚ)) := by
+    apply one_div_le_one_div_of_le
+    · exact mul_pos (by norm_num) hP49pos
+    · exact mul_le_mul_of_nonneg_left (by exact_mod_cast hmP49) (by norm_num)
+  have hfin : (G 93 : ℚ) ≤ 241 / 720 + 1 / (720 * (P 49 : ℚ)) := by linarith
+  exact absurd hfin (not_le.mpr G93_gt241)
 
 /-- t265: 2-ADIC GATE of the q >= 239 world (the analogue of the now-vacuous
 q = 7 gate q7_two_adic_gate). omega(m) >= 94 makes every factor p - 1 of
@@ -2980,7 +3137,13 @@ lemma core_two_adic_boost (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1
     sharpens 714*phi <= 239m+1 to 720*phi <= 241m+1, core_upper_general);
     the mod-3 trichotomy and the boosted 2-adic gate
     2^(94+v_2(q-1)) | q*m+1 are kernel theorems (core_mod3_cases /
-    core_two_adic_boost), and (p-1) | m+d for every prime p | m. -/
+    core_two_adic_boost), and (p-1) | m+d for every prime p | m. t267:
+    the sharpened wall is kernel-proved on BOTH sides - G 93 > 241/720 +
+    1/(720*P 49) (G93_gt241, margin +6.46e-4; also with the P 94
+    correction, G93_gt241_P94) and G 94 = G 93 * 508/509 < 241/720
+    (G94_eq / G94_lt241, margin -1.27e-5) - so omega(m) >= 94 re-derives
+    at the sharpened gate (core_q241_card94, now wired as hcard94; the
+    t264 hq239 block retired) and the greedy threshold stays EXACTLY 94. -/
 lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
@@ -3313,32 +3476,33 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
       -- (core_q8_mP49), and the STRENGTHENED gate: m carries a prime factor
       -- >= 234 (core_q8_gate239 - the primes of [7, 233] are exactly the
       -- first 48 of primeList100, so all factors <= 233 force omega <= 48).
-      -- By maximality that factor is <= q, and q prime with 234 <= q would
-      -- need 234..238 prime - they are not (not_prime_234_238), so q >= 239.
       have hmgate234 : ∃ p ∈ m.primeFactors, 234 ≤ p :=
         core_q8_gate239 m q hid3q hq8 hmsq hmodd hm3 hm5 hbigP
-      have hq239 : 239 ≤ q := by
-        obtain ⟨p, hp, hp234⟩ := hmgate234
-        have hpk : p ∣ k := Nat.dvd_trans (Nat.dvd_of_mem_primeFactors hp) hdvd
-        have hple : p ≤ q :=
-          Finset.le_max' k.primeFactors p
-            (Nat.mem_primeFactors.mpr
-              ⟨Nat.prime_of_mem_primeFactors hp, hpk, hn0⟩)
-        have h234 : 234 ≤ q := Nat.le_trans hp234 hple
-        by_contra hcon
-        push_neg at hcon
-        exact not_prime_234_238 hqprime h234 (by omega)
-      -- t265: THE SHARP CARDINALITY JUMP. q >= 239 gives phi/m <= 239/714 +
-      -- 1/(714m) (exact ring difference 3(q-239)(m+1) >= 0), and G 93
-      -- exceeds 239/714 + 1/(714*P 49) by +6.3e-4 (G93_val/G93_gt over the
-      -- t265-extended primeList100), so omega(m) >= 94 - SHARP for the
-      -- greedy method: G 94 (primes 7..509) is the FIRST greedy product
-      -- below 239/714 (margin -2.4e-5), and the 1/(714m) correction shrinks
+      -- t267 REWIRE: the t266 q-maximality re-entry (the largest prime
+      -- factor r of m satisfies 239 <= r < q, hence q >= 241) is hoisted
+      -- AHEAD of the cardinality jump, which is now re-derived at the
+      -- sharpened gate by core_q241_card94. The t264 hq239 block (239 <= q
+      -- via maximality + not_prime_234_238) is retired - strictly subsumed.
+      have hqle : ∀ p ∈ k.primeFactors, p ≤ q :=
+        fun p hp => Finset.le_max' k.primeFactors p hp
+      have hmne : m.primeFactors.Nonempty :=
+        Finset.card_pos.mp (by omega : 0 < m.primeFactors.card)
+      obtain ⟨hr239, hrltq⟩ :=
+        core_max_reentry k q m hqprime hmq hsq hqle hmgate234 hmne
+      have hq241 : 241 ≤ q :=
+        core_q_ge_241 k q m hqprime hmq hsq hqle hmgate234 hmne
+      -- t267: THE SHARP CARDINALITY JUMP AT THE SHARPENED GATE. q >= 241
+      -- gives 720*phi(m) <= 241*m+1 (exact ring difference 3(q-241)(m+1)
+      -- >= 0), and G 93 exceeds 241/720 + 1/(720*P 49) by +6.46e-4
+      -- (G93_gt241), so omega(m) >= 94 - strictly sharper input than
+      -- t265's 239/714 wall, same threshold. SATURATION holds at the
+      -- sharpened constant too: G 94 = G 93 * 508/509 < 241/720
+      -- (G94_lt241, margin -1.27e-5), and the 1/(720m) correction shrinks
       -- as m grows, so no prod_ge_G argument can pass 94.
       have hmP49le : P 49 ≤ m :=
         core_q8_mP49 m q hid3q hq8 hmsq hmodd hm3 hm5 hbigP
       have hcard94 : 94 ≤ m.primeFactors.card :=
-        core_q239_card94 m q hid3q hq239 hmsq hmodd hm3 hm5 hmP49le
+        core_q241_card94 m q hid3q hq241 hmsq hmodd hm3 hm5 hmP49le
       -- and the size bound sharpens: m >= P 94 = 1.065e211 (7..509).
       have hmP94 : P 94 ≤ m := by
         have h1 : P 94 ≤ ∏ p ∈ m.primeFactors, p :=
@@ -3355,26 +3519,18 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
         core_two_adic_95 m q hid3q hmsq hmodd hcard94 hqodd
       -- t266: THE DIOPHANTINE RIGIDITY PACKAGE. The master identity
       -- 3*phi(m) = m + d (q eliminated), d's rigidity (d >= 4, 3 !| d,
-      -- d | m+1, q = (m+1)/d + 1), the q-maximality re-entry (the largest
-      -- prime factor r of m satisfies 239 <= r < q, hence q >= 241), the
-      -- generalized phi/m upper bound (3*(Q-1)*phi(m) <= Q*m+1 for
-      -- 7 <= Q <= q; Q = 241 gives the sharpened 720*phi(m) <= 241*m+1,
-      -- strictly better than 714*phi(m) <= 239*m+1), the mod-3
-      -- trichotomy (q = 1 [MOD 3] forces 9 | q*m+1), the boosted 2-adic
-      -- gate 2^(94+v_2(q-1)) | q*m+1, and the Giuga-type divisibility
-      -- (p-1) | m+d for every prime p | m.
+      -- d | m+1, q = (m+1)/d + 1), the generalized phi/m upper bound
+      -- (3*(Q-1)*phi(m) <= Q*m+1 for 7 <= Q <= q; Q = 241 gives the
+      -- sharpened 720*phi(m) <= 241*m+1, strictly better than
+      -- 714*phi(m) <= 239*m+1), the mod-3 trichotomy (q = 1 [MOD 3]
+      -- forces 9 | q*m+1), the boosted 2-adic gate 2^(94+v_2(q-1)) |
+      -- q*m+1, and the Giuga-type divisibility (p-1) | m+d for every
+      -- prime p | m. (The q-maximality re-entry - hqle, hmne, hr239 /
+      -- hrltq, hq241 - is hoisted above the cardinality jump in t267.)
       have hmaster : 3 * m.totient = m + d :=
         core_master_identity d m q hid1 hid2 (by omega)
       have hdrig : 4 ≤ d ∧ ¬ 3 ∣ d ∧ d ∣ m + 1 ∧ q = (m + 1) / d + 1 :=
         core_d_rigidity d m q hid1 hid2 hd3 hm3
-      have hqle : ∀ p ∈ k.primeFactors, p ≤ q :=
-        fun p hp => Finset.le_max' k.primeFactors p hp
-      have hmne : m.primeFactors.Nonempty :=
-        Finset.card_pos.mp (by omega : 0 < m.primeFactors.card)
-      obtain ⟨hr239, hrltq⟩ :=
-        core_max_reentry k q m hqprime hmq hsq hqle hmgate234 hmne
-      have hq241 : 241 ≤ q :=
-        core_q_ge_241 k q m hqprime hmq hsq hqle hmgate234 hmne
       have hup241 : 720 * m.totient ≤ 241 * m + 1 := by
         have h := core_upper_general d m q 241 hid2 hmaster (by omega) (by omega)
         norm_num at h
@@ -3399,8 +3555,9 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
           exact Finset.dvd_prod_of_mem _ hp
         exact Nat.dvd_trans h1 hphi_dvd
       -- The core itself: OPEN. Confinement now: q >= 241, omega(m) >= 94
-      -- (SHARP for greedy products - the method is SATURATED: G 94 < 241/720
-      -- too), m >= P 94 ~ 1.07e211, the master identity 3*phi(m) = m+d with
+      -- (SHARP for greedy products - the method is SATURATED: G 94 =
+      -- G 93 * 508/509 < 241/720, kernel theorem G94_lt241), m >= P 94
+      -- ~ 1.07e211, the master identity 3*phi(m) = m+d with
       -- d >= 4, 3 !| d, d | m+1, q = (m+1)/d + 1, the largest prime factor
       -- r of m in [239, q), 720*phi(m) <= 241*m+1 (strictly sharper than
       -- 714*phi <= 239m+1), the mod-3 trichotomy (q = 1 [MOD 3] gives
