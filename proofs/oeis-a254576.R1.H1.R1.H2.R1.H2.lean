@@ -19,7 +19,7 @@ equation stays in n-world form
     n + 1 = 3 * phi(n)      with n = p - 2,  n odd, squarefree, 3 !| n, 5 !| n,
                              omega(n) >= 5,  n = 95 mod 96  (from p = 1 mod 96).
 
-## STATUS (t263)
+## STATUS (t264)
 
 Kernel-proven below: the whole n-world gate system - n odd, n = 95 mod 96,
 every prime factor >= 7, phi(n) = prod (q-1), the per-prime Giuga system,
@@ -99,6 +99,27 @@ rigid - 7*d = 3*phi(m)+1 and 6*d = m+1 with d >= 3 force d = 1 [MOD 3]
 every factor even gives 2^omega(m) | phi(m), so omega(m) >= 44 forces
 2^45 | 7*m + 1 - the q = 7 cofactor lives in a single residue class mod
 2^45. All wired into the d >= 3 branch (hq7case / hq8case).
+
+NEW (t264): THE q = 7 WORLD IS DEAD, AND THE CORE IS CONFINED TO q >= 239.
+The descent takes q := max' of k.primeFactors - the LARGEST prime factor -
+and that maximality was never fed into the q-split. q = 7 forces every
+prime factor of m = k/q to satisfy 7 <= p <= 7, hence equal 7; m squarefree
+then has omega(m) <= 1, contradicting core_q7_card44's omega(m) >= 44
+(core_q7_dead). The entire t263 q = 7 congruence / 2-adic package is now
+VACUOUS on the core - there is no q = 7 core left to constrain. Symmetrically
+the m-gate strengthens in the q >= 8 world: the primes of [7, 233] are
+exactly primeList49.take 48 (card 48), so all factors <= 233 would force
+omega(m) <= 48 - dead by core_q8_card49 (core_q8_gate239) - and by
+maximality q >= 234, q prime gives q >= 239 (234..238 composite,
+not_prime_234_238). The open core is now: q >= 239, omega(m) >= 49, m >=
+P 49 ~ 3.5e94, and a prime factor of m >= 234. t265 data (exact Fractions,
+sympy-checked): in the q >= 239 world phi/m = (qm+1)/(3m(q-1)) <= (239m+1)/
+(714m) (decreasing in q), and the greedy product first drops below 239/714
+= 0.334734 at G 94 (the first 94 primes >= 7, 7..509): G 93 = 0.335368 >
+target > G 94 = 0.334710 (margins +6.3e-4 / 2.4e-5, and the 1/(714m)
+correction at m >= P 49 is negligible) - so omega(m) >= 94 is the next
+threshold, which needs the G-table (primeList49, G, prod_ge_G) extended
+past k = 49.
 
 NEW (t254-t256): THE LARGE-FACTOR GATE IS NOW A KERNEL THEOREM. Inlined above
 is the closed X=200 bridge - bound_at_X200: every L1-independent set of node
@@ -2381,6 +2402,83 @@ lemma q7_two_adic_gate (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
   rw [← heq]
   exact h1
 
+-- =====================================================================
+-- t264: THE q = 7 WORLD IS DEAD, AND THE q >= 8 GATE STRENGTHENS TO 234.
+-- In the descent q := max' of k.primeFactors - the LARGEST prime factor -
+-- and that maximality was never fed into the q-split. q = 7 forces every
+-- prime factor of m = k/q to satisfy 7 <= p <= 7, hence equal 7; m
+-- squarefree then has omega(m) <= 1, contradicting core_q7_card44's
+-- omega(m) >= 44 (core_q7_dead). The t263 congruence / 2-adic package for
+-- q = 7 is now VACUOUS on the core. Symmetrically, the primes of [7, 233]
+-- are exactly the first 48 of primeList49, so in the q >= 8 world all
+-- factors <= 233 would force omega(m) <= 48 - dead by core_q8_card49
+-- (core_q8_gate239) - and by maximality q >= 234, q prime gives q >= 239
+-- (234..238 are composite, not_prime_234_238).
+-- =====================================================================
+
+-- Every integer in [234, 238] is composite: the first prime >= 234 is 239.
+set_option maxRecDepth 200000 in
+private lemma not_prime_234_238 {q : ℕ} (hqpr : Nat.Prime q) (h1 : 234 ≤ q)
+    (h2 : q ≤ 238) : False := by
+  interval_cases q <;> revert hqpr <;> decide
+
+/-- t264: THE q = 7 WORLD IS DEAD. In the descent q is the LARGEST prime
+factor of k, carried here as `hle`. q = 7 then forces every prime factor p
+of m (m | k, so p | k, so p <= q = 7, and p >= 7) to equal 7 - and m
+squarefree with primeFactors subset of {7} has omega(m) <= 1, contradicting
+the kernel theorem core_q7_card44 (omega(m) >= 44 under the descent
+identity). Pure composition of maximality + squarefreeness + t262: no new
+analysis. -/
+lemma core_q7_dead (k q m : ℕ) (hk0 : k ≠ 0) (hmk : m ∣ k)
+    (hle : ∀ p ∈ k.primeFactors, p ≤ q) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq7 : q = 7) (hmsq : Squarefree m) (hmodd : m % 2 = 1)
+    (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m) (hmP40 : P 40 ≤ m) : False := by
+  have hge7 := factors_ge_7 m hmodd hm3 hm5
+  have hsub : m.primeFactors ⊆ {7} := by
+    intro p hp
+    have hpm : p ∣ m := Nat.dvd_of_mem_primeFactors hp
+    have hpk : p ∣ k := Nat.dvd_trans hpm hmk
+    have hkle : p ≤ q := hle p (Nat.mem_primeFactors.mpr
+      ⟨Nat.prime_of_mem_primeFactors hp, hpk, hk0⟩)
+    have hp7 : 7 ≤ p := hge7 p hp
+    rw [hq7] at hkle
+    exact Finset.mem_singleton.mpr (by omega)
+  have hcard1 : m.primeFactors.card ≤ 1 := by
+    calc m.primeFactors.card ≤ ({7} : Finset ℕ).card := Finset.card_mono hsub
+      _ = 1 := Finset.card_singleton 7
+  have h44 : 44 ≤ m.primeFactors.card :=
+    core_q7_card44 m q heq hq7 hmsq hmodd hm3 hm5 hmP40
+  omega
+
+/-- t264: STRENGTHENED m-GATE, q >= 8 world. The primes of [7, 233] are
+exactly the first 48 of primeList49 (list_minimal + card_take_toFinset), so
+all prime factors <= 233 would force omega(m) <= 48 - dead by core_q8_card49
+(omega >= 49, sharp threshold G 48 > 8/21). Hence m carries a prime factor
+>= 234. (The t261 gate stopped at 200 only because its q >= 8 collapse used
+the weaker threshold G 43 > 23/60; the sharp G 48 > 8/21 threshold of t262
+reaches all the way to 233.) -/
+lemma core_q8_gate239 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq8 : 8 ≤ q) (hmsq : Squarefree m) (hmodd : m % 2 = 1)
+    (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m) (hmP40 : P 40 ≤ m) :
+    ∃ p ∈ m.primeFactors, 234 ≤ p := by
+  by_contra hcon
+  push_neg at hcon
+  have h239 : primeList49.getD 48 0 = 239 := by decide
+  have hsub : m.primeFactors ⊆ (primeList49.take 48).toFinset := by
+    intro p hp
+    have hp7 : 7 ≤ p := factors_ge_7 m hmodd hm3 hm5 p hp
+    have hppr : p.Prime := Nat.prime_of_mem_primeFactors hp
+    have hp234 : p < 234 := hcon p hp
+    have hlt : p < primeList49.getD 48 0 := by rw [h239]; omega
+    exact List.mem_toFinset.mpr (list_minimal 48 (by omega) p hp7 hppr hlt)
+  have hcard : m.primeFactors.card ≤ 48 := by
+    calc m.primeFactors.card ≤ ((primeList49.take 48).toFinset).card :=
+        Finset.card_le_card hsub
+      _ = 48 := card_take_toFinset 48 (by omega)
+  have h49 : 49 ≤ m.primeFactors.card :=
+    core_q8_card49 m q heq hq8 hmsq hmodd hm3 hm5 hmP40
+  omega
+
 /-- MERGED (t262): the open core carries omega(m) >= 44, strictly stronger
 than card_ge_forty_of_core's 40. The q-split is sharp for the greedy-product
 method: q = 7 gives >= 44 (G 44 is the first greedy product below 7/18),
@@ -2416,7 +2514,11 @@ lemma core_card_upgrade (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
     too - q = 7 gives m >= P 44, q >= 8 gives m >= P 49 (core_q7_mP44 /
     core_q8_mP49) - and pins the q = 7 world congruence- and 2-adically
     rigid: d = 1 [MOD 3], m = 5 [MOD 18], 2^45 | 7*m+1 (q7_congruences /
-    q7_two_adic_gate). -/
+    q7_two_adic_gate). t264: but q = 7 is now DEAD on the core - q is the
+    LARGEST prime factor of k, so q = 7 forces every prime factor of m to be
+    7, omega(m) <= 1, against core_q7_card44's omega(m) >= 44 (core_q7_dead)
+    - and the q >= 8 world carries a prime factor of m >= 234, hence
+    q >= 239 (core_q8_gate239 / not_prime_234_238). -/
 lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
@@ -2510,7 +2612,10 @@ lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     set's mass log(7/6)+log(11/10)+... grows past log 3 around X ~ 1e8-1e9
     (measured: 1.0601 at 1e7, 1.0843 at 4e7, ~0.3/decade), so no finite-X
     certificate can ever close the core; the d >= 3 Diophantine analysis is
-    the only route. -/
+    the only route. (t264: within d >= 3, q = 7 is DEAD - q is the largest
+    prime factor of k, so q = 7 forces omega(m) <= 1 against core_q7_card44's
+    omega(m) >= 44 (core_q7_dead) - and the q >= 8 case now carries q >= 239,
+    omega(m) >= 49, m >= P 49 and a prime factor of m >= 234.) -/
 theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
     (hcard : 5 ≤ n.primeFactors.card) (h95 : n % 96 = 95) : False := by
@@ -2721,37 +2826,49 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
       rw [P40_val]; exact hmsharp
     have hmgate : ∃ p ∈ m.primeFactors, 200 ≤ p :=
       m_gate_of_core m q d hid1 hid2 hd3 hq7 hmpos hmsq hmodd hm3 hm5 hbigP
-    -- t263: PER-CASE sharp m-bounds: q = 7 => omega >= 44 => m >= P 44
-    -- (44 smallest primes >= 7, 7..211, ~ 5.5e82); q >= 8 => omega >= 49
-    -- => m >= P 49 (7..239, ~ 3.5e94). Both strictly sharper than P 40.
-    have hq8case : 8 ≤ q → P 49 ≤ m :=
-      fun hq8 => core_q8_mP49 m q hid3q hq8 hmsq hmodd hm3 hm5 hbigP
-    -- t263: the q = 7 world is congruence- and 2-adically rigid:
-    -- d = 1 [MOD 3] (so d >= 4), m = 5 [MOD 18], 18*phi(m) = 7*m+1, and
-    -- 2^45 | 7*m + 1 (2-adic gate via 2^omega(m) | phi(m)).
-    have hq7case : q = 7 → P 44 ≤ m ∧ 4 ≤ d ∧ d % 3 = 1 ∧ m % 18 = 5
-        ∧ 2 ^ 45 ∣ 7 * m + 1 := by
+    -- t264: THE q = 7 WORLD IS DEAD. q is the LARGEST prime factor of k, so
+    -- q = 7 forces every prime factor p of m = k/q to satisfy 7 <= p <= 7,
+    -- hence p = 7; m squarefree then has omega(m) <= 1, contradicting the
+    -- kernel theorem core_q7_card44 (omega(m) >= 44 under hid3q). The t263
+    -- congruence / 2-adic package (q7_congruences, q7_two_adic_gate) stays
+    -- true but is now VACUOUS on the core: no q = 7 core is left to
+    -- constrain. The d >= 3 core is therefore entirely a q >= 8 phenomenon.
+    have hq7dead : q = 7 → False := by
       intro hq7
-      have hP44 : P 44 ≤ m := core_q7_mP44 m q hid3q hq7 hmsq hmodd hm3 hm5 hbigP
-      have h1 : 7 * d = 3 * m.totient + 1 := by rw [← hq7]; exact hid1
-      have h2 : d * 6 = m + 1 := by
-        have h2' : d * (7 - 1) = m + 1 := by rw [← hq7]; exact hid2
-        omega
-      have hc := q7_congruences m d hd3 h1 h2
-      have hcard44 : 44 ≤ m.primeFactors.card :=
-        core_q7_card44 m q hid3q hq7 hmsq hmodd hm3 hm5 hbigP
-      have hm0 : m ≠ 0 := by
-        intro h
-        rw [h, P40_val] at hbigP
-        omega
-      have h2ad : 2 ^ 45 ∣ 7 * m + 1 :=
-        q7_two_adic_gate m hm0 hmsq hmodd hcard44 hc.2.2.2
-      exact ⟨hP44, hc.2.1, hc.1, hc.2.2.1, h2ad⟩
-    -- The core itself: OPEN (no such (m, q) pair known: omega(m) >= 44,
-    -- m >= P 40 ~ 3.4e73 with the per-case sharpenings P 44 / P 49 above,
-    -- the q = 7 congruence + 2-adic package, and the kernel gates; the
-    -- t229 artifact pushes the largest prime factor of n past 3e6).
-    sorry
+      exact core_q7_dead k q m hn0 hdvd
+        (fun p hp => Finset.le_max' k.primeFactors p hp) hid3q hq7
+        hmsq hmodd hm3 hm5 hbigP
+    by_cases hq8 : 8 ≤ q
+    · -- q >= 8 world: omega(m) >= 49 (core_q8_card49, SHARP), m >= P 49
+      -- (core_q8_mP49), and the STRENGTHENED gate: m carries a prime factor
+      -- >= 234 (core_q8_gate239 - the primes of [7, 233] are exactly the
+      -- first 48 of primeList49, so all factors <= 233 force omega <= 48).
+      -- By maximality that factor is <= q, and q prime with 234 <= q would
+      -- need 234..238 prime - they are not (not_prime_234_238), so q >= 239.
+      have hmgate234 : ∃ p ∈ m.primeFactors, 234 ≤ p :=
+        core_q8_gate239 m q hid3q hq8 hmsq hmodd hm3 hm5 hbigP
+      have hq239 : 239 ≤ q := by
+        obtain ⟨p, hp, hp234⟩ := hmgate234
+        have hpk : p ∣ k := Nat.dvd_trans (Nat.dvd_of_mem_primeFactors hp) hdvd
+        have hple : p ≤ q :=
+          Finset.le_max' k.primeFactors p
+            (Nat.mem_primeFactors.mpr
+              ⟨Nat.prime_of_mem_primeFactors hp, hpk, hn0⟩)
+        have h234 : 234 ≤ q := Nat.le_trans hp234 hple
+        by_contra hcon
+        push_neg at hcon
+        exact not_prime_234_238 hqprime h234 (by omega)
+      -- The core itself: OPEN, now confined to q >= 239 with omega(m) >= 49
+      -- (core_q8_card49), m >= P 49 ~ 3.5e94 (core_q8_mP49) and a prime
+      -- factor of m >= 234 (above). t265 data (exact Fractions): here
+      -- phi/m = (qm+1)/(3m(q-1)) <= (239m+1)/(714m) (decreasing in q), and
+      -- the greedy product first drops below 239/714 = 0.334734 at G 94
+      -- (first 94 primes >= 7, 7..509): G 93 = 0.335368 > target > G 94 =
+      -- 0.334710 - so omega(m) >= 94 is the next threshold; it needs the
+      -- G-table (primeList49, G, prod_ge_G) extended past k = 49.
+      sorry
+    · have hq7 : q = 7 := by omega
+      exact hq7dead hq7
 
 /-- The sibling H2 target as equation => False: the p-world hypotheses of
     def H2 produce n = p - 2 with every gate above, and the open core kills. -/
