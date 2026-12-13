@@ -19,7 +19,7 @@ equation stays in n-world form
     n + 1 = 3 * phi(n)      with n = p - 2,  n odd, squarefree, 3 !| n, 5 !| n,
                              omega(n) >= 5,  n = 95 mod 96  (from p = 1 mod 96).
 
-## STATUS (t262)
+## STATUS (t263)
 
 Kernel-proven below: the whole n-world gate system - n odd, n = 95 mod 96,
 every prime factor >= 7, phi(n) = prod (q-1), the per-prime Giuga system,
@@ -84,6 +84,21 @@ forces m < 83 via 97/249*18 = 582/83 and 582/83 - 7 = 1/83; omega <= 48
 open core now carries omega(m) >= 44 (strictly stronger than 40), m >=
 P 40, and a prime factor >= 200 - and in the q = 7 world the only surviving
 shape is 18*phi(m) = 7*m+1 with omega(m) >= 44.
+
+NEW (t263): PER-CASE SIZE RIGIDITY + THE q = 7 CONGRUENCE PACKAGE.
+prod_ge_P is generalized to k <= 49 (its body already assumed j < 49),
+giving the exact products P 44 = 54859...95697 ~ 5.5e82 (product of the
+44 smallest primes >= 7, 7..211) and P 49 = 35413...65351 ~ 3.5e94
+(7..239), both norm_num-verified under maxRecDepth 200000. core_q7_mP44 /
+core_q8_mP49: the q-split now upgrades SIZE too - q = 7 forces m >= P 44,
+q >= 8 forces m >= P 49 (t262 cardinalities + prod_ge_P44/P49_of_card_ge).
+q7_congruences: in the q = 7 world the descent identities are congruence-
+rigid - 7*d = 3*phi(m)+1 and 6*d = m+1 with d >= 3 force d = 1 [MOD 3]
+(hence d >= 4), m = 5 [MOD 18], and the combined equation 18*phi(m) =
+7*m+1 (pure omega arithmetic). q7_two_adic_gate: phi(m) = prod (p-1) with
+every factor even gives 2^omega(m) | phi(m), so omega(m) >= 44 forces
+2^45 | 7*m + 1 - the q = 7 cofactor lives in a single residue class mod
+2^45. All wired into the d >= 3 branch (hq7case / hq8case).
 
 NEW (t254-t256): THE LARGE-FACTOR GATE IS NOW A KERNEL THEOREM. Inlined above
 is the closed X=200 bridge - bound_at_X200: every L1-independent set of node
@@ -1760,7 +1775,8 @@ lemma card_ge_forty_of_core (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m +
 recursion - List.prod does not reduce in this toolchain (t258 lesson).
 P 40 = 34363...4313 (74 digits) is the SHARP lower bound for m with
 omega(m) >= 40 and all factors >= 7: the product of the 40 smallest such
-primes, 7..191 (t260). -/
+primes, 7..191 (t260); t263 adds P 44 (7..211) and P 49 (7..239) for the
+per-case q-split size bounds. -/
 def P : ℕ → ℕ
   | 0 => 1
   | k + 1 => P k * primeList49.getD k 0
@@ -1773,12 +1789,27 @@ lemma P40_val : P 40 =
     34363104730862000283318696294522479033287461609986365839758890517342644313 := by
   norm_num [P, primeList49]
 
-/-- MAX-PEELING product bound (DUAL of prod_ge_G, t260): any Finset S of
-primes >= 7 with card k <= 40 has prod S >= P k. Peels the MAX M: if
+-- t263: P 44 = product of the 44 smallest primes >= 7 (7..211), 83 digits,
+-- ~ 5.5e82 - the sharp size bound for omega(m) >= 44.
+set_option maxRecDepth 200000 in
+lemma P44_val : P 44 =
+    54859451693173679591186033714519690932705577422321641647154328406575197804358395697 := by
+  norm_num [P, primeList49]
+
+-- t263: P 49 = product of the 49 smallest primes >= 7 (7..239), 95 digits,
+-- ~ 3.5e94 - the sharp size bound for omega(m) >= 49.
+set_option maxRecDepth 200000 in
+lemma P49_val : P 49 =
+    35413714942668410657414951661187456707543373720393231011910729795009808824387486376775168065351 := by
+  norm_num [P, primeList49]
+
+/-- MAX-PEELING product bound (DUAL of prod_ge_G, t260; generalized to
+k <= 49 in t263 - the body already only needed j < 49): any Finset S of
+primes >= 7 with card k <= 49 has prod S >= P k. Peels the MAX M: if
 M < getD j then S fits inside take j (cardinality contradiction via
 list_minimal + card_take_toFinset); else getD j <= M and the IH on
 S.erase M closes by Nat.mul_le_mul. -/
-lemma prod_ge_P : ∀ (k : ℕ), k ≤ 40 → ∀ (S : Finset ℕ),
+lemma prod_ge_P : ∀ (k : ℕ), k ≤ 49 → ∀ (S : Finset ℕ),
     (∀ q ∈ S, Nat.Prime q ∧ 7 ≤ q) → S.card = k →
     P k ≤ ∏ q ∈ S, q := by
   intro k
@@ -1832,6 +1863,34 @@ lemma prod_ge_P40_of_card_ge (S : Finset ℕ)
   have hT : ∀ q ∈ T, Nat.Prime q ∧ 7 ≤ q := fun q hq => hS q (hTsub hq)
   have hP : P 40 ≤ ∏ q ∈ T, q :=
     prod_ge_P 40 (by omega) T hT (by omega)
+  have hle : ∏ q ∈ T, q ≤ ∏ q ∈ S, q :=
+    Finset.prod_le_prod_of_subset_of_one_le' hTsub
+      (fun i hi _ => by have h7 := (hS i hi).2; omega)
+  omega
+
+/-- omega >= 44 version (t263): any set of primes >= 7 with card >= 44 has
+prod >= P 44 = the product of the 44 smallest such primes, 7..211. -/
+lemma prod_ge_P44_of_card_ge (S : Finset ℕ)
+    (hS : ∀ q ∈ S, Nat.Prime q ∧ 7 ≤ q) (hcard : 44 ≤ S.card) :
+    P 44 ≤ ∏ q ∈ S, q := by
+  obtain ⟨T, hTsub, hTcard⟩ := Finset.exists_subset_card_eq hcard
+  have hT : ∀ q ∈ T, Nat.Prime q ∧ 7 ≤ q := fun q hq => hS q (hTsub hq)
+  have hP : P 44 ≤ ∏ q ∈ T, q :=
+    prod_ge_P 44 (by omega) T hT (by omega)
+  have hle : ∏ q ∈ T, q ≤ ∏ q ∈ S, q :=
+    Finset.prod_le_prod_of_subset_of_one_le' hTsub
+      (fun i hi _ => by have h7 := (hS i hi).2; omega)
+  omega
+
+/-- omega >= 49 version (t263): any set of primes >= 7 with card >= 49 has
+prod >= P 49 = the product of the 49 smallest such primes, 7..239. -/
+lemma prod_ge_P49_of_card_ge (S : Finset ℕ)
+    (hS : ∀ q ∈ S, Nat.Prime q ∧ 7 ≤ q) (hcard : 49 ≤ S.card) :
+    P 49 ≤ ∏ q ∈ S, q := by
+  obtain ⟨T, hTsub, hTcard⟩ := Finset.exists_subset_card_eq hcard
+  have hT : ∀ q ∈ T, Nat.Prime q ∧ 7 ≤ q := fun q hq => hS q (hTsub hq)
+  have hP : P 49 ≤ ∏ q ∈ T, q :=
+    prod_ge_P 49 (by omega) T hT (by omega)
   have hle : ∏ q ∈ T, q ≤ ∏ q ∈ S, q :=
     Finset.prod_le_prod_of_subset_of_one_le' hTsub
       (fun i hi _ => by have h7 := (hS i hi).2; omega)
@@ -2249,6 +2308,79 @@ lemma core_q8_card49 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
   have hbig : ¬ (P 40 ≤ 1099) := by rw [P40_val]; norm_num
   exact hbig (Nat.le_trans hmP40 (by omega))
 
+/-- t263: PER-CASE SHARP SIZE, q = 7: core_q7_card44 gives omega(m) >= 44,
+so m >= P 44 = the product of the 44 smallest primes >= 7 (7..211)
+= 54859...95697 ~ 5.5e82 - strictly sharper than the generic P 40. -/
+lemma core_q7_mP44 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq7 : q = 7) (hmsq : Squarefree m) (hmodd : m % 2 = 1)
+    (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m) (hmP40 : P 40 ≤ m) :
+    P 44 ≤ m := by
+  have hcard : 44 ≤ m.primeFactors.card :=
+    core_q7_card44 m q heq hq7 hmsq hmodd hm3 hm5 hmP40
+  have hfac : ∀ p ∈ m.primeFactors, Nat.Prime p ∧ 7 ≤ p := by
+    intro p hp
+    exact ⟨Nat.prime_of_mem_primeFactors hp, factors_ge_7 m hmodd hm3 hm5 p hp⟩
+  have hP : P 44 ≤ ∏ p ∈ m.primeFactors, p :=
+    prod_ge_P44_of_card_ge m.primeFactors hfac hcard
+  rwa [Nat.prod_primeFactors_of_squarefree hmsq] at hP
+
+/-- t263: PER-CASE SHARP SIZE, q >= 8: core_q8_card49 gives omega(m) >= 49,
+so m >= P 49 = the product of the 49 smallest primes >= 7 (7..239)
+= 35413...65351 ~ 3.5e94 - the maximal sharpening of this method. -/
+lemma core_q8_mP49 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq8 : 8 ≤ q) (hmsq : Squarefree m) (hmodd : m % 2 = 1)
+    (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m) (hmP40 : P 40 ≤ m) :
+    P 49 ≤ m := by
+  have hcard : 49 ≤ m.primeFactors.card :=
+    core_q8_card49 m q heq hq8 hmsq hmodd hm3 hm5 hmP40
+  have hfac : ∀ p ∈ m.primeFactors, Nat.Prime p ∧ 7 ≤ p := by
+    intro p hp
+    exact ⟨Nat.prime_of_mem_primeFactors hp, factors_ge_7 m hmodd hm3 hm5 p hp⟩
+  have hP : P 49 ≤ ∏ p ∈ m.primeFactors, p :=
+    prod_ge_P49_of_card_ge m.primeFactors hfac hcard
+  rwa [Nat.prod_primeFactors_of_squarefree hmsq] at hP
+
+/-- t263: CONGRUENCE PACKAGE of the q = 7 world. With q = 7 the descent
+identities read 7*d = 3*phi(m)+1 and 6*d = m+1 (d >= 3). Pure linear
+arithmetic then forces (all omega): d = 1 [MOD 3], hence d >= 4;
+m = 6d - 1 = 5 [MOD 18]; and the combined equation 18*phi(m) = 7*m + 1. -/
+lemma q7_congruences (m d : ℕ) (hd3 : 3 ≤ d)
+    (h1 : 7 * d = 3 * m.totient + 1) (h2 : d * 6 = m + 1) :
+    d % 3 = 1 ∧ 4 ≤ d ∧ m % 18 = 5 ∧ 18 * m.totient = 7 * m + 1 := by
+  have hd1 : d % 3 = 1 := by omega
+  refine ⟨hd1, ?_, ?_, ?_⟩ <;> omega
+
+/-- t263: 2-ADIC GATE of the q = 7 world. phi(m) = prod (p-1) over the
+omega(m) prime factors (phi_eq_prod_pred), every factor even since m is
+odd, so 2^omega(m) | phi(m) (two_pow_dvd_prod). With omega(m) >= 44 and
+18*phi(m) = 7*m+1 this gives 2^45 | 7*m + 1: the q = 7 cofactor lives in
+a single residue class mod 2^45. -/
+lemma q7_two_adic_gate (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (hodd : m % 2 = 1) (hcard : 44 ≤ m.primeFactors.card)
+    (heq : 18 * m.totient = 7 * m + 1) : 2 ^ 45 ∣ 7 * m + 1 := by
+  have hphi : m.totient = ∏ p ∈ m.primeFactors, (p - 1) :=
+    phi_eq_prod_pred m hm0 hsq
+  have h2 : ∀ p ∈ m.primeFactors, 2 ∣ p - 1 := by
+    intro p hp
+    have hro : p % 2 = 1 := by
+      by_contra h'
+      have h2p : 2 ∣ p := Nat.dvd_of_mod_eq_zero (by omega)
+      have h2m : 2 ∣ m := Nat.dvd_trans h2p (Nat.dvd_of_mem_primeFactors hp)
+      have : m % 2 = 0 := Nat.mod_eq_zero_of_dvd h2m
+      omega
+    exact Nat.dvd_of_mod_eq_zero (by omega)
+  have hpow : 2 ^ m.primeFactors.card ∣ ∏ p ∈ m.primeFactors, (p - 1) :=
+    two_pow_dvd_prod _ _ h2
+  have h44 : 2 ^ 44 ∣ m.totient := by
+    rw [hphi]
+    exact Nat.dvd_trans (pow_dvd_pow 2 hcard) hpow
+  have h1 : 2 ^ 45 ∣ 18 * m.totient := by
+    obtain ⟨t, ht⟩ := h44
+    rw [ht]
+    exact ⟨9 * t, by ring⟩
+  rw [← heq]
+  exact h1
+
 /-- MERGED (t262): the open core carries omega(m) >= 44, strictly stronger
 than card_ge_forty_of_core's 40. The q-split is sharp for the greedy-product
 method: q = 7 gives >= 44 (G 44 is the first greedy product below 7/18),
@@ -2280,7 +2412,11 @@ lemma core_card_upgrade (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
     kernel form is card_ge_forty_of_core, t259; the sharp m-bound is
     hmsharp via prod_ge_P40_of_card_ge, t260; the q-split sharpening
     omega(m) >= 44, resp. >= 49 when q >= 8, is core_q7_card44 /
-    core_q8_card49 / core_card_upgrade, t262). -/
+    core_q8_card49 / core_card_upgrade, t262; t263 upgrades SIZE per case
+    too - q = 7 gives m >= P 44, q >= 8 gives m >= P 49 (core_q7_mP44 /
+    core_q8_mP49) - and pins the q = 7 world congruence- and 2-adically
+    rigid: d = 1 [MOD 3], m = 5 [MOD 18], 2^45 | 7*m+1 (q7_congruences /
+    q7_two_adic_gate). -/
 lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
@@ -2585,9 +2721,36 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
       rw [P40_val]; exact hmsharp
     have hmgate : ∃ p ∈ m.primeFactors, 200 ≤ p :=
       m_gate_of_core m q d hid1 hid2 hd3 hq7 hmpos hmsq hmodd hm3 hm5 hbigP
-    -- The core itself: OPEN (no such (m, q) pair known: omega(m) >= 40,
-    -- m >= P 40 ~ 3.4e73, kernel gates above; the t229 artifact pushes the
-    -- largest prime factor of n past 3e6).
+    -- t263: PER-CASE sharp m-bounds: q = 7 => omega >= 44 => m >= P 44
+    -- (44 smallest primes >= 7, 7..211, ~ 5.5e82); q >= 8 => omega >= 49
+    -- => m >= P 49 (7..239, ~ 3.5e94). Both strictly sharper than P 40.
+    have hq8case : 8 ≤ q → P 49 ≤ m :=
+      fun hq8 => core_q8_mP49 m q hid3q hq8 hmsq hmodd hm3 hm5 hbigP
+    -- t263: the q = 7 world is congruence- and 2-adically rigid:
+    -- d = 1 [MOD 3] (so d >= 4), m = 5 [MOD 18], 18*phi(m) = 7*m+1, and
+    -- 2^45 | 7*m + 1 (2-adic gate via 2^omega(m) | phi(m)).
+    have hq7case : q = 7 → P 44 ≤ m ∧ 4 ≤ d ∧ d % 3 = 1 ∧ m % 18 = 5
+        ∧ 2 ^ 45 ∣ 7 * m + 1 := by
+      intro hq7
+      have hP44 : P 44 ≤ m := core_q7_mP44 m q hid3q hq7 hmsq hmodd hm3 hm5 hbigP
+      have h1 : 7 * d = 3 * m.totient + 1 := by rw [← hq7]; exact hid1
+      have h2 : d * 6 = m + 1 := by
+        have h2' : d * (7 - 1) = m + 1 := by rw [← hq7]; exact hid2
+        omega
+      have hc := q7_congruences m d hd3 h1 h2
+      have hcard44 : 44 ≤ m.primeFactors.card :=
+        core_q7_card44 m q hid3q hq7 hmsq hmodd hm3 hm5 hbigP
+      have hm0 : m ≠ 0 := by
+        intro h
+        rw [h, P40_val] at hbigP
+        omega
+      have h2ad : 2 ^ 45 ∣ 7 * m + 1 :=
+        q7_two_adic_gate m hm0 hmsq hmodd hcard44 hc.2.2.2
+      exact ⟨hP44, hc.2.1, hc.1, hc.2.2.1, h2ad⟩
+    -- The core itself: OPEN (no such (m, q) pair known: omega(m) >= 44,
+    -- m >= P 40 ~ 3.4e73 with the per-case sharpenings P 44 / P 49 above,
+    -- the q = 7 congruence + 2-adic package, and the kernel gates; the
+    -- t229 artifact pushes the largest prime factor of n past 3e6).
     sorry
 
 /-- The sibling H2 target as equation => False: the p-world hypotheses of
