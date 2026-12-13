@@ -1,0 +1,18 @@
+=== t269 promotion pre-check (queue item v) ===
+Test 0: 458 (m',q') pairs, mismatches = 0, pair-equation holders = 1
+
+Test 1: descent instances (squarefree m <= 2000000, d >= 1, d | m+1): 2
+  d-histogram (first 12 values): [(1, 1), (2, 1)]
+  CORE-SHAPE instances (d>=3, q prime, 3!|m, 5!|m, all factors >= 7): 0
+  STAR m=2 d=1 r=2 m'=1 C=2 q'=2 q'<=r:True q'prime:True q'!|m':True solution:True odd:False 3!:True 5!:True omega(n')=1 n'%96=95:False n'<m:False
+  (instance,r) pairs audited: 1, identity failures: 0, equivalence failures: 0
+  (STAR) holders: 1 / 1 audited pairs (C >= 1)
+  d >= 4 subset: 0 / 0 pairs pass (STAR)
+
+Test 2 (random class-like, primes >= 7): {'instances': 30000, 'pairs': 142254, 'star': 0, 'ident_fail': 0, 'eq_fail': 0, 'cpos_fail': 0, 'qle_r_fail': 0, 'cd_le_d1': 142254}
+  C/(d-1) ratio: min=0.00201 p10=0.002692 median=0.01444 p90=0.0654 max=0.197
+
+=== VERDICT INPUTS ===
+Test 0 (promotion algebra n' solution <=> C*(q'-1) = m'+1): OK
+Test 1 (census): identities+equivalence OK; instances=2; core-shape instances=0; STAR holders=1
+Test 2 (random): pairs=142254 STAR=0 ident_fail=0 eq_fail=0 C<1=0 q'>r=0 C<=d-1=142254
