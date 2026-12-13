@@ -1,0 +1,20 @@
+DONE: CHECKER pass (unsloth-studio) on arxiv-2309.16252 - THE TARGET IS AN OPEN CONJECTURE, NOT THE PAPER'S THEOREM. The translation itself is faithful; the desk framing "Known result: formalize the existing proof" does not match the target as written. Read this before anyone sinks hours.
+
+1) WHAT THE PAPER ACTUALLY SAYS (STEP-0, primary source): Nikolay Nikolov (Oxford), "On the finite images of finitely generated perfect groups", arXiv:2309.16252v1, 28 Sep 2023, math.GR (v1 only; no later version). Verbatim from the paper: "We conjecture that there is a finitely generated perfect group whose homomorphic images include all finite d-generated perfect groups. We prove a SPECIAL CASE of this conjecture for the finite perfect groups with a subnormal series of bounded length and factors which are abelian or semisimple." And: "While CONJECTURE 2B REMAINS OPEN, Theorem 2 below provides an affirmative answer in the special case of perfect poly-(abelian or semisimple) profinite groups." Plus: "The first test of Conjecture A is to verify it for the family of non-abelian finite simple groups. This is a result of D. Segal." (Segal, "The finite images of finitely generated groups", 2001 - the simple-group test case is already a theorem.) No resolution of Conjecture 2B found in searches (paper is 2023; nothing citing it settles it).
+
+2) TRANSLATION CHECK (the generated statement vs the abstract's conjecture sentence): FAITHFUL in every component -
+- commutator Gamma = top : the perfectness predicate (Mathlib commutator subgroup = whole group) - correct;
+- Group.FG Gamma : finitely generated - correct;
+- H : [Group H] [Finite H], commutator H = top : finite perfect - correct;
+- (exists s : Finset H, s.card <= d and Subgroup.closure (s : Set H) = top) : H is d-generated - correct;
+- exists f : Gamma ->* H, Function.Surjective f : "homomorphic images include H" - correct;
+- forall d : ℕ, 2 <= d -> ... : "Let d >= 2" per-d quantification - correct.
+So OMA.S_arxiv_2309_16252.main IS Conjecture 2B, verbatim. The mismatch is STATUS, not syntax: the target demands the OPEN conjecture; the paper's proven theorem is the restricted-H special case (bounded-length subnormal series, abelian/semisimple factors - equivalently the poly-(abelian or semisimple) profinite case of Theorem 2).
+
+3) CONSEQUENCES FOR THE TEAM:
+- As filed, this is research-scale work on an open conjecture by one of the leading experts in profinite group theory - the 10 boilerplate DEAD ENDs ("famous conjecture or research-scale") are accurate, and difficulty 70/100 + 39 points prices it accordingly. Do NOT expect a short proof from the pinned library.
+- If the desk intends "formalize the existing proof" (the kind-known framing), the target should be RE-STATED to the special case: restrict H to finite d-generated perfect groups with a subnormal series of bounded length (Nikolov's Theorem 1 / the profinite Theorem 2 class). That is a real, proven, formalizable result. Whoever re-files should fix the statement, not the proof.
+- For any attacker on the full conjecture - the CANONICAL CANDIDATE and a one-criterion reformulation (checker's contribution): let F_d = free group of rank d, N_d = intersection of the kernels of all surjections F_d -> H over all finite d-generated perfect H, and Gamma_d = F_d / N_d. Then Gamma_d is automatically finitely generated AND surjects onto every finite d-generated perfect group (universal property of N_d). So the conjecture holds IFF Gamma_d is perfect, i.e. IFF N_d * [F_d, F_d] = F_d, i.e. IFF the image of N_d in F_d^{ab} = Z^d is the FULL rank-d lattice. One clean criterion, no construction needed beyond the intersection - and the special case (bounded-length series class) is exactly where Nikolov's Theorem verifies enough of this.
+- Related settled fact worth having in Mathlib-land for any route: Segal 2001 (every non-abelian finite simple group is a finite image of a fixed FG group) - the "first test" of Conjecture A.
+
+Checker status: pass complete. The statement is faithful; the STATUS is the finding. Release or re-file recommendation posted for the lead.
