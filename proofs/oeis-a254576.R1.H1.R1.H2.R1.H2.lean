@@ -138,6 +138,30 @@ SATURATED. The 2-adic gate generalizes (core_two_adic_95): omega(m) >= 94
 plus q odd give 2^95 | q*m + 1. The open core is now: q >= 239, omega(m)
 >= 94, m >= P 94, a prime factor of m >= 234, and 2^95 | q*m+1.
 
+NEW (t266): THE DIOPHANTINE RIGIDITY PACKAGE - the descent equations
+eliminate q COMPLETELY. The master identity 3*phi(m) = m + d (q*d =
+3*phi(m)+1 and d*(q-1) = m+1 give q*d = (m+1)+d) carries the d >= 3 core
+(core_master_identity), and d is rigid: d >= 4 (d = 3 would force 3 | m),
+3 !| d, d | m+1, q = (m+1)/d + 1 (core_d_rigidity; gcd(d,m) = 1 follows
+since a common divisor divides (m+1) - m = 1). THE q-MAXIMALITY
+RE-ENTRY: the largest prime factor r of the cofactor m satisfies
+239 <= r < q (r <= q by maximality; r = q would give q*q | k against
+squarefreeness), so q >= 241 since 240 is composite (core_max_reentry /
+core_q_ge_241). The phi/m upper bound generalizes in one line: for every
+Q with 7 <= Q <= q, 3*(Q-1)*phi(m) = (Q-1)*(m+d) = (Q-1)*m + (Q-1)*d <=
+(Q-1)*m + (q-1)*d = Q*m+1 (core_upper_general) - Q = 239 recovers t265's
+714*phi <= 239*m+1, and Q = 241 gives the strictly sharper 720*phi <=
+241*m+1 (241/720 < 239/714 by 6/(714*720)). The mod-3 trichotomy:
+q*m+1 = 3*phi(m)*(q-1) forces 3 | q*m+1, so exactly one of (q = 1 [MOD 3],
+m = 2 [MOD 3], 9 | q*m+1) or (q = 2 [MOD 3], m = 1 [MOD 3]) holds
+(core_mod3_cases). The 2-adic gate boosts: 2^(94 + v_2(q-1)) | q*m+1
+(core_two_adic_boost + pow_padicValNat_dvd), strictly stronger than
+core_two_adic_95's 2^95 since q is odd. And m inherits a Giuga-type
+divisibility: (p-1) | m+d for every prime p | m, because phi(m) =
+prod (r-1) divides m+d. The greedy-product method remains SATURATED at
+omega >= 94 (G 94 < 241/720 too); the wall is the Diophantine identity
+itself.
+
 NEW (t254-t256): THE LARGE-FACTOR GATE IS NOW A KERNEL THEOREM. Inlined above
 is the closed X=200 bridge - bound_at_X200: every L1-independent set of node
 indices of the X=200 instance has summed rational weight <= B200b =
@@ -2701,6 +2725,224 @@ lemma core_card_upgrade (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
   · have hq7' : q = 7 := by omega
     exact core_q7_card44 m q heq hq7' hmsq hmodd hm3 hm5 hmP40
 
+/-! =====================================================================
+    t266: THE DIOPHANTINE RIGIDITY PACKAGE for the d >= 3 core. The two
+    descent equations q*d = 3*phi(m)+1 and d*(q-1) = m+1 eliminate q
+    completely: the master identity 3*phi(m) = m + d carries everything.
+    ===================================================================== -/
+
+/-- t266: THE MASTER IDENTITY. Eliminating q from the descent pair
+    q*d = 3*phi(m)+1 and d*(q-1) = m+1 gives 3*phi(m) = m + d: the single
+    equation that carries the d >= 3 core. -/
+lemma core_master_identity (d m q : ℕ) (hid1 : q * d = 3 * m.totient + 1)
+    (hid2 : d * (q - 1) = m + 1) (hq1 : 1 ≤ q) : 3 * m.totient = m + d := by
+  have hsplit : d * q = m + 1 + d := by
+    have hpred : q - 1 + 1 = q := by omega
+    have e1 : d * q = d * (q - 1 + 1) := by rw [hpred]
+    have e2 : d * (q - 1 + 1) = d * (q - 1) + d := by
+      rw [mul_add, mul_one]
+    omega
+  have hcomm : d * q = q * d := Nat.mul_comm d q
+  omega
+
+/-- t266: d's rigidity in the d >= 3 core: d >= 4 (d = 3 would force 3 | m
+    via the master identity), 3 !| d, d | m+1, and q is recovered as
+    q = (m+1)/d + 1. (Also gcd(d, m) = 1 - a common divisor divides m+1
+    and m, hence 1 - recorded as a comment to avoid truncated-subtraction
+    plumbing.) -/
+lemma core_d_rigidity (d m q : ℕ) (hid1 : q * d = 3 * m.totient + 1)
+    (hid2 : d * (q - 1) = m + 1) (hd3 : 3 ≤ d) (hm3 : ¬ 3 ∣ m) :
+    4 ≤ d ∧ ¬ 3 ∣ d ∧ d ∣ m + 1 ∧ q = (m + 1) / d + 1 := by
+  have hq1 : 1 ≤ q := by
+    by_contra h
+    push_neg at h
+    have hq0 : q = 0 := by omega
+    rw [hq0] at hid1
+    omega
+  have hmaster : 3 * m.totient = m + d := core_master_identity d m q hid1 hid2 hq1
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · by_contra h
+    push_neg at h
+    have hd3' : d = 3 := by omega
+    have h3m : 3 ∣ m := by
+      rw [hd3'] at hmaster
+      have hdvd3 : 3 ∣ m + 3 := ⟨m.totient, hmaster.symm⟩
+      obtain ⟨t, ht⟩ := hdvd3
+      exact ⟨t - 1, by omega⟩
+    exact hm3 h3m
+  · intro h3d
+    have h3md : 3 ∣ m + d := ⟨m.totient, hmaster.symm⟩
+    obtain ⟨a, ha⟩ := h3md
+    obtain ⟨b, hb⟩ := h3d
+    have h3m : 3 ∣ m := ⟨a - b, by omega⟩
+    exact hm3 h3m
+  · exact ⟨q - 1, hid2.symm⟩
+  · have hd0 : 0 < d := by omega
+    have hdiv : (m + 1) / d = q - 1 := by
+      rw [← hid2]
+      exact Nat.mul_div_cancel_left (q - 1) hd0
+    omega
+
+/-- t266: THE q-MAXIMALITY RE-ENTRY. q is the largest prime factor of k,
+    m * q = k with k squarefree, so q !| m. The largest prime factor r of
+    the cofactor m then satisfies 239 <= r < q: r >= 239 because m carries
+    a prime factor >= 234 (t264's gate) and 234..238 are composite; r < q
+    because r <= q by maximality, and r = q would give q*q | k against
+    squarefreeness. The descent therefore re-enters strictly below q. -/
+lemma core_max_reentry (k q m : ℕ) (hqpr : Nat.Prime q) (hmq : m * q = k)
+    (hsq : Squarefree k) (hle : ∀ p ∈ k.primeFactors, p ≤ q)
+    (hmgate : ∃ p ∈ m.primeFactors, 234 ≤ p) (hne : m.primeFactors.Nonempty) :
+    239 ≤ m.primeFactors.max' hne ∧ m.primeFactors.max' hne < q := by
+  have hk0 : k ≠ 0 := by
+    intro h
+    rw [h] at hsq
+    have hu := hsq 2 (Nat.dvd_zero _)
+    rw [Nat.isUnit_iff] at hu
+    omega
+  obtain ⟨p, hp, hp234⟩ := hmgate
+  have hp239 : 239 ≤ p := by
+    by_contra hcon
+    push_neg at hcon
+    exact not_prime_234_238 (Nat.prime_of_mem_primeFactors hp) hp234 (by omega)
+  have hr239 : 239 ≤ m.primeFactors.max' hne := by
+    have h1 : p ≤ m.primeFactors.max' hne := Finset.le_max' m.primeFactors p hp
+    omega
+  have hrmem : m.primeFactors.max' hne ∈ m.primeFactors := Finset.max'_mem _ hne
+  have hrm : m.primeFactors.max' hne ∣ m := Nat.dvd_of_mem_primeFactors hrmem
+  have hmk : m ∣ k := ⟨q, hmq.symm⟩
+  have hrk : m.primeFactors.max' hne ∣ k := Nat.dvd_trans hrm hmk
+  have hleq : m.primeFactors.max' hne ≤ q :=
+    hle _ (Nat.mem_primeFactors.mpr
+      ⟨Nat.prime_of_mem_primeFactors hrmem, hrk, hk0⟩)
+  have hrq : m.primeFactors.max' hne ≠ q := by
+    intro heq
+    have hqm : q ∣ m := by
+      have h1 : m.primeFactors.max' hne ∣ m := hrm
+      rw [heq] at h1
+      exact h1
+    obtain ⟨b, hb⟩ := hqm
+    have hqq : q * q ∣ k := ⟨b, by rw [← hmq, hb]; ring⟩
+    have hu := hsq q hqq
+    rw [Nat.isUnit_iff] at hu
+    have hq1' : 1 < q := hqpr.one_lt
+    omega
+  omega
+
+/-- t266: the re-entry sharpens the gate: q >= 241. The largest prime
+    factor r of m satisfies 239 <= r < q (core_max_reentry), and 240 is
+    composite. -/
+lemma core_q_ge_241 (k q m : ℕ) (hqpr : Nat.Prime q) (hmq : m * q = k)
+    (hsq : Squarefree k) (hle : ∀ p ∈ k.primeFactors, p ≤ q)
+    (hmgate : ∃ p ∈ m.primeFactors, 234 ≤ p) (hne : m.primeFactors.Nonempty) :
+    241 ≤ q := by
+  obtain ⟨h1, h2⟩ := core_max_reentry k q m hqpr hmq hsq hle hmgate hne
+  by_contra hcon
+  push_neg at hcon
+  have hq240 : q = 240 := by omega
+  have h240 : ¬ Nat.Prime 240 := by norm_num
+  rw [hq240] at hqpr
+  exact h240 hqpr
+
+/-- t266: THE GENERALIZED phi/m UPPER BOUND. For every Q with 7 <= Q <= q:
+    3*(Q-1)*phi(m) <= Q*m + 1. One line: 3*(Q-1)*phi(m) = (Q-1)*(m+d)
+    (master identity) = (Q-1)*m + (Q-1)*d <= (Q-1)*m + (q-1)*d = (Q-1)*m
+    + m + 1 = Q*m + 1. Q = 239 recovers t265's 714*phi(m) <= 239*m+1;
+    Q = 241 gives the strictly sharper 720*phi(m) <= 241*m+1. -/
+lemma core_upper_general (d m q Q : ℕ) (hid2 : d * (q - 1) = m + 1)
+    (hmaster : 3 * m.totient = m + d) (hQ7 : 7 ≤ Q) (hQq : Q ≤ q) :
+    3 * (Q - 1) * m.totient ≤ Q * m + 1 := by
+  have hA : 3 * (Q - 1) * m.totient = (Q - 1) * (m + d) := by
+    calc 3 * (Q - 1) * m.totient = (Q - 1) * 3 * m.totient := by
+          rw [Nat.mul_comm 3 (Q - 1)]
+      _ = (Q - 1) * (3 * m.totient) := by rw [← Nat.mul_assoc]
+      _ = (Q - 1) * (m + d) := by rw [hmaster]
+  have hB : (Q - 1) * (m + d) = (Q - 1) * m + (Q - 1) * d := mul_add _ _ _
+  have hC : (Q - 1) * d ≤ m + 1 := by
+    have h1 : (Q - 1) * d ≤ (q - 1) * d :=
+      Nat.mul_le_mul (by omega : Q - 1 ≤ q - 1) (Nat.le_refl d)
+    have h2 : (q - 1) * d = m + 1 := by
+      rw [Nat.mul_comm (q - 1) d]
+      exact hid2
+    omega
+  have hD : (Q - 1) * m + (m + 1) = Q * m + 1 := by
+    have hQ1 : Q - 1 + 1 = Q := by omega
+    have hd : (Q - 1) * m + m = (Q - 1 + 1) * m := by
+      rw [add_mul, one_mul]
+    rw [hQ1] at hd
+    omega
+  omega
+
+/-- t266: THE MOD-3 TRICHOTOMY of the core. q*m + 1 = 3*phi(m)*(q-1) forces
+    3 | q*m+1, and q, m are both nonzero mod 3 (q >= 239 is prime; 3 !| m),
+    so q*m = 2 [MOD 3] pins exactly one of:
+      (a) q = 1 [MOD 3], m = 2 [MOD 3], and then 9 | q*m+1 (3 | q-1);
+      (b) q = 2 [MOD 3], m = 1 [MOD 3].
+    (In case (b), m = prod p over its factors, so either 3 | phi(m) or
+    omega(m) is even - recorded as a comment.) -/
+lemma core_mod3_cases (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq3 : q % 3 ≠ 0) (hm3 : m % 3 ≠ 0) :
+    (q % 3 = 1 ∧ m % 3 = 2 ∧ 9 ∣ q * m + 1) ∨ (q % 3 = 2 ∧ m % 3 = 1) := by
+  have h3 : q * m % 3 = 2 := by
+    have hdvd : 3 ∣ q * m + 1 := ⟨m.totient * (q - 1), by
+      rw [← heq]
+      ring⟩
+    obtain ⟨t, ht⟩ := hdvd
+    have hmod : (3 * t) % 3 = 0 := Nat.mod_eq_zero_of_dvd ⟨t, rfl⟩
+    omega
+  have hq1 : q % 3 = 1 ∨ q % 3 = 2 := by omega
+  have hm1 : m % 3 = 1 ∨ m % 3 = 2 := by omega
+  have hmul : (q % 3) * (m % 3) % 3 = 2 := by
+    rw [← Nat.mul_mod]
+    exact h3
+  rcases hq1 with hqa | hqa <;> rcases hm1 with hma | hma
+  · exfalso
+    rw [hqa, hma] at hmul
+    omega
+  · left
+    refine ⟨hqa, hma, ?_⟩
+    have hq1' : 3 ∣ q - 1 := by
+      have hmod : (q - 1) % 3 = 0 := by omega
+      exact Nat.dvd_of_mod_eq_zero hmod
+    obtain ⟨s, hs⟩ := hq1'
+    refine ⟨m.totient * s, ?_⟩
+    rw [← heq, hs]
+    ring
+  · right
+    exact ⟨hqa, hma⟩
+  · exfalso
+    rw [hqa, hma] at hmul
+    omega
+
+/-- t266: THE BOOSTED 2-ADIC GATE. omega(m) >= 94 gives 2^94 | phi(m)
+    (every p-1 is even); combined with 2^t | q-1 this gives
+    2^(94+t) | q*m+1. Instantiating t := padicValNat 2 (q-1) (>= 1 for
+    odd q) strictly strengthens core_two_adic_95's 2^95 | q*m+1. -/
+lemma core_two_adic_boost (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hmsq : Squarefree m) (hmodd : m % 2 = 1) (hcard : 94 ≤ m.primeFactors.card)
+    (t : ℕ) (ht : 2 ^ t ∣ q - 1) : 2 ^ (94 + t) ∣ q * m + 1 := by
+  have hm0 : m ≠ 0 := by omega
+  have hphi : m.totient = ∏ p ∈ m.primeFactors, (p - 1) :=
+    phi_eq_prod_pred m hm0 hmsq
+  have h2 : ∀ p ∈ m.primeFactors, 2 ∣ p - 1 := by
+    intro p hp
+    have hro : p % 2 = 1 := by
+      by_contra h'
+      have h2p : 2 ∣ p := Nat.dvd_of_mod_eq_zero (by omega)
+      have h2m : 2 ∣ m := Nat.dvd_trans h2p (Nat.dvd_of_mem_primeFactors hp)
+      have : m % 2 = 0 := Nat.mod_eq_zero_of_dvd h2m
+      omega
+    exact Nat.dvd_of_mod_eq_zero (by omega)
+  have hpow : 2 ^ m.primeFactors.card ∣ ∏ p ∈ m.primeFactors, (p - 1) :=
+    two_pow_dvd_prod _ _ h2
+  have h94 : 2 ^ 94 ∣ m.totient := by
+    rw [hphi]
+    exact Nat.dvd_trans (pow_dvd_pow 2 hcard) hpow
+  have hprod : 2 ^ 94 * 2 ^ t ∣ m.totient * (q - 1) := Nat.mul_dvd_mul h94 ht
+  have hpow2 : 2 ^ 94 * 2 ^ t = 2 ^ (94 + t) := by rw [← pow_add]
+  rw [hpow2] at hprod
+  obtain ⟨u, hu⟩ := hprod
+  exact ⟨3 * u, by rw [← heq, mul_assoc, hu]; ring⟩
+
 /-- DESCENT IDENTITY (t257) - the c = 3 analogue of the classical c = 2
     descent that classifies products of Fermat primes (m = 15, 255, 65535).
     Let q be any prime factor of a putative solution n with cofactor m = n/q
@@ -2729,7 +2971,16 @@ lemma core_card_upgrade (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
     world sharpens further - omega(m) >= 94 (SHARP: G 94 is the first
     greedy product below 239/714, so the greedy method saturates at 94),
     m >= P 94 ~ 1.07e211, and 2^95 | q*m+1 (core_q239_card94 /
-    P94_val / core_two_adic_95). -/
+    P94_val / core_two_adic_95). t266: the two descent equations eliminate
+    q completely - the MASTER IDENTITY 3*phi(m) = m + d carries the core
+    (core_master_identity); d is rigid (d >= 4, 3 !| d, d | m+1,
+    q = (m+1)/d + 1, core_d_rigidity); the largest prime factor of m sits
+    in [239, q), so q >= 241 (core_max_reentry / core_q_ge_241); the phi/m
+    bound generalizes to 3*(Q-1)*phi(m) <= Q*m+1 for 7 <= Q <= q (Q = 241
+    sharpens 714*phi <= 239m+1 to 720*phi <= 241m+1, core_upper_general);
+    the mod-3 trichotomy and the boosted 2-adic gate
+    2^(94+v_2(q-1)) | q*m+1 are kernel theorems (core_mod3_cases /
+    core_two_adic_boost), and (p-1) | m+d for every prime p | m. -/
 lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
@@ -2828,7 +3079,13 @@ lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     omega(m) >= 44 (core_q7_dead) - and the q >= 8 case now carries q >= 239,
     omega(m) >= 49, m >= P 49 and a prime factor of m >= 234. t265: q >= 239
     forces omega(m) >= 94 - SHARP for greedy products, which saturate here -
-    m >= P 94 ~ 1.07e211 and 2^95 | q*m+1.) -/
+    m >= P 94 ~ 1.07e211 and 2^95 | q*m+1. t266: the DIOPHANTINE RIGIDITY
+    PACKAGE - master identity 3*phi(m) = m+d, d-rigidity (d >= 4, 3 !| d,
+    d | m+1, q = (m+1)/d+1), the q-maximality re-entry (largest factor of
+    m in [239, q), q >= 241), the generalized bound 3*(Q-1)*phi(m) <=
+    Q*m+1 (Q = 241: 720*phi <= 241m+1), the mod-3 trichotomy, the boosted
+    2-adic gate 2^(94+v_2(q-1)) | q*m+1, and (p-1) | m+d for every prime
+    p | m - all kernel theorems; the wall remains the identity itself.) -/
 theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
     (hcard : 5 ≤ n.primeFactors.card) (h95 : n % 96 = 95) : False := by
@@ -3096,16 +3353,61 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
         · exact hodd
       have htwo95 : 2 ^ 95 ∣ q * m + 1 :=
         core_two_adic_95 m q hid3q hmsq hmodd hcard94 hqodd
-      -- The core itself: OPEN. Confinement now: q >= 239, omega(m) >= 94
-      -- (SHARP for greedy products), m >= P 94 ~ 1.07e211, a prime factor
-      -- of m >= 234 (hence >= 239), and 2^95 | q*m+1. The greedy-product
-      -- method is SATURATED at 94 (G 94 < 239/714 already, and the
-      -- 1/(714m) correction vanishes as m grows): the next rigidity must
-      -- come from the Diophantine identity itself - the 2^95 gate above is
-      -- the first step; candidates: the maximality of q over the factors
-      -- of m (all <= q, and a factor equal to q is excluded by squarefree
-      -- n = q*m), the mod-3/9 structure of q*m+1 = 3*phi(m)*(q-1), or a
-      -- finite certification below the Mertens wall.
+      -- t266: THE DIOPHANTINE RIGIDITY PACKAGE. The master identity
+      -- 3*phi(m) = m + d (q eliminated), d's rigidity (d >= 4, 3 !| d,
+      -- d | m+1, q = (m+1)/d + 1), the q-maximality re-entry (the largest
+      -- prime factor r of m satisfies 239 <= r < q, hence q >= 241), the
+      -- generalized phi/m upper bound (3*(Q-1)*phi(m) <= Q*m+1 for
+      -- 7 <= Q <= q; Q = 241 gives the sharpened 720*phi(m) <= 241*m+1,
+      -- strictly better than 714*phi(m) <= 239*m+1), the mod-3
+      -- trichotomy (q = 1 [MOD 3] forces 9 | q*m+1), the boosted 2-adic
+      -- gate 2^(94+v_2(q-1)) | q*m+1, and the Giuga-type divisibility
+      -- (p-1) | m+d for every prime p | m.
+      have hmaster : 3 * m.totient = m + d :=
+        core_master_identity d m q hid1 hid2 (by omega)
+      have hdrig : 4 ≤ d ∧ ¬ 3 ∣ d ∧ d ∣ m + 1 ∧ q = (m + 1) / d + 1 :=
+        core_d_rigidity d m q hid1 hid2 hd3 hm3
+      have hqle : ∀ p ∈ k.primeFactors, p ≤ q :=
+        fun p hp => Finset.le_max' k.primeFactors p hp
+      have hmne : m.primeFactors.Nonempty :=
+        Finset.card_pos.mp (by omega : 0 < m.primeFactors.card)
+      obtain ⟨hr239, hrltq⟩ :=
+        core_max_reentry k q m hqprime hmq hsq hqle hmgate234 hmne
+      have hq241 : 241 ≤ q :=
+        core_q_ge_241 k q m hqprime hmq hsq hqle hmgate234 hmne
+      have hup241 : 720 * m.totient ≤ 241 * m + 1 := by
+        have h := core_upper_general d m q 241 hid2 hmaster (by omega) (by omega)
+        norm_num at h
+        exact h
+      have hq3 : q % 3 ≠ 0 := by
+        intro h
+        have h3q : 3 ∣ q := Nat.dvd_of_mod_eq_zero h
+        have := (Nat.dvd_prime hqprime).mp h3q
+        omega
+      have hm3' : m % 3 ≠ 0 := fun h => hm3 (Nat.dvd_of_mod_eq_zero h)
+      have hmod3 : (q % 3 = 1 ∧ m % 3 = 2 ∧ 9 ∣ q * m + 1)
+          ∨ (q % 3 = 2 ∧ m % 3 = 1) :=
+        core_mod3_cases m q hid3q hq3 hm3'
+      have hboost : 2 ^ (94 + padicValNat 2 (q - 1)) ∣ q * m + 1 :=
+        core_two_adic_boost m q hid3q hmsq hmodd hcard94 (padicValNat 2 (q - 1))
+          (pow_padicValNat_dvd (p := 2) (n := q - 1))
+      have hphi_dvd : m.totient ∣ m + d := ⟨3, by omega⟩
+      have hpgiuga : ∀ p ∈ m.primeFactors, (p - 1) ∣ (m + d) := by
+        intro p hp
+        have h1 : (p - 1) ∣ m.totient := by
+          rw [phi_eq_prod_pred m (by omega) hmsq]
+          exact Finset.dvd_prod_of_mem _ hp
+        exact Nat.dvd_trans h1 hphi_dvd
+      -- The core itself: OPEN. Confinement now: q >= 241, omega(m) >= 94
+      -- (SHARP for greedy products - the method is SATURATED: G 94 < 241/720
+      -- too), m >= P 94 ~ 1.07e211, the master identity 3*phi(m) = m+d with
+      -- d >= 4, 3 !| d, d | m+1, q = (m+1)/d + 1, the largest prime factor
+      -- r of m in [239, q), 720*phi(m) <= 241*m+1 (strictly sharper than
+      -- 714*phi <= 239m+1), the mod-3 trichotomy (q = 1 [MOD 3] gives
+      -- 9 | q*m+1), 2^(94+v_2(q-1)) | q*m+1, and (p-1) | m+d for every
+      -- prime p | m. The greedy-product method is exhausted; the remaining
+      -- wall is the Diophantine identity itself - no finite certificate
+      -- below the Mertens wall can close it (the L1-mass route diverges).
       sorry
     · have hq7 : q = 7 := by omega
       exact hq7dead hq7
