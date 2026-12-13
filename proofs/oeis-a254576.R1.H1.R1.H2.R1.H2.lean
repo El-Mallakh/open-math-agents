@@ -19,7 +19,7 @@ equation stays in n-world form
     n + 1 = 3 * phi(n)      with n = p - 2,  n odd, squarefree, 3 !| n, 5 !| n,
                              omega(n) >= 5,  n = 95 mod 96  (from p = 1 mod 96).
 
-## STATUS (t259)
+## STATUS (t262)
 
 Kernel-proven below: the whole n-world gate system - n odd, n = 95 mod 96,
 every prime factor >= 7, phi(n) = prod (q-1), the per-prime Giuga system,
@@ -64,6 +64,26 @@ phi(m)/m <= 25/63 (tight at q = m = 7), and G39_gt/G40_le place 25/63 =
 KERNEL-PROVEN in the d >= 3 branch (hcardm below the sorry). The core
 itself - the nonexistence of such a (m, q) pair - remains the single open
 gap.
+
+NEW (t260-t262): SHARP SIZE, THE m-GATE, AND q-SPLIT RIGIDITY. (t260)
+hmsharp: m >= P 40 = 3.4e73 (product of the 40 smallest primes >= 7,
+7..191) via the max-peeling product bound prod_ge_P. (t261) m_gate_of_core:
+G 43 = prod (1-1/p) over ALL 43 primes 7..199 is the exact minimum of
+phi(m)/m over squarefree odd m with 3,5 !| m and all factors < 200; with
+the descent identities this kills the whole small-factor case (q >= 8
+collapses to G 43 <= 23/60, q = 7 with d >= 14 to G 43 <= 97/249, leaving
+d <= 13, m <= 77 < P 40) - every surviving descent pair has a prime factor
+of m >= 200. (t262) core_q7_card44 / core_q8_card49 / core_card_upgrade:
+q = 7 pins 18*phi(m) = 7*m+1 exactly, so phi/m > 7/18, and G 43 > 7/18
+force omega(m) >= 44 (SHARP: G 44 = 0.387758... is the first greedy product
+below 7/18); q >= 8 gives phi/m <= (8m+1)/(21m) (difference exactly
+3m(q-8)(m+1) >= 0), and G 48 > 8/21 force omega(m) >= 49 (SHARP: G 49 is
+the first below 8/21). Both collapses are exact-rational: omega <= 43 (q=7)
+forces m < 83 via 97/249*18 = 582/83 and 582/83 - 7 = 1/83; omega <= 48
+(q>=8) forces m < 1100 via 21*G 48 - 8 > 1/1100 (norm_num on G48_val). The
+open core now carries omega(m) >= 44 (strictly stronger than 40), m >=
+P 40, and a prime factor >= 200 - and in the q = 7 world the only surviving
+shape is 18*phi(m) = 7*m+1 with omega(m) >= 44.
 
 NEW (t254-t256): THE LARGE-FACTOR GATE IS NOW A KERNEL THEOREM. Inlined above
 is the closed X=200 bridge - bound_at_X200: every L1-independent set of node
@@ -2034,6 +2054,216 @@ lemma m_gate_of_core (m q d : ℕ)
   exact core_small_factors_dead m q d hid1 hid2 hd3 hq7 hm0 hmsq hmodd
     hm3 hm5 hbig hcon
 
+/-! ## t262: q-split cardinality rigidity for the open core.
+
+    The descent identity 3*phi(m)*(q-1) = q*m+1 pins phi(m)/m to a
+    q-dependent value, and the greedy-product thresholds pin it from below:
+      * q = 7 (core_q7_card44): 18*phi(m) = 7*m+1 EXACTLY, so
+        phi/m = (7m+1)/(18m) > 7/18. But phi/m >= G omega >= G 43 > 7/18
+        (G43_gt_7_18) whenever omega <= 43 - and the exact cross-multiplication
+        with G 43 > 97/249 (97/249*18 = 582/83, 582/83 - 7 = 1/83) forces
+        m < 83 < P 40. So q = 7 => omega(m) >= 44. SHARP for this method:
+        G 44 = G 43 * 210/211 = 0.387758... < 7/18 = 0.388888... is the
+        first greedy product below 7/18.
+      * q >= 8 (core_q8_card49): phi/m = (qm+1)/(3m(q-1)) <= (8m+1)/(21m),
+        the difference being exactly 3m(q-8)(m+1) >= 0 (ring identity).
+        With G 48 > 8/21 (G48_gt) and 21*G 48 - 8 > 1/1100 (exact rational,
+        norm_num on G48_val; the true gap is 9.70e-4, the exact route gives
+        m <= 1030), omega <= 48 forces m < 1100 < P 40. So q >= 8 =>
+        omega(m) >= 49. SHARP: G 49 = 0.379404... < 8/21 is the first
+        greedy product below 8/21 (t258).
+    MERGED (core_card_upgrade): the open core carries omega(m) >= 44,
+    strictly stronger than card_ge_forty_of_core's 40. -/
+
+lemma core_q7_card44 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq7 : q = 7) (hmsq : Squarefree m) (hmodd : m % 2 = 1)
+    (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m) (hmP40 : P 40 ≤ m) :
+    44 ≤ m.primeFactors.card := by
+  by_contra hcon
+  have hle : m.primeFactors.card ≤ 43 := by omega
+  -- m >= 7 (same preamble as card_ge_forty_of_core)
+  have hm0 : m ≠ 0 := by
+    intro h
+    rw [h, Nat.totient_zero] at heq
+    omega
+  have hm_ne1 : m ≠ 1 := by
+    intro h
+    rw [h, Nat.totient_one] at heq
+    omega
+  have hm7 : 7 ≤ m := by
+    by_contra hlt
+    have hle6 : m ≤ 6 := by omega
+    interval_cases m <;> omega
+  have hge7 := factors_ge_7 m hmodd hm3 hm5
+  -- phi/m = prod f7 over the prime factors (t259 pattern)
+  have hphi : (m.totient : ℚ) = ∏ r ∈ m.primeFactors, ((r - 1 : ℕ) : ℚ) := by
+    exact_mod_cast phi_eq_prod_pred m hm0 hmsq
+  have hprod : (m : ℚ) = ∏ r ∈ m.primeFactors, (r : ℚ) := by
+    rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hmsq]
+  have hdiv : (m.totient : ℚ) / (m : ℚ) = ∏ r ∈ m.primeFactors, f7 (r : ℕ) := by
+    rw [hphi, hprod, ← Finset.prod_div_distrib]
+    refine Finset.prod_congr rfl (fun r hr => ?_)
+    have hr7 : 7 ≤ r := hge7 r hr
+    have hcast : ((r - 1 : ℕ) : ℚ) = (r : ℚ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one]
+    rw [hcast]
+    show ((r : ℚ) - 1) / (r : ℚ) = f7 r
+    simp only [f7]
+    have hr0 : (r : ℚ) ≠ 0 := by positivity
+    field_simp
+  -- the q = 7 identity: 18 * phi(m) = 7 * m + 1, so phi/m = (7m+1)/(18m)
+  have heq7 : 18 * m.totient = 7 * m + 1 := by
+    rw [hq7] at heq
+    omega
+  have h18 : (18 : ℚ) * (m.totient : ℚ) = 7 * (m:ℚ) + 1 := by
+    exact_mod_cast heq7
+  have hphiQ : (m.totient : ℚ) = (7 * (m:ℚ) + 1) / 18 := by
+    rw [eq_div_iff (by norm_num : (18:ℚ) ≠ 0)]
+    linarith
+  -- G 43 <= phi/m = (7m+1)/(18m), cross-multiplied
+  have hlower : (G m.primeFactors.card : ℚ) ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) :=
+    prod_ge_G m.primeFactors.card (by omega) m.primeFactors
+      (fun r hr => ⟨Nat.prime_of_mem_primeFactors hr, hge7 r hr⟩) rfl
+  have hG43 : (G 43 : ℚ) ≤ G m.primeFactors.card :=
+    G_anti_le 43 (by omega) m.primeFactors.card (by omega)
+  have hmposQ : (0 : ℚ) < (m : ℚ) := by exact_mod_cast (by omega : 0 < m)
+  have hchain : (G 43 : ℚ) ≤ (7 * (m:ℚ) + 1) / (18 * (m:ℚ)) := by
+    calc (G 43 : ℚ) ≤ G m.primeFactors.card := hG43
+      _ ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) := hlower
+      _ = (m.totient:ℚ)/(m:ℚ) := hdiv.symm
+      _ = (7 * (m:ℚ) + 1) / (18 * (m:ℚ)) := by rw [hphiQ, div_div]
+  have hden : (0 : ℚ) < 18 * (m : ℚ) := by positivity
+  have hchain' : (G 43 : ℚ) * (18 * (m:ℚ)) ≤ 7 * (m:ℚ) + 1 := by
+    rwa [le_div_iff₀ hden] at hchain
+  -- 97/249 < G 43 and 97/249 * 18 = 582/83, 582/83 - 7 = 1/83: m < 83
+  have h1 : (97/249 : ℚ) * (18 * (m:ℚ)) < (G 43 : ℚ) * (18 * (m:ℚ)) :=
+    mul_lt_mul_of_pos_right G43_gt_97_249 hden
+  have hlt : (97/249 : ℚ) * (18 * (m:ℚ)) < 7 * (m:ℚ) + 1 :=
+    lt_of_lt_of_le h1 hchain'
+  have e : (97/249 : ℚ) * (18 * (m:ℚ)) = (582/83 : ℚ) * (m:ℚ) := by ring
+  rw [e] at hlt
+  have hm83 : m < 83 := by
+    have h2 : (m:ℚ) < 83 := by linarith
+    exact_mod_cast h2
+  have hbig : ¬ (P 40 ≤ 82) := by rw [P40_val]; norm_num
+  exact hbig (Nat.le_trans hmP40 (by omega))
+
+lemma core_q8_card49 (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq8 : 8 ≤ q) (hmsq : Squarefree m) (hmodd : m % 2 = 1)
+    (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m) (hmP40 : P 40 ≤ m) :
+    49 ≤ m.primeFactors.card := by
+  by_contra hcon
+  have hle : m.primeFactors.card ≤ 48 := by omega
+  -- m >= 7 (same preamble)
+  have hm0 : m ≠ 0 := by
+    intro h
+    rw [h, Nat.totient_zero] at heq
+    omega
+  have hm_ne1 : m ≠ 1 := by
+    intro h
+    rw [h, Nat.totient_one] at heq
+    omega
+  have hm7 : 7 ≤ m := by
+    by_contra hlt
+    have hle6 : m ≤ 6 := by omega
+    interval_cases m <;> omega
+  have hge7 := factors_ge_7 m hmodd hm3 hm5
+  have hphi : (m.totient : ℚ) = ∏ r ∈ m.primeFactors, ((r - 1 : ℕ) : ℚ) := by
+    exact_mod_cast phi_eq_prod_pred m hm0 hmsq
+  have hprod : (m : ℚ) = ∏ r ∈ m.primeFactors, (r : ℚ) := by
+    rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hmsq]
+  have hdiv : (m.totient : ℚ) / (m : ℚ) = ∏ r ∈ m.primeFactors, f7 (r : ℕ) := by
+    rw [hphi, hprod, ← Finset.prod_div_distrib]
+    refine Finset.prod_congr rfl (fun r hr => ?_)
+    have hr7 : 7 ≤ r := hge7 r hr
+    have hcast : ((r - 1 : ℕ) : ℚ) = (r : ℚ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one]
+    rw [hcast]
+    show ((r : ℚ) - 1) / (r : ℚ) = f7 r
+    simp only [f7]
+    have hr0 : (r : ℚ) ≠ 0 := by positivity
+    field_simp
+  -- phi/m = (qm+1)/(3m(q-1)) from the descent identity (t259 pattern)
+  have hq8' : (8 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq8
+  have hm7' : (7 : ℚ) ≤ (m : ℚ) := by exact_mod_cast hm7
+  have hq1 : ((q - 1 : ℕ) : ℚ) = (q : ℚ) - 1 := by
+    rw [Nat.cast_sub (by omega : 1 ≤ q), Nat.cast_one]
+  have e1 : ((3 * m.totient * (q - 1) : ℕ) : ℚ)
+      = 3 * (m.totient : ℚ) * ((q : ℚ) - 1) := by
+    push_cast
+    simp only [hq1]
+  have e2 : ((q * m + 1 : ℕ) : ℚ) = (q : ℚ) * (m : ℚ) + 1 := by
+    push_cast
+    ring
+  have h1 : ((3 * m.totient * (q - 1) : ℕ) : ℚ) = ((q * m + 1 : ℕ) : ℚ) := by
+    exact_mod_cast heq
+  rw [e1, e2] at h1
+  -- h1 : 3 * phi(m) * (q - 1) = q * m + 1 in Q
+  have hq1' : (0 : ℚ) < (q : ℚ) - 1 := by linarith
+  have hmposQ : (0 : ℚ) < (m : ℚ) := by exact_mod_cast (by omega : 0 < m)
+  have h3q1 : (0 : ℚ) < 3 * ((q : ℚ) - 1) := by linarith
+  have hden : (0 : ℚ) < 3 * ((q : ℚ) - 1) * (m : ℚ) :=
+    mul_pos h3q1 hmposQ
+  have hphi_eq : (m.totient : ℚ)
+      = ((q : ℚ) * (m : ℚ) + 1) / (3 * ((q : ℚ) - 1)) := by
+    rw [eq_div_iff (mul_ne_zero (by norm_num) (ne_of_gt hq1'))]
+    linarith [h1]
+  -- the q >= 8 upper bound: phi/m <= (8m+1)/(21m), difference 3m(q-8)(m+1)
+  have hup : (m.totient : ℚ) / (m : ℚ) ≤ (8 * (m:ℚ) + 1) / (21 * (m:ℚ)) := by
+    rw [hphi_eq, div_div]
+    rw [div_le_div_iff₀ hden (by positivity : (0:ℚ) < 21 * (m:ℚ))]
+    have hfac : (0 : ℚ) ≤ ((q : ℚ) - 8) * ((m:ℚ) + 1) := by
+      apply mul_nonneg <;> linarith
+    calc ((q:ℚ) * (m:ℚ) + 1) * (21 * (m:ℚ))
+        ≤ ((q:ℚ) * (m:ℚ) + 1) * (21 * (m:ℚ))
+            + 3 * (m:ℚ) * (((q:ℚ) - 8) * ((m:ℚ) + 1)) :=
+          le_add_of_nonneg_right (mul_nonneg (by positivity) hfac)
+      _ = (8 * (m:ℚ) + 1) * (3 * ((q:ℚ) - 1) * (m:ℚ)) := by ring
+  -- G 48 <= phi/m <= (8m+1)/(21m), cross-multiplied
+  have hlower : (G m.primeFactors.card : ℚ) ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) :=
+    prod_ge_G m.primeFactors.card (by omega) m.primeFactors
+      (fun r hr => ⟨Nat.prime_of_mem_primeFactors hr, hge7 r hr⟩) rfl
+  have hG48 : (G 48 : ℚ) ≤ G m.primeFactors.card :=
+    G_anti_le 48 (by omega) m.primeFactors.card (by omega)
+  have hchain : (G 48 : ℚ) ≤ (8 * (m:ℚ) + 1) / (21 * (m:ℚ)) := by
+    calc (G 48 : ℚ) ≤ G m.primeFactors.card := hG48
+      _ ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) := hlower
+      _ = (m.totient:ℚ)/(m:ℚ) := hdiv.symm
+      _ ≤ (8 * (m:ℚ) + 1) / (21 * (m:ℚ)) := hup
+  have h2 : (G 48 : ℚ) * (21 * (m:ℚ)) ≤ 8 * (m:ℚ) + 1 := by
+    rwa [le_div_iff₀ (by positivity : (0:ℚ) < 21 * (m:ℚ))] at hchain
+  -- 21*G 48 - 8 > 1/1100 (exact rational): m < 1100 < P 40
+  have hc : (1:ℚ)/1100 < 21 * G 48 - 8 := by
+    rw [G48_val]; norm_num
+  have h3 : (1/1100 : ℚ) * (m:ℚ) < 1 := by
+    have h4 : (1/1100 : ℚ) * (m:ℚ) < (21 * G 48 - 8) * (m:ℚ) :=
+      mul_lt_mul_of_pos_right hc hmposQ
+    have h5 : (21 * G 48 - 8) * (m:ℚ) ≤ 1 := by
+      have e : (21 * (G 48:ℚ) - 8) * (m:ℚ)
+          = (G 48:ℚ) * (21 * (m:ℚ)) - 8 * (m:ℚ) := by ring
+      rw [e]; linarith
+    linarith
+  have hm1100 : m < 1100 := by
+    have h2' : (m:ℚ) < 1100 := by linarith
+    exact_mod_cast h2'
+  have hbig : ¬ (P 40 ≤ 1099) := by rw [P40_val]; norm_num
+  exact hbig (Nat.le_trans hmP40 (by omega))
+
+/-- MERGED (t262): the open core carries omega(m) >= 44, strictly stronger
+than card_ge_forty_of_core's 40. The q-split is sharp for the greedy-product
+method: q = 7 gives >= 44 (G 44 is the first greedy product below 7/18),
+q >= 8 gives >= 49 (G 49 is the first below 8/21, t258). -/
+lemma core_card_upgrade (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq7 : 7 ≤ q) (hmsq : Squarefree m) (hmodd : m % 2 = 1)
+    (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m) (hmP40 : P 40 ≤ m) :
+    44 ≤ m.primeFactors.card := by
+  by_cases hq8 : 8 ≤ q
+  · have h49 : 49 ≤ m.primeFactors.card :=
+      core_q8_card49 m q heq hq8 hmsq hmodd hm3 hm5 hmP40
+    omega
+  · have hq7' : q = 7 := by omega
+    exact core_q7_card44 m q heq hq7' hmsq hmodd hm3 hm5 hmP40
+
 /-- DESCENT IDENTITY (t257) - the c = 3 analogue of the classical c = 2
     descent that classifies products of Fermat primes (m = 15, 255, 65535).
     Let q be any prime factor of a putative solution n with cofactor m = n/q
@@ -2048,7 +2278,9 @@ lemma m_gate_of_core (m q d : ℕ)
     the same product rigidity (the 40 smallest primes >= 7, 7..191, are the
     first to give prod (1-1/r) <= 7/18 + 1/126: 0.39562 vs 0.39683; the
     kernel form is card_ge_forty_of_core, t259; the sharp m-bound is
-    hmsharp via prod_ge_P40_of_card_ge, t260). -/
+    hmsharp via prod_ge_P40_of_card_ge, t260; the q-split sharpening
+    omega(m) >= 44, resp. >= 49 when q >= 8, is core_q7_card44 /
+    core_q8_card49 / core_card_upgrade, t262). -/
 lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
@@ -2291,6 +2523,14 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
     -- X=200 kernel bridge further forces a prime factor of m >= 200.
     -- Uniform L1-mass bounds are dead (greedy mass diverges past log 3);
     -- this Diophantine core is the only remaining route.
+    -- t262: q-split rigidity (core_q7_card44/core_q8_card49/core_card_upgrade):
+    -- q = 7 pins 18*phi(m) = 7*m+1, so phi/m = (7m+1)/(18m) > 7/18, and
+    -- G 43 > 7/18 (sharp: G 44 is the first greedy product below 7/18)
+    -- force omega(m) >= 44 - otherwise the exact cross-multiplication with
+    -- G 43 > 97/249 collapses m < 83 < P 40. q >= 8 pins phi/m <= (8m+1)/(21m)
+    -- (difference 3m(q-8)(m+1) >= 0), and G 48 > 8/21 (sharp: G 49 is the
+    -- first below 8/21) force omega(m) >= 49 - otherwise 21*G 48 - 8 > 1/1100
+    -- collapses m < 1100 < P 40. Either way the core carries omega(m) >= 44.
     have hd3 : 3 ≤ d := by omega
     -- t259: the rigidity identity, from the descent equations:
     -- (3*phi(m)+1)*(q-1) = q*d*(q-1) = q*(m+1) = q*m+q,
