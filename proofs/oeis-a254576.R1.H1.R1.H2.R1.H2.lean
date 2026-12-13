@@ -19,7 +19,7 @@ equation stays in n-world form
     n + 1 = 3 * phi(n)      with n = p - 2,  n odd, squarefree, 3 !| n, 5 !| n,
                              omega(n) >= 5,  n = 95 mod 96  (from p = 1 mod 96).
 
-## STATUS (t257)
+## STATUS (t259)
 
 Kernel-proven below: the whole n-world gate system - n odd, n = 95 mod 96,
 every prime factor >= 7, phi(n) = prod (q-1), the per-prime Giuga system,
@@ -47,6 +47,23 @@ past log 3 around X ~ 1e8-1e9 (1.0601 at 1e7, 1.0725 at 2e7, 1.0843 at 4e7,
 ~0.3/decade), so the uniform L1-mass bound route is DEAD and no finite-X
 certificate can ever close the core - the d >= 3 Diophantine analysis is
 the only remaining route.
+
+NEW (t258-t259): FULL PRODUCT RIGIDITY - KERNEL THEOREMS. (t258)
+card_ge_forty_nine_of_eq_three: every solution of x+1 = 3*phi(x) (odd,
+squarefree, 3,5 !| x, x >= 7) has omega(x) >= 49 - the SHARP threshold, via
+the exact reduced fraction G 48 (norm_num-verified; G 48 = 0.380998... >
+8/21 = 0.380952..., margin +4.6e-5) of the greedy product G k =
+prod_{i<k} (1 - 1/p_i) over the first k primes >= 7 (list [7..239]) and the
+max-peeling master bound prod_ge_G. The d = 1 descent branch now carries
+omega(m) >= 49. (t259) card_ge_forty_of_core: the SIBLING rigidity for the
+d >= 3 core - the descent identity 3*phi(m)*(q-1) = q*m+1 (derived from
+q*d = 3*phi(m)+1 and d*(q-1) = m+1, carried as hid3q in the branch) forces
+phi(m)/m <= 25/63 (tight at q = m = 7), and G39_gt/G40_le place 25/63 =
+0.396825... STRICTLY between G 39 = 0.397702... and G 40 = 0.395620...
+(exact reduced fractions, norm_num-verified), so omega(m) >= 40 is now
+KERNEL-PROVEN in the d >= 3 branch (hcardm below the sorry). The core
+itself - the nonexistence of such a (m, q) pair - remains the single open
+gap.
 
 NEW (t254-t256): THE LARGE-FACTOR GATE IS NOW A KERNEL THEOREM. Inlined above
 is the closed X=200 bridge - bound_at_X200: every L1-independent set of node
@@ -1599,6 +1616,126 @@ lemma card_ge_forty_nine_of_eq_three (x : ℕ) (heq : x + 1 = 3 * x.totient)
       _ ≤ 8/21 := hupper
   exact lt_irrefl _ hcontra
 
+/-! ## The sibling rigidity for the d >= 3 descent core (t259): exact
+threshold G 39 > 25/63 >= G 40, and the core-form rigidity theorem. -/
+
+set_option maxRecDepth 100000 in
+lemma G39_val : G 39
+    = (246837127851966458553770335387852576338739200000000000 : ℚ)
+      / 620657761502001576826198640368281620691914805329187157 := by
+  norm_num [G, f7, primeList49]
+
+/-- The rigidity threshold for the d >= 3 core: 25/63 = 0.396825... sits
+    STRICTLY BELOW G 39 = 0.397702... (exact margin +8.77e-4). -/
+lemma G39_gt : (25 : ℚ) / 63 < G 39 := by
+  rw [G39_val]
+  norm_num
+
+-- Sharpness record: G 40 (primes 7..191) = 0.395620... is already BELOW
+-- 25/63, so the identity phi(m)/m <= 25/63 forces omega(m) >= 40 and
+-- nothing more. (Plain comment: a docstring before `set_option ... in`
+-- breaks the parser in this toolchain.)
+set_option maxRecDepth 100000 in
+lemma G40_val : G 40
+    = (2468371278519664585537703353878525763387392000000000000 : ℚ)
+      / 6239243812993805324937049490017988923797669885151302473 := by
+  norm_num [G, f7, primeList49]
+
+set_option maxRecDepth 100000 in
+lemma G40_le : G 40 ≤ (25 : ℚ) / 63 := by
+  rw [G40_val]
+  norm_num
+
+/-- RIGIDITY (t259, CORE form - the d >= 3 sibling of
+    card_ge_forty_nine_of_eq_three): a descent pair (m, q) - cofactor m and
+    largest prime factor q of a putative solution n = q*m - satisfies
+        3 * phi(m) * (q - 1) = q * m + 1
+    (derived from q*d = 3*phi(m)+1 and d*(q-1) = m+1 in sibling_kill_n).
+    With q >= 7 this gives phi(m)/m = (q*m+1)/(3*m*(q-1)) <= 25/63
+    (tight at q = m = 7), and product rigidity over primes >= 7 then forces
+        omega(m) >= 40.
+    Sharp: G39_gt/G40_le place 25/63 strictly between G 39 and G 40. -/
+lemma card_ge_forty_of_core (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq7 : 7 ≤ q) (hmsq : Squarefree m) (hmodd : m % 2 = 1)
+    (hm3 : ¬ 3 ∣ m) (hm5 : ¬ 5 ∣ m) : 40 ≤ m.primeFactors.card := by
+  by_contra hcon
+  have hle : m.primeFactors.card ≤ 39 := by omega
+  -- m >= 7: m = 0 forces 0 = 1; m = 1 forces q = 2; odd m <= 6 are 1, 3, 5.
+  have hm0 : m ≠ 0 := by
+    intro h
+    rw [h, Nat.totient_zero] at heq
+    omega
+  have hm_ne1 : m ≠ 1 := by
+    intro h
+    rw [h, Nat.totient_one] at heq
+    omega
+  have hm7 : 7 ≤ m := by
+    by_contra hlt
+    have hle6 : m ≤ 6 := by omega
+    interval_cases m <;> omega
+  have hge7 := factors_ge_7 m hmodd hm3 hm5
+  have hphi : (m.totient : ℚ) = ∏ r ∈ m.primeFactors, ((r - 1 : ℕ) : ℚ) := by
+    exact_mod_cast phi_eq_prod_pred m hm0 hmsq
+  have hprod : (m : ℚ) = ∏ r ∈ m.primeFactors, (r : ℚ) := by
+    rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hmsq]
+  have hdiv : (m.totient : ℚ) / (m : ℚ) = ∏ r ∈ m.primeFactors, f7 (r : ℕ) := by
+    rw [hphi, hprod, ← Finset.prod_div_distrib]
+    refine Finset.prod_congr rfl (fun r hr => ?_)
+    have hr7 : 7 ≤ r := hge7 r hr
+    have hcast : ((r - 1 : ℕ) : ℚ) = (r : ℚ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one]
+    rw [hcast]
+    show ((r : ℚ) - 1) / (r : ℚ) = f7 r
+    simp only [f7]
+    have hr0 : (r : ℚ) ≠ 0 := by positivity
+    field_simp
+  -- the mass bound phi(m)/m <= 25/63, from the descent identity
+  have hupper : (m.totient : ℚ) / (m : ℚ) ≤ 25 / 63 := by
+    have hq7' : (7 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq7
+    have hm7' : (7 : ℚ) ≤ (m : ℚ) := by exact_mod_cast hm7
+    have hq1 : ((q - 1 : ℕ) : ℚ) = (q : ℚ) - 1 := by
+      rw [Nat.cast_sub (by omega : 1 ≤ q), Nat.cast_one]
+    have e1 : ((3 * m.totient * (q - 1) : ℕ) : ℚ)
+        = 3 * (m.totient : ℚ) * ((q : ℚ) - 1) := by
+      push_cast
+      simp only [hq1]
+    have e2 : ((q * m + 1 : ℕ) : ℚ) = (q : ℚ) * (m : ℚ) + 1 := by
+      push_cast
+      ring
+    have h1 : ((3 * m.totient * (q - 1) : ℕ) : ℚ) = ((q * m + 1 : ℕ) : ℚ) := by
+      exact_mod_cast heq
+    rw [e1, e2] at h1
+    -- h1 : 3 * phi(m) * (q - 1) = q * m + 1 in Q
+    have hq1' : (0 : ℚ) < (q : ℚ) - 1 := by linarith
+    have hmposQ : (0 : ℚ) < (m : ℚ) := by linarith
+    have h3q1 : (0 : ℚ) < 3 * ((q : ℚ) - 1) := by linarith
+    have hden : (0 : ℚ) < 3 * ((q : ℚ) - 1) * (m : ℚ) :=
+      mul_pos h3q1 hmposQ
+    have hphi_eq : (m.totient : ℚ)
+        = ((q : ℚ) * (m : ℚ) + 1) / (3 * ((q : ℚ) - 1)) := by
+      rw [eq_div_iff (mul_ne_zero (by norm_num) (ne_of_gt hq1'))]
+      linarith [h1]
+    have hdiv2 : (m.totient : ℚ) / (m : ℚ)
+        = ((q : ℚ) * (m : ℚ) + 1) / (3 * ((q : ℚ) - 1) * (m : ℚ)) := by
+      rw [hphi_eq, div_div]
+    rw [hdiv2, div_le_div_iff₀ hden (by norm_num : (0 : ℚ) < 63)]
+    -- goal: (q*m + 1) * 63 <= 25 * (3 * (q - 1) * m), i.e. 75m + 63 <= 12qm
+    have hqm : (7 : ℚ) * (m : ℚ) ≤ (q : ℚ) * (m : ℚ) :=
+      mul_le_mul_of_nonneg_right hq7' (by linarith)
+    linarith [hqm]
+  have hlower : (G m.primeFactors.card : ℚ) ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) :=
+    prod_ge_G m.primeFactors.card (by omega) m.primeFactors
+      (fun r hr => ⟨Nat.prime_of_mem_primeFactors hr, hge7 r hr⟩) rfl
+  have hG39 : (G 39 : ℚ) ≤ G m.primeFactors.card :=
+    G_anti_le 39 (by omega) m.primeFactors.card (by omega)
+  have hcontra : (25:ℚ)/63 < (25:ℚ)/63 := by
+    calc (25:ℚ)/63 < G 39 := G39_gt
+      _ ≤ G m.primeFactors.card := hG39
+      _ ≤ ∏ r ∈ m.primeFactors, f7 (r : ℕ) := hlower
+      _ = (m.totient:ℚ)/(m:ℚ) := hdiv.symm
+      _ ≤ 25/63 := hupper
+  exact lt_irrefl _ hcontra
+
 /-- DESCENT IDENTITY (t257) - the c = 3 analogue of the classical c = 2
     descent that classifies products of Fermat primes (m = 15, 255, 65535).
     Let q be any prime factor of a putative solution n with cofactor m = n/q
@@ -1609,9 +1746,10 @@ lemma card_ge_forty_nine_of_eq_three (x : ℕ) (heq : x + 1 = 3 * x.totient)
     sibling_kill_n: d = 1 makes m a SMALLER solution (strong induction kills
     it); d = 2 forces phi(m) odd, so m = 1, so q = 2, impossible (q >= 7);
     d >= 3 is the only possible source of solutions - and there
-    phi(m)/m <= (7m+1)/(18m) forces omega(m) >= 40, m >= 3.4e73 by the same
-    product rigidity (the 40 smallest primes >= 7, 7..191, are the first to
-    give prod (1-1/r) <= 7/18 + 1/126: 0.39562 vs 0.39683). -/
+    phi(m)/m <= (7m+1)/(18m) <= 25/63 forces omega(m) >= 40, m >= 3.4e73 by
+    the same product rigidity (the 40 smallest primes >= 7, 7..191, are the
+    first to give prod (1-1/r) <= 7/18 + 1/126: 0.39562 vs 0.39683; the
+    kernel form is card_ge_forty_of_core, t259). -/
 lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
@@ -1696,7 +1834,9 @@ lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     (t257: STRONG INDUCTION + the descent identity. The d = 1 branch of
     d = 3*phi(m) - m recurses on the smaller solution m and dies; d = 2
     forces q = 2 and dies. The ONLY remaining source of solutions is
-    d >= 3, where rigidity forces omega(m) >= 40 and m >= 3.4e73 - and no
+    d >= 3, where rigidity forces omega(m) >= 40 (KERNEL-PROVEN, t259:
+    card_ge_forty_of_core applied to the descent identity 3*phi(m)*(q-1) =
+    q*m+1, carried as hcardm in the branch below) and m >= 3.4e73 - and no
     such (m, q) pair is known: numerical scans (m <= 10^6, vacuous by
     rigidity) and the t229 certificate (no prime factors < 3e6) find none.
     Also: the uniform L1-mass bound route is DEAD - the greedy L1-independent
@@ -1844,13 +1984,50 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
       rw [hm1, Nat.totient_one, hd2] at hid1
       omega
     omega
-  · -- d >= 3: THE OPEN CORE, sharpened (t257). phi(m)/m = (m+d)/(3m) <=
-    -- (7m+1)/(18m) (d <= (m+1)/(q-1) <= (m+1)/6), so product rigidity
-    -- forces omega(m) >= 40 and m >= 3.4e73 (40 smallest primes >= 7).
-    -- The X=200 kernel bridge further forces a prime factor of m >= 200.
+  · -- d >= 3: THE OPEN CORE. phi(m)/m = (m+d)/(3m) <= (7m+1)/(18m) <= 25/63
+    -- (d <= (m+1)/(q-1) <= (m+1)/6, m >= 7), so product rigidity forces
+    -- omega(m) >= 40 - NOW A KERNEL THEOREM (t259: card_ge_forty_of_core
+    -- applied to the descent identity 3*phi(m)*(q-1) = q*m+1 derived
+    -- below) - and m >= 3.4e73 (40 smallest primes >= 7, 7..191). The
+    -- X=200 kernel bridge further forces a prime factor of m >= 200.
     -- Uniform L1-mass bounds are dead (greedy mass diverges past log 3);
     -- this Diophantine core is the only remaining route.
     have hd3 : 3 ≤ d := by omega
+    -- t259: the rigidity identity, from the descent equations:
+    -- (3*phi(m)+1)*(q-1) = q*d*(q-1) = q*(m+1) = q*m+q,
+    -- hence 3*phi(m)*(q-1) = q*m + 1.
+    have hid3q : 3 * m.totient * (q - 1) = q * m + 1 := by
+      have key : (3 * m.totient + 1) * (q - 1) = q * m + q := by
+        calc (3 * m.totient + 1) * (q - 1)
+            = (q * d) * (q - 1) := by rw [← hid1]
+          _ = q * (d * (q - 1)) := mul_assoc q d (q - 1)
+          _ = q * (m + 1) := by rw [hid2]
+          _ = q * m + q := by rw [mul_add, mul_one]
+      have h1 : (3 * m.totient + 1) * (q - 1)
+          = 3 * m.totient * (q - 1) + (q - 1) := by
+        rw [add_mul, one_mul]
+      rw [h1] at key
+      omega
+    have hcardm : 40 ≤ m.primeFactors.card :=
+      card_ge_forty_of_core m q hid3q hq7 hmsq hmodd hm3 hm5
+    -- t259: m >= 7^40, the plumbing-free weak form of the m >= 3.4e73
+    -- bound (m = prod of 40 distinct factors >= 7; the SHARP constant needs
+    -- the i-th-smallest-factor ordering lemma, not yet formalized).
+    have hge7m := factors_ge_7 m hmodd hm3 hm5
+    have hpow : 7 ^ 40 ≤ 7 ^ m.primeFactors.card := by
+      gcongr
+      omega
+    have hle : 7 ^ m.primeFactors.card ≤ m := by
+      have h2 : ∏ _r ∈ m.primeFactors, (7 : ℕ) ≤ ∏ r ∈ m.primeFactors, r :=
+        Finset.prod_le_prod' (fun r hr => hge7m r hr)
+      have h1 : ∏ _r ∈ m.primeFactors, (7 : ℕ) = 7 ^ m.primeFactors.card := by
+        rw [Finset.prod_const]
+      rw [h1] at h2
+      rwa [Nat.prod_primeFactors_of_squarefree hmsq] at h2
+    have hm740 : 7 ^ 40 ≤ m := Nat.le_trans hpow hle
+    -- The core itself: OPEN (no such (m, q) pair known: omega(m) >= 40,
+    -- m >= 7^40 ~ 1.0e34, kernel gates above; the t229 artifact pushes the
+    -- largest prime factor of n past 3e6).
     sorry
 
 /-- The sibling H2 target as equation => False: the p-world hypotheses of
