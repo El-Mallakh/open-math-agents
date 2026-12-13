@@ -1736,6 +1736,87 @@ lemma card_ge_forty_of_core (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m +
       _ ≤ 25/63 := hupper
   exact lt_irrefl _ hcontra
 
+/-- P k = product of the first k primes >= 7 (primeList49.take k). Structural
+recursion - List.prod does not reduce in this toolchain (t258 lesson).
+P 40 = 34363...4313 (74 digits) is the SHARP lower bound for m with
+omega(m) >= 40 and all factors >= 7: the product of the 40 smallest such
+primes, 7..191 (t260). -/
+def P : ℕ → ℕ
+  | 0 => 1
+  | k + 1 => P k * primeList49.getD k 0
+
+lemma P_zero : P 0 = 1 := by rfl
+lemma P_succ (k : ℕ) : P (k + 1) = P k * primeList49.getD k 0 := by rfl
+
+set_option maxRecDepth 200000 in
+lemma P40_val : P 40 =
+    34363104730862000283318696294522479033287461609986365839758890517342644313 := by
+  norm_num [P, primeList49]
+
+/-- MAX-PEELING product bound (DUAL of prod_ge_G, t260): any Finset S of
+primes >= 7 with card k <= 40 has prod S >= P k. Peels the MAX M: if
+M < getD j then S fits inside take j (cardinality contradiction via
+list_minimal + card_take_toFinset); else getD j <= M and the IH on
+S.erase M closes by Nat.mul_le_mul. -/
+lemma prod_ge_P : ∀ (k : ℕ), k ≤ 40 → ∀ (S : Finset ℕ),
+    (∀ q ∈ S, Nat.Prime q ∧ 7 ≤ q) → S.card = k →
+    P k ≤ ∏ q ∈ S, q := by
+  intro k
+  induction k with
+  | zero =>
+      intro _ S _ hcard
+      have hS0 : S = ∅ := Finset.card_eq_zero.mp hcard
+      subst hS0
+      simp [P_zero]
+  | succ j ih =>
+      intro hj S hS hcard
+      have hj49 : j < 49 := by omega
+      have hne : S.Nonempty := Finset.card_pos.mp (by omega : 0 < S.card)
+      set M := S.max' hne with hMdef
+      have hM : M ∈ S := Finset.max'_mem S hne
+      obtain ⟨hMpr, hM7⟩ := hS M hM
+      have hcardE : (S.erase M).card = j := by
+        rw [Finset.card_erase_of_mem hM]; omega
+      have hSe : ∀ q ∈ S.erase M, Nat.Prime q ∧ 7 ≤ q :=
+        fun q hq => hS q (Finset.mem_of_mem_erase hq)
+      have ihE : P j ≤ ∏ q ∈ S.erase M, q := ih (by omega) (S.erase M) hSe hcardE
+      -- M >= primeList49.getD j 0
+      have hMk : primeList49.getD j 0 ≤ M := by
+        by_contra hcon
+        push_neg at hcon
+        have hleM : ∀ q ∈ S, q ≤ M := fun q hq => Finset.le_max' S q hq
+        have hsub : S ⊆ (primeList49.take j).toFinset := by
+          intro q hq
+          have hq' := hS q hq
+          rw [List.mem_toFinset]
+          exact list_minimal j hj49 q hq'.2 hq'.1
+            (Nat.lt_of_le_of_lt (hleM q hq) hcon)
+        have hle := Finset.card_le_card hsub
+        rw [card_take_toFinset j (by omega)] at hle
+        omega
+      calc P (j + 1) = P j * primeList49.getD j 0 := P_succ j
+        _ ≤ P j * M := Nat.mul_le_mul (Nat.le_refl _) hMk
+        _ ≤ (∏ q ∈ S.erase M, q) * M := Nat.mul_le_mul ihE (Nat.le_refl M)
+        _ = M * ∏ q ∈ S.erase M, q := by ring
+        _ = ∏ q ∈ insert M (S.erase M), q := by
+            rw [Finset.prod_insert (fun h => (Finset.mem_erase.mp h).1 rfl)]
+        _ = ∏ q ∈ S, q := by rw [Finset.insert_erase hM]
+
+/-- omega >= 40 version: any set of primes >= 7 with card >= 40 has
+prod >= P 40 (take a 40-subset via exists_subset_card_eq, prod_ge_P, then
+prod_le_prod_of_subset_of_one_le'). -/
+lemma prod_ge_P40_of_card_ge (S : Finset ℕ)
+    (hS : ∀ q ∈ S, Nat.Prime q ∧ 7 ≤ q) (hcard : 40 ≤ S.card) :
+    P 40 ≤ ∏ q ∈ S, q := by
+  obtain ⟨T, hTsub, hTcard⟩ := Finset.exists_subset_card_eq hcard
+  have hT : ∀ q ∈ T, Nat.Prime q ∧ 7 ≤ q := fun q hq => hS q (hTsub hq)
+  have hP : P 40 ≤ ∏ q ∈ T, q :=
+    prod_ge_P 40 (by omega) T hT (by omega)
+  have hle : ∏ q ∈ T, q ≤ ∏ q ∈ S, q :=
+    Finset.prod_le_prod_of_subset_of_one_le' hTsub
+      (fun i hi _ => by have h7 := (hS i hi).2; omega)
+  omega
+
 /-- DESCENT IDENTITY (t257) - the c = 3 analogue of the classical c = 2
     descent that classifies products of Fermat primes (m = 15, 255, 65535).
     Let q be any prime factor of a putative solution n with cofactor m = n/q
@@ -1749,7 +1830,8 @@ lemma card_ge_forty_of_core (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m +
     phi(m)/m <= (7m+1)/(18m) <= 25/63 forces omega(m) >= 40, m >= 3.4e73 by
     the same product rigidity (the 40 smallest primes >= 7, 7..191, are the
     first to give prod (1-1/r) <= 7/18 + 1/126: 0.39562 vs 0.39683; the
-    kernel form is card_ge_forty_of_core, t259). -/
+    kernel form is card_ge_forty_of_core, t259; the sharp m-bound is
+    hmsharp via prod_ge_P40_of_card_ge, t260). -/
 lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
@@ -2011,8 +2093,8 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
     have hcardm : 40 ≤ m.primeFactors.card :=
       card_ge_forty_of_core m q hid3q hq7 hmsq hmodd hm3 hm5
     -- t259: m >= 7^40, the plumbing-free weak form of the m >= 3.4e73
-    -- bound (m = prod of 40 distinct factors >= 7; the SHARP constant needs
-    -- the i-th-smallest-factor ordering lemma, not yet formalized).
+    -- bound; t260 upgrades to the SHARP constant (hmsharp below: m >=
+    -- P 40 = product of the 40 smallest primes >= 7 = 3.4363...e73).
     have hge7m := factors_ge_7 m hmodd hm3 hm5
     have hpow : 7 ^ 40 ≤ 7 ^ m.primeFactors.card := by
       gcongr
@@ -2025,8 +2107,21 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
       rw [h1] at h2
       rwa [Nat.prod_primeFactors_of_squarefree hmsq] at h2
     have hm740 : 7 ^ 40 ≤ m := Nat.le_trans hpow hle
+    -- t260: SHARP size bound: m >= P 40 = the product of the 40 smallest
+    -- primes >= 7 (7..191) = 34363...4313 ~ 3.4e73. prod_ge_P40_of_card_ge
+    -- (max-peeling, dual of prod_ge_G) + hcardm + the squarefree product
+    -- identity.
+    have hfac7 : ∀ p ∈ m.primeFactors, Nat.Prime p ∧ 7 ≤ p :=
+      fun p hp => ⟨Nat.prime_of_mem_primeFactors hp, hge7m p hp⟩
+    have hP40le : P 40 ≤ ∏ p ∈ m.primeFactors, p :=
+      prod_ge_P40_of_card_ge m.primeFactors hfac7 hcardm
+    have hmsharp :
+        34363104730862000283318696294522479033287461609986365839758890517342644313 ≤ m := by
+      have h1 : P 40 ≤ ∏ p ∈ m.primeFactors, p := hP40le
+      rw [P40_val, Nat.prod_primeFactors_of_squarefree hmsq] at h1
+      exact h1
     -- The core itself: OPEN (no such (m, q) pair known: omega(m) >= 40,
-    -- m >= 7^40 ~ 1.0e34, kernel gates above; the t229 artifact pushes the
+    -- m >= P 40 ~ 3.4e73, kernel gates above; the t229 artifact pushes the
     -- largest prime factor of n past 3e6).
     sorry
 
