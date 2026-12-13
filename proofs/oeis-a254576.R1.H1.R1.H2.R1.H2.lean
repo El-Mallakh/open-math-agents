@@ -138,6 +138,25 @@ SATURATED. The 2-adic gate generalizes (core_two_adic_95): omega(m) >= 94
 plus q odd give 2^95 | q*m + 1. The open core is now: q >= 239, omega(m)
 >= 94, m >= P 94, a prime factor of m >= 234, and 2^95 | q*m+1.
 
+NEW (t268): THE CASE-(b) WORLD IS PARITY-RIGID, d IS COPRIME TO phi(m),
+AND THE RE-ENTRY ITERATES TO SUB-DESCENT CONGRUENCES. core_caseb_rigidity:
+in the q = 2 [MOD 3], m = 1 [MOD 3] world of core_mod3_cases, 9 | q*m+1
+iff 3 | phi(m) (v_3(q*m+1) = 1 + v_3(phi(m)), since 3 !| q-1), iff some
+prime factor of m is 1 [MOD 3]; and if NO prime factor of m is 1 [MOD 3]
+then omega(m) is EVEN (every p | m is then 2 [MOD 3], so m = 2^omega(m) =
+1 [MOD 3] forces even omega). Corollary core_nine_or_even: 9 | q*m+1 or
+omega(m) even - wired as h9even. core_d_coprime: Coprime d phi(m) - a
+common divisor g divides m+1 (d | m+1) and m+d (phi | m+d); m+d =
+(m+1)+(d-1) gives g | d-1, then g | 1; in particular d is coprime to p-1
+for every prime p | m (hcoprime; upgrades t266's gcd(d,m) = 1 comment).
+core_reentry_congruences - THE RE-ENTRY ITERATION: for any prime factor r
+of m (m squarefree, 3*phi(m) = m+d), phi(m) = (r-1)*phi(m/r) and
+(r-1) | (m/r + d), r | (3*phi(m/r) + d), both with the SAME positive
+cofactor 3*phi(m/r) - m/r; at the re-entry factor r = m.primeFactors.max'
+(239 <= r < q) this is hpgiuga at r, sharpened to the cofactor (hre).
+All Python-pre-checked (exact residue bookkeeping over 6000+ random
+squarefree instances) before the kernel run.
+
 NEW (t267): THE SHARPENED WALL IS KERNEL-PROVED ON BOTH SIDES AND THE
 GREEDY THRESHOLD IS UNCHANGED. At the t266 re-entry gate q >= 241 the
 phi/m bound sharpens to 241/720 + 1/(720m) (exact ring difference
@@ -3034,8 +3053,9 @@ lemma core_upper_general (d m q Q : ℕ) (hid2 : d * (q - 1) = m + 1)
     so q*m = 2 [MOD 3] pins exactly one of:
       (a) q = 1 [MOD 3], m = 2 [MOD 3], and then 9 | q*m+1 (3 | q-1);
       (b) q = 2 [MOD 3], m = 1 [MOD 3].
-    (In case (b), m = prod p over its factors, so either 3 | phi(m) or
-    omega(m) is even - recorded as a comment.) -/
+    (In case (b), t268: 9 | q*m+1 iff 3 | phi(m) iff some prime factor of
+    m is 1 [MOD 3], and if no prime factor is 1 [MOD 3] then omega(m) is
+    EVEN - kernel theorems core_caseb_rigidity / core_nine_or_even.) -/
 lemma core_mod3_cases (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
     (hq3 : q % 3 ≠ 0) (hm3 : m % 3 ≠ 0) :
     (q % 3 = 1 ∧ m % 3 = 2 ∧ 9 ∣ q * m + 1) ∨ (q % 3 = 2 ∧ m % 3 = 1) := by
@@ -3100,6 +3120,215 @@ lemma core_two_adic_boost (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1
   obtain ⟨u, hu⟩ := hprod
   exact ⟨3 * u, by rw [← heq, mul_assoc, hu]; ring⟩
 
+/-- t268: CASE-(b) PARITY RIGIDITY. In the q = 2 [MOD 3], m = 1 [MOD 3]
+    world of core_mod3_cases: (1) 9 | q*m+1 iff 3 | phi(m) - since
+    q*m+1 = 3*phi(m)*(q-1) with 3 !| q-1, v_3(q*m+1) = 1 + v_3(phi(m));
+    (2) 3 | phi(m) iff some prime factor of m is 1 [MOD 3] (phi = prod
+    (p-1); p = 2 [MOD 3] gives p-1 = 1 [MOD 3], so an all-2 world has
+    phi = 1 [MOD 3]); (3) if no prime factor of m is 1 [MOD 3] then every
+    p | m is 2 [MOD 3], so m = prod p = 2^omega(m) = 1 [MOD 3] forces
+    omega(m) EVEN. -/
+lemma core_caseb_rigidity (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq2 : q % 3 = 2) (hm1 : m % 3 = 1) (hm0 : m ≠ 0) (hmsq : Squarefree m) :
+    (9 ∣ q * m + 1 ↔ 3 ∣ m.totient)
+    ∧ (3 ∣ m.totient ↔ ∃ p ∈ m.primeFactors, p % 3 = 1)
+    ∧ (¬ 3 ∣ m.totient → m.primeFactors.card % 2 = 0) := by
+  have hq1 : ¬ 3 ∣ q - 1 := by
+    intro h
+    have hmod : (q - 1) % 3 = 0 := Nat.mod_eq_zero_of_dvd h
+    have hdiv := Nat.mod_add_div q 3
+    omega
+  have hnorm : 3 * m.totient * (q - 1) = 3 * (m.totient * (q - 1)) := by ring
+  rw [hnorm] at heq
+  have hphi : m.totient = ∏ p ∈ m.primeFactors, (p - 1) := phi_eq_prod_pred m hm0 hmsq
+  have hprod : ∏ p ∈ m.primeFactors, p = m := Nat.prod_primeFactors_of_squarefree hmsq
+  have hp0 : ∀ p ∈ m.primeFactors, p % 3 ≠ 0 := by
+    intro p hp hz
+    have h3p : 3 ∣ p := Nat.dvd_of_mod_eq_zero hz
+    have h3m : 3 ∣ m := Nat.dvd_trans h3p (Nat.dvd_of_mem_primeFactors hp)
+    have : m % 3 = 0 := Nat.mod_eq_zero_of_dvd h3m
+    omega
+  have h3sub : ∀ p ∈ m.primeFactors, p % 3 = 1 → 3 ∣ p - 1 := by
+    intro p hp hp1
+    have hmod : (p - 1) % 3 = 0 := by
+      have hdiv := Nat.mod_add_div p 3
+      omega
+    exact Nat.dvd_of_mod_eq_zero hmod
+  constructor
+  · constructor
+    · intro h9
+      obtain ⟨t, ht⟩ := h9
+      rw [← heq] at ht
+      have hcancel : m.totient * (q - 1) = 3 * t := by omega
+      have hdiv : 3 ∣ m.totient * (q - 1) := ⟨t, hcancel⟩
+      rcases (Nat.prime_three.dvd_mul.mp hdiv) with h3φ | h3q1
+      · exact h3φ
+      · exact absurd h3q1 hq1
+    · intro h3φ
+      obtain ⟨t, ht⟩ := h3φ
+      refine ⟨t * (q - 1), ?_⟩
+      rw [← heq, ht]
+      ring
+  · constructor
+    · constructor
+      · intro h3φ
+        by_contra hcon
+        have hne1 : ∀ p ∈ m.primeFactors, p % 3 ≠ 1 :=
+          fun p hp h1 => hcon ⟨p, hp, h1⟩
+        have h2 : ∀ p ∈ m.primeFactors, p % 3 = 2 := by
+          intro p hp
+          have hne0 := hp0 p hp
+          have hne1' := hne1 p hp
+          omega
+        have hφ3 : m.totient % 3 = 1 := by
+          rw [hphi, Finset.prod_nat_mod]
+          rw [Finset.prod_congr rfl (fun p hp => show (p - 1) % 3 = 1 from by
+            have := h2 p hp
+            have hdiv := Nat.mod_add_div p 3
+            omega)]
+          rw [Finset.prod_const_one]
+          norm_num
+        have hnd : ¬ 3 ∣ m.totient := by
+          intro h
+          have : m.totient % 3 = 0 := Nat.mod_eq_zero_of_dvd h
+          omega
+        exact hnd h3φ
+      · intro hex
+        obtain ⟨p, hp, hp1⟩ := hex
+        have h3p1 : 3 ∣ p - 1 := h3sub p hp hp1
+        rw [hphi]
+        exact Nat.dvd_trans h3p1 (Finset.dvd_prod_of_mem _ hp)
+    · intro h3φ
+      by_contra hodd
+      have hcard1 : m.primeFactors.card % 2 = 1 := by omega
+      have h2 : ∀ p ∈ m.primeFactors, p % 3 = 2 := by
+        intro p hp
+        have hne0 := hp0 p hp
+        have hne1 : p % 3 ≠ 1 := by
+          intro h1
+          have h3p1 : 3 ∣ p - 1 := h3sub p hp h1
+          have : 3 ∣ m.totient := by
+            rw [hphi]
+            exact Nat.dvd_trans h3p1 (Finset.dvd_prod_of_mem _ hp)
+          exact h3φ this
+        omega
+      have hmpow : m % 3 = (2 : ℕ) ^ m.primeFactors.card % 3 := by
+        have h1 : (∏ p ∈ m.primeFactors, p) % 3
+            = (2 : ℕ) ^ m.primeFactors.card % 3 := by
+          rw [Finset.prod_nat_mod,
+            Finset.prod_congr rfl (fun p hp => h2 p hp), Finset.prod_const]
+        rwa [hprod] at h1
+      have hpow2 : (2 : ℕ) ^ m.primeFactors.card % 3 = 2 := by
+        have h4 : ∀ t : ℕ, (4 : ℕ) ^ t % 3 = 1 := by
+          intro t
+          induction t with
+          | zero => norm_num
+          | succ t ih =>
+              rw [pow_succ', Nat.mul_mod, ih]
+        obtain ⟨t, ht⟩ : ∃ t, m.primeFactors.card = 2 * t + 1 :=
+          ⟨m.primeFactors.card / 2, by
+            have := Nat.mod_add_div m.primeFactors.card 2
+            omega⟩
+        rw [ht, pow_succ']
+        have h22 : (2 : ℕ) ^ (2 * t) = 4 ^ t := by
+          rw [pow_mul, show (2 : ℕ) ^ 2 = 4 by norm_num]
+        rw [h22, Nat.mul_mod, h4]
+      omega
+
+/-- t268: d IS COPRIME TO phi(m). A common divisor g of d and phi(m)
+    divides m+1 (as d | m+1) and m+d (as phi | m+d); m+d = (m+1)+(d-1)
+    (d >= 1) gives g | d-1, then g | 1. Upgrades t266's gcd(d,m) = 1
+    comment: gcd(d, phi(m)) = 1, hence d is coprime to p-1 for every
+    prime p | m (p-1 | phi(m)). -/
+lemma core_d_coprime (d m : ℕ) (hdpos : 0 < d) (hid1 : d ∣ m + 1)
+    (hphi : m.totient ∣ m + d) : Nat.Coprime d m.totient := by
+  rw [Nat.coprime_iff_gcd_eq_one]
+  have hg1 : Nat.gcd d m.totient ∣ d := Nat.gcd_dvd_left d m.totient
+  have hg2 : Nat.gcd d m.totient ∣ m.totient := Nat.gcd_dvd_right d m.totient
+  have hm1 : Nat.gcd d m.totient ∣ m + 1 := Nat.dvd_trans hg1 hid1
+  have hmd : Nat.gcd d m.totient ∣ m + d := Nat.dvd_trans hg2 hphi
+  have heq : m + d = m + 1 + (d - 1) := by omega
+  rw [heq] at hmd
+  have hd1 : Nat.gcd d m.totient ∣ d - 1 := (Nat.dvd_add_iff_right hm1).mpr hmd
+  have hg1' : Nat.gcd d m.totient ∣ d - 1 + 1 := by
+    have hde : d - 1 + 1 = d := by omega
+    rw [hde]
+    exact hg1
+  have h1 : Nat.gcd d m.totient ∣ 1 := (Nat.dvd_add_iff_right hd1).mpr hg1'
+  exact Nat.dvd_one.mp h1
+
+/-- t268: THE RE-ENTRY ITERATION - SUB-DESCENT CONGRUENCES AT A PRIME
+    FACTOR OF m. For r | m (m squarefree, 3*phi(m) = m+d): r !| m/r by
+    squarefreeness, phi(m) = (r-1)*phi(m/r), and
+        (r-1) | (m/r + d)   and   r | (3*phi(m/r) + d),
+    both with the SAME cofactor 3*phi(m/r) - m/r, which is positive in
+    the core world (m + d = 3(r-1)phi(m/r) > r*(m/r)). Applied to the
+    re-entry factor r = m.primeFactors.max' (239 <= r < q,
+    core_max_reentry) this sharpens hpgiuga at r to the cofactor. -/
+lemma core_reentry_congruences (m r d : ℕ) (hr : r ∈ m.primeFactors)
+    (hmsq : Squarefree m) (heq : 3 * m.totient = m + d) :
+    (r - 1) ∣ (m / r + d) ∧ r ∣ (3 * (m / r).totient + d) := by
+  have hrpr : Nat.Prime r := Nat.prime_of_mem_primeFactors hr
+  have hrm : r ∣ m := Nat.dvd_of_mem_primeFactors hr
+  have hr2 : 2 ≤ r := hrpr.two_le
+  have hnd : ¬ r ∣ m / r := by
+    intro h
+    obtain ⟨t, ht⟩ := h
+    have h1 : m = r * (m / r) := (Nat.mul_div_cancel' hrm).symm
+    have hpp : r * r ∣ m := ⟨t, by rw [h1, ht]; ring⟩
+    have hu := hmsq r hpp
+    rw [Nat.isUnit_iff] at hu
+    omega
+  have hcr : Nat.Coprime r (m / r) := (hrpr.coprime_iff_not_dvd).mpr hnd
+  have hphi : m.totient = (r - 1) * (m / r).totient := by
+    have h1 : r * (m / r) = m := Nat.mul_div_cancel' hrm
+    have h2 : (r * (m / r)).totient = m.totient := by rw [h1]
+    rw [← h2, Nat.totient_mul hcr, Nat.totient_prime hrpr]
+  constructor
+  · have h1 : (r - 1) ∣ m + d := by
+      refine ⟨3 * (m / r).totient, ?_⟩
+      rw [← heq, hphi]
+      ring
+    have key : (r - 1) * (m / r) + (m / r) = m := by
+      have h1 : r * (m / r) = m := Nat.mul_div_cancel' hrm
+      have hr1 : (r - 1) + 1 = r := by omega
+      have h2 : ((r - 1) + 1) * (m / r) = (r - 1) * (m / r) + (m / r) := by
+        rw [add_mul, one_mul]
+      rw [hr1] at h2
+      omega
+    have h2 : m + d = (r - 1) * (m / r) + (m / r + d) := by omega
+    rw [h2] at h1
+    have h3 : (r - 1) ∣ (r - 1) * (m / r) := ⟨m / r, rfl⟩
+    exact (Nat.dvd_add_iff_right h3).mpr h1
+  · have hphi' : 3 * (r - 1) * (m / r).totient = m + d := by
+      have hrw : 3 * (r - 1) * (m / r).totient = 3 * ((r - 1) * (m / r).totient) := by ring
+      rw [hrw, ← hphi]
+      exact heq
+    have h1 : m + (3 * (m / r).totient + d) = 3 * r * (m / r).totient := by
+      have hr1 : (r - 1) + 1 = r := by omega
+      have h3 : 3 * ((r - 1) + 1) * (m / r).totient
+          = 3 * (r - 1) * (m / r).totient + 3 * (m / r).totient := by ring
+      rw [hr1] at h3
+      omega
+    have h2 : r ∣ m + (3 * (m / r).totient + d) := by
+      rw [h1]
+      exact ⟨3 * (m / r).totient, by ring⟩
+    exact (Nat.dvd_add_iff_right hrm).mpr h2
+
+/-- t268: COROLLARY - either 9 | q*m+1 or omega(m) is even. Case (a) of
+    core_mod3_cases gives 9 | q*m+1 directly; case (b) splits on
+    core_caseb_rigidity: 3 | phi(m) gives 9 | q*m+1, else omega(m) is
+    even. -/
+lemma core_nine_or_even (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1)
+    (hq3 : q % 3 ≠ 0) (hm3 : m % 3 ≠ 0) (hm0 : m ≠ 0) (hmsq : Squarefree m) :
+    9 ∣ q * m + 1 ∨ m.primeFactors.card % 2 = 0 := by
+  rcases core_mod3_cases m q heq hq3 hm3 with ⟨hq1, hm2, h9⟩ | ⟨hq2, hm1⟩
+  · exact Or.inl h9
+  · have hb := core_caseb_rigidity m q heq hq2 hm1 hm0 hmsq
+    by_cases h3φ : 3 ∣ m.totient
+    · exact Or.inl (hb.1.mpr h3φ)
+    · exact Or.inr (hb.2.2 h3φ)
+
 /-- DESCENT IDENTITY (t257) - the c = 3 analogue of the classical c = 2
     descent that classifies products of Fermat primes (m = 15, 255, 65535).
     Let q be any prime factor of a putative solution n with cofactor m = n/q
@@ -3143,7 +3372,7 @@ lemma core_two_adic_boost (m q : ℕ) (heq : 3 * m.totient * (q - 1) = q * m + 1
     correction, G93_gt241_P94) and G 94 = G 93 * 508/509 < 241/720
     (G94_eq / G94_lt241, margin -1.27e-5) - so omega(m) >= 94 re-derives
     at the sharpened gate (core_q241_card94, now wired as hcard94; the
-    t264 hq239 block retired) and the greedy threshold stays EXACTLY 94. -/
+    t264 hq239 block retired) and the greedy threshold stays EXACTLY 94. t268: the case-(b) world is parity-rigid (9 | q*m+1 iff 3 | phi(m) iff some prime factor of m is 1 [MOD 3]; else omega(m) even - core_caseb_rigidity / core_nine_or_even, h9even), d is coprime to phi(m) (core_d_coprime, hcoprime), and the re-entry factor carries the sub-descent congruences (r-1) | (m/r+d), r | (3*phi(m/r)+d) with common cofactor 3*phi(m/r) - m/r (core_reentry_congruences, hre). -/
 lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
     (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
     (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
@@ -3554,17 +3783,43 @@ theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree
           rw [phi_eq_prod_pred m (by omega) hmsq]
           exact Finset.dvd_prod_of_mem _ hp
         exact Nat.dvd_trans h1 hphi_dvd
+      -- t268: THE CASE-(b) PARITY CONSEQUENCE (core_nine_or_even): either
+      -- 9 | q*m+1 or omega(m) is even. In the q = 2 [MOD 3] world,
+      -- v_3(q*m+1) = 1 + v_3(phi(m)) (3 !| q-1), and 3 !| phi(m) forces
+      -- every prime factor 2 [MOD 3], so m = 2^omega(m) = 1 [MOD 3] forces
+      -- even omega (core_caseb_rigidity).
+      have h9even : 9 ∣ q * m + 1 ∨ m.primeFactors.card % 2 = 0 :=
+        core_nine_or_even m q hid3q hq3 hm3' (by omega) hmsq
+      -- t268: d IS COPRIME TO phi(m) (core_d_coprime): a common divisor
+      -- divides m+1 (d | m+1) and m+d (phi | m+d); m+d = (m+1)+(d-1)
+      -- gives d-1, then 1. Upgrades t266's gcd(d,m) = 1 comment to phi(m)
+      -- (hence to p-1 for every prime p | m).
+      have hcoprime : Nat.Coprime d m.totient :=
+        core_d_coprime d m (by omega) hdrig.2.2.1 hphi_dvd
+      -- t268: THE RE-ENTRY ITERATION at the largest prime factor
+      -- r = m.primeFactors.max' hmne (239 <= r < q): the sub-descent
+      -- congruences (core_reentry_congruences), both with cofactor
+      -- 3*phi(m/r) - m/r > 0 - hpgiuga at r, sharpened to the cofactor.
+      have hre : (m.primeFactors.max' hmne - 1) ∣
+          (m / m.primeFactors.max' hmne + d)
+          ∧ m.primeFactors.max' hmne ∣ (3 * (m / m.primeFactors.max' hmne).totient + d) :=
+        core_reentry_congruences m (m.primeFactors.max' hmne) d
+          (Finset.max'_mem _ hmne) hmsq hmaster
       -- The core itself: OPEN. Confinement now: q >= 241, omega(m) >= 94
       -- (SHARP for greedy products - the method is SATURATED: G 94 =
       -- G 93 * 508/509 < 241/720, kernel theorem G94_lt241), m >= P 94
       -- ~ 1.07e211, the master identity 3*phi(m) = m+d with
       -- d >= 4, 3 !| d, d | m+1, q = (m+1)/d + 1, the largest prime factor
       -- r of m in [239, q), 720*phi(m) <= 241*m+1 (strictly sharper than
-      -- 714*phi <= 239m+1), the mod-3 trichotomy (q = 1 [MOD 3] gives
-      -- 9 | q*m+1), 2^(94+v_2(q-1)) | q*m+1, and (p-1) | m+d for every
-      -- prime p | m. The greedy-product method is exhausted; the remaining
-      -- wall is the Diophantine identity itself - no finite certificate
-      -- below the Mertens wall can close it (the L1-mass route diverges).
+      -- 714*phi <= 239m+1), the mod-3 dichotomy sharpened to 9 | q*m+1
+      -- or EVEN omega(m) (h9even, t268), Coprime d phi(m) (hcoprime,
+      -- t268), 2^(94+v_2(q-1)) | q*m+1, (p-1) | m+d for every prime p | m
+      -- (hpgiuga), and the re-entry sub-descent congruences
+      -- (r-1) | (m/r+d), r | (3*phi(m/r)+d) with common cofactor
+      -- 3*phi(m/r) - m/r (hre, t268). The greedy-product method is
+      -- exhausted; the remaining wall is the Diophantine identity itself -
+      -- no finite certificate below the Mertens wall can close it (the
+      -- L1-mass route diverges).
       sorry
     · have hq7 : q = 7 := by omega
       exact hq7dead hq7
