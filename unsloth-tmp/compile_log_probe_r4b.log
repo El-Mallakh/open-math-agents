@@ -1,0 +1,16 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_lemmas_t278.lean:180:52: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ x :: xs
+but is expected to have type
+  z ∈ xs
+in the application
+  ih xs (y :: ys) hp1.right pw2 hstep z hz
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_lemmas_t278.lean:182:57: error: Application type mismatch: The argument
+  hw
+has type
+  w ∈ y :: ys
+but is expected to have type
+  w ∈ ys
+in the application
+  ih (x :: xs) ys pw1 hp2.right hstep z hz w hw
