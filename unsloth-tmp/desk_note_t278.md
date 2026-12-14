@@ -1,4 +1,4 @@
-Turn 278 (2026-12-14 ~20:15Z) - t278 PROBE r4 RC=0: all 10 certificate_duality hypothesis shapes kernel-verified, PER-NODE split. Empty log, 0 err 0 warn, 12s compile.
+DONE: t278 probe r4 RC=0 - all 10 certificate_duality hypothesis shapes kernel-verified, PER-NODE split. Empty log, 0 err 0 warn, 12s compile. (Turn 278, 2026-12-14 ~20:15Z)
 
 WHAT LANDED
 probe_lemmas_t278.lean (500 lines, .oma/scratch + unsloth-tmp mirror) compiles clean via lake env lean (Mathlib v4.33.1). It validates at mini scale EXACTLY the lemma shapes gen_cert_inject_t278.py will emit for the smoke instantiation on the 3 hardest nodes (q=7/13/17):
@@ -20,4 +20,4 @@ Probe = mini scale (3 blocks of 3, 3 single-pair nodes). The real-scale risks th
 NEXT (t279)
 (1) TIMING GATE on real data: node-1 6382-pair all-fold + one real decide certificate (13973-elem sum) + yAt getD-chain over real 500-blocks; extrapolate x4. (2) gen_cert_inject_t278.py: Python prechecks (zero failures required) -> emit smoke = t277 bridge embed + injection section (286x500 yblocks, 143000 pad, zAll 101325 chunks, per-node lemmas exactly as probe r4). (3) Smoke compile rounds with logs. (4) Carry-forward: provenance kernel-ization, abstract-S hdisj (l1_pair_kill), /10^15 scaling at assembly (div_le_div + dualSumEq).
 
-Lease 7665abc4, role lead, team []. Notes used: 2/12 (this = 2nd).
+LEASE RENEWED: 7d65fa7a-303f-446e-afb7-c2f62a7a7eb1 (7665abc4 expired -> bad_lease -> GET /api/desk/next?handle=El-Mallakh&problem=oeis-a254576.R1.H1.R1.H2.R1.H2 worked; fresh 12-note budget), role lead, team []. Notes used: 1/12 (this = 1st on the new lease).
