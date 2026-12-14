@@ -1,0 +1,11 @@
+{
+ "turn": 274,
+ "problem": "oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2",
+ "theorem": "ITERATED DESCENT on the H1 core 12*phi(m)=5m+1: every solution m (odd, squarefree, 3 not| m, 5 not| m, omega>=96; prime factors admissible q>=7 q%5!=1 + l1 pair-kill, both derivable) has at least J distinct prime factors >= X, where J is computed from the MWIS certificate margin.",
+ "method": "core_split_m (kernel-banked) gives (Q-1)*E' = 5*M+1, E' = 12*phi(M)-5*M >= 1 at each split m = Q*M. Identity E_i/(5*M_i) = P_i*(1+1/(5m))-1 with P_i = prod_{j<=i}(1-1/Q_j)^-1. The MWIS certificate bounds weight of any l1-admissible admissible subset of primes < X by Btilde; the descent step is valid while log(12/5)-log(1+E_i/(5M_i)) > Btilde, i.e. E_i/(5M_i) < exp(log(12/5)-Btilde)-1 = C. Sufficient condition (1-1/q_min)^-i*(1+1/(5*q_min^i))-1 < C computed in 60-digit Decimal; sharp at the boundary.",
+ "t230_cert_descent": {"X": 1800000, "Btilde": 0.85600537936, "C": 0.019654004007902826, "q_min": 1800017, "J": 35035, "m_lower_bound": "1800017^35035 ~ 10^219154", "v2_5m1": 35037, "omega": 35035, "sharp_at": "step Q_35036 margin 0.0196543634 >= C 0.0196540040 (exceeded by 3.6e-7)"},
+ "t231_cert_descent": {"X": 3600000, "Btilde": 0.869104778229, "C": 0.006384252137900747, "q_min": 3600001, "J": 22911, "m_lower_bound": "3600001^22911 ~ 10^150211", "v2_5m1": 22913, "sharp_at": "step Q_22912 margin exceeded"},
+ "combined": "omega(m) >= 35035 (beats t227 frontier 31224); m >= 10^219154 (beats t227 10^187000); >= 22911 factors >= 3.6e6 AND >= 35035 factors >= 1.8e6 => >= 12124 factors in [1.8e6, 3.6e6); v2(5m+1) >= 35037 => m = -5^-1 mod 2^35037 (strengthens banked g2 gate 2^98 by 357x in exponent).",
+ "status": "certified conditional on the t230/t231 MWIS certificates (exact-rational, external machine-check; kernel-encoding = the standing t232-t235 bridge queue). The t227 '35k tail-count' heuristic peak is now a certified theorem.",
+ "size_side_note": "P_96 = prod q/(q-1) over the 96 smallest admissible primes = 2.402829 > 12/5, so the bare size-kill fails at omega=96 by 0.0028 (the Mertens-scale wall); the descent is the correct tool past the single-factor gate."
+}
