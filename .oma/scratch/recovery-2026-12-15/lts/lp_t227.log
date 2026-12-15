@@ -1,0 +1,10 @@
+sieve done 1.1s
+X=50000: n=3856 edges=4481 greedy=0.773867006832 LP=0.773867006832 gap=-2.220e-16 frac=0 resid=1.00e+00 status=0 (0s)
+X=200000: n=13503 edges=17183 greedy=0.808908148612 LP=0.808908148612 gap=3.775e-15 frac=0 resid=1.00e+00 status=0 (0s)
+X=1000000: n=58878 edges=80877 greedy=0.844245043983 LP=0.844245043983 gap=-4.552e-15 frac=0 resid=1.00e+00 status=0 (1s)
+X=1800000: n=101325 edges=142857 greedy=0.855904197692 LP=0.855904197692 gap=-7.994e-15 frac=0 resid=1.00e+00 status=0 (4s)
+X=50000: raw=5080.036 -> omega >= 5081 (margin 0.0357), log10 m >= 22074.048916242267
+X=200000: raw=13312.084 -> omega >= 13313 (margin 0.0843), log10 m >= 64061.75055341113
+X=1000000: raw=31223.677 -> omega >= 31224 (margin 0.3232), log10 m >= 163036.0666027793
+X=1800000: raw=35216.160 -> omega >= 35217 (margin 0.1598), log10 m >= 185912.96024717586
+TOTAL 17s -> lts/lp_t227_results.json

@@ -1,0 +1,24 @@
+[setup] admissible primes >=7, !=1 mod 5, < 2e5: 13503
+[setup] first 12: [7, 13, 17, 19, 23, 29, 37, 43, 47, 53, 59, 67]
+[F0] k=93 prime_k=709 P_k=0.417899883 P_k>5/12? True
+[F0] k=94 prime_k=719 P_k=0.417318659 P_k>5/12? True
+[F0] k=95 prime_k=727 P_k=0.416744630 P_k>5/12? True
+[F0] k=96 prime_k=733 P_k=0.416176084 P_k>5/12? False
+[F0] k=97 prime_k=739 P_k=0.415612923 P_k>5/12? False
+[F0] k=98 prime_k=743 P_k=0.415053551 P_k>5/12? False
+[F0] k=99 prime_k=757 P_k=0.414505264 P_k>5/12? False
+[F0] digits(prod of 96 smallest adm) = 229 | digits(5*prod96) = 230
+[F0] prod96 mod 96/128/384 = 5 69 197 | prod95 mod 96 = 41
+[F0] strong(>=17): 96th = 743 digits(prod96S) = 233 mod96 = 43
+[forced] m == 51 mod 128 (check: 5*51+1 = 256 = 2^8, v2>=7 OK)
+[forced] -5^{-1} mod 2^98 = 253530120045645880299340641075
+[forced] CRT check: m==19 mod 96 AND m==51 mod 128 => m == 307 mod 384: True | 5*307+1 = 1536 = 384*4 = 1536
+[setup] base96 top prime q96 = 733 | q97 = 739
+[F1_min96] tested=1 G1pass=0 G2pass=0 G3pass=0 G4pass=0 EQ_TRUE=0 die={'G1': 1, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0} (0.0s)
+[F2_topshell96_to_2e5] tested=13407 G1pass=429 G2pass=104 G3pass=0 G4pass=0 EQ_TRUE=0 die={'G1': 12978, 'G2': 325, 'G3': 104, 'G4': 0, 'G5': 0} (0.6s)
+[F2c_min97] tested=1 G1pass=0 G2pass=0 G3pass=0 G4pass=0 EQ_TRUE=0 die={'G1': 1, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0} (0.0s)
+[F2c_topshell97_to_2e5] tested=13406 G1pass=415 G2pass=106 G3pass=0 G4pass=0 EQ_TRUE=0 die={'G1': 12991, 'G2': 309, 'G3': 106, 'G4': 0, 'G5': 0} (0.6s)
+[F2b_swap7_to_5000] tested=407 G1pass=13 G2pass=3 G3pass=0 G4pass=0 EQ_TRUE=0 die={'G1': 394, 'G2': 10, 'G3': 3, 'G4': 0, 'G5': 0} (0.0s)
+[F2b_swap13_to_5000] tested=407 G1pass=10 G2pass=2 G3pass=0 G4pass=0 EQ_TRUE=0 die={'G1': 397, 'G2': 8, 'G3': 2, 'G4': 0, 'G5': 0} (0.0s)
+[F3_strong_min96] tested=1 G1pass=0 G2pass=0 G3pass=0 G4pass=0 EQ_TRUE=0 die={'G1': 1, 'G2': 0, 'G3': 0, 'G4': 0, 'G5': 0} (0.0s)
+[verdict] {"total_corners_tested": 27630, "reached_exact_v2_G3": 0, "equation_survivors": 0, "secs_total": 1.2}

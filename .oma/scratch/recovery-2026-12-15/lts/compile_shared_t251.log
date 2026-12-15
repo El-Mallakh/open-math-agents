@@ -1,0 +1,45 @@
+BridgeMass250.lean:282:5: warning: Variable name `hPmem` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hPmem
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+BridgeMass250.lean:322:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeMass250.lean:322:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BridgeMass250.lean:331:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeMass250.lean:331:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BridgeMass250.lean:339:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeMass250.lean:339:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BridgeMass250.lean:431:2: error: Tactic `decide` proved that the proposition
+  ∀ i ∈ List.range 43, ∀ k ∈ List.map Prod.fst (incMAt i), k < 26
+is false
+BridgeMass250.lean:453:20: error: Type mismatch: After simplification, term
+  hk26
+ has type
+  @LT.lt ℕ instLTNat k₁ 26
+but is expected to have type
+  @LT.lt ℕ instLTNat k₁ E200.length
+BridgeMass250.lean:456:32: error: Type mismatch: After simplification, term
+  hdvd
+ has type
+  PX[(E200[k₁]?.getD (0, 0)).1]?.getD 0 ∣ PX[(E200[k₁]?.getD (0, 0)).2]?.getD 0 - 1
+but is expected to have type
+  PX[i]?.getD 0 ∣ PX[j]?.getD 0 - 1
+BridgeMass250.lean:457:42: error: Type mismatch: After simplification, term
+  hdvd
+ has type
+  PX[(E200[k₁]?.getD (0, 0)).1]?.getD 0 ∣ PX[(E200[k₁]?.getD (0, 0)).2]?.getD 0 - 1
+but is expected to have type
+  PX[j]?.getD 0 ∣ PX[i]?.getD 0 - 1

@@ -1,0 +1,13 @@
+[erasure1] tested=97 killed_2adic=97 killed_3adic=97 killed_both=97 (0s)
+[erasure2] tested=4656 killed_2adic=4656 killed_3adic=4656 killed_both=4656 (4s)
+[erasure3] tested=147440 killed_2adic=147440 killed_3adic=147440 killed_both=147440 (124s)
+[topshell_swaps] tested=8647 killed_2adic=8647 killed_3adic=8647 killed_both=8647 (7s)
+[combined] {
+ "total_tested": 160840,
+ "killed_2adic": 160840,
+ "killed_3adic": 160840,
+ "killed_both": 160840,
+ "t99_crosscheck_2adic_zero_survivors": true,
+ "verdict": "ALL corners fail the exact 3-adic filter",
+ "secs_total": 134.9
+}

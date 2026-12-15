@@ -1,0 +1,8 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/mo285146_h2_t189_structural.lean:175:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`

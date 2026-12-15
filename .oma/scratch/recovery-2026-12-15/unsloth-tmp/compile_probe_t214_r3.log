@@ -1,0 +1,134 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:81:0: warning: automatically included section variable(s) unused in theorem `T214Probe.t214_algMap_id`:
+  [IsDomain A]
+  [IsNoetherianRing A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain A] [IsNoetherianRing A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:86:27: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:86:29: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:84:27: warning: Overlapping instance parameters in `t214_isCancelAdd_of_addCommGroup`:
+
+⚠️ `[CommRing
+   A]` and `[AddCommGroup
+   A]` can be used to infer conflicting versions of `[Add
+   A]`, `[AddCommMagma A]`, `[NSMul A]`, `[Neg A]`, `[Sub A]`, `[ZSMul A]`, and `[Zero A]`.
+💡️ Of these, `[AddCommGroup A]` may be removed.
+
+When a data-carrying type class has multiple potential instances coming from different instance parameters, then these potential instances are incompatible. This is an example of an "instance diamond", which leads to unexpected unification failures.
+
+Delete or combine some of your instance parameters to avoid this.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:94:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:95:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:107:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:108:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:110:29: error: Application type mismatch: The argument
+  hb
+has type
+  b.1 - b.2 ∈ I
+but is expected to have type
+  ?b - (a.2 + b.2) ∈ I
+in the application
+  Ideal.add_mem I ?m.209 hb
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:112:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:151:56: error: Application type mismatch: The argument
+  hq
+has type
+  ((t213_phi n a) q).1 - ((t213_phi n a) q).2 ∈ Ideal.span (Set.range a)
+but is expected to have type
+  ?add.b - (((t213_phi n a) p).2 + ((t213_phi n a) q).2) ∈ Ideal.span (Set.range a)
+in the application
+  Ideal.add_mem (Ideal.span (Set.range a)) ?m.153 hq
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:139:14: warning: This simp argument is unused:
+  MvPolynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t214_algMap_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:139:36: warning: This simp argument is unused:
+  t214_algMap_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MvPolynomial.aeval_C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:142:14: warning: This simp argument is unused:
+  MvPolynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t214_algMap_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:142:36: warning: This simp argument is unused:
+  t214_algMap_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MvPolynomial.aeval_C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:206:41: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:210:0: warning: automatically included section variable(s) unused in theorem `T214Probe.t213_phi_preimage`:
+  [IsDomain A]
+  [IsNoetherianRing A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain A] [IsNoetherianRing A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:217:28: warning: This simp argument is unused:
+  MvPolynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sub, map_sum, t214_algMap_id, MvPolynomial.aeval_X, mul_zero, Finset.sum_const_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:217:50: warning: This simp argument is unused:
+  t214_algMap_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sub, map_sum, MvPolynomial.aeval_C, MvPolynomial.aeval_X, mul_zero, Finset.sum_const_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:218:6: warning: This simp argument is unused:
+  MvPolynomial.aeval_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sub, map_sum, MvPolynomial.aeval_C, t214_algMap_id, mul_zero, Finset.sum_const_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:230:20: warning: Variable name `instC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _instC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:230:41: warning: Variable name `instD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _instD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/probe_t214.lean:231:7: warning: Variable name `instN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _instN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RC=1

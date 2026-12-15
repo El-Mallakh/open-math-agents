@@ -1,0 +1,37 @@
+ApplyGate254.lean:282:5: warning: Variable name `hPmem` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hPmem
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ApplyGate254.lean:322:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ApplyGate254.lean:322:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ApplyGate254.lean:331:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ApplyGate254.lean:331:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ApplyGate254.lean:339:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ApplyGate254.lean:339:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ApplyGate254.lean:529:178: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ApplyGate254.lean:529:178: warning: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ApplyGate254.lean:538:54: warning: This simp argument is unused:
+  D200
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [WX2at, WX2, nodeSumM, incMAt, incM]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

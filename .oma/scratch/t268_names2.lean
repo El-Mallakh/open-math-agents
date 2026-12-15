@@ -1,0 +1,11 @@
+import Mathlib
+#check @Nat.dvd_add_iff_right
+#check @Nat.isUnit_iff
+#check @Finset.prod_congr
+#check @Finset.prod_const
+#check @Nat.totient_mul_prod_primeFactors
+#check @Nat.prod_primeFactors_of_squarefree
+#check @Nat.prime_of_mem_primeFactors
+#check @Nat.dvd_of_mem_primeFactors
+#check @Nat.eq_of_mul_eq_mul_right
+#check @Nat.pos_of_ne_zero

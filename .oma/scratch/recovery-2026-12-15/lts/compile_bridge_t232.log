@@ -1,0 +1,683 @@
+BridgeDataX200.lean:7:17: error: unexpected token 'namespace'; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_cbv_simproc', 'builtin_cbv_simproc_decl', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'cbv_simproc', 'cbv_simproc_decl', 'class', 'coinductive', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recommended_spelling', 'register_error_explanation', 'register_tactic_tag', 'register_try?_tactic', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem' or 'unif_hint'
+BridgeDataX200.lean:10:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 7
+numerals are polymorphic in Lean, but the numeral `7` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 11
+numerals are polymorphic in Lean, but the numeral `11` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 13
+numerals are polymorphic in Lean, but the numeral `13` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 17
+numerals are polymorphic in Lean, but the numeral `17` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:45: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 19
+numerals are polymorphic in Lean, but the numeral `19` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:192: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 179
+numerals are polymorphic in Lean, but the numeral `179` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:197: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 181
+numerals are polymorphic in Lean, but the numeral `181` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:202: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 191
+numerals are polymorphic in Lean, but the numeral `191` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:207: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 193
+numerals are polymorphic in Lean, but the numeral `193` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:212: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 197
+numerals are polymorphic in Lean, but the numeral `197` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:217: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 199
+numerals are polymorphic in Lean, but the numeral `199` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:167: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 151
+numerals are polymorphic in Lean, but the numeral `151` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:172: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 157
+numerals are polymorphic in Lean, but the numeral `157` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:177: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 163
+numerals are polymorphic in Lean, but the numeral `163` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:182: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 167
+numerals are polymorphic in Lean, but the numeral `167` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:187: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 173
+numerals are polymorphic in Lean, but the numeral `173` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:137: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 113
+numerals are polymorphic in Lean, but the numeral `113` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:142: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 127
+numerals are polymorphic in Lean, but the numeral `127` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:147: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 131
+numerals are polymorphic in Lean, but the numeral `131` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:152: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 137
+numerals are polymorphic in Lean, but the numeral `137` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:157: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 139
+numerals are polymorphic in Lean, but the numeral `139` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:162: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 149
+numerals are polymorphic in Lean, but the numeral `149` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:113: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 97
+numerals are polymorphic in Lean, but the numeral `97` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:117: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 101
+numerals are polymorphic in Lean, but the numeral `101` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:122: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 103
+numerals are polymorphic in Lean, but the numeral `103` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:127: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 107
+numerals are polymorphic in Lean, but the numeral `107` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:132: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 109
+numerals are polymorphic in Lean, but the numeral `109` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:89: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 67
+numerals are polymorphic in Lean, but the numeral `67` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:93: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 71
+numerals are polymorphic in Lean, but the numeral `71` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:97: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 73
+numerals are polymorphic in Lean, but the numeral `73` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:101: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 79
+numerals are polymorphic in Lean, but the numeral `79` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:105: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 83
+numerals are polymorphic in Lean, but the numeral `83` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:109: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 89
+numerals are polymorphic in Lean, but the numeral `89` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:69: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 43
+numerals are polymorphic in Lean, but the numeral `43` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:73: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 47
+numerals are polymorphic in Lean, but the numeral `47` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:77: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 53
+numerals are polymorphic in Lean, but the numeral `53` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:81: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 59
+numerals are polymorphic in Lean, but the numeral `59` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:85: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 61
+numerals are polymorphic in Lean, but the numeral `61` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 23
+numerals are polymorphic in Lean, but the numeral `23` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:53: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 29
+numerals are polymorphic in Lean, but the numeral `29` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:57: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 31
+numerals are polymorphic in Lean, but the numeral `31` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:61: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 37
+numerals are polymorphic in Lean, but the numeral `37` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:10:65: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 41
+numerals are polymorphic in Lean, but the numeral `41` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5
+numerals are polymorphic in Lean, but the numeral `5` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:44: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6
+numerals are polymorphic in Lean, but the numeral `6` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 10
+numerals are polymorphic in Lean, but the numeral `10` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:61: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5
+numerals are polymorphic in Lean, but the numeral `5` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 11
+numerals are polymorphic in Lean, but the numeral `11` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:70: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:73: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 12
+numerals are polymorphic in Lean, but the numeral `12` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:79: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6
+numerals are polymorphic in Lean, but the numeral `6` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:82: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 13
+numerals are polymorphic in Lean, but the numeral `13` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:88: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:91: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 15
+numerals are polymorphic in Lean, but the numeral `15` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:97: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:100: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 16
+numerals are polymorphic in Lean, but the numeral `16` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:106: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:109: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 18
+numerals are polymorphic in Lean, but the numeral `18` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:115: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 9
+numerals are polymorphic in Lean, but the numeral `9` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:118: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 19
+numerals are polymorphic in Lean, but the numeral `19` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:124: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:127: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 20
+numerals are polymorphic in Lean, but the numeral `20` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:133: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:136: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 23
+numerals are polymorphic in Lean, but the numeral `23` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:142: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 12
+numerals are polymorphic in Lean, but the numeral `12` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:146: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 24
+numerals are polymorphic in Lean, but the numeral `24` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:152: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:155: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 26
+numerals are polymorphic in Lean, but the numeral `26` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:161: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:164: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 27
+numerals are polymorphic in Lean, but the numeral `27` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:170: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:173: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 28
+numerals are polymorphic in Lean, but the numeral `28` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:179: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:182: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 29
+numerals are polymorphic in Lean, but the numeral `29` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:188: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5
+numerals are polymorphic in Lean, but the numeral `5` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:191: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 30
+numerals are polymorphic in Lean, but the numeral `30` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:197: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 8
+numerals are polymorphic in Lean, but the numeral `8` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:200: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 31
+numerals are polymorphic in Lean, but the numeral `31` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:206: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:209: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 33
+numerals are polymorphic in Lean, but the numeral `33` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:215: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 19
+numerals are polymorphic in Lean, but the numeral `19` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:219: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 35
+numerals are polymorphic in Lean, but the numeral `35` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:225: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 10
+numerals are polymorphic in Lean, but the numeral `10` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:229: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 36
+numerals are polymorphic in Lean, but the numeral `36` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:235: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 20
+numerals are polymorphic in Lean, but the numeral `20` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:239: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 37
+numerals are polymorphic in Lean, but the numeral `37` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:245: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:248: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 39
+numerals are polymorphic in Lean, but the numeral `39` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:254: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:257: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 41
+numerals are polymorphic in Lean, but the numeral `41` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:263: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:13:266: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 42
+numerals are polymorphic in Lean, but the numeral `42` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:23:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:23:94: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:23:140: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:23:186: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeDataX200.lean:23:231: error: maximum number of errors (100; from option `maxErrors`) reached, exiting

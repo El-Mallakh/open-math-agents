@@ -1,0 +1,17 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/log_altsum_t276.lean:67:10: error: Application type mismatch: The argument
+  Continuous.intervalIntegrable
+    (continuous_finsetSum (Finset.range n) fun k x => Continuous.pow (Continuous.neg continuous_id) k)
+has type
+  ∀ (a b : ℝ), IntervalIntegrable (fun a => ∑ i ∈ Finset.range n, ((-id) ^ i) a) ?m.1024 a b
+but is expected to have type
+  IntervalIntegrable (fun x => ∑ k ∈ Finset.range n, (-x) ^ k) volume 0 w
+in the application
+  integral_mono_on hw hint1
+    (Continuous.intervalIntegrable
+      (continuous_finsetSum (Finset.range n) fun k x => Continuous.pow (Continuous.neg continuous_id) k))
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/log_altsum_t276.lean:72:22: error: Type mismatch
+  Continuous.intervalIntegrable (Continuous.mul continuous_const (continuous_pow k))
+has type
+  ∀ (a b : ℝ), IntervalIntegrable ((fun x => (-1) ^ k) * fun x => x ^ k) ?m.1146 a b
+but is expected to have type
+  IntervalIntegrable (fun x => (-1) ^ k * x ^ k) volume 0 w

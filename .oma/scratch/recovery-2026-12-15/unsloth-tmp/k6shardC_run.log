@@ -1,0 +1,9 @@
+[   0.0s] shardC i1[220,273): resume: 0 i1's already done
+[   2.4s] shardC i1[220,273): progress i1=220 (r1=6959) shard_total=2598960 elapsed=2s
+[  16.9s] shardC i1[220,273): progress i1=230 (r1=7019) shard_total=17711694 elapsed=17s
+[  21.9s] shardC i1[220,273): progress i1=240 (r1=7127) shard_total=22051288 elapsed=22s
+[  23.1s] shardC i1[220,273): progress i1=250 (r1=7219) shard_total=22882867 elapsed=23s
+[  23.3s] shardC i1[220,273): progress i1=260 (r1=7321) shard_total=22956556 elapsed=23s
+[  23.3s] shardC i1[220,273): progress i1=270 (r1=7451) shard_total=22957480 elapsed=23s
+[  23.3s] shardC i1[220,273): DONE -> k6shardC_t91_summary.json (total=22957480, complete=True)
+EXIT_CODE=0 

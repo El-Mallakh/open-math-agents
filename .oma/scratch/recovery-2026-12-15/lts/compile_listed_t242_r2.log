@@ -1,0 +1,32 @@
+BridgeListed.lean:67:4: error: Function expected at
+  (List.range Y.length).sum
+but this term has type
+  ℕ
+
+Note: Expected a function because this term is being applied to the argument
+  (fun k => Y.getD k 0)
+BridgeListed.lean:69:8: error: unsolved goals
+case nil
+⊢ sorry () = 0
+BridgeListed.lean:73:36: error(lean.unknownIdentifier): Unknown constant `List.sum_map`
+BridgeListed.lean:73:50: warning: This simp argument is unused:
+  List.map_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, List.sum_cons, List.sum_map, Function.comp_id, List.sum_cons] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BridgeListed.lean:73:64: warning: This simp argument is unused:
+  Function.comp_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, List.sum_cons, List.sum_map, List.map_map, List.sum_cons] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BridgeListed.lean:115:33: error: Function expected at
+  hnode j (List.mem_cons_of_mem i hj)
+but this term has type
+  W j ≤ (List.map Prod.snd (inc j)).sum + z j
+
+Note: Expected a function because this term is being applied to the argument
+  kv

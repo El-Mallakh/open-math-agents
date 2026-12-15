@@ -1,0 +1,21 @@
+{
+ "meta": {
+  "script": "ufilter_t101.py",
+  "turn": 101,
+  "version": 2,
+  "family": "erasure<=3 from small97 x L845 (+E=empty) and top-shell swaps; 160,841 corners",
+  "method": "exact equation mod u; erasure multiplied by unit e_E*d_E (u>541)",
+  "v1_bug": "a used M_L=prod(q-1) over L845 instead of M_Ln=prod(q); v1 u=547 verdict was an artifact; fixed + self-tested in v2"
+ },
+ "scan": {
+  "umax": 2000000,
+  "tried": 1,
+  "found_u": 547,
+  "secs": 0.2,
+  "verify": {
+   "batch": "ALL",
+   "survivors": 0
+  },
+  "verdict": "UNIFORM KILL at u=547"
+ }
+}

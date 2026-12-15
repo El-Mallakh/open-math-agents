@@ -1,0 +1,31 @@
+{
+ "K1": {
+  "pass": true,
+  "detail": "Z[x]/(x^4): 200 random f: (2f in 4R0 <=> f in 2R0 <=> 2f=4g solvable) HOLDS | Z[x]/(x^6): 200 random f: (2f in 4R0 <=> f in 2R0 <=> 2f=4g solvable) HOLDS | Z[x]/(x^8): 200 random f: (2f in 4R0 <=> f in 2R0 <=> 2f=4g solvable) HOLDS | Z[sqrt2] grid 7x7: L1 HOLDS | neg-control Z/6: 2 zero-divisor => L1 may fail (x=3: 2*3=0 in 4Z/6 but 3 not in 2Z/6) - 2-nzd essential"
+ },
+ "K2": {
+  "pass": true,
+  "detail": "N=4: 60 random additive W (3 gens): 2R0*(2W+4R0) subset 4R0 subset I_W VERIFIED (unconditional: pure ideal arithmetic) | N=6: 60 random additive W (3 gens): 2R0*(2W+4R0) subset 4R0 subset I_W VERIFIED (unconditional: pure ideal arithmetic)"
+ },
+ "K3": {
+  "pass": true,
+  "detail": "N=4: F2-monomial-independence=True; strict chain (odd-coefficient obstruction via L1)=True; exhaustive finite-S: x^j not in F2-span for j outside T=True | N=5: F2-monomial-independence=True; strict chain (odd-coefficient obstruction via L1)=True; exhaustive finite-S: x^j not in F2-span for j outside T=True | N=6: F2-monomial-independence=True; strict chain (odd-coefficient obstruction via L1)=True; exhaustive finite-S: x^j not in F2-span for j outside T=True | N=7: F2-monomial-independence=True; strict chain (odd-coefficient obstruction via L1)=True; exhaustive finite-S: x^j not in F2-span for j outside T=True | N=8: F2-monomial-independence=True; strict chain (odd-coefficient obstruction via L1)=True; exhaustive finite-S: x^j not in F2-span for j outside T=True | KILL VERIFIED: every N>=2 truncation has ACC failure depth >= N-1; untruncated Z[x]: infinite independent family => 2R0 non-Noetherian => J-gate FAIL (structural mechanism supersedes S6d parity chain: residue F2-span obstruction + L1 cancellation)"
+ },
+ "K4": {
+  "pass": true,
+  "detail": "Z[sqrt2]: R0/2R0 F2-basis {1, sqrt2} DIM 2 (kernel-of-reduction = 2R0 verified True) - finite => wall N/A - QUALIFIES (t173-Q1), countable | Z/2^4: 2 zero-divisor=True EXCLUDED | Z/3^4: 2 unit=True EXCLUDED (t173-Q1 consistent) | Z_(2): odd-denominator fractions, R0/2R0 = F2 DIM 1, countable. Z_(2)[[t]]: R0/2R0 = F2[[t]] INFINITE dim => KILL applies (upgrades t173-Q1 wall note '|R|=c' to full ACC kill) | W(F) char-2 perfect F: W(F)/2W(F) = F => dim_F2 F: infinite for ALL huge F => KILL (huge W(F) route DEAD); F = F2 (Z2 = W(F2)): DIM 1 => SURVIVES (K5) | KILL LIST (structural): Z[x]; Z_(2)[[t]]; Z2[[t]]; W(F) huge char-2; every infinite-F2-dim-residue shape with 2 nzd"
+ },
+ "K5": {
+  "pass": true,
+  "detail": "Z/2^4: J-ideals of 2(Z/2^N) = {0} u {<2^k>: 1<=k<=N-1} count=4 expected=4 shape_ok=True chain-strict=True; finite chain => ACC on truncation (mirrors Z2 valuation classification: Z2-submodules = {0} u {2^k Z2} => Z(+)(2Z2) Noetherian) | Z/2^6: J-ideals of 2(Z/2^N) = {0} u {<2^k>: 1<=k<=N-1} count=6 expected=6 shape_ok=True chain-strict=True; finite chain => ACC on truncation (mirrors Z2 valuation classification: Z2-submodules = {0} u {2^k Z2} => Z(+)(2Z2) Noetherian) | Z/2^8: J-ideals of 2(Z/2^N) = {0} u {<2^k>: 1<=k<=N-1} count=8 expected=8 shape_ok=True chain-strict=True; finite chain => ACC on truncation (mirrors Z2 valuation classification: Z2-submodules = {0} u {2^k Z2} => Z(+)(2Z2) Noetherian) | Z/2^10: J-ideals of 2(Z/2^N) = {0} u {<2^k>: 1<=k<=N-1} count=10 expected=10 shape_ok=True chain-strict=True; finite chain => ACC on truncation (mirrors Z2 valuation classification: Z2-submodules = {0} u {2^k Z2} => Z(+)(2Z2) Noetherian) | Z2 = W(F2): 2 nzd (char-0 domain), 2 non-unit (2 in m), residue F2 DIM 1 (wall N/A), J-ideal lattice = strict chain (ACC) => Z2 IS A GENUINE COUNTABLE J-GATE INSTANCE (new census entry). CAVEAT: Z/2^N has 2 as zero-divisor - truncation is evidence; rigorous Z2 claim = valuation-discreteness classification (sketch recorded in K6)"
+ },
+ "K6": {
+  "pass": true,
+  "detail": "THEOREM (t174 kill): R0 with 2 nzd and dim_F2(R0/2R0) infinite => 2R0 NOT Noetherian as rng (W-wall J-ideal 2W+4R0 non-f.g. via F2-residue-span obstruction + L1 cancellation 2x in 4R0 <=> x in 2R0) => Z(+)(2R0) NOT Noetherian (t173-S3) => R0 fails J-gate. Verified: K1 (L1 models), K2 (wall), K3 (truncations + exhaustive membership). | COROLLARIES: Z[x] FAILS (structural; subsumes S6d parity chain); Z_(2)[[t]] FAILS; Z2[[t]] FAILS; W(F) huge char-2 FAILS; all infinite-F2-dim-residue shapes FAIL. | Z2 SUBMODULE CLASSIFICATION (sketch): Z2-submodules of Z2: additive I with 2Z2*I subset I => Z2-stable (z = 2w + u, u odd unit: zI = 2wI + uI subset I); valuation v: Z2 -> N discrete => I determined by v- support upward-closed + additively realizable => I = 2^k Z2 or {0}; chain lattice => ACC => 2Z2 Noetherian rng => Z(+)(2Z2) Noetherian; 2 nzd non-unit; connected (local); residue F2 => Z2 QUALIFIES (countable). | SURVIVORS: dim_F2(R0/2R0) FINITE is NECESSARY: Z[sqrt2] dim 2 QUALIFIES; Z2 dim 1 QUALIFIES; OPEN SLIVER = huge R0 (> c) + 2 nzd non-unit + Noetherian + connected + FINITE-dim residue: no known construction; D+M wall + classical-mixed-char <= c cardinality walls suggest EMPTY but unproven. | VERDICT (2R route): countable instances only unless the finite-dim-residue-huge sliver opens. 70pt hinge needs HUGE connected Noetherian B => 2R route cannot supply it today; next frontier: prove sliver EMPTY (kill route) or find construction (70pt)."
+ },
+ "_summary": {
+  "total": 6,
+  "pass": 6,
+  "fail": 0
+ }
+}

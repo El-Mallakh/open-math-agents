@@ -1,0 +1,37 @@
+[   0.1s] consts: R_f = 1.0000656329983173 ; RN digits = 2957 ; RAM avail = 67.0 GB
+[   0.1s] Phase R0: b2cap == b2cap6 == 9859 OK
+[   0.5s] Phase R1/R2: N_D3 == 860277, N_E3 == 4343865 OK
+[   0.5s] Phase A0: bestD6 == banked (7411, 7417, 7433, 7451, 7457, 7459) ; cap_f = 0.99925917743060755
+[   2.3s] Phase A progress: i1=20 (r1=5209) nd=484/1881721055 elapsed=2s
+[   3.5s] Phase A progress: i1=40 (r1=5407) nd=188828/1881721055 elapsed=4s
+[  12.6s] Phase A progress: i1=60 (r1=5557) nd=2152758/1881721055 elapsed=13s
+[  52.6s] Phase A progress: i1=80 (r1=5717) nd=13492717/1881721055 elapsed=53s
+[ 164.0s] Phase A progress: i1=100 (r1=5869) nd=51857517/1881721055 elapsed=164s
+[ 420.5s] Phase A progress: i1=120 (r1=6079) nd=156246877/1881721055 elapsed=420s
+[ 914.9s] Phase A progress: i1=140 (r1=6257) nd=385386770/1881721055 elapsed=915s
+[1645.6s] Phase A progress: i1=160 (r1=6389) nd=769138729/1881721055 elapsed=1646s
+[2506.6s] Phase A progress: i1=180 (r1=6599) nd=1306569791/1881721055 elapsed=2507s
+[3034.0s] Phase A progress: i1=200 (r1=6781) nd=1726682181/1881721055 elapsed=3034s
+[3203.3s] Phase A progress: i1=220 (r1=6959) nd=1861362535/1881721055 elapsed=3203s
+[3235.8s] Phase A progress: i1=240 (r1=7127) nd=1880814863/1881721055 elapsed=3236s
+[3238.2s] Phase A progress: i1=260 (r1=7321) nd=1881720131/1881721055 elapsed=3238s
+[3238.2s] Phase A: enumerated + filled 1881721055 D6 (== t91 shard cross-check EXACT) in 3236.0s
+[5076.5s] Phase A: sorted by S in-place (quicksort) in 1838.3s
+[5111.1s] Phase A: S sorted; range [1.00080705345112, 1.00086712965445]; RAM avail now 18.5 GB
+[5111.2s] Phase B progress: i5=4 (q5=7499) N_E6=663/18394322974 N6=125928768168 cells+=1 susp=60 adj=3 elapsed=5111s
+[5398.2s] Phase B progress: i5=29 (q5=7687) N_E6=72605571/18394322974 N6=5170874213192478 cells+=142506 susp=3726926 adj=130962 elapsed=5398s
+[6181.7s] Phase B progress: i5=54 (q5=7919) N_E6=1258188597/18394322974 N6=27442042406614992 cells+=3478761 susp=25330858 adj=873826 elapsed=6182s
+[8075.5s] Phase B progress: i5=79 (q5=8167) N_E6=5578049921/18394322974 N6=40650212433921511 cells+=24033537 susp=42646487 adj=1436011 elapsed=8075s
+[10980.9s] Phase B progress: i5=104 (q5=8387) N_E6=12019652897/18394322974 N6=43687663001252458 cells+=85796986 susp=47766394 adj=1604335 elapsed=10981s
+[13444.7s] Phase B progress: i5=129 (q5=8629) N_E6=16175088664/18394322974 N6=44093447432405846 cells+=151610874 susp=48615710 adj=1632279 elapsed=13445s
+[14649.9s] Phase B progress: i5=154 (q5=8831) N_E6=17817794860/18394322974 N6=44136950861951619 cells+=186709019 susp=48727798 adj=1635962 elapsed=14650s
+[15075.9s] Phase B progress: i5=179 (q5=9049) N_E6=18295291961/18394322974 N6=44140155503680009 cells+=199712515 susp=48737909 adj=1636308 elapsed=15076s
+[15177.4s] Phase B progress: i5=204 (q5=9283) N_E6=18385414638/18394322974 N6=44140248809391032 cells+=202938369 susp=48738314 adj=1636320 elapsed=15177s
+[15192.0s] Phase B progress: i5=229 (q5=9479) N_E6=18394178676/18394322974 N6=44140249726024610 cells+=203424529 susp=48738321 adj=1636320 elapsed=15192s
+[15192.6s] Phase B: q5 monotone break at q5=9679
+[15192.6s] Phase B: done in 10081.4s; N_E6 = 18394322974 ; N6(partial) = 44140249727306076 ; cells+ = 203443870 ; susp = 48738321 ; adj = 1636320
+[15192.6s] Check(a): G(cap(bottom6)) float=1881721055 exact-walk=1881721055 vs N_D6=1881721055 : OK
+[15192.7s] Check(b): 367 samples pure-exact bisect: 0 mismatches
+[15192.7s] Check(d): N6 <= N_D6*N_E6 = 34612984832646017570 : True
+[15192.7s] DONE -> dualsum_k6_t92_results.json ; *** EXACT N6 = 44140249727306076 ***
+EXIT_CODE=0 

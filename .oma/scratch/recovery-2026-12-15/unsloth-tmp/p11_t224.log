@@ -1,0 +1,31 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_p11_t224.lean:46:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_p11_t224.lean:46:78: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_p11_t224.lean:55:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_p11_t224.lean:55:80: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_p11_t224.lean:46:45: warning: Unused tactic linter: `exact Nat.mul_le_mul_left h1 5` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_p11_t224.lean:46:78: warning: Unused tactic linter: `gcongr` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_p11_t224.lean:55:46: warning: Unused tactic linter: `exact Nat.mul_le_mul_left hge _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_p11_t224.lean:55:80: warning: Unused tactic linter: `gcongr` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_p11_t224.lean:75:30: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RC=0 

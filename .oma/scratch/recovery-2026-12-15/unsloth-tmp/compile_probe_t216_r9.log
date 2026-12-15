@@ -1,0 +1,40 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:74:27: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:74:29: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:241:8: warning: This simp argument is unused:
+  MvPolynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t216_algMap]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:244:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommRing ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:245:32: error(lean.unknownIdentifier): Unknown identifier `S`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:245:77: error(lean.unknownIdentifier): Unknown identifier `S`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:252:25: error: typeclass instance problem is stuck
+  Module ?m.14 M
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Module` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:264:2: error: unexpected token 'have'; expected command
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:289:19: error(lean.unknownIdentifier): Unknown identifier `t216_f_surjective`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:345:4: error: Type mismatch
+  IsDomain.to_noZeroDivisors (t216Idealization ℤ ℤ)
+has type
+  @NoZeroDivisors (t216Idealization ℤ ℤ) instDistribOfSemiring.toMul instMulZeroClassOfSemiring.toZero
+but is expected to have type
+  @NoZeroDivisors (t216Idealization ℤ ℤ) t216Idealization.instMul t216Idealization.instZero
+RC=1

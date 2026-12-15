@@ -1,0 +1,64 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:74:27: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:74:29: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:246:8: warning: This simp argument is unused:
+  MvPolynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t216_algMap]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:266:22: error: Invalid projection: Type of
+  q
+is not known; cannot resolve projection `1`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:257:52: error: unsolved goals
+case hfst
+S : Type u_1
+M : Type u_2
+inst✝² : CommRing S
+inst✝¹ : AddCommGroup M
+inst✝ : Module S M
+n : ℕ
+gens : Fin n → M
+hspan : span S (Set.range gens) = ⊤
+p : t216Idealization S M
+hpm : p.2 ∈ span S (Set.range gens)
+c : Fin n → S
+hc : p.2 = ∑ i, c i • gens i
+hterm : ∀ (i : Fin n), (c i, 0) * (0, gens i) = (0, c i • gens i)
+⊢ S × M →+ S
+
+S : Type u_1
+M : Type u_2
+inst✝² : CommRing S
+inst✝¹ : AddCommGroup M
+inst✝ : Module S M
+n : ℕ
+gens : Fin n → M
+hspan : span S (Set.range gens) = ⊤
+p : t216Idealization S M
+hpm : p.2 ∈ span S (Set.range gens)
+c : Fin n → S
+hc : p.2 = ∑ i, c i • gens i
+hterm : ∀ (i : Fin n), (c i, 0) * (0, gens i) = (0, c i • gens i)
+hfst : S × M →+ S
+⊢ ∃ a, (t216_f n gens) a = p
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:255:0: error: internal exception #3
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:269:2: error: unexpected token 'have'; expected command
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:288:8: error: (kernel) unknown constant 't216Idealization.t216_f_surjective'
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:349:55: error: Type mismatch
+  IsDomain.to_noZeroDivisors
+has type
+  ∀ (α : Type ?u.46) [inst : Semiring α] [IsDomain α], NoZeroDivisors α
+but is expected to have type
+  NoZeroDivisors (t216Idealization ℤ ℤ)
+RC=1

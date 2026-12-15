@@ -1,0 +1,6 @@
+Single-file PRs filed 2026-12-07 ~03:40 UTC (replacing stuck [batch] queue; fast check-proof lane):
+#219163 Erdos820.erdos_820.variants.erdos_lower (13 pts) -> proofs/Erdos820.erdos_820.variants.erdos_lower.lean [old batch #196547 left open as fallback]
+#219164 mo-285146 (47 pts) -> reductions/mo-285146.R1.lean [old batch #217176 left open as fallback]
+#219165 Transcendental.exp_pow_pi_sq_transcendental.R1.H1 (35 pts) -> reductions/Transcendental.exp_pow_pi_sq_transcendental.R1.H1.R1.lean [old batch #218497 left open as fallback]
+Closed as superseded: #196170 (Virasoro, solved by faddat #207364), #197241 (2402.15372, alifarajnia #204221), #215861 (2602.04034, faddat #207523), #206924 (Serre leaf, add/add conflict, file on main via #180567/#166610).
+CRITICAL LESSON: /api/problems/<id> returning {'points': N} with no 'solved' key does NOT mean credited. Verify credit ONLY via https://lefttosolve.com/api/solved rows (handle=El-Mallakh) or /api/ledger?pr=N (404 = no entry = not merged).

@@ -1,0 +1,2 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:102:34: error(lean.unknownIdentifier): Unknown constant `Finset.card_le_of_subset`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:144:8: warning: declaration uses `sorry`

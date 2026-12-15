@@ -1,0 +1,46 @@
+{
+ "A1_chars_are_rng_epis": {
+  "pass": true,
+  "detail": "hom violations 0/6000; sigma_a surjective for all a in F_5^*: {1: True, 2: True, 3: True, 4: True}; sigma_0(p,b) = p(0) = 0 for all p in gF_5[g] (non-surjective sanity)"
+ },
+ "A2_Jplus_nonlocal": {
+  "pass": true,
+  "detail": "Phi_a violations 0/6000; each ker Phi_a proper+m-stable+surjective(=maximal, quotient F_5): True; J not subset ker Phi_a (a != 0) via g: True; five pairwise-distinct kernels: True  ==>  J+ has 5 distinct maximal ideals => J+ NON-LOCAL (ker Phi_0 = J is the Dorroh ideal; ker Phi_a, a != 0, miss g)"
+ },
+ "A3a_1plusu_annihilates_T": {
+  "pass": true,
+  "detail": "k=1..5: (1 - g^k)*eps = eps - g^k eps = eps - eps = 0 exact (g^k eps = eps since g eps = eps)"
+ },
+ "A3b_1plusu_nonunit": {
+  "pass": true,
+  "detail": "k=1..5: recurrence q(1-g^k) = g^k forces q_(mk) = 1 at EVERY multiple of k up to 60 (infinite support => no polynomial q => 1-g^k has no inverse in J+): {1: True, 2: True, 3: True, 4: True, 5: True}; exhaustive small searches (k=1,2, deg <= 8) empty: True; structural: inverse would need q = g^k + g^2k + g^3k + ... (infinite series)"
+ },
+ "A4_char_condition": {
+  "pass": true,
+  "detail": "sigma_1(u_k) = -1 for all k (a=1 always available): True; sets {a: sigma_a(u_k) = -1}: {1: [1], 2: [1, 4], 3: [1], 4: [1, 2, 3, 4], 5: [1]}; sigma_a(J^k) = F_5 (witness g^k * (c a^-(k+1) g), sigma_a = a^k * c * a^-(k+1) * a = c): True"
+ },
+ "A5_T_nonzero_and_implication": {
+  "pass": true,
+  "detail": "eps = g^(k-1) eps in J^k for k <= 5: True; T = J^k T (g^k c eps = c eps): True; T = F_5 eps != 0 with (A2) J+ non-local ==> Theorem A implication T != 0 => J+ non-local VERIFIED on the model (and the model's T is finite - L5-consistent: scalar action via sigma_1)"
+ },
+ "B1_counterexample": {
+  "pass": true,
+  "detail": "B = F_4[x]/(x^3), m = (x) (coefficient field F_4 present!), I = {0, x^2}: additive subgroup: True; rng ideal of m (m*I = 0 subset I, all 16 g in m checked): True; omega * x^2 = (0, 0, 1) not in I: True ==> I is NOT an F_4-subspace and NOT a B-ideal: the t166-L4 sub-claim 'rng ideals of m = B-ideals contained in m exactly' is FALSE even with a coefficient field (its f = c + mh trick needs h in m); ACC must come from the direct layer structure instead (B2/B3)"
+ },
+ "B2_classification_exhaustive_N234": {
+  "pass": true,
+  "detail": "exhaustive over ALL F_2-subspaces of m (closure-filtered, structure-checked): (found, expected 1+4(N-1), structure-ok) = {2: (5, 5, True), 3: (9, 9, True), 4: (13, 13, True)}; every rng ideal equals W x^d + m^(d+1) (d = min degree, W = leading-coefficient layer U {0}, nonzero additive subgroup of F_4) - CLASSIFICATION VERIFIED in the truncations (and the proof is truncation-free: min-degree + layer + tail m^(d+1) subset I automatic via f_lambda = unit*x^d, so it holds in F_4[[x]] too)"
+ },
+ "B2_classification_N5_sampling": {
+  "pass": true,
+  "detail": "N=5: all 17 constructed classification ideals (expected 17) are rng ideals with correct structure: True; random-span sampling: 14 closed rng ideals among 4000 random F_2-spans, all match the classification: True"
+ },
+ "B3_inclusion_criterion": {
+  "pass": true,
+  "detail": "N=4 lattice (13 rng ideals): inclusion <=> [d >= d' and (d = d' => W subset W')] exhaustive pairwise: True; longest ascending chain in the lattice = 7 (finite => ACC in truncations). In F_4[[x]]: ascending chain => min-degree non-increasing and bounded below => eventually constant d; W-layers ascend in the finite-length group (F_4,+) => stabilize; tails recurse in strictly smaller windows => well-founded => m IS rng-Noetherian in the model case (repairs the t166-L4 ACC step by a different route "
+ },
+ "B4_ZpN_no_coeff_field": {
+  "pass": true,
+  "detail": "Z/3^N, N=2..5: (idempotents={0,1}, e=3^(N-1) has e^2=0, count, expected) = {2: (True, True, 2, 2), 3: (True, True, 3, 3), 4: (True, True, 4, 4), 5: (True, True, 5, 5)}; NO coefficient field in Z/3^N (char 3^N != char residue 3, no subfield) yet rng ideals of m = (0) U {<3^k>} - all B-ideals, ACC holds: the coefficient-field-free case is NOT automatically pathological; the general huge-B question (Q2: is m rng-Noetherian for every Noetherian local B?) remains OPEN - model evidence (B2/B3) support"
+ }
+}

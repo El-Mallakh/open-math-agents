@@ -1,0 +1,61 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\.oma\scratch\probe_lemmas_t278.lean:65:61: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 3
+  b - c ≤ -1
+  a ≥ 9
+  0 ≤ a - 3*b ≤ 2
+where
+ a := ↑k
+ b := ↑k / 3
+ c := ↑yblocksM.length
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\.oma\scratch\probe_lemmas_t278.lean:67:83: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 3
+  a ≥ 9
+  0 ≤ a - 3*b ≤ 2
+  a - c ≤ -1
+where
+ a := ↑k
+ b := ↑k / 3
+ c := ↑ynatM.length
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\.oma\scratch\probe_lemmas_t278.lean:130:4: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\.oma\scratch\probe_lemmas_t278.lean:131:4: warning: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\.oma\scratch\probe_lemmas_t278.lean:152:65: error: unsolved goals
+f x : ℕ
+xs : List ℕ
+ih :
+  ∀ (l₂ : List ℕ),
+    List.Pairwise (fun x1 x2 => x1 < x2) xs →
+      List.Pairwise (fun x1 x2 => x1 < x2) l₂ → disjointWalkF f xs l₂ = true → ∀ z ∈ xs, ∀ w ∈ l₂, z ≠ w
+y : ℕ
+ys : List ℕ
+ihin :
+  List.Pairwise (fun x1 x2 => x1 < x2) (x :: xs) →
+    List.Pairwise (fun x1 x2 => x1 < x2) ys → disjointWalkF f (x :: xs) ys = true → ∀ z ∈ x :: xs, ∀ w ∈ ys, z ≠ w
+pw1 : (∀ a' ∈ xs, x < a') ∧ List.Pairwise (fun x1 x2 => x1 < x2) xs
+pw2 : (∀ a' ∈ ys, y < a') ∧ List.Pairwise (fun x1 x2 => x1 < x2) ys
+hwalk : disjointWalkF f (x :: xs) (y :: ys) = true
+h : x = y
+⊢ disjointWalkF f (y :: xs) (y :: ys) = false
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\.oma\scratch\probe_lemmas_t278.lean:157:10: error: `simp` made no progress
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\.oma\scratch\probe_lemmas_t278.lean:167:10: error: `simp` made no progress
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\.oma\scratch\probe_lemmas_t278.lean:173:64: error(lean.unknownIdentifier): Unknown identifier `x`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\.oma\scratch\probe_lemmas_t278.lean:152:74: warning: This simp argument is unused:
+  disjointWalkF
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

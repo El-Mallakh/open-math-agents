@@ -1,0 +1,25 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_q2_t224.lean:10:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_q2_t224.lean:10:78: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_q2_t224.lean:19:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_q2_t224.lean:19:80: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_q2_t224.lean:10:45: warning: Unused tactic linter: `exact Nat.mul_le_mul_left h1 5` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_q2_t224.lean:10:78: warning: Unused tactic linter: `gcongr` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_q2_t224.lean:19:46: warning: Unused tactic linter: `exact Nat.mul_le_mul_left hge _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_q2_t224.lean:19:80: warning: Unused tactic linter: `gcongr` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RC=0 

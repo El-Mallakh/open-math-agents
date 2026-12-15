@@ -1,0 +1,11 @@
+     16 `push_neg` has been deprecated. Prefer using `push Not` instead.
+      4 this tactic is never executed
+      4 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+      3 Unused tactic linter: `all_goals norm_num` does nothing
+      1 declaration uses `sorry`
+      1 Variable name `hodd` is not explicitly referenced.
+      1 Variable name `hPmem` is not explicitly referenced.
+      1 Variable name `h5` is not explicitly referenced.
+      1 Variable name `h3` is not explicitly referenced.
+      1 Unused tactic linter: `norm_num` does nothing
+      1 This simp argument is unused:

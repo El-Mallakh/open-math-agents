@@ -1,0 +1,83 @@
+{
+ "turn": 166,
+ "passed": 19,
+ "total": 19,
+ "checks": {
+  "C1_assoc": {
+   "pass": true,
+   "detail": "violations=0/1500"
+  },
+  "C1_comm": {
+   "pass": true,
+   "detail": "violations=0/2000"
+  },
+  "C1_dist": {
+   "pass": true,
+   "detail": "violations=0/1500"
+  },
+  "C1_addgroup": {
+   "pass": true,
+   "detail": "violations=0/200"
+  },
+  "C2_JeqGplusJG": {
+   "pass": true,
+   "detail": "decomposition failures=0/303"
+  },
+  "C3_no_idempotents": {
+   "pass": true,
+   "detail": "nonzero idempotents=0 (exhaustive 125 elems)"
+  },
+  "C4_no_neg_idempotents": {
+   "pass": true,
+   "detail": "nonzero j^2=-j=0 (exhaustive)"
+  },
+  "C5_eps_in_all_Jk": {
+   "pass": true,
+   "detail": "witness failures=0 (eps = g^(k-1)*eps exact => T superset F_5 eps != 0)"
+  },
+  "C6_TeqJT": {
+   "pass": true,
+   "detail": "J*eps = F_5*eps (sigma surjective), eps attained; distinct products=303"
+  },
+  "C7a_1plusu_annihilates_T": {
+   "pass": true,
+   "detail": "(1+u)*eps = ([0], 0), u = -g in J"
+  },
+  "C7b_1-minus-g_nonunit": {
+   "pass": true,
+   "detail": "inverse in deg<=2 samples: None (structural: would need v = g+g^2+... infinite)"
+  },
+  "C8a_tau_mult": {
+   "pass": true,
+   "detail": "sigma multiplicativity violations=0/2000"
+  },
+  "C8b_action_factors_tau": {
+   "pass": true,
+   "detail": "j*eps = tau(j)*eps failures=0/300 => L5 applies; T = F_5 eps 1-dim finite (consistent)"
+  },
+  "C9_L5_scalar_subspaces_are_ideals": {
+   "pass": true,
+   "detail": "all 8 F_5-subspaces of T=F_5^2 are K-ideals (violations=0) => huge T breaks ACC => not Noetherian: KILL"
+  },
+  "C10_dorroh_connected": {
+   "pass": true,
+   "detail": "idempotents of F5(+J): only (0,0),(1,0) among samples; found 2"
+  },
+  "C10b_dorroh_ideals_in_J": {
+   "pass": true,
+   "detail": "(c,j)*(c^-1,0) = (1,*) failures=0 => Noetherianity of F_5(+J) <=> rng-ACC of J"
+  },
+  "C11a_JGk_subset_Jk1": {
+   "pass": true,
+   "detail": "P-part of J*G^k in g^(k+1)F_5[g] failures=0 => JG^k subset J^(k+1)"
+  },
+  "C11b_JeqWn_plus_JGn": {
+   "pass": true,
+   "detail": "decomposition failures=0 (W_n finite-dim => J/JG^n finite-dim over F_q: L1)"
+  },
+  "C12_P_noeth_mechanism": {
+   "pass": true,
+   "detail": "g-stable but NOT F_5[g]-stable subspaces: 0/400 => rng ideals of gF_5[g] = F_5[g]-submodules = (g^k)-type: ACC"
+  }
+ }
+}

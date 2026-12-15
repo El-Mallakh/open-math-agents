@@ -1,0 +1,16 @@
+import Mathlib
+#check @Finset.card_sdiff
+#check @Finset.card_eq_one
+#check @Finset.card_erase_of_mem
+#check @Finset.mem_of_mem_erase
+#check @Finset.eq_of_subset_of_card_le
+#check @Finset.inter_comm
+#check @Finset.singleton_subset_iff
+#check @Finset.sdiff_subset
+#check @Finset.card_pos
+#check @Finset.card_union_add_card_inter
+#check @Finset.sum_le_sum
+#check @Finset.mem_sdiff
+#check @Finset.card_le_card
+#check @Finset.union_subset
+#check @dist_comm

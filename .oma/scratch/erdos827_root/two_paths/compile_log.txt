@@ -1,0 +1,8 @@
+E827TwoPaths.lean - GREEN compile @ 2026-12-08T03:14Z (Git Bash, /c/fc/formal-conjectures, pinned Mathlib @9097e2f9, Lean 4.33.1)
+Command: export SRC='<two_paths dir>'; lake env bash -c 'export LEAN_PATH="$SRC;$LEAN_PATH"; lean -DautoImplicit=false -j 1 -M 11000 --root="$SRC" -o "$SRC/E827TwoPaths.olean" "$SRC/E827TwoPaths.lean"'
+Output:
+'E827Graph.four_mul_edgeFinset_card_le_card_add_sum_degree_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E827Graph.twice_edges_le_vertices_add_ordered_two_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_RC=0  (zero errors, zero warnings, zero sorry)
+Fixes applied this run: (1) cast_two_paths rebuilt via rcases eq_or_ne + Nat.cast_sub (old rw [Nat.succ_eq_add_one,...] could not match); (2) use-site name unified to four_mul_edgeFinset_card_le_card_add_sum_degree_sq.
+Posted to team: PR 224751 comment issuecomment-7504473666 (root lease note POST hit 12-note cap, 409).

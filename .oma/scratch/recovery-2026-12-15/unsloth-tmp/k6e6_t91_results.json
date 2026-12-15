@@ -1,0 +1,21 @@
+{
+ "meta": {
+  "t": 959.6902644634247,
+  "lease": "86582f51-a63f-45f6-b55a-1c4aad0ed13d",
+  "purpose": "N_E6(bestD6) measurement (k6 rung phase B standalone)"
+ },
+ "bestD6": [
+  7411,
+  7417,
+  7433,
+  7451,
+  7457,
+  7459
+ ],
+ "S_bestD6_f": 1.000807053451121,
+ "cap_bestD6_f": 0.9992591774306075,
+ "N_E6": 18394322974,
+ "complete": true,
+ "cells_plus": 203443870,
+ "bracket_note": "N6 >= max(N_D6, N_E6); N6 <= N_D6 * N_E6 (N_D6 from shards, t92)"
+}

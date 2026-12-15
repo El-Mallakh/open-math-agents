@@ -1,0 +1,3 @@
+BridgeDataX200.lean:73:2: error: Tactic `assumption` failed
+
+⊢ nodeOk = true

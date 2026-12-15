@@ -1,0 +1,16 @@
+[   0.0s] R0: b2cap6 == 9859 OK
+[   0.0s] A0: bestD6 = (7411, 7417, 7433, 7451, 7457, 7459) ; S = 1.0008070534511211 ; cap_f = 0.99925917743060755
+[   0.0s] progress i5=4 (q5=7499) N_E6=663 cells+=1 elapsed=0s
+[   0.7s] progress i5=29 (q5=7687) N_E6=72605571 cells+=142506 elapsed=1s
+[  16.3s] progress i5=54 (q5=7919) N_E6=1258188597 cells+=3478761 elapsed=16s
+[ 113.7s] progress i5=79 (q5=8167) N_E6=5578049921 cells+=24033537 elapsed=114s
+[ 403.0s] progress i5=104 (q5=8387) N_E6=12019652897 cells+=85796986 elapsed=403s
+[ 711.1s] progress i5=129 (q5=8629) N_E6=16175088664 cells+=151610874 elapsed=711s
+[ 879.2s] progress i5=154 (q5=8831) N_E6=17817794860 cells+=186709019 elapsed=879s
+[ 941.7s] progress i5=179 (q5=9049) N_E6=18295291961 cells+=199712515 elapsed=942s
+[ 957.2s] progress i5=204 (q5=9283) N_E6=18385414638 cells+=202938369 elapsed=957s
+[ 959.6s] progress i5=229 (q5=9479) N_E6=18394178676 cells+=203424529 elapsed=960s
+[ 959.7s] q5 monotone break at q5=9679
+[ 959.7s] Phase B done: N_E6 = 18394322974 in 959.7s; cells+ = 203443870
+[ 959.7s] DONE -> k6e6_t91_results.json ; N_E6 = 18394322974
+EXIT_CODE=0 

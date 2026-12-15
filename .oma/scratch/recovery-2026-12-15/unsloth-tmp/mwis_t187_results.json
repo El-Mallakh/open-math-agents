@@ -1,0 +1,49 @@
+{
+ "turn": 187,
+ "date": "2026-12-11",
+ "problem": "oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (Y2, lease bbd424fc)",
+ "target_equation": "12*phi(m) = 5*m+1 (m-world rigid equation, bridge_m_world proven in draft)",
+ "family": "m squarefree, omega(m) >= 96, prime factors >= 7, p % 5 != 1, L1: no r | s-1 for distinct r,s | m, gates m=19 mod 96 / m=1 mod 3 / m=-5^-1 mod 2^98",
+ "target_sum_f": "log(12/5) = 0.8754687373538999356289501466... (equation forces sum_f = log(12m/(5m+1)) < log(12/5), within 1/(5m) of it)",
+ "results": {
+  "P_min_95": 0.4167446303400092,
+  "P_min_96": 0.4161760837774717,
+  "P_min_note": "product of k smallest allowed primes; P_min(95) > 5/12 > P_min(96) - reproduces merged H1 sibling constant A_96/B_96 = 0.416176 exactly; boundary k=96 confirmed independently",
+  "MWIS_max_96_L1": 0.65494853695686,
+  "MWIS_max_96_note": "MILP-exact optimum = greedy L1 list (a_96=1669); reproduces t186 sum_f 0.654949; L1-validity machine-verified; LP relaxation TIGHT (MWIS_k = LP_k for all k in 90..130)",
+  "MWIS_all_lt5000": {
+   "value": 0.700467,
+   "size": 234,
+   "largest": 4987,
+   "L1_valid": true
+  },
+  "K_star_rigorous": 1110,
+  "K_star_statement": "any L1-valid admissible solution m of 12*phi(m)=5m+1 has omega(m) >= 1110",
+  "K_star_proof_chain": [
+   "sum_f(S) = sum_{r in S} log(r/(r-1)); equation forces sum_f = log(12m/(5m+1)) < log(12/5) = target",
+   "split S at 5001: j = |S cap [7,5000]|, k-j elements >= 5001 each contributing < w_tail = log(5001/5000)",
+   "sum_f(S cap <5001) <= MWIS_j(<5000) <= LP_j (LP relaxation upper bound; LP feasible only j <= 387)",
+   "bound(k) = max_j [LP_j + (k-j)*w_tail]; exact-Decimal: bound(1109) = 0.875449484763215720 < target = 0.875468737353899935 (margin 1.9e-5 >> solver error); bound(1110) = 0.875649464765881987 >= target",
+   "j=234 branch optimal: MWIS_234 = 0.700466982430232331 (exact Decimal, verified 234-element L1-independent set)"
+  ],
+  "LP_all_ranges": {
+   "5000": 0.700467,
+   "50000": 0.773867,
+   "200000": 0.808908,
+   "1e6": 0.844245,
+   "1e7": 0.886882
+  },
+  "factor_lower_bound": "any solution has a prime factor >= 10^6 (LP_all(<1e6) = 0.844245 < target, fractional relaxation); LP_all(<1e7) = 0.886882 >= target - bound exhausted at 1e7",
+  "greedy_L1_lt200000": {
+   "size": 5351,
+   "sum_f": 0.808908,
+   "gap_to_target": 0.066561,
+   "note": "equals LP_all(<200000) - LP integral at that scale; never reaches target within range"
+  },
+  "brute_force": "ZERO solutions of 12*phi(m) = 5*m+1 for ALL m <= 10^8 (no admissibility/squarefree/omega constraints; phi-sieve vectorized); closest approach m=7 |gap|=36; complements census (377,630 structured corners, zero survivors, closest >= 2^747)",
+  "descent_identities": "E_j: 12*phi(K_j) = 5*K_j + t_j, K_1 = m, t_1 = 1; step: r_j = largest prime of K_j, K_{j+1} = K_j/r_j, t_{j+1} = (5*K_{j+1}+t_j)/(r_j-1) (integrality forced mod r_j-1); identity t_{j+1}*r_j = 12*phi(K_{j+1}) + t_j (generalized Giuga with moving offset); terminal (K,t) = (1,7); verified algebraically self-consistent - descent restates (*) exactly, no free contradiction",
+  "omega_2_case": "no 2-factor solutions: r_1 = (12*r_2-11)/(7*r_2-12) < 12/7 < 7 <= r_2 (also size: 12*(1-1/r_1)*(1-1/r_2) >= 12*(6/7)*(12/13) = 9.49 > 5)",
+  "literature": "OEIS A249541 conjecture '4 is the only m with 3*phi(m-2) = m-1' - the ratio-3 n-world equation would trivially imply Y2 if proven, but it is OPEN (conjecture); arxiv API queries returned empty (rate/format); no published kill of 12*phi(m)=5*m+1 found",
+  "verdict": "kill STILL OPEN; frontier sharpened: solution band [96, inf) -> [1110, inf) with prime factor >= 1e6 (both rigorous); m >= ~10^5000 scale; equation unconditionally empty to 1e8"
+ }
+}

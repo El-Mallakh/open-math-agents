@@ -1,0 +1,13 @@
+import Mathlib
+open EuclideanGeometry
+#check @EuclideanGeometry.eq_of_dist_eq_of_dist_eq_of_finrank_eq_two
+#check @Affine.Simplex.eq_circumradius_of_dist_eq
+#check @Affine.Simplex.circumradius
+#check @Affine.Simplex.circumcenter
+#check @affineIndependent_fin_three
+#check @Finset.exists_subset_card
+#check @Set.Finite.exists_subset_card
+#check @Finset.card_image_of_injOn
+#check @EuclideanGeometry.NonTrilinear
+#check @EuclideanGeometry.NoFourConcyclic
+#check @Cospherical

@@ -1,0 +1,10 @@
+[0] m97 = 0.3328120641574868 (banked 0.3328120641574868)
+[0] bound(844) = 0.3333561489 bound(845) = 0.3333114571 straddle-1/3: True (banked crossover REPRODUCED)
+[0] R(small97) = prod q/(q-1) = 3.004699 > 3  (NEW boundary fact: full small set overshoots 3; equation forces R(S) in (3 - 3/(n+1), 3))
+[1] K(small97) = 185  K(L845) = 1656  K_base = 1841 (filter needs n = 2^K-1 mod 2^(K+1), K ~ 1841 bits)
+[1] erasure=1: tested=97 survived-filter=0  (0s)
+[1] erasure=2: tested=4656 survived-filter=0  (2s)
+[1] erasure=3: tested=147440 survived-filter=0  (59s)
+[2] top-shell swaps q' in (7459, 1e5]: tested=8647 survived-filter=0  (3s)
+[3] survivors needing exact-D test: 0
+[done] verdict: ALL structured corners killed by exact 2-adic rigidity filter | elapsed 62.2 s

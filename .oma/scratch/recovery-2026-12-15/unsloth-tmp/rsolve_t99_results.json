@@ -1,0 +1,32 @@
+{
+ "part0": {
+  "m97": "1833229726720694334276171356686845879039",
+  "R_small_gt_3": 3.004698770555383,
+  "bound844": "0.3333561489",
+  "bound845": "0.3333114571"
+ },
+ "part1": {
+  "erasure1": {
+   "tested": 97,
+   "survived": 0
+  },
+  "erasure2": {
+   "tested": 4656,
+   "survived": 0
+  },
+  "erasure3": {
+   "tested": 147440,
+   "survived": 0
+  }
+ },
+ "survivors": [],
+ "part2_swaps": {
+  "tested": 8647,
+  "survived": 0
+ },
+ "part3": {
+  "survivors": 0
+ },
+ "verdict": "ALL structured corners killed by exact 2-adic rigidity filter",
+ "elapsed_s": 62.2
+}

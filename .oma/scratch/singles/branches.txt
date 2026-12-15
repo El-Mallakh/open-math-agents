@@ -1,0 +1,3 @@
+erdos820 oma/single-20261207-erdos820 1a91c4733a4974a90faec5165fb06bb467a84e70 proofs/Erdos820.erdos_820.variants.erdos_lower.lean
+mo285146 oma/single-20261207-mo285146 034248159632daacd6cb3d8952dd83390021d2e6 reductions/mo-285146.R1.lean
+transr1h1 oma/single-20261207-transr1h1 210f41cfb92e53bdcc498315ddebdfb5086a71b0 reductions/Transcendental.exp_pow_pi_sq_transcendental.R1.H1.R1.lean

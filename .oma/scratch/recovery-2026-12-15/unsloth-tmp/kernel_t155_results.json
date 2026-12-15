@@ -1,0 +1,44 @@
+{
+ "Y_in_ma^1": true,
+ "Y_in_ma^2": true,
+ "Y_in_ma^3": true,
+ "Y_in_ma^4": true,
+ "Y_in_ma^5": true,
+ "Y_in_ma^6": true,
+ "Y_in_m0^2": false,
+ "Y_in_m0^3": false,
+ "idempotents_count_deg<=3": 2,
+ "nilpotents_deg<=2 (expect c0=c1=c2=0, dY free)": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   1
+  ]
+ ],
+ "1_in_ma_plus_m0": true,
+ "X_is_unit": false,
+ "m_a_has_no_unit": true,
+ "unit_check_1Y": true,
+ "unit_check_Y": false,
+ "dim_cap_ma^k_deg<=5 (expect 1 = kY)": 1,
+ "cap_equals_kY": true
+}

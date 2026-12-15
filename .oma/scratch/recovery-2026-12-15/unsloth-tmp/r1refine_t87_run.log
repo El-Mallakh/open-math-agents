@@ -1,0 +1,29 @@
+[   0.1s] Part0: constants + (B') self-cap q2<=9859 regression OK
+[   0.2s] Part0 regression: N_E(bestD=(7451, 7457, 7459)) = 4343865 (== t86) OK
+[   0.5s] PartA census: N_D3 = 860277 (== t86), 270 distinct feasible r1, cells = 22245 (0.4s)
+[   1.9s]   PartA: 60/268 N_E calls (1.4s)
+[   4.9s]   PartA: 120/268 N_E calls (4.4s)
+[   9.3s]   PartA: 180/268 N_E calls (8.7s)
+[  14.7s]   PartA: 240/268 N_E calls (14.1s)
+[  17.5s] PartA: 268 exact N_E(lex(r1)) done (16.9s). PER-R1 UB = 650076200448 (t86 regressions 6491/7393/7451 OK)
+[  17.5s] PartA regression: coarse banded ub reproduced EXACTLY = 1031155059314 (== t86)
+[  17.5s] PartA: per-r1 refinement TIGHTENS N3 upper bound x1.586: 1031155059314 -> 650076200448
+[  17.5s] PartA: N_E(lex(r1)) decay profile samples: r1=5051:10 r1=5281:10887 r1=5501:54150 r1=5701:138272 r1=5897:276830 r1=6143:547670 r1=6343:858453 r1=6577:1335361 r1=6803:1919949 r1=7001:2538933 r1=7243:3439821
+[  23.8s] PartB: refined r1=6547: 6271907400 -> 2296637671 (cells 99); ub = 646100930719
+[  30.2s] PartB: refined r1=6521: 6230881395 -> 2208395603 (cells 101); ub = 642078444927
+[  36.5s] PartB: refined r1=6529: 6197339800 -> 2227954382 (cells 100); ub = 638109059509
+[  42.9s] PartB: refined r1=6551: 6190671564 -> 2294118609 (cells 98); ub = 634212506554
+[  49.3s] PartB: refined r1=6469: 6118839930 -> 2021566990 (cells 105); ub = 630115233614
+[  55.8s] PartB: refined r1=6449: 6118405092 -> 1954421676 (cells 107); ub = 625951250198
+[  62.1s] PartB: refined r1=6553: 6086957968 -> 2281329585 (cells 97); ub = 622145621815
+[  68.5s] PartB: refined r1=6563: 6068122896 -> 2307780102 (cells 96); ub = 618385279021
+[  81.3s] PartB: refined r1=6451: 6027547112 -> 1950187718 (cells 106); ub = 610284757857
+[ 144.7s] PartB: refined r1=6337: 5868790012 -> 1543902276 (cells 119); ub = 569548263393
+[ 208.0s] PartB: refined r1=6317: 5816383267 -> 1471057089 (cells 122); ub = 528050972050
+[ 270.0s] PartB: refined r1=6301: 5732451153 -> 1411050953 (cells 124); ub = 491515497515
+[ 331.8s] PartB: refined r1=6689: 5476880081 -> 2504724752 (cells 82); ub = 453754356139
+[ 391.2s] PartB: refined r1=6733: 5048593550 -> 2475418441 (cells 76); ub = 421327044039
+[ 438.1s] PartB: time budget 420s reached after 68 refined r1's
+[ 438.1s] PartB: ADAPTIVE (r1,r2) refinement done: 68 r1's refined in 421s; UB = 396038011853 (x2.604 vs coarse t86)
+[ 558.2s] PartC: lower-bound upgrade: 1389 cell-argmin D's (strongest-first, 120s): N3 >= 3320265344 (was 4343865)
+[ 558.2s] DONE: final N3 bracket [3320265344, 396038011853]; results -> r1refine_t87_results.json (total 558.2s)

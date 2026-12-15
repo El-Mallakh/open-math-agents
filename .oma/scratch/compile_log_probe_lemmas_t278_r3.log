@@ -1,0 +1,103 @@
+@List.pairwise_cons : ∀ {α : Type u_1} {R : α → α → Prop} {a : α} {l : List α},
+  List.Pairwise R (a :: l) ↔ (∀ a' ∈ l, R a a') ∧ List.Pairwise R l
+@List.Pairwise.nil : ∀ {α : Type u_1} {R : α → α → Prop}, List.Pairwise R []
+@List.mem_cons_of_mem : ∀ {α : Type u_1} (y : α) {a : α} {l : List α}, a ∈ l → a ∈ y :: l
+Nat.not_lt_zero : ∀ (n : ℕ), ¬n < 0
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:116:74: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ b :: s
+but is expected to have type
+  x ∈ s
+in the application
+  hp.left x hx
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:149:47: error: Application type mismatch: The argument
+  hw
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  ?m.87 ∈ []
+of sort `Prop` in the application
+  absurd hw
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:167:35: error: Application type mismatch: The argument
+  pw2
+has type
+  (∀ a' ∈ ys, y < a') ∧ List.Pairwise (fun x1 x2 => x1 < x2) ys
+but is expected to have type
+  List.Pairwise (fun x1 x2 => x1 < x2) (y :: ys)
+in the application
+  ih (y :: ys) pw1.right pw2
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:176:23: error: Application type mismatch: The argument
+  pw1
+has type
+  (∀ a' ∈ xs, z < a') ∧ List.Pairwise (fun x1 x2 => x1 < x2) xs
+but is expected to have type
+  List.Pairwise (fun x1 x2 => x1 < x2) (z :: xs)
+in the application
+  ihin pw1
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:176:39: error(lean.unknownIdentifier): Unknown identifier `x`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:179:23: error: Application type mismatch: The argument
+  pw1
+has type
+  (∀ a' ∈ xs, x < a') ∧ List.Pairwise (fun x1 x2 => x1 < x2) xs
+but is expected to have type
+  List.Pairwise (fun x1 x2 => x1 < x2) (x :: xs)
+in the application
+  ihin pw1
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:181:52: error: Tactic `rfl` failed: The left-hand side
+  disjointWalk [1, 3, 5] [2, 4, 6]
+is not definitionally equal to the right-hand side
+  true
+
+⊢ disjointWalk [1, 3, 5] [2, 4, 6] = true
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:182:51: error: Tactic `rfl` failed: The left-hand side
+  disjointWalk [1, 3, 5] [3, 4]
+is not definitionally equal to the right-hand side
+  false
+
+⊢ disjointWalk [1, 3, 5] [3, 4] = false
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:185:8: error: Tactic `rfl` failed: The left-hand side
+  disjointWalk [1, 3, 5] [2, 4, 6]
+is not definitionally equal to the right-hand side
+  true
+
+⊢ disjointWalk [1, 3, 5] [2, 4, 6] = true
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:194:8: error: Tactic `rfl` failed: The left-hand side
+  disjointWalk [1, 3, 5] [2, 4, 6]
+is not definitionally equal to the right-hand side
+  true
+
+x : ℕ
+hx : x ∈ [1, 3, 5]
+hx2 : x ∈ [2, 4, 6]
+⊢ disjointWalk [1, 3, 5] [2, 4, 6] = true
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:232:16: error: unsolved goals
+case cons
+α : Type
+p : α → Bool
+b : List α
+t : List (List α)
+ih : (∀ c ∈ t, c.all p = true) → (List.foldr (fun x1 x2 => x1 ++ x2) [] t).all p = true
+h : ∀ c ∈ b :: t, c.all p = true
+hfr : List.foldr (fun x1 x2 => x1 ++ x2) [] (b :: t) = b ++ List.foldr (fun x1 x2 => x1 ++ x2) [] t
+hb : b.all p = true
+ht : (List.foldr (fun x1 x2 => x1 ++ x2) [] t).all p = true
+⊢ (true && true) = true
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:251:38: error: Application type mismatch: The argument
+  p
+has type
+  ℕ × ℕ
+of sort `Type` but is expected to have type
+  List.all ?m.52 ?m.51 = true
+of sort `Prop` in the application
+  forall_of_allM ?m.51 ?m.52 p
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:262:38: error: Application type mismatch: The argument
+  p
+has type
+  ℕ × ℕ
+of sort `Type` but is expected to have type
+  List.all ?m.50 ?m.49 = true
+of sort `Prop` in the application
+  forall_of_allM ?m.49 ?m.50 p
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_lemmas_t278.lean:293:34: error: unsolved goals
+⊢ kapM 0 = ↑(zAllM.getD 0 0)

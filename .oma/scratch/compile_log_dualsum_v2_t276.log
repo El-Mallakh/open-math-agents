@@ -1,0 +1,5 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/dual_sum_v2_t276.lean:1139:86: error(lean.invalidField): Invalid field `le`: The environment does not contain `Eq.le`, so it is not possible to project the field `le` from an expression
+  dualSumEq
+of type
+  608145378634098 + 247758819199653 = 855904197833751
+DUALSUM_V2_RC=1

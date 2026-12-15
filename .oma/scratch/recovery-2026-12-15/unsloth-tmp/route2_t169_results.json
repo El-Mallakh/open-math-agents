@@ -1,0 +1,30 @@
+{
+ "turn": 169,
+ "date": "2026-12-10",
+ "batteries": {
+  "A_sliver": {
+   "ok": true,
+   "detail": "E1 G=(0, 2):ok; E1 G=(0, 2, 4):ok; E1 G=(0, 6, 10):ok; E1 neg-control G=(0,6):ok; E2:ok; E5:ok; E6:ok; E7:ok"
+  },
+  "A2_nearmiss": {
+   "ok": true,
+   "detail": "sigma(q)=1:ok; P=M+Pq^n:ok; P^2 subset M+P^{2+2^n}:ok; E4 P^j subset M+P^{j+m}:ok; NEAR-MISS:ok"
+  },
+  "B_2shaped": {
+   "ok": true,
+   "detail": "F1 sigma(2) in {0,2_K}:ok; F2 P^2 subset 2P:ok; F3 sigma(2)=0 => char2:ok; F4 K^2=0 => K=0:ok; F5 2Z field quotients:ok"
+  },
+  "C_Q3": {
+   "ok": true,
+   "detail": "C1 J axioms:ok; C2 unital J: T=J:ok; C3 J-ideals exhaustive M=3:ok; C4 J' structure + T':ok; C5 T'-ideals = subgroups:ok; C6 W-wall tension:ok"
+  },
+  "D_Wwall": {
+   "ok": true,
+   "detail": "D1 I_W ideal (xF):ok; D2 I_W ideal ((t-1)-shift):ok; D3 chain mechanism:ok"
+  },
+  "SUMMARY": {
+   "ok": true,
+   "detail": "t169 batteries A/A2/B/C/D: ALL PASS"
+  }
+ }
+}

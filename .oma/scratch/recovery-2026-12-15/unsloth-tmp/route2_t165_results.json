@@ -1,0 +1,46 @@
+{
+ "checks": {
+  "model size 15625": true,
+  "associativity (1500 random triples)": true,
+  "commutativity (5000 random pairs)": true,
+  "distributivity (1500 random triples)": true,
+  "identity 1 (300 samples)": true,
+  "x^2=0, x!=0": true,
+  "a*x = x (torsion engine)": true,
+  "x*y=0, y*y=y^2, y^3=0 (J-rng y^3=0)": true,
+  "B connected (idempotents exactly {0,1}, exhaustive)": true,
+  "m = ker phi_2 has index 5 (B/m = F_5 field => m maximal, finite residue)": true,
+  "phi ring hom (2000 samples)": true,
+  "m closed under +,* (400 pairs; direct phi test - products have deg<=4, model piece is deg<=2)": true,
+  "m_beta = ker phi_3 proper (index 5), m_alpha != m_beta (non-local)": true,
+  "comaximal pair 1 = (a-2)+(3-a) in m_alpha + m_beta": true,
+  "Ann(x) = {r : r.x = 0} = {f(1)=0} (800 samples)": true,
+  "p = Ann(x) maximal (index 5 => B/p = F_5 field => prime)": true,
+  "p closed under +,* (400 pairs; direct phi test)": true,
+  "p + m = B FORCED (R2-C1(ii)): (1-a)+(a-2) = -1 unit, 4*(-1) = 1": true,
+  "p not subset Jac(B) (R2-C1(iv)): a-1 in p, phi(a-1,2) = 1 != 0 so p not subset m_alpha supset Jac": true,
+  "a-2 in m (phi_2(a-2)=0)": true,
+  "torsion witnesses (a-2)^(k-1)*x = 4^(k-1)x and x = 4^(k-1)*(a-2)^(k-1)*x, k=1..6 EXACT": true,
+  "x in m^k by SPAN membership (Gaussian elimination), k=1..4 => x in T_m = cap m^k, T_m != 0": true,
+  "J0 = Bx = F_5*x (r.x = f(1)x: x-line only)": true,
+  "x in m*J0 (x = 4*(a-2)*x => J0 subset m^k J0 by induction, R2-C1(v))": true,
+  "J: no nonzero idempotents (exhaustive 25)": true,
+  "J: no nonzero j with j^2 = -j (exhaustive 25)": true,
+  "J ideal of B: B*J subset J (2000 samples: B'-part and x-part vanish)": true,
+  "J cap B' = 0 (disjoint coordinates)": true,
+  "J^3 = 0 in model (nilpotent-shadow consistent with KILL: huge J cannot satisfy J^K=0)": true,
+  "T_J(model) = 0 and |J/T_J| = 25 <= c (lemma J/T_J embeds in product of finite quotients: consistent)": true,
+  "W5: 1 not in m => k cap m = 0 for any field subring k => phi|_k injective => |k| <= 5 (structural)": true,
+  "W5 model: F_5[1+y^2]-type subrings contain nilpotent y^2 => not fields (sample check)": true
+ },
+ "data": {
+  "m_pow_ranks": {
+   "rank_m^1": 4,
+   "rank_m^2": 4,
+   "rank_m^3": 4,
+   "rank_m^4": 4
+  },
+  "note_ranks": "ranks saturate (m^k stabilizes in the deg<=2 model); finite-dim quotients m^k/m^k+1 consistent with sandwich lemma"
+ },
+ "summary": "32/32 checks PASS"
+}

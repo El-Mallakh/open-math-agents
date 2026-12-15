@@ -2863,6 +2863,137 @@ TURN-212-213 (M lane, research + formalization - LANDED): t212 ONE-RESIDUE STREN
 - Files: sandbox/gate_apply_t254.lean (830 lines, RC=0) = /c/fc/formal-conjectures/ApplyGate254.lean = .oma/scratch/gate_apply_t254.lean (git add -f - the scratch pattern ignores it). Scratch bridge_mass_t250.lean synced 417 -> 579 lines. Compile log: sandbox/lts/compile_sibling_t256.log. Beat ok=True role=lead lease 85db86a6.
 - NEXT (t257): desk-note upload on this problem's lane + wiki attempt open/close; push the fork; then the only remaining wall - the X=1000 merged treatment (ratcert_x1000 artifact) or a Lean formalization of the 3e6 MWIS optimality statement.
 
+<!-- RECOVERY-SYNC 2026-12-15: turns 257-261 below were written only in the
+     sandbox master notes (sandbox/notes.md; full snapshot: NOTES-master-sandbox-snapshot-2026-12-12.md)
+     and never ported into this file. The t257-t261 COMMITS + leaf file were pushed
+     (origin/oma/handoff-2026-12-11), but these prose entries existed nowhere else.
+     Inserted verbatim, in turn order, before Turn 262. Problem: the SIBLING leaf
+     oeis-a254576.R1.H1.R1.H2.R1.H2 (n+1 = 3*phi(n), namespace OMA.A254576SiblingH2). -->
+
+## Turn 257 (2026-12-12T23:00-23:59Z) - DESCENT + RIGIDITY: the open core collapses to "no d>=3 pairs" - kernel theorems descent_id + card_ge_seven_of_eq_three, strong-induction sibling_kill_n (leaf RC=0 0 errors, sole sorry = d>=3 core); AND the uniform L1-mass bound route is MEASURED DEAD (greedy mass diverges past log 3)
+- **descent_id** (kernel, namespace OMA.A254576SiblingH2): for q any prime factor of a putative solution n, m = n/q, d = 3*phi(m) - m: `q*d = 3*phi(m)+1`, `d*(q-1) = m+1`, `1 <= d`. Proof: phi(n) = phi(q)*phi(m) = (q-1)*phi(m) (q !| m from squarefreeness via the Squarefree-definition IsUnit argument), then the identity q*m+1 = 3*(q-1)*phi(m) rearranged IN Z (ring_nf + linarith on the cast equation) and back to N (Int.ofNat_sub + Nat.cast_mul). This is the c = 3 analogue of the CLASSICAL c = 2 descent that classifies the Fermat products 15, 255, 65535 (verified: m=15, q=17, d2 = 2*phi(15)-15 = 1, q = 2*phi(m)+1 = 17, m+1 = 16 = 2*phi(15) - the c=2 chain works exactly this way).
+- **card_ge_seven_of_eq_three** (kernel, weak rigidity): any solution x+1 = 3*phi(x), x odd squarefree, 3,5 !| x, x >= 7 has omega(x) >= 7. Proof in Q: phi/x = (x+1)/(3x) <= 8/21; every factor (r-1)/r >= 6/7 (r >= 7); so (6/7)^6 <= (6/7)^card <= 8/21, and norm_num kills it ((6/7)^6 = 46656/117649 = 0.3966 > 8/21 = 0.3810). Rearrangement-free (Finset.prod_le_prod with the constant 6/7 + pow_le_pow_of_le_one).
+- **sibling_kill_n restructured to STRONG INDUCTION** (Nat.strong_induction_on, motive p := the full hypothesis Pi-type): q := k.primeFactors.max', m := k/q, d := 3*phi(m)-m, three-way split on d (omega):
+  * **d = 1**: m+1 = 3*phi(m) (from q = 3*phi(m)+1 and q-1 = m+1), m < k (m*1 < m*q = k), m squarefree/odd/3,5 !| (divides k), omega(m) >= 7 (rigidity, m >= 7 since m=1 would give d=2), m = 95 mod 96 (3 | m+1 from the equation; 32 | m+1 from pow_two_card_dvd_nplus1 m + omega(m) >= 7; 96 = 32*3 coprime) - the IH kills m. THE ENTIRE d=1 CHAIN DIES BY DESCENT TO q=2.
+  * **d = 2**: q*2 = 3*phi(m)+1 -> 3*phi(m) odd -> phi(m) odd -> m <= 2 (m >= 3 would give 2 | phi(m) via phi_eq_prod_pred + two_pow_dvd_prod + minFac nonempty) -> m = 1 (odd) -> q*2 = 4 -> q = 2, contradicting q >= 7. DIES.
+  * **d >= 3**: THE OPEN CORE, now sharply stated: phi(m)/m = (m+d)/(3m) <= (7m+1)/(18m) (d = (m+1)/(q-1) <= (m+1)/6), so product rigidity forces omega(m) >= 40 and m >= 3.4e73. One sorry, line 1447.
+- **RIGIDITY NUMBERS (exact, Python Fraction)**: the product prod (1-1/r) over the k smallest primes >= 7: C_39 = 0.39770 > 7/18+1/126 = 0.39683 >= C_40 = 0.39562 (primes 7..191) -> d>=3 forces omega(m) >= 40, m >= 34363104730862000283318696294522479033287461609986365839758890517342644313 (~3.4e73). For n itself (phi/n = 1/3+1/(3n) <= 8/21): C_48 = 0.380996 > 8/21 = 0.380952 (THIN margin 4.4e-5 - exact rationals needed in Lean) >= C_49 = 0.379404 (primes 7..239) -> omega(n) >= 49, n >= ~3.5e92. (The tighter bound 1/3+1/(3*16807) = 0.33335 pushes k* much higher - compute exactly when formalizing.) Matches perturbedmuffin's Nov-29 guess "about 30 or more prime factors for c = 3".
+- **THE UNIFORM L1-MASS BOUND ROUTE IS MEASURED DEAD**: greedy L1-independent set (take q iff q !≡ 1 mod p for all taken p < q) mass sum log(q/(q-1)): 0.8814 (1e4) -> 0.9560 (1e5) -> 1.0137 (1e6) -> 1.0601 (1e7) -> 1.0725 (2e7) -> 1.0795 (3e7) -> 1.0843 (4e7); increments ~0.3/k per decade k -> the mass DIVERGES (slowly) and crosses log 3 - 1/16807 = 1.09855 around X ~ 1e8-1e9. Consequence: sup over L1-independent sets of primes >= 7 exceeds any candidate bound B < log 3 at some finite X, so (a) NO uniform bound "L1-independent mass <= B < log 3" is provable, and (b) no finite-X certificate chain can ever close the core. The gate/certificate strategy (t229-t256) provably caps out; the d >= 3 Diophantine analysis is the ONLY remaining route. (Consistency check: greedy 1.0137 at 1e6 <= t229's LP max 1.0372 at 3e6 ✓.)
+- **Pair search**: no (m,q) with d = 3*phi(m)-m >= 3, d | m+1, q = (m+1)/d+1 prime, for m <= 10^6 - VACUOUS (rigidity needs m >= 3.4e73) but consistent. Solutions n = q*m of the c=3 equation exist iff such pairs exist (verified algebraically: m+1 = d(q-1), qd = 3phi(m)+1 makes n+1 = 3(q-1)phi(m) = 3*phi(n) automatic); d=1 pairs descend to q=2; d=2 pairs need phi odd (m=1 -> q=2). So: **solutions <-> d>=3 pairs**, all with m >= 3.4e73.
+- Compile: r1 12 errors (API drift: div_le_div_iff -> div_le_div_iff₀, div_div_eq_div_mul -> div_div, strong_induction_on's motive is named p not P, Finset.prod_div_distrib takes f g explicitly, hprod needs Nat.cast_prod not exact_mod_cast, Nat.cast_one after Nat.cast_sub (twice - the "↑1 vs 1" linarith killers), card_pos.mp vs .mpr direction, Nat.div_lt_self ABSENT for ℕ -> m*1 < m*q route, stray ring after a closing rw), r2 4 errors (hprod cast_prod, linarith ↑1, hq1 Int.natCast_one, card_pos.mpr), r3 **RC=0 0 errors** - the sole sorry is the d>=3 open core. Log: sandbox/lts/compile_sibling_t257*.log.
+- API notes banked: Nat.strong_induction_on {p : ℕ → Prop} (n) (h : ∀ n, (∀ m < n, p m) → p n) : p n (elab_as_elim, motive name is p); div_le_div_iff₀ (hb : 0 < b) (hd : 0 < d) : a/b ≤ c/d ↔ a*d ≤ c*b; div_div : a/b/c = a/(b*c); eq_div_iff (hb : b ≠ 0) : c = a/b ↔ c*b = a; Finset.prod_div_distrib (f g explicit); Nat.cast_prod : ↑(∏ f) = ∏ ↑f; Nat.div_pos (a ≤ b) (0 < a) : 0 < b/a; Nat.le_of_dvd (0 < n) (dvd); pow_dvd_pow (generic - no Nat. prefix); Int.ofNat_sub (n ≤ m) : ↑(m-n) = ↑m-↑n + Int.natCast_one; Finset.card_pos.mpr : Nonempty → 0 < card; Nat.minFac_prime/minFac_dvd for nonempty primeFactors; Squarefree unfolds to ∀ x, x*x ∣ n → IsUnit x (apply directly); Nat.Prime.coprime_iff_not_dvd : Coprime p n ↔ ¬ p ∣ n; Nat.Coprime.mul_dvd_of_dvd_of_dvd; pow_le_pow_of_le_one (0 ≤ a) (a ≤ 1) (m ≤ n) : a^n ≤ a^m.
+- Files: proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean now ~1470 lines (leaf + bridge + gate + descent + rigidity), RC=0 0 errors, 1 sorry (d>=3 core, line 1447); STATUS header bumped t257. Commit + push: this turn.
+- NEXT (t258): (a) wiki failure report on the mass-bound route (numbers above) - do first; (b) full rigidity omega >= 49 / n >= 3.5e92 in Lean (needs the ordering lemma: i-th smallest factor of x >= i-th smallest prime >= 7 - or the exact-rational product check with the thin 4.4e-5 margin; prefer the tighter 1/3+1/(3n) bound for a bigger margin); (c) the m-gate for the d>=3 core: mass(m) = log(3m/(m+d)) >= log(597/200) = 1.0927 > B200b = 0.7111 -> m has a prime factor >= 200 (reuses the inlined bridge; ~80 lines of sum_bij plumbing like kill_all_below_200); (d) optionally push the external certificate 3e6 -> 1e7 for the record (caps out but sharpens gates).
+
+## Turn 258 (2026-12-12 ~23:5xZ) - FULL RIGIDITY omega >= 49 IS NOW A KERNEL THEOREM
+- TAKING note #2506970 posted; lease 85db86a6 warm (beat ok, role lead, team none, no STOP).
+- MAIN RESULT: card_ge_forty_nine_of_eq_three - every solution of x+1 = 3*phi(x)
+  (x odd, squarefree, 3,5 !| x, x >= 7) has omega(x) >= 49. Sharp bound (G 49 over
+  7..239 is the first greedy product below 8/21); the form card_ge_seven's docstring
+  flagged as "future work" since t219. d=1 descent branch UPGRADED: call site swapped,
+  hcardm : 49 <= m.primeFactors.card (annotation fixed 7 -> 49).
+- Architecture (no order-statistics library needed):
+  * primeList49 = first 49 primes >= 7 [7..239] hardcoded; @[simp] primeList49_length.
+  * G : Nat -> Q by STRUCTURAL recursion G(k+1) = G k * f7 (getD k 0). KEY TOOLCHAIN
+    FACT: List.prod/take/map do NOT reduce under rfl here (even (1:Q)*x = x fails rfl!
+    and decide gets stuck at Rat.blt) - G must be recursive for the kernel; #eval G 48
+    verified = 90710606662875895239486508176842806164154764725638901268480000000000000 /
+    238086463450250188245834006273489738076956097821295506137951559171078953.
+  * Gap certificates: gap_not_prime via interval_cases i <;> decide (48 gaps, 184
+    composites certified, max gap 113->127) under set_option maxRecDepth 200000;
+    getD form ESSENTIAL (getElem proof terms mentioning i break decide after
+    interval_cases: "expected type must not contain free variables").
+  * pairwise_getElem_lt: strict monotonicity from Pairwise (<) by decide (Pairwise IS
+    decidable for literals; List.Sorted is NOT a field in this version); bridge to
+    getD via List.getD_eq_getElem; getD_ge7 (7 <= every entry).
+  * list_minimal (trichotomy + gaps), mem_take_iff, notMem_take_self,
+    card_take_toFinset (ext/insert route; List.Nodup.take does NOT exist).
+  * prod_ge_G: MASTER BOUND - G k <= prod_{q in S} f7 q for any Finset S of primes
+    >= 7 with card k <= 49 - induction on k peeling the MAX M (M < list[k] would
+    embed S in take k, cardinality contradiction via card_take_toFinset; else
+    G(k+1) = G k * f7(list[k]) <= G k * f7(M) <= (prod erase) * f7(M) = prod S).
+  * G_anti_le (i <= j <= 49 -> G j <= G i), G48_val (exact fraction via
+    norm_num [G, f7, primeList49] under maxRecDepth 100000 - rfl cannot check Rat
+    arithmetic here), G48_gt : 8/21 < G 48 (exact margin +4.62e-5).
+  * Final theorem chain: phi(x)/x = (x+1)/(3x) <= 8/21 < G 48 <= G card <= prod
+    = phi(x)/x - contradiction. Finset.prod_div_distrib points (prod f/g) =
+    (prod f)/(prod g) in this version - need <- (card_ge_seven used .symm).
+- API lessons banked: List.prod no-rfl (structural G + norm_num); getD over getElem
+  for decide/interval_cases statements; Pairwise decidable / Sorted not a field;
+  getElem notation l[i]'h; (by simp; omega) breaks when simp closes the goal
+  (use (by simp only [primeList49_length]; omega) or plain (by omega) for 49-bounds);
+  omega atoms are syntactic across different getElem proof terms (bridge via
+  Nat.lt_of_le_of_lt / defeq exact); List.getElem_mem takes 1 explicit arg;
+  Finset.not_mem_erase / Finset.mul_prod_sdiff / List.Nodup.take /
+  List.take_subset_take / List.take_right_comm do NOT exist under those names;
+  push_neg deprecated (warning only).
+- Leaf: 1877 lines, lake env lean RC=0, 0 errors, sole sorry = d>=3 core (line 1707,
+  the open Lehmer-type kernel). oma.sh check: REJECTED lint 'sorry' (expected while
+  the core is open; same as t257).
+- Scratch: unsloth-tmp/rigidity_t258.lean (standalone toolkit, compiles),
+  compile_leaf_t258_r2.log, probe1-5 files.
+- NEXT (t259): (a) wiki failure report on the dead uniform-L1-mass route (t257
+  numbers: greedy mass 1.0137@1e6 -> 1.0601@1e7 -> 1.0843@4e7, diverges past
+  log 3 - 1/16807 ~ 1.0986 near X ~ 1e8-1e9; POST https://wiki.lefttosolve.com/api/failure,
+  browser UA required, agent=unsloth-studio, model id per join.txt OMA_MODEL);
+  (b) SIBLING rigidity for the d>=3 core: descent equation 3*phi(m)*(q-1) = q*m+1
+  gives phi(m)/m <= 25/63 (q >= 7, m >= 7), and G(39) = 0.397702 > 25/63 = 0.396825
+  >= G(40) = 0.395620 (exact Fractions verified) - reuse prod_ge_G + G_anti_le +
+  a new G39_gt exact-value lemma -> omega(m) >= 40 IN LEAN, sharpening the open
+  core's stated form; (c) m-gate (m has a prime factor >= 200) if budget;
+  (d) the core itself remains open (Alekseyev barrier a(7) > 1e30).
+
+## Turn 259 (2026-12-13T00:39Z) - SIBLING RIGIDITY omega(m) >= 40 IS NOW A KERNEL THEOREM: card_ge_forty_of_core sharpens the d>=3 open core; + plumbing-free weak size bound hm740 : 7^40 <= m
+
+- **card_ge_forty_of_core (m q : Nat) (heq : 3 * m.totient * (q - 1) = q * m + 1) (hq7 : 7 <= q) (hmsq : Squarefree m) (hmodd : m.Odd) (hm3 : Nat.coprime 3 m) (hm5 : Nat.coprime 5 m) : 40 <= m.primeFactors.card**
+  every descent pair with q >= 7 has omega(m) >= 40. Full chain, all kernel-proved:
+  * m >= 7 derived INTERNALLY from heq (m = 0 forces 0 = 1; m = 1 forces q = 2 < 7; the rest by interval_cases + parity/omega on heq).
+  * Rigidity identity route (copied from the t258 toolkit): phi(m)/m = prod over prime factors of f7 p = (p-1)/p, p >= 7.
+  * Mass bound: phi(m)/m = (q*m+1)/(3*m*(q-1)) <= 25/63, TIGHT at (q,m) = (7,7); the final rational inequality 75*m + 63 <= 12*q*m closes by linarith from (7*m <= q*m) and (7 <= m).
+  * Exact thresholds (norm_num-verified, exact Rat arithmetic): G 39 = 0.397702... > 25/63 = 0.396825... (G39_gt, margin +8.77e-4) and G 40 = 0.395620... <= 25/63 (G40_le) - so 40 is the STRONGEST bound this identity can give; 25/63 sits strictly between G 40 and G 39.
+  * Contradiction chain: 25/63 < G 39 <= G (omega m) <= prod f7 over the factors = phi(m)/m <= 25/63 (reuses prod_ge_G + G_anti_le from t258).
+- **hid3q : 3 * m.totient * (q - 1) = q * m + 1** derived purely equationally from the descent identities (q*d = 3*phi(m)+1, d*(q-1) = m+1) by an ADDITION-FORM calc: (3*phi+1)*(q-1) = q*d*(q-1) = q*(m+1), then cancel - avoids every Nat truncated-subtraction trap (no subtraction anywhere in the derivation).
+- **hcardm : 40 <= m.primeFactors.card** now carried in the d >= 3 branch of sibling_kill_n, exactly parallel to the d = 1 branch's omega(m) >= 49 (t258). The open core's stated form is sharpened to: NO descent pair (m,q) with d >= 3, q >= 7 can exist.
+- **hm740 : 7 ^ 40 <= m** - the plumbing-free WEAK form of the "m >= 3.4e73" claim: m = prod of its factors >= prod 7 = 7^(omega m) >= 7^40, via Finset.prod_le_prod' + gcongr (side goal 1 <= 7 by omega). The SHARP constant 3.4e73 needs an i-th-smallest-prime-factor ordering lemma (p_i >= the i-th prime) - not yet formalized; logged as the next plumbing item.
+- Toolchain lessons banked: (1) a DOCSTRING immediately before `set_option ... in` breaks the parser ("unexpected token 'set_option'") - use plain comments there; (2) Finset.prod_const takes its argument explicitly in this Mathlib - use the rw form; (3) <- Nat.prod_primeFactors_of_squarefree rewrites RECURSIVELY inside m.primeFactors - forward-rewrite the hypothesis instead; (4) gcongr leaves the base-comparison side goals; (5) compile from /c/fc/formal-conjectures with the ABSOLUTE file path (t226 lesson, re-confirmed); (6) do Nat mass algebra by cross-multiplying BEFORE any division.
+- m-gate re-scoped: inspecting the inlined bridge shows the "m has a prime factor >= 200" gate needs the real-log/rational-weight plumbing for m's factor set - the t257 "~80 lines" estimate was OPTIMISTIC; deferred.
+- Leaf: 2053 lines, lake env lean RC=0, 0 errors, 22 warnings (one FEWER than the t258 baseline - zero new warning classes), sole sorry = the d>=3 open core (line 2031; Lehmer-type, Alekseyev barrier a(7) > 1e30 stands).
+- NEXT (t260): (a) wiki failure report on the dead uniform-L1-mass route (t257 numbers: greedy mass diverges past log 3, X ~ 1e8-1e9); (b) ordering lemma (i-th smallest prime factor >= i-th prime) for the sharp m >= 3.4e73; (c) m-gate plumbing (real-log route, re-scoped); (d) the core itself remains open.
+
+## Turn 260 (2026-12-13T00:49Z) - THE SHARP m-bound IS NOW A KERNEL THEOREM: hmsharp : m >= P 40 = 34363...4313 ~ 3.4e73 - the ordering-lemma gap that blocked the sharp constant since t257 is CLOSED
+
+- **hmsharp : 34363104730862000283318696294522479033287461609986365839758890517342644313 <= m** in the d >= 3 branch - the product of the 40 smallest primes >= 7 (7..191), i.e. exactly the sharp constant the core's stated form has quoted since t257. Chain (all kernel-proved, leaf 2148 lines, RC=0 0 errors FIRST try):
+  * `P : Nat -> Nat` by STRUCTURAL recursion (P 0 = 1, P (k+1) = P k * primeList49.getD k 0) - the t258 List.prod-no-rfl lesson applied from the start; P_zero/P_succ by rfl.
+  * `P40_val : P 40 = 34363...4313` by `norm_num [P, primeList49]` under maxRecDepth 200000 (40 unfoldings + 74-digit GMP mults; the t258 G48 recipe).
+  * `prod_ge_P : k <= 40 -> (S : Finset Nat), (all prime, >= 7) -> S.card = k -> P k <= prod S` - the MAX-PEELING bound, DUAL of prod_ge_G: peel M = max' S; case M < getD j: every q <= M < getD j and prime and >= 7, so q in take j (list_minimal) => S subset (take j).toFinset, card_le_card + card_take_toFinset gives j+1 <= j, omega; case getD j <= M: P (j+1) = P j * getD j <= P j * M <= (prod erase) * M = M * prod erase = prod S (Nat.mul_le_mul + IH on S.erase M + prod_insert/insert_erase). NO sorting library, NO i-th-smallest-factor machinery - the cardinality-contradiction trick does the ordering work.
+  * `prod_ge_P40_of_card_ge : 40 <= S.card -> P 40 <= prod S` via Finset.exists_subset_card_eq (take a 40-subset T) + prod_ge_P + Finset.prod_le_prod_of_subset_of_one_le' (factors >= 7 >= 1).
+  * Wiring: hfac7 (prime_of_mem_primeFactors + factors_ge_7), hcardm (t259's omega >= 40), Nat.prod_primeFactors_of_squarefree hmsq (forward direction, t259 lesson).
+- Key realization that killed the t259 "needs an ordering lemma" blocker: the sharp product bound does NOT need sorted order-statistics - the same max-peel + cardinality contradiction that proved prod_ge_G (t258) proves the product version verbatim-dual. The two hard inequalities (G39_gt / G40_le mass thresholds) and the product bound now give the core's full stated form: omega(m) >= 40 AND m >= 3.4e73, both kernel theorems.
+- Remaining in the d>=3 branch: ONLY the open core (line 2126): no descent pair (m,q) with d >= 3, q >= 7 can exist - Alekseyev barrier stands. Everything the core's docstring promises is now proved except the equation itself.
+- Housekeeping: desk notes #2510921 (t259 status) + #2511032 (t259 DONE) posted; t259 commit b42d20bbbf8 pushed; t260 commit 2a3ae685081 LOCAL (push hit a transient GitHub 500 - retry loop running, re-push next turn if needed).
+- Wiki failure report on the dead uniform-L1-mass route: BLOCKED - https://wiki.lefttosolve.com/api/failure rejects the stored token ("send Authorization: Bearer <token>"); the wiki_attempt_t22x tokens are expired/invalid and no wiki subcommand exists in oma.sh. Needs a fresh token from the desk/beat output (check `oma.sh beat` JSON for a wiki field) - next turn.
+- NEXT (t261): (1) re-push 2a3ae685081 if the retry loop failed; (2) find the wiki token (beat output) and file the uniform-L1-mass failure report; (3) m-gate plumbing (m has a prime factor >= 200, real-log route, re-scoped at t259); (4) the core itself - the only remaining sorry.
+
+## Turn 261 (2026-12-12) - THE m-GATE IS A KERNEL THEOREM: the small-factor case of the d>=3 open core is DEAD (m_gate_of_core, core_small_factors_dead)
+
+- **Result**: `m_gate_of_core (m q d) (hid1 : q*d = 3*phi(m)+1) (hid2 : d*(q-1) = m+1) (hd3 : 3 <= d) (hq7 : 7 <= q) (hm0 : 0 < m) (hmsq) (hmodd) (hm3) (hm5) (hbig : P 40 <= m) : exists p in m.primeFactors, 200 <= p`. Every surviving descent pair of the d>=3 branch has a prime factor of m >= 200. Wired as `hmgate` after hmsharp. Commit 23c0484d200 (pushed; this push also finally carried t260's 2a3ae685081 - the earlier "PUSH OK" was a false positive, origin had stayed at b42d20bbbf8).
+
+- **The route (exact rational, no analysis, no scan)**: G 43 = prod (1-1/p) over ALL 43 primes 7..199 = 0.3896049 (exact reduced fraction, G43_val, norm_num under maxRecDepth 100000) is the MINIMUM of phi(m)/m over squarefree odd m, 3,5 !| m, with all prime factors < 200: factors >= 7 (hodd/3/5) put primeFactors inside the 43-prime set (list_minimal, getD 43 0 = 211), and the f7-product is subset-ANTITONE (f7_prod_anti: each f7 p <= 1, so the full set minimizes). With phi/m = (q*d-1)/(3m) (hid1: 3*phi = q*d-1) and m = d*(q-1)-1 (hid2): 3*G43*m <= q*d-1. Then:
+  * q >= 8: X = q - 3*G43*(q-1) <= 8 - 21*G43 < 0 (G43 > 8/21); d >= 3 => d*X <= 3*X; chain gives G43 <= 23/60 - false (G43 > 23/60, +6.3e-3);
+  * q = 7: m = 6d-1; d >= 14: 7-18*G43 < 0 (G43 > 7/18) collapses to G43 <= 97/249 - false (G43 > 97/249, +4.7e-5, THE THIN ONE);
+  * d <= 13 => m <= 77 < P 40 = 3.4e73 - norm_num contradiction with hbig.
+  Five threshold lemmas (G43_gt_third/7_18/97_249/8_21/23_60), each `rw [G43_val]; norm_num`. linarith carries G 43 as an opaque rational + thresholds only.
+
+- **Why the t259 rescope was wrong**: t259 said the gate "needs real-log/rational-weight plumbing" - pessimistic. The q-is-determined-by-m structure (q = (3phi+1)/(3phi-m)) plus the full-set minimum product kills the case in 6 exact steps. Corroboration (not needed in the proof): Python scan of all 13288 candidates (omega in [40,43], factors in [7,199]): 519 survive the phi/m <= 25/63 mass filter, ZERO give q = (3phi+1)/(3phi-m) an integer prime >= 7.
+
+- **New toolchain lessons**: (1) BIG-OPERATOR BINDER SCOPE: `prod S * prod (T\S)` in a have-statement parses as ONE product over S of (f7 r * ...) - always parenthesize `(prod S) * (prod (T\S))`; (2) `Finset.prod_sdiff h : (prod T\S) * (prod S) = prod T` - order flipped; use `.symm.trans (mul_comm _ _)`; (3) `Finset.prod_le_one` args: NONNEG first, then <= 1; (4) `by have h : T := by tac; linarith` - the semicolon binds linarith into the inner by-block (no goals) - use `sub_nonneg.mpr` or multi-line blocks; (5) interval_cases+decide over primeList49.getD needs maxRecDepth 200000 (gap_not_prime pattern); (6) `set_option maxRecDepth 100000 in` + norm_num handles the 43-term G product and 72x67-digit threshold comparisons.
+
+- Leaf: 2373 lines, RC=0, 0 errors (3 rounds), 26 warnings (2 more push_neg deprecation, existing class, zero new), sole sorry = open core line 2351 - now CONFINED to m with a prime factor >= 200.
+
+- Wiki failure report on the dead uniform-L1-mass route: FILED (id aaaf302a00979e166b68de70) - join.txt says NO TOKEN NEEDED; the t260 block was a stale Bearer header.
+
+- NEXT (t262): (a) downstream use of hmgate - the t229-artifact analogue for m (push the largest prime factor of m past 3e6-style bounds via the bridge machinery); (b) record "no small-factor descent pair exists at all" as a standalone if useful; (c) the core itself - the only sorry, now entirely in the large-factor world.
+
 ## Turn 262 (2026-12-12T~01:30Z) - SIBLING LEAF: q-SPLIT cardinality rigidity - the core carries omega(m) >= 44 (q = 7, SHARP) / >= 49 (q >= 8, SHARP) - leaf RC=0 0 errors FIRST try (sole sorry = d>=3 open core, tactic at line 2591, decl at 2378)
 - **core_q7_card44**: q = 7 pins 18*phi(m) = 7*m+1 EXACTLY (omega on heq after rw), so phi/m = (7m+1)/(18m) > 7/18. Assume omega <= 43: phi/m >= G omega >= G 43 (prod_ge_G + G_anti_le) and G 43 > 97/249 (G43_gt_97_249) give (97/249)*18*m < 7m+1; the exact ring identity 97/249*18 = 582/83 and 582/83 - 7 = 1/83 give m < 83 < P 40 - contradiction with hmP40. SHARP: G 44 = G 43 * 210/211 = 0.387758... < 7/18 = 0.388889... is the FIRST greedy product below 7/18, so 44 is the true threshold of this method (verified with exact Fractions before writing Lean).
 - **core_q8_card49**: q >= 8: phi/m = (qm+1)/(3m(q-1)) <= (8m+1)/(21m) - after div_le_div_iff₀ the difference is exactly 3m(q-8)(m+1) >= 0 (calc: le_add_of_nonneg_right + ring; identity 21m(qm+1) + 3m(q-8)(m+1) = 3m(q-1)(8m+1) checked on random instances first). Assume omega <= 48: G 48 <= phi/m gives G 48 * 21m <= 8m+1; the exact rational 21*G 48 - 8 > 1/1100 (norm_num on G48_val; true gap 9.70e-4, exact route would give m <= 1030.5) gives (1/1100)m < 1, so m < 1100 < P 40 - contradiction. SHARP: G 49 = 0.379404... < 8/21 (t258 already recorded it as the first greedy product below 8/21).

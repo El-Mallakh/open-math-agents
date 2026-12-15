@@ -1,0 +1,17 @@
+[setup] admissible primes >=7, !=1 mod 5, < 200001 : 13503
+[setup] BAD precomputed; |BAD[7]| = 2245 |BAD[13]| = 1128
+[B0] base96 L1 bad pairs: 70 | first: [(7, 29), (7, 43), (7, 113), (7, 127), (7, 197), (7, 239)]
+[B0] mechanism demo (7,29): 7 | 28 = 28 True | phi96 % 7 = 0 | equation mod 7: lhs 0 vs rhs 1 -> L1 contradiction demo
+[B0] parity c3 = 49 (even? False ) | profile5 = 3 (==3? True ) | G1 residue = 5 (==19? False ) | bad97 = 70
+[A1_F1_min96] tested=1 G1=0 (L3=0 L5=0 L1clean=0) G2=0 G3=0 G4=0 EQ=0 L2fail min/mean=None/None rigid-min=None v2gap=[None,None] (0.0s)
+[A2_F2_topshell96] tested=13407 G1=429 (L3=429 L5=144 L1clean=0) G2=104 G3=0 G4=0 EQ=0 L2fail min/mean=93/95.8 rigid-min=None v2gap=[175,184] (0.2s)
+[A3_F2c_min97] tested=1 G1=0 (L3=0 L5=0 L1clean=0) G2=0 G3=0 G4=0 EQ=0 L2fail min/mean=None/None rigid-min=None v2gap=[None,None] (0.0s)
+[A4_F2c_topshell97] tested=13406 G1=415 (L3=415 L5=137 L1clean=0) G2=106 G3=0 G4=0 EQ=0 L2fail min/mean=95/96.82 rigid-min=None v2gap=[176,186] (0.2s)
+[A5_F2b_swap7] tested=407 G1=13 (L3=13 L5=5 L1clean=0) G2=3 G3=0 G4=0 EQ=0 L2fail min/mean=94/95.69 rigid-min=None v2gap=[186,192] (0.0s)
+[A6_F2b_swap13] tested=407 G1=10 (L3=10 L5=3 L1clean=0) G2=2 G3=0 G4=0 EQ=0 L2fail min/mean=96/96.0 rigid-min=None v2gap=[181,184] (0.0s)
+[A7_F3_strong_min96] tested=1 G1=0 (L3=0 L5=0 L1clean=0) G2=0 G3=0 G4=0 EQ=0 L2fail min/mean=None/None rigid-min=None v2gap=[None,None] (0.0s)
+[B1_W96_random] tested=200000 G1=6305 (L3=6305 L5=1548 L1clean=3880) G2=1559 G3=0 G4=0 EQ=0 L2fail min/mean=95/95.99 rigid-min=95 v2gap=[144,246] (9.4s)
+[B2_W97_random] tested=100000 G1=3121 (L3=3121 L5=740 L1clean=1871) G2=802 G3=0 G4=0 EQ=0 L2fail min/mean=96/96.99 rigid-min=96 v2gap=[146,241] (4.9s)
+[B3_D2_doubleswap] tested=50000 G1=1537 (L3=1537 L5=352 L1clean=0) G2=363 G3=0 G4=0 EQ=0 L2fail min/mean=94/96.81 rigid-min=None v2gap=[176,196] (0.9s)
+[verdict] {"total_corners": 377630, "total_G1": 11830, "total_G1_L1clean": 5751, "reached_G3": 0, "equation_survivors": 0, "closest_approach": {"res_bits": 747, "fam": "A2_F2_topshell96", "sup_head": [7, 13, 17, 19]}, "secs_total": 15.7}
+[done] EXIT 0

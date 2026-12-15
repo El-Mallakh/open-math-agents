@@ -1,0 +1,16 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/rigidity_t258.lean:296:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/unsloth-tmp/rigidity_t258.lean:325:87: error: Tactic `rfl` failed: The left-hand side
+  G 48
+is not definitionally equal to the right-hand side
+  90710606662875895239486508176842806164154764725638901268480000000000000 /
+    238086463450250188245834006273489738076956097821295506137951559171078953
+
+⊢ G 48 =
+    90710606662875895239486508176842806164154764725638901268480000000000000 /
+      238086463450250188245834006273489738076956097821295506137951559171078953

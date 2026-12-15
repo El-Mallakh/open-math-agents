@@ -1,0 +1,14 @@
+nodes 101325 edges 142857 sieve+graph sec 1.7
+greedy |S|=38441 F=0.8559041976917288
+--- LP solve #1 (default tolerances) ---
+obj=0.8559041976917208 lpsec=3.4 primal_dev=0.00e+00 supp_eq_greedy=True
+deficits: nodes=2345 max=1.104e-16 SUM=8.530e-14  failing=0 worst_slack=2.188e-20
+B̃=0.85590419774472 drift_vs_F=5.299e-11 ymass=0.6081453786 zmass=0.2477588191
+=== best cert: B̃ = 0.85590419774472 (exact Fraction 855904197744721/1000000000000000), drift_units=0.0001 ===
+DETERMINISM OK: Btilde identical to t275
+dump B match OK
+support: edges y=84821/142857  nodes z=18318/101325
+degree: mean=2.82 max=16865 p99=11
+U_q numerator digits: min=18 max=29 mean=24.2
+dual max digits=14 (grid den 1000000000000000)
+DUMP_DONE bytes 16470964

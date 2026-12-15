@@ -1,0 +1,15 @@
+[   0.1s] consts: R_f = 1.0000656329983173 ; RN digits = 2957
+[   0.5s] Part1: enumerated 860277 feasible D-triples (== N_D3 regression 860277) in 0.5s
+[   0.6s] Part1: S sorted; S_f range [1.00040248655087, 1.00046674681351]
+[   0.6s] Part2: b2cap == 9859 (regression OK)
+[   0.9s] Part2: enumerated 4343865 E-triples (== N_E(bestD) regression 4343865) in 0.3s
+[   1.4s] Part2: T sorted; T_f range [0.999599073297944, 0.999663281970455]; E_sorted[0] == bottom3 packed 767 OK
+[   3.7s] Part3: two-pointer done in 2.4s; suspicious (margin<1e-12): 31754 (0.731%)
+[   3.9s] Part3: exact verification of 31754 suspicious in 0.2s; adjustments: 3
+[   3.9s] Part3: *** EXACT N3 = 167447032579 ***
+[   4.0s] Check(a): N3 inside t87 bracket [3320265344, 396038011853]: OK
+[   4.0s] Check(b): G(bottom3) == N_D3 == 860277: OK
+[   4.0s] Check(c): 400 random E's pure-exact bisect == two-pointer G: OK (0 mismatches)
+[   7.5s] Check(d): 61 D's (incl bestD): cell-mechanism N_E == fits-prefix: OK (3.5s)
+[   7.5s] Check(e): G inversions along T-order (float ties, informational): 0
+[   7.5s] DONE -> dualsum_t88_results.json

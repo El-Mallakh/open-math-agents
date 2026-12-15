@@ -1,0 +1,14 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:144:8: warning: declaration uses `sorry`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:321:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Q ∩ T0
+in the target expression
+  (T0 ∩ Q).card = Q.card
+
+α : Type u_1
+inst✝ : DecidableEq α
+T0 : Finset α
+Qs : Finset (Finset α)
+hsub : ∀ Q ∈ Qs, Q ⊆ T0
+Q : Finset α
+hQ : Q ∈ Qs
+⊢ (T0 ∩ Q).card = Q.card

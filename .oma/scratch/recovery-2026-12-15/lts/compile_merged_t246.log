@@ -1,0 +1,572 @@
+BridgeMass.lean:4:5: error: unknown namespace `OMA.A254576BridgeMass`
+BridgeMass.lean:17:207: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:18:3: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:18:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:18:80: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:18:120: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:18:159: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:17:3: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:17:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:17:84: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:17:125: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:17:166: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:16:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:16:82: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:16:123: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:16:163: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:16:204: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:15:83: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:15:123: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:15:163: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:15:201: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:16:3: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:14:121: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:14:160: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:14:200: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:15:3: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:15:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:13:161: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:13:201: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:14:3: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:14:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:14:82: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:12:206: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:13:3: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:13:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:13:81: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:13:122: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:12:3: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:12:44: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:12:85: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:12:125: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:12:166: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv Nat Nat ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:50: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:95: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 7
+numerals are polymorphic in Lean, but the numeral `7` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:139: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 13
+numerals are polymorphic in Lean, but the numeral `13` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:184: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 14
+numerals are polymorphic in Lean, but the numeral `14` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:229: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 24
+numerals are polymorphic in Lean, but the numeral `24` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:277: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:323: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6
+numerals are polymorphic in Lean, but the numeral `6` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:367: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 10
+numerals are polymorphic in Lean, but the numeral `10` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:413: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 25
+numerals are polymorphic in Lean, but the numeral `25` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:460: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:505: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 8
+numerals are polymorphic in Lean, but the numeral `8` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:551: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 15
+numerals are polymorphic in Lean, but the numeral `15` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:596: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 19
+numerals are polymorphic in Lean, but the numeral `19` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:21:642: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 26
+numerals are polymorphic in Lean, but the numeral `26` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:22:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 11
+numerals are polymorphic in Lean, but the numeral `11` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:22:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 16
+numerals are polymorphic in Lean, but the numeral `16` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:22:95: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 27
+numerals are polymorphic in Lean, but the numeral `27` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:22:143: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 23
+numerals are polymorphic in Lean, but the numeral `23` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:22:189: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 28
+numerals are polymorphic in Lean, but the numeral `28` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:33:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 22
+numerals are polymorphic in Lean, but the numeral `22` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:33:98: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 39
+numerals are polymorphic in Lean, but the numeral `39` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:34:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 23
+numerals are polymorphic in Lean, but the numeral `23` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:34:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 40
+numerals are polymorphic in Lean, but the numeral `40` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:34:99: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 24
+numerals are polymorphic in Lean, but the numeral `24` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:35:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 25
+numerals are polymorphic in Lean, but the numeral `25` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:31:99: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 37
+numerals are polymorphic in Lean, but the numeral `37` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:32:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 19
+numerals are polymorphic in Lean, but the numeral `19` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:32:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 38
+numerals are polymorphic in Lean, but the numeral `38` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:32:100: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 20
+numerals are polymorphic in Lean, but the numeral `20` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:33:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 21
+numerals are polymorphic in Lean, but the numeral `21` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:29:97: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 13
+numerals are polymorphic in Lean, but the numeral `13` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:30:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 14
+numerals are polymorphic in Lean, but the numeral `14` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:30:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 15
+numerals are polymorphic in Lean, but the numeral `15` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:30:98: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 16
+numerals are polymorphic in Lean, but the numeral `16` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:31:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 17
+numerals are polymorphic in Lean, but the numeral `17` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:31:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 18
+numerals are polymorphic in Lean, but the numeral `18` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:28:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 34
+numerals are polymorphic in Lean, but the numeral `34` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:28:53: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 35
+numerals are polymorphic in Lean, but the numeral `35` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:28:102: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 11
+numerals are polymorphic in Lean, but the numeral `11` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:29:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 12
+numerals are polymorphic in Lean, but the numeral `12` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:29:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 36
+numerals are polymorphic in Lean, but the numeral `36` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:26:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6
+numerals are polymorphic in Lean, but the numeral `6` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:26:50: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 7
+numerals are polymorphic in Lean, but the numeral `7` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:26:96: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 33
+numerals are polymorphic in Lean, but the numeral `33` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:27:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 8
+numerals are polymorphic in Lean, but the numeral `8` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:27:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 9
+numerals are polymorphic in Lean, but the numeral `9` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:27:96: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 20
+numerals are polymorphic in Lean, but the numeral `20` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:27:144: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 10
+numerals are polymorphic in Lean, but the numeral `10` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:27:190: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 22
+numerals are polymorphic in Lean, but the numeral `22` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:24:97: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:24:142: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 21
+numerals are polymorphic in Lean, but the numeral `21` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:24:190: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:25:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:25:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 12
+numerals are polymorphic in Lean, but the numeral `12` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:25:97: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5
+numerals are polymorphic in Lean, but the numeral `5` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:25:143: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 32
+numerals are polymorphic in Lean, but the numeral `32` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:22:238: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:22:284: error: maximum number of errors (100; from option `maxErrors`) reached, exiting

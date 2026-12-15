@@ -1,0 +1,25 @@
+t175_stmt_check.lean:118:8: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+t175_stmt_check.lean:104:5: warning: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+t175_stmt_check.lean:122:14: warning: This simp argument is unused:
+  Cardinal.lift_aleph0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+t175_stmt_check.lean:138:8: warning: declaration uses `sorry`
+t175_stmt_check.lean:146:8: warning: declaration uses `sorry`
+t175_stmt_check.lean:154:8: warning: declaration uses `sorry`
+t175_stmt_check.lean:163:8: warning: declaration uses `sorry`

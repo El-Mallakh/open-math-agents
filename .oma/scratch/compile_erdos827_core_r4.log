@@ -1,0 +1,10 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:52:36: error(lean.unknownIdentifier): Unknown identifier `EuclideanGeometry.circumradius_pos`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:53:45: error: Application type mismatch: The argument
+  t.points
+has type
+  Fin (2 + 1) → EuclideanSpace ℝ (Fin 2)
+but is expected to have type
+  EuclideanSpace ℝ (Fin 2)
+in the application
+  dist (Affine.Simplex.circumcenter t) t.points
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:54:13: error(lean.unknownIdentifier): Unknown identifier `EuclideanGeometry.dist_circumcenter_eq_circumradius`

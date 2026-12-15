@@ -1,0 +1,14 @@
+sieve 4s
+f X=1850000: greedy=0.856453307 lp=0.856453307 integral=True sup_eq=True raw=35178.53 omega>=35179 (3s)
+f X=1900000: greedy=0.856968509 lp=0.856968509 integral=True sup_eq=True raw=35150.42 omega>=35151 (3s)
+f X=2000000: greedy=0.857951150 lp=0.857951150 integral=True sup_eq=True raw=35035.16 omega>=35036 (3s)
+f X=2200000: greedy=0.859769324 lp=0.859769324 integral=True sup_eq=True raw=34538.70 omega>=34539 (5s)
+f X=2500000: greedy=0.862165840 lp=0.862165840 integral=True sup_eq=True raw=33257.23 omega>=33258 (7s)
+f X=3000000: greedy=0.865577177 lp=0.865577177 integral=True sup_eq=True raw=29674.67 omega>=29675 (10s)
+f X=4000000: greedy=0.870852017 lp=0.870852017 integral=True sup_eq=True raw=18466.88 omega>=18467 (14s)
+f X=6000000: greedy=0.878107277 lp=0.878107277 integral=True sup_eq=True raw=-15831.24 omega>=None (31s)
+g X=2600000: greedy_g=0.884289767 lp=0.884289767 integral=True sup_eq=True raw=1340846.09 t>=1340847 pmin=2600033 log10m>=8601505 (5s)
+g X=4000000: greedy_g=0.892229255 lp=0.892229255 integral=True sup_eq=True raw=2031082.46 t>=2031083 pmin=4000037 log10m>=13409340 (13s)
+g X=5200000: greedy_g=0.896977228 lp=0.896977228 integral=True sup_eq=True raw=2615717.90 t>=2615718 pmin=5200007 log10m>=17567172 (14s)
+g X=6400000: greedy_g=0.900616013 lp=0.900616013 integral=True sup_eq=True raw=3196057.00 t>=3196058 pmin=6400013 log10m>=21752949 (33s)
+TOTAL 144s

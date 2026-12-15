@@ -1,0 +1,41 @@
+{
+ "checks": {
+  "C0": {
+   "ok": true,
+   "details": "Z/6 I=(3): I^2=I True, c=3 identity-action True, u=3 in T True, (1+u)T=0 True, u^2=-u True, f=-u=3 idempotent True nonzero True"
+  },
+  "C1": {
+   "ok": true,
+   "details": "Z/n n<=60: 201 nonzero ideals tested; I^2=I cases: 139; idempotent found 139; pipeline c (cd=d AND c^2=c) found 139; fails=[]"
+  },
+  "C2": {
+   "ok": true,
+   "details": "F_p[x]/(f) p in 2,3 deg<=3: 131 nonzero ideals, 100 with I^2=I, idempotent found 100/100, fails=[]; F2xF2 product sanity True"
+  },
+  "C3": {
+   "ok": true,
+   "details": "variant-(b) J=T(+)-Z/2 simulated on 111 T's (I^2=I!=0): rng axioms + T-ideal=J-ideal transfer + idempotent scan + nonzero idempotent in T (kill) all verified; fails=[]"
+  },
+  "C4": {
+   "ok": true,
+   "details": "shadow: T^2=0 subset T True, no idempotent in T True, T=JT (sigma surj) True, eps in J^n n<=6 True, chain non-stationary True, J idempotent-free sample True (Theorem C hypothesis T^2=T FAILS on shadow - consistent)"
+  },
+  "C5": {
+   "ok": true,
+   "details": "xF2[x]/(x^5): T^2 subsetneq T True, idempotent-free True, T^5=0 True; xF4[x]/(x^3): T^2 subsetneq T True, idempotent-free True, T^4=0 True (Theorem C silent - hypotheses fail; consistent)"
+  },
+  "C6": {
+   "ok": true,
+   "details": "finite J = dZ/nZ (n<=30): 65 nonzero stabilized T = cap J^n; T^2=T + idempotent verified 65; fails=[] (C-fin: finite idempotent-free J has cap J^n = 0)"
+  },
+  "C7": {
+   "ok": true,
+   "details": "J = P(+)-T on P=2Z, K=Z/p p in 3,5,7: (1)(2)(3)(4) + T=cap J^n=T + TheoremA sigma/u_k consistency all verified per p; fails=[] (countable - K finite; huge K = P-Q1 OPEN)"
+  },
+  "C8": {
+   "ok": true,
+   "details": "P-problem wall: P=(t)F_4[[t]] sigma rng-hom sample True, surjective True (K=F_4 finite); P=2Z sigma -> Z/p (C7); B2 count F_4[t]/(t^4) = 13 = 13 (t167); WALL: huge F_q => (F_q,+) non-Noetherian => W-layer ACC fails => P not rng-Noetherian (paper)"
+  }
+ },
+ "pass": "9/9"
+}

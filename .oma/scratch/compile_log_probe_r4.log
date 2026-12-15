@@ -1,0 +1,16 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_lemmas_t278.lean:180:40: error: Application type mismatch: The argument
+  hp2
+has type
+  (∀ a' ∈ ys, y < a') ∧ List.Pairwise (fun x1 x2 => x1 < x2) ys
+but is expected to have type
+  List.Pairwise (fun x1 x2 => x1 < x2) (y :: ys)
+in the application
+  ih xs (y :: ys) hp1.right hp2
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_lemmas_t278.lean:182:38: error: Application type mismatch: The argument
+  pw2
+has type
+  List.Pairwise (fun x1 x2 => x1 < x2) (y :: ys)
+but is expected to have type
+  List.Pairwise (fun x1 x2 => x1 < x2) ys
+in the application
+  ih (x :: xs) ys pw1 pw2

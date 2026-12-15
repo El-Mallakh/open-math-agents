@@ -1,0 +1,77 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:360:5: warning: Variable name `hsub` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsub
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:434:7: warning: Variable name `P₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:434:10: warning: Variable name `P₂` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P₂
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:594:67: error: Application type mismatch: The argument
+  Eq.symm h1.left
+has type
+  apex G hG5 = A₀
+but is expected to have type
+  A₀ = apex G hG5
+in the application
+  Finset.mem_singleton.mpr (Eq.symm h1.left)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:602:67: error: Application type mismatch: The argument
+  Eq.symm h1.left
+has type
+  apex G hG5 = A₀
+but is expected to have type
+  A₀ = apex G hG5
+in the application
+  Finset.mem_singleton.mpr (Eq.symm h1.left)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:657:52: error: unsolved goals
+T0 : Finset (EuclideanSpace ℝ (Fin 2))
+Qs : Finset (Finset (EuclideanSpace ℝ (Fin 2)))
+hsub : ∀ Q ∈ Qs, Q ⊆ T0
+h2 : ∀ Q ∈ Qs, Q.card = 2
+h36 : 36 ≤ Qs.card
+hT : T0.card = 34
+hcc : ∑ Q ∈ Qs, 2 ≤ ∑ Q ∈ Qs, Q.card
+⊢ ↑Qs.card * 2 = 2 * Qs.card
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:666:47: error: unsolved goals
+T0 : Finset (EuclideanSpace ℝ (Fin 2))
+Qs : Finset (Finset (EuclideanSpace ℝ (Fin 2)))
+hsub : ∀ Q ∈ Qs, Q ⊆ T0
+h2 : ∀ Q ∈ Qs, Q.card = 2
+h36 : 36 ≤ Qs.card
+hT : T0.card = 34
+hid : 72 ≤ ∑ W ∈ T0, {Q ∈ Qs | W ∈ Q}.card
+hnone : ¬∃ W ∈ T0, 3 ≤ {Q ∈ Qs | W ∈ Q}.card
+hle : ∀ W ∈ T0, {Q ∈ Qs | W ∈ Q}.card ≤ 2
+hsum : ∑ i ∈ T0, {Q ∈ Qs | i ∈ Q}.card ≤ ∑ i ∈ T0, 2
+⊢ ↑34 * 2 = 2 * 34
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:861:49: error: Tactic `rcases` failed: `h✝ : Quot.lift (fun l => x ∈ l) ⋯ (G \ TT).val` is not an inductive datatype
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:927:49: error: Tactic `rcases` failed: `h✝ : Quot.lift (fun l => x ∈ l) ⋯ (G \ TT).val` is not an inductive datatype
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:949:46: error: No goals to be solved
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:951:53: error: Function expected at
+  hfiber_sub ?m.2092
+but this term has type
+  ?m.2091 ∈ Finset.powersetCard 5 X
+
+Note: Expected a function because this term is being applied to the argument
+  hG
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:951:64: error: Application type mismatch: The argument
+  G
+has type
+  Finset (EuclideanSpace ℝ (Fin 2))
+of sort `Type` but is expected to have type
+  ?m.2091 ∈ fiber
+of sort `Prop` in the application
+  hfiber_sub G
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:957:46: error: No goals to be solved
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:978:46: error: No goals to be solved
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\erdos827_corelemma.lean:1007:6: warning: declaration uses `sorry`
+RC=1

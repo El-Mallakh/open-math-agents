@@ -1,0 +1,21 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:144:8: warning: declaration uses `sorry`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:383:5: warning: Variable name `hsub` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsub
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:513:8: error: Function expected at
+  Finset.card_sdiff
+but this term has type
+  (?m.548 \ ?m.547).card = Finset.card ?m.548 - (?m.547 ∩ ?m.548).card
+
+Note: Expected a function because this term is being applied to the argument
+  (Finset.singleton_subset_iff.mpr haT)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:515:8: error: Function expected at
+  Finset.card_sdiff
+but this term has type
+  (?m.566 \ ?m.565).card = Finset.card ?m.566 - (?m.565 ∩ ?m.566).card
+
+Note: Expected a function because this term is being applied to the argument
+  (Finset.singleton_subset_iff.mpr haU)

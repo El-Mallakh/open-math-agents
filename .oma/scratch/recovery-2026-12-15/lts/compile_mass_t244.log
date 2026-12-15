@@ -1,0 +1,65 @@
+BridgeMass.lean:78:23: error: Application type mismatch: The argument
+  hnd
+has type
+  L.Nodup
+of sort `Prop` but is expected to have type
+  List ℕ
+of sort `Type` in the application
+  map_sum_toFinset hnd
+BridgeMass.lean:77:49: error: unsolved goals
+Y : List ℚ
+L : List ℕ
+hY : ∀ k < Y.length, 0 ≤ Y.getD k 0
+hnd : L.Nodup
+hbd : ∀ k ∈ L, k < Y.length
+⊢ (List.map (fun k => Y.getD k 0) L).sum ≤ Y.sum
+BridgeMass.lean:89:8: error(lean.invalidField): Invalid field `bind`: The environment does not contain `List.bind`, so it is not possible to project the field `bind` from an expression
+  S
+of type `List ℕ`
+BridgeMass.lean:91:8: error: unsolved goals
+case nil
+inc : ℕ → List (ℕ × ℚ)
+⊢ sorry () = 0
+BridgeMass.lean:93:17: error(lean.unknownIdentifier): Unknown constant `List.bind_cons`
+BridgeMass.lean:95:6: error: linarith failed to find a contradiction
+case cons.h1
+inc : ℕ → List (ℕ × ℚ)
+i : ℕ
+S' : List ℕ
+ih : sorry = (List.map (fun i => (List.map Prod.snd (inc i)).sum) S').sum
+a✝ : sorry < (List.map Prod.snd (inc i)).sum + (List.map (fun i => (List.map Prod.snd (inc i)).sum) S').sum
+⊢ False
+failed
+BridgeMass.lean:93:33: warning: This simp argument is unused:
+  List.map_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.bind_cons, List.sum_append, List.map_cons, List.sum_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BridgeMass.lean:93:50: warning: This simp argument is unused:
+  List.sum_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.bind_cons, List.map_append, List.map_cons, List.sum_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BridgeMass.lean:105:16: error(lean.invalidField): Invalid field `bind`: The environment does not contain `List.bind`, so it is not possible to project the field `bind` from an expression
+  S
+of type `List ℕ`
+BridgeMass.lean:106:21: error(lean.invalidField): Invalid field `bind`: The environment does not contain `List.bind`, so it is not possible to project the field `bind` from an expression
+  S
+of type `List ℕ`
+BridgeMass.lean:108:13: error(lean.invalidField): Invalid field `bind`: The environment does not contain `List.bind`, so it is not possible to project the field `bind` from an expression
+  S
+of type `List ℕ`
+BridgeMass.lean:107:65: error: unsolved goals
+Y : List ℚ
+inc : ℕ → List (ℕ × ℚ)
+S : List ℕ
+hY : ∀ k < Y.length, 0 ≤ Y.getD k 0
+hcons : ∀ i ∈ S, ∀ kv ∈ inc i, kv.2 = Y.getD kv.1 0
+hPnd : sorry
+hPbd : ∀ k ∈ ?m.33, k < Y.length
+P : ?m.76 := sorry
+⊢ (List.map (fun i => (List.map Prod.snd (inc i)).sum) S).sum ≤ Y.sum

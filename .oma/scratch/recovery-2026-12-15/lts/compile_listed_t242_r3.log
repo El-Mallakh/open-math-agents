@@ -1,0 +1,7 @@
+BridgeListed.lean:98:10: error: Type mismatch
+  ih fun j hj => hnode j (List.mem_cons_of_mem i hj)
+has type
+  (List.map (fun i => (List.map Prod.snd (inc i)).sum + z i) S').sum ≤ B →
+    (List.map W S').sum ≤ (List.map (fun i => (List.map Prod.snd (inc i)).sum + z i) S').sum
+but is expected to have type
+  (List.map W S').sum ≤ (List.map (fun j => (List.map Prod.snd (inc j)).sum + z j) S').sum

@@ -1,0 +1,36 @@
+BridgeMass.lean:89:22: error(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` from an expression
+  List.map inc S
+of type `List (List (ℕ × ℚ))`
+BridgeMass.lean:92:8: error: unsolved goals
+case nil
+inc : ℕ → List (ℕ × ℚ)
+⊢ sorry () = 0
+BridgeMass.lean:94:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAppend (List (ℕ × ℚ)) (List (List (ℕ × ℚ))) ?m.41
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BridgeMass.lean:94:69: error: unsolved goals
+inc : ℕ → List (ℕ × ℚ)
+i : ℕ
+S' : List ℕ
+ih : sorry = (List.map (fun i => (List.map Prod.snd (inc i)).sum) S').sum
+⊢ sorry ()
+BridgeMass.lean:108:35: error(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` from an expression
+  List.map inc S
+of type `List (List (ℕ × ℚ))`
+BridgeMass.lean:107:30: error(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` from an expression
+  List.map inc S
+of type `List (List (ℕ × ℚ))`
+BridgeMass.lean:110:29: error(lean.invalidField): Invalid field `join`: The environment does not contain `List.join`, so it is not possible to project the field `join` from an expression
+  List.map inc S
+of type `List (List (ℕ × ℚ))`
+BridgeMass.lean:109:65: error: unsolved goals
+Y : List ℚ
+inc : ℕ → List (ℕ × ℚ)
+S : List ℕ
+hY : ∀ k < Y.length, 0 ≤ Y.getD k 0
+hcons : ∀ i ∈ S, ∀ kv ∈ inc i, kv.2 = Y.getD kv.1 0
+hPnd : sorry
+hPbd : ∀ k ∈ sorry, k < Y.length
+P : ?m.77 := sorry
+⊢ (List.map (fun i => (List.map Prod.snd (inc i)).sum) S).sum ≤ Y.sum

@@ -1,0 +1,10 @@
+probe_bridge_t232.lean:71:80: error: unexpected token '#eval'; expected 'lemma'
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+  32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
+15415068583 / 100000000000
+probe_bridge_t232.lean:75:14: error(lean.invalidField): Invalid field `get?`: The environment does not contain `List.get?`, so it is not possible to project the field `get?` from an expression
+  bridgeU
+of type `List ℚ`
+0
+15415068583 / 100000000000
+probe_bridge_t232.lean:77:48: error: unexpected token '+'; expected command

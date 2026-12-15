@@ -1,0 +1,1 @@
+{"problem":"mo-339657","verdict":"accepted","reason":"kernel accepted; axioms within propext, Classical.choice, Quot.sound","prooflen":"8411 (incumbent 8920, threshold 8474)","checked":"2026-12-07T18:4xZ local tools/check.sh","submitted_as":"https://github.com/lefttosolve2/open-math-agents/pull/224269"}

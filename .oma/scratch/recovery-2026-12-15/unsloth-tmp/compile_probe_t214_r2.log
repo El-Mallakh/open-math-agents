@@ -1,0 +1,167 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:60:0: warning: automatically included section variable(s) unused in theorem `T214Probe.t214_algMap_id`:
+  [IsDomain A]
+  [IsNoetherianRing A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain A] [IsNoetherianRing A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:65:27: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:65:29: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:63:27: warning: Overlapping instance parameters in `t214_isCancelAdd_of_addCommGroup`:
+
+⚠️ `[CommRing
+   A]` and `[AddCommGroup
+   A]` can be used to infer conflicting versions of `[Add
+   A]`, `[AddCommMagma A]`, `[NSMul A]`, `[Neg A]`, `[Sub A]`, `[ZSMul A]`, and `[Zero A]`.
+💡️ Of these, `[AddCommGroup A]` may be removed.
+
+When a data-carrying type class has multiple potential instances coming from different instance parameters, then these potential instances are incompatible. This is an example of an "instance diamond", which leads to unexpected unification failures.
+
+Delete or combine some of your instance parameters to avoid this.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:96:2: error: `one_mem` is not a field of structure `Subring`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:100:2: error: `zero_mem` is not a field of structure `Subring`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:70:54: error: Fields missing: `one_mem'`, `zero_mem'`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:73:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:74:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:79:41: error: Application type mismatch: The argument
+  hb
+has type
+  b.1 - b.2 ∈ I
+of sort `Prop` but is expected to have type
+  ?m.109
+of sort `Type ?u.97` in the application
+  Submodule.smul_mem ?m.116 hb
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:81:41: error: Application type mismatch: The argument
+  ha
+has type
+  a.1 - a.2 ∈ I
+of sort `Prop` but is expected to have type
+  ?m.122
+of sort `Type ?u.102` in the application
+  Submodule.smul_mem ?m.129 ha
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:86:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:87:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:89:27: error: Application type mismatch: The argument
+  hb
+has type
+  b.1 - b.2 ∈ I
+but is expected to have type
+  ?m.149 ∈ ?m.148
+in the application
+  Ideal.add_mem ?m.148 hb
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:91:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:95:28: error: Application type mismatch: The argument
+  ha
+has type
+  a.1 - a.2 ∈ I
+of sort `Prop` but is expected to have type
+  Submodule ?m.199 ?m.200
+of sort `Type ?u.151` in the application
+  @Submodule.neg_mem ?m.199 ?m.200 ?m.201 ?m.202 ?m.203 ha
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:130:29: error: Application type mismatch: The argument
+  hq
+has type
+  ((t213_phi n a) q).1 - ((t213_phi n a) q).2 ∈ Ideal.span (Set.range a)
+but is expected to have type
+  ?m.148 ∈ ?m.147
+in the application
+  Ideal.add_mem ?m.147 hq
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:136:65: error: unsolved goals
+A : Type u
+inst✝² : CommRing A
+inst✝¹ : IsDomain A
+inst✝ : IsNoetherianRing A
+n : ℕ
+a : Fin n → A
+p : MvPolynomial (Fin n) A
+m : Fin n
+hp : ((t213_phi n a) p).1 - ((t213_phi n a) p).2 ∈ Ideal.span (Set.range a)
+hphi : (t213_phi n a) (p * MvPolynomial.X m) = (t213_phi n a) p * (t213_phi n a) (MvPolynomial.X m)
+⊢ (0 m, a m) = (0, a m)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:146:6: error: Type mismatch
+  Submodule.neg_mem ?m.300
+has type
+  ?m.301 ∈ ?m.300 → -?m.301 ∈ ?m.300
+but is expected to have type
+  -(((t213_phi n a) p).2 * a m) ∈ Ideal.span (Set.range a)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:118:14: warning: This simp argument is unused:
+  MvPolynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t214_algMap_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:118:36: warning: This simp argument is unused:
+  t214_algMap_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MvPolynomial.aeval_C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:121:14: warning: This simp argument is unused:
+  MvPolynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t214_algMap_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:121:36: warning: This simp argument is unused:
+  t214_algMap_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MvPolynomial.aeval_C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:185:41: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:189:0: warning: automatically included section variable(s) unused in theorem `T214Probe.t213_phi_preimage`:
+  [IsDomain A]
+  [IsNoetherianRing A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain A] [IsNoetherianRing A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:196:28: warning: This simp argument is unused:
+  MvPolynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sub, map_sum, t214_algMap_id, MvPolynomial.aeval_X, mul_zero, Finset.sum_const_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:196:50: warning: This simp argument is unused:
+  t214_algMap_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sub, map_sum, MvPolynomial.aeval_C, MvPolynomial.aeval_X, mul_zero, Finset.sum_const_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:197:6: warning: This simp argument is unused:
+  MvPolynomial.aeval_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sub, map_sum, MvPolynomial.aeval_C, t214_algMap_id, mul_zero, Finset.sum_const_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t214.lean:234:6: error: Type mismatch: After simplification, term
+  p.property
+ has type
+  True
+but is expected to have type
+  (↑p).1 - (↑p).2 ∈ Ideal.span (Set.range a)
+RC=1

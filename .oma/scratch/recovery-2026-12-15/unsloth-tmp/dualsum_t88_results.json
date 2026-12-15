@@ -1,0 +1,34 @@
+{
+ "meta": {
+  "t": 7.5,
+  "lease": "86582f51-a63f-45f6-b55a-1c4aad0ed13d",
+  "builds_on": "r1refine_t87.py bracket [3320265344, 396038011853]",
+  "method": "dual-sum N3 = sum_E G(R/T(E)); float two-pointer + exact-integer boundary verification"
+ },
+ "regressions": {
+  "N_D3": 860277,
+  "N_E_bestD": 4343865,
+  "b2cap_q2": 9859,
+  "bracket_contained_t87": true,
+  "G_bottom3_eq_ND3": true,
+  "pure_exact_bisect_400E": "0 mismatches",
+  "cell_vs_prefix_61D": "0 mismatches"
+ },
+ "N3_exact": 167447032579,
+ "N3_t87_bracket_before": {
+  "lower": 3320265344,
+  "upper": 396038011853
+ },
+ "bracket_collapse_factor": {
+  "lower_side": 50.432,
+  "upper_side": 2.365
+ },
+ "two_pointer": {
+  "suspicious_margin_lt_1e-12": 31754,
+  "suspicious_pct": 0.731,
+  "exact_adjustments": 3,
+  "margin_threshold": 1e-12
+ },
+ "G_inversions_informational": 0,
+ "trivial_upper_ND3_times_NE": 3736927150605
+}

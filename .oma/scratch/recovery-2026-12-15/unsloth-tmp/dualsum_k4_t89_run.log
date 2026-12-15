@@ -1,0 +1,17 @@
+[   0.0s] consts: R_f = 1.0000656329983173 ; RN digits = 2957
+[   0.0s] Phase R0: b2cap == 9859 (regression OK)
+[   0.4s] Phase R1: k=3 D-count == 860277 (regression OK) in 0.4s
+[   0.5s] Phase R2: k=3 E-count == 4343865 (regression OK) in 0.1s
+[  14.6s] Phase A: enumerated 17914122 feasible D-4-tuples (== N_D4 regression 17914122) in 14.0s
+[  14.6s] Phase A: bestD4 = (7433, 7451, 7457, 7459) ; S_bestD4 = 1.0005370939898588
+[  14.6s] Phase A self-check: 300 random unpacks feasible + S-consistent; bestD4 round-trip OK
+[  17.0s] Phase A: S sorted; S_f range [1.00053709398986, 1.00060035617227]
+[  17.0s] Phase A: cap_bestD4_f = 0.99952879209139422
+[  17.0s] Phase B0: (B'4) self-cap q3 <= 9859 (consistent with b2cap 9859)
+[ 107.2s] Phase B: q3 monotone break at q3=9811 (min-T over cap)
+[ 107.2s] Phase B: streaming done in 90.2s; N_E4 = 112494540 ; N4(partial-acc) = 26866522430094 ; cells+ = 768290 ; susp = 5744760 ; adj = 502
+[ 107.2s] Phase C(a): G(cap(bottom4)) float=17914122 exact-walk=17914122 vs N_D4=17914122 : OK
+[ 107.3s] Phase C(b): 400 sample E4's pure-exact bisect vs accumulated G: 0 mismatches
+[ 107.3s] Phase C(d): N4 <= N_D4*N_E4 = 2015240913893880 : True
+[ 107.3s] DONE -> dualsum_k4_t89_results.json ; N4 = 26866522430094
+EXIT_CODE=0 

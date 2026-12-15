@@ -1,0 +1,39 @@
+BridgeMass.lean:282:5: warning: Variable name `hPmem` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hPmem
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+BridgeMass.lean:322:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeMass.lean:322:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BridgeMass.lean:331:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeMass.lean:331:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BridgeMass.lean:339:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BridgeMass.lean:339:2: warning: Unused tactic linter: `all_goals norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BridgeMass.lean:366:20: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.70 ∈ ?m.70 :: ?m.71
+
+Note: Expected a function because this term is being applied to the argument
+  i
+BridgeMass.lean:390:85: error: Application type mismatch: The argument
+  j2
+has type
+  k ∈ S'
+but is expected to have type
+  j ≠ i
+in the application
+  hshared j (List.mem_cons_of_mem i hj) i List.mem_cons_self j2

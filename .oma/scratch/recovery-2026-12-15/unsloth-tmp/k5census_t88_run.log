@@ -1,0 +1,6 @@
+[   0.0s] consts ready (P,Q ~ 2977 digits)
+[   0.0s] sanity: Smin(5)*Tmin(5) <= R < Smin(20)*Tmin(20) OK (kcap_set=19 context)
+[ 185.8s] N_D5 = 227651584 exact feasible D-5-tuples in 185.8s; distinct feasible r1: 265; r_lo(5) = 5099
+[ 185.8s] members never in any feasible D5: [5021, 5023, 5039, 5051, 5059, 5077, 5081, 5087] (k=3 frozen: [5021,5023,5039]; k=4 adds 5051)
+[ 185.8s] per-r1 first5: {5099: 3, 5101: 3, 5107: 7, 5113: 10, 5119: 17}
+[ 185.8s] DONE -> k5census_t88_results.json

@@ -1,0 +1,7 @@
+[   0.0s] consts: R_f = 1.0000656329983173 ; RN digits = 2957
+[   0.0s] Phase R0: b2cap == b2cap6 == 9859 (regressions OK)
+[   0.0s] Phase A0: bestD6 = (7411, 7417, 7433, 7451, 7457, 7459) ; S_bestD6 = 1.0008070534511211 ; cap_bestD6_f = 0.99925917743060755
+[   0.9s] Phase A progress: i1=40 (r1=5407) N_D6=188828 distinct_r1=28 elapsed=1s
+[  30.7s] Phase A progress: i1=80 (r1=5717) N_D6=13492717 distinct_r1=68 elapsed=31s
+[ 257.2s] Phase A progress: i1=120 (r1=6079) N_D6=156246877 distinct_r1=108 elapsed=257s
+[1016.1s] Phase A progress: i1=160 (r1=6389) N_D6=769138729 distinct_r1=148 elapsed=1016s

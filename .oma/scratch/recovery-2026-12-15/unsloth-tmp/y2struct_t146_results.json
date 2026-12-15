@@ -1,0 +1,255 @@
+{
+ "families": {
+  "A1_F1_min96": {
+   "tested": 1,
+   "pass_G1": 0,
+   "of_G1_L3": 0,
+   "of_G1_L5": 0,
+   "of_G1_L1clean": 0,
+   "pass_G2": 0,
+   "pass_G3": 0,
+   "pass_G4": 0,
+   "EQ_TRUE": 0,
+   "l2_fail_min": null,
+   "l2_fail_min_rigid": null,
+   "l2_fail_mean": null,
+   "v2gap_min": null,
+   "v2gap_max": null,
+   "secs": 0.0
+  },
+  "A2_F2_topshell96": {
+   "tested": 13407,
+   "pass_G1": 429,
+   "of_G1_L3": 429,
+   "of_G1_L5": 144,
+   "of_G1_L1clean": 0,
+   "pass_G2": 104,
+   "pass_G3": 0,
+   "pass_G4": 0,
+   "EQ_TRUE": 0,
+   "l2_fail_min": 93,
+   "l2_fail_min_rigid": null,
+   "l2_fail_mean": 95.8,
+   "v2gap_min": 175,
+   "v2gap_max": 184,
+   "secs": 0.2
+  },
+  "A3_F2c_min97": {
+   "tested": 1,
+   "pass_G1": 0,
+   "of_G1_L3": 0,
+   "of_G1_L5": 0,
+   "of_G1_L1clean": 0,
+   "pass_G2": 0,
+   "pass_G3": 0,
+   "pass_G4": 0,
+   "EQ_TRUE": 0,
+   "l2_fail_min": null,
+   "l2_fail_min_rigid": null,
+   "l2_fail_mean": null,
+   "v2gap_min": null,
+   "v2gap_max": null,
+   "secs": 0.0
+  },
+  "A4_F2c_topshell97": {
+   "tested": 13406,
+   "pass_G1": 415,
+   "of_G1_L3": 415,
+   "of_G1_L5": 137,
+   "of_G1_L1clean": 0,
+   "pass_G2": 106,
+   "pass_G3": 0,
+   "pass_G4": 0,
+   "EQ_TRUE": 0,
+   "l2_fail_min": 95,
+   "l2_fail_min_rigid": null,
+   "l2_fail_mean": 96.82,
+   "v2gap_min": 176,
+   "v2gap_max": 186,
+   "secs": 0.2
+  },
+  "A5_F2b_swap7": {
+   "tested": 407,
+   "pass_G1": 13,
+   "of_G1_L3": 13,
+   "of_G1_L5": 5,
+   "of_G1_L1clean": 0,
+   "pass_G2": 3,
+   "pass_G3": 0,
+   "pass_G4": 0,
+   "EQ_TRUE": 0,
+   "l2_fail_min": 94,
+   "l2_fail_min_rigid": null,
+   "l2_fail_mean": 95.69,
+   "v2gap_min": 186,
+   "v2gap_max": 192,
+   "secs": 0.0
+  },
+  "A6_F2b_swap13": {
+   "tested": 407,
+   "pass_G1": 10,
+   "of_G1_L3": 10,
+   "of_G1_L5": 3,
+   "of_G1_L1clean": 0,
+   "pass_G2": 2,
+   "pass_G3": 0,
+   "pass_G4": 0,
+   "EQ_TRUE": 0,
+   "l2_fail_min": 96,
+   "l2_fail_min_rigid": null,
+   "l2_fail_mean": 96.0,
+   "v2gap_min": 181,
+   "v2gap_max": 184,
+   "secs": 0.0
+  },
+  "A7_F3_strong_min96": {
+   "tested": 1,
+   "pass_G1": 0,
+   "of_G1_L3": 0,
+   "of_G1_L5": 0,
+   "of_G1_L1clean": 0,
+   "pass_G2": 0,
+   "pass_G3": 0,
+   "pass_G4": 0,
+   "EQ_TRUE": 0,
+   "l2_fail_min": null,
+   "l2_fail_min_rigid": null,
+   "l2_fail_mean": null,
+   "v2gap_min": null,
+   "v2gap_max": null,
+   "secs": 0.0
+  },
+  "B1_W96_random": {
+   "tested": 200000,
+   "pass_G1": 6305,
+   "of_G1_L3": 6305,
+   "of_G1_L5": 1548,
+   "of_G1_L1clean": 3880,
+   "pass_G2": 1559,
+   "pass_G3": 0,
+   "pass_G4": 0,
+   "EQ_TRUE": 0,
+   "l2_fail_min": 95,
+   "l2_fail_min_rigid": 95,
+   "l2_fail_mean": 95.99,
+   "v2gap_min": 144,
+   "v2gap_max": 246,
+   "secs": 9.4
+  },
+  "B2_W97_random": {
+   "tested": 100000,
+   "pass_G1": 3121,
+   "of_G1_L3": 3121,
+   "of_G1_L5": 740,
+   "of_G1_L1clean": 1871,
+   "pass_G2": 802,
+   "pass_G3": 0,
+   "pass_G4": 0,
+   "EQ_TRUE": 0,
+   "l2_fail_min": 96,
+   "l2_fail_min_rigid": 96,
+   "l2_fail_mean": 96.99,
+   "v2gap_min": 146,
+   "v2gap_max": 241,
+   "secs": 4.9
+  },
+  "B3_D2_doubleswap": {
+   "tested": 50000,
+   "pass_G1": 1537,
+   "of_G1_L3": 1537,
+   "of_G1_L5": 352,
+   "of_G1_L1clean": 0,
+   "pass_G2": 363,
+   "pass_G3": 0,
+   "pass_G4": 0,
+   "EQ_TRUE": 0,
+   "l2_fail_min": 94,
+   "l2_fail_min_rigid": null,
+   "l2_fail_mean": 96.81,
+   "v2gap_min": 176,
+   "v2gap_max": 196,
+   "secs": 0.9
+  }
+ },
+ "b0": {
+  "bad_pair_count": 70,
+  "bad_pairs_first12": [
+   [
+    7,
+    29
+   ],
+   [
+    7,
+    43
+   ],
+   [
+    7,
+    113
+   ],
+   [
+    7,
+    127
+   ],
+   [
+    7,
+    197
+   ],
+   [
+    7,
+    239
+   ],
+   [
+    7,
+    337
+   ],
+   [
+    7,
+    379
+   ],
+   [
+    7,
+    449
+   ],
+   [
+    7,
+    463
+   ],
+   [
+    7,
+    547
+   ],
+   [
+    7,
+    617
+   ]
+  ],
+  "parity_c3": 49,
+  "parity_even": false,
+  "profile5_phi": 3,
+  "profile5_ok": true,
+  "G1_residue": 5,
+  "G1_ok": false,
+  "phi96_mod7": 0,
+  "eq7_lhs": 0,
+  "eq7_rhs": 1,
+  "bad97_count": 70
+ },
+ "global": {
+  "total_corners": 377630,
+  "total_G1": 11830,
+  "total_G1_L1clean": 5751,
+  "reached_G3": 0,
+  "equation_survivors": 0,
+  "closest_approach": {
+   "res_bits": 747,
+   "fam": "A2_F2_topshell96",
+   "sup_head": [
+    7,
+    13,
+    17,
+    19
+   ]
+  },
+  "secs_total": 15.7
+ }
+}

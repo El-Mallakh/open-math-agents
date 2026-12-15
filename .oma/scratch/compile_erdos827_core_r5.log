@@ -1,0 +1,6 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/erdos827_corelemma.lean:54:13: error: Type mismatch
+  Affine.Simplex.dist_circumcenter_eq_circumradius t i
+has type
+  dist (t.points i) (Affine.Simplex.circumcenter t) = Affine.Simplex.circumradius t
+but is expected to have type
+  dist (Affine.Simplex.circumcenter t) (t.points i) = Affine.Simplex.circumradius t

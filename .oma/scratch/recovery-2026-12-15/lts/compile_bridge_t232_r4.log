@@ -1,0 +1,12 @@
+BridgeDataX200.lean:71:2: error: Tactic `decide` failed for proposition
+  nodeOk = true
+because its `Decidable` instance
+  instDecidableEqBool nodeOk true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLe`, and `Int.decNonneg`, reduction got stuck at the `Decidable` instance
+  match nodeOk, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯

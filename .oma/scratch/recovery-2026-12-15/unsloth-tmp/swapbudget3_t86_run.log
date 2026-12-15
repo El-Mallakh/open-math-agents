@@ -1,0 +1,55 @@
+[   0.1s] Part0 cross-check t84/t85: True (N1=95587 N2=303845961 Kmax=203)
+[   0.1s] PartA K-CAP THEOREM: f(k)=Smin(k)*Tmin(k) strictly increasing; f(19) <= R < f(20) EXACT => k_max_set = 19 (knapsack t85 Kmax=203; sharpening x10.7)
+[   0.1s]   margins: f(19)-R = -4.945166e-06 ; f(20)-R = 1.385481e-06
+[   0.1s] PartB: exact integer consts prepped (P,Q ~ 2969 digits)
+[   0.4s] PartB: N_D3 = 860277 exact feasible D-triples in 0.4s (C(273,3)=3353896 candidates)
+[   0.4s]   r_lo(3) = 5051 (every D member >= 5051); feasible r1 values: 270 distinct, max 7459
+[   0.4s] PartC: (B') pin self-cap q2 <= 9859 (t85 k=2 Q1CAP=9859 -> consistent: True)
+[   0.7s] PartC self-test: closed-form N_E == brute force on 60-prime slice: OK
+[   0.8s] PartC: N_E(bestD=(7451, 7457, 7459)) = 4343865 exact (window cells: 21231); cap_bestD = 0.999663281972
+[   1.1s] PartD: per-r1 feasible census done (0.3s); distinct feasible r1: 270
+[   1.2s]   band r1 in [5021,5500]: n_D= 34525  D*=(5483, 7457, 7459)  N_E(D*)=48962
+[   1.2s]   band r1 in [5501,6000]: n_D=233007  D*=(5987, 7457, 7459)  N_E(D*)=362471
+[   1.3s]   band r1 in [6001,6500]: n_D=415894  D*=(6491, 7457, 7459)  N_E(D*)=1145338
+[   1.4s]   band r1 in [6501,7000]: n_D=162661  D*=(6997, 7457, 7459)  N_E(D*)=2525335
+[   1.5s]   band r1 in [7001,7400]: n_D= 14170  D*=(7393, 7457, 7459)  N_E(D*)=4079518
+[   1.6s]   band r1 in [7401,7459]: n_D=    20  D*=(7451, 7457, 7459)  N_E(D*)=4343865
+[   1.6s] PartD: BRACKET N3: lower >= 4343865 (N_E(bestD)); >= 860277 (N_D3 bottom-corner lemma); upper <= 3736927150605 (trivial) / 1031155059314 (banded)
+[   2.0s] PartE: sampled-family verification (feasible + infeasible boundary)...
+[   2.1s] PartE: 150 sampled FEASIBLE (D,E) families re-verified from scratch (window + pins j=1..4): 0 violations; 150 infeasible-boundary pushes confirmed inadmissible
+[   2.1s] DONE. results -> swapbudget3_t86_results.json
+{
+ "k_cap_theorem": {
+  "k_max_set": 19,
+  "knapsack_Kmax_t85": 203,
+  "sharpening_factor": 10.7,
+  "f19_margin": "-4.945166e-06",
+  "f20_margin": "1.385481e-06",
+  "statement": "f(k)=Smin(k)*Tmin(k) strictly increasing (exact factors >1); f(19)<=R<f(20) exact => no admissible k-swap family with k>=20 at shell 845"
+ },
+ "D_census_k3": {
+  "N_D3": 860277,
+  "r_lo_3": 5051,
+  "distinct_feasible_r1": 270,
+  "candidates_C273_3": 3353896,
+  "bestD": [
+   7451,
+   7457,
+   7459
+  ],
+  "statement": "exact # of D-triples with SOME admissible E (bottom-3 triple always satisfies (B'))"
+ },
+ "E_census_k3": {
+  "N_E_bestD": 4343865,
+  "window_cells_bestD": 21231,
+  "B2_self_cap_q2": 9859,
+  "pins": "j=1 pool-automatic (crown); j=2 = (B') on (q2,q3) exact; j>=3 AUTOMATIC (prod_top_j <= prod_top_2 <= T2 < T_j lemma, sample-verified)"
+ },
+ "N3_bracket": {
+  "lower_N_E_bestD": 4343865,
+  "lower_N_D3": 860277,
+  "upper_trivial": 3736927150605,
+  "upper_banded": 1031155059314,
+  "statement": "N3 = # admissible k=3 swap families (window + pins); exact bracket"
+ }
+}

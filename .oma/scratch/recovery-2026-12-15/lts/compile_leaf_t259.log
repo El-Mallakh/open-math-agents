@@ -1,0 +1,9 @@
+proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean:1:0: error: unknown module prefix 'OMAReductions'
+
+No directory 'OMAReductions' or file 'OMAReductions.olean' in the search path entries:
+c:\Users\George\.elan\toolchains\leanprover--lean4---v4.36.0\lib\lean
+c:\Users\George\.elan\toolchains\leanprover--lean4---v4.36.0\lib\lean
+
+real	0m0.919s
+user	0m0.000s
+sys	0m0.000s

@@ -1,0 +1,11 @@
+BridgeMass.lean:108:60: error: unsolved goals
+Y : List ℚ
+P : List (ℕ × ℚ)
+nodeSum : ℕ → ℚ
+S : List ℕ
+hY : ∀ k < Y.length, 0 ≤ Y.getD k 0
+hconsP : ∀ kv ∈ P, kv.2 = Y.getD kv.1 0
+hPnd : (List.map Prod.fst P).Nodup
+hPbd : ∀ k ∈ List.map Prod.fst P, k < Y.length
+hrel : (List.map Prod.snd P).sum = (List.map nodeSum S).sum
+⊢ (List.map (fun kv => Y.getD kv.1 0) P).sum = (List.map ((fun k => Y.getD k 0) ∘ Prod.fst) P).sum

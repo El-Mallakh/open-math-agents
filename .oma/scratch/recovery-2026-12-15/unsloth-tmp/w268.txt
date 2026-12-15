@@ -1,0 +1,35 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: This simp argument is unused:
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: Unused tactic linter: `all_goals norm_num` does nothing
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: Unused tactic linter: `all_goals norm_num` does nothing
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: Unused tactic linter: `all_goals norm_num` does nothing
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: Unused tactic linter: `norm_num` does nothing
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: Variable name `h3` is not explicitly referenced.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: Variable name `h5` is not explicitly referenced.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: Variable name `hPmem` is not explicitly referenced.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: Variable name `hodd` is not explicitly referenced.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: declaration uses `sorry`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: this tactic is never executed
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: this tactic is never executed
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: this tactic is never executed
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.lean warning: this tactic is never executed
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:

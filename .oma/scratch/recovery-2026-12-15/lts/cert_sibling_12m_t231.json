@@ -1,0 +1,13 @@
+{
+ "tag": "sibling_12m",
+ "X": 12000000,
+ "nodes": 788057,
+ "edges": 1543566,
+ "lp_obj": 1.0601228052775484,
+ "Btilde": 1.060787690629,
+ "threshold": 1.09860919579,
+ "failing": 123477,
+ "worst_slack": -1e-07,
+ "margin": 0.037821505161,
+ "CERTIFIED": false
+}

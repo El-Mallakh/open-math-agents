@@ -1,0 +1,59 @@
+{
+ "S1": {
+  "pass": true,
+  "detail": "Dorroh Z(+)J axioms (assoc/comm/dist): [('2Z/2^3Z', 0), ('2Z/2^4Z', 0), ('2Z/2^5Z', 0), ('xF_2[x]/(x^3)', 0), ('xF_2[x]/(x^4)', 0), ('Z/6', 0), ('Z(+)Z[sqrt2] sampled', 0), ('Z(+)2Z sampled', 0)] - 0 violations => Z(+)J is a commutative ring for every rng J, (z1,j1)(z2,j2) = (z1z2, z1j2+z2j1+j1j2), z*j = iterated sum."
+ },
+ "S2": {
+  "pass": true,
+  "detail": "Z(+)J connected <=> J idempotent-free AND no j^2=-j. Exhaustive scans: 2Z/2^2Z: E_J=[0], N_J=[0], nontriv(Z(+)J)=[], bijection=True, connected=True | 2Z/2^3Z: E_J=[0], N_J=[0], nontriv(Z(+)J)=[], bijection=True, connected=True | 2Z/2^4Z: E_J=[0], N_J=[0], nontriv(Z(+)J)=[], bijection=True, connected=True | 2Z/2^5Z: E_J=[0], N_J=[0], nontriv(Z(+)J)=[], bijection=True, connected=True | 2Z/2^6Z: E_J=[0], N_J=[0], nontriv(Z(+)J)=[], bijection=True, connected=True | xF_2[x]/(x^2): E_J=[(0,)], N_J=[(0,)], nontriv(Z(+)J)=[], bijection=True, connected=True | xF_2[x]/(x^3): E_J=[(0, 0)], N_J=[(0, 0)], nontriv(Z(+)J)=[], bijection=True, connected=True | xF_2[x]/(x^4): E_J=[(0, 0, 0)], N_J=[(0, 0, 0)], nontriv(Z(+)J)=[], bijection=True, connected=True | xF_2[x]/(x^5): E_J=[(0, 0, 0, 0)], N_J=[(0, 0, "
+ },
+ "S3": {
+  "pass": true,
+  "detail": "Z(+)J Noetherian <=> J Noetherian. Model verification: ideal inventories on (Z/2^M)(+)(2Z/2^NZ) via closures of all <=k subsets EQUAL the structural (c,I,x)-prediction (every ideal = <(c,x)> + <0(+)I>, I a J_N-ideal, c a Z-ideal generator, x a lift), all ideals f.g. by <=2 elements, lattice height bounded (ACC simulation), J_N = 2Z/2^NZ has exactly N rng-ideals (2^kZ/2^NZ, k=1..N). J-ideals of J are exactly the Z(+)J-ideals inside 0(+)J: Z(+)J*(0(+)I) = (0, ZI+JI) subset 0(+)I (ACC transfers both ways). The generation bound |gens(A)| <= 1 + |gens(I)| is exactly what makes Z(+)J Noetherian from J Noetherian. (M=2,N=3,subsets<=3): |R|=16, |INV|=1, |PRED|=1, INV==PRED=True, f.g.-ok=True, maxgens=1, height=1, J_N-ideals=3 (pred 3) | (M=2,N=4,subsets<=2): |R|=32, |INV|=1, |PRED|=1, INV==PRED=Tr"
+ },
+ "S4": {
+  "pass": true,
+  "detail": "Finite-residue maximal ideals exist: M_p = {(z,j) : p | z}, rho: Z(+)J ->> Z/p ring hom with kernel M_p (ideal + hom + surj + kernel verified on models) => M_p maximal, residue F_p; exhaustive truncation enumeration: every maximal ideal has finite-field residue (nonzero cosets invertible). K-O kill needs only ONE finite-residue maximal - supplied by M_p (preimages of pZ under Z(+)J -> Z). J=2Z/2^3Z p=3: M_p-ideal=True, rho-hom=True, surj=True, ker=M_p=True, Z/p-field=True | J=2Z/2^3Z p=5: M_p-ideal=True, rho-hom=True, surj=True, ker=M_p=True, Z/p-field=True | J=2Z/2^4Z p=3: M_p-ideal=True, rho-hom=True, surj=True, ker=M_p=True, Z/p-field=True | J=2Z/2^4Z p=5: M_p-ideal=True, rho-hom=True, surj=True, ker=M_p=True, Z/p-field=True | (Z/2^2)(+)(2Z/2^3Z): maximal=0, residue sizes=[], all-residu"
+ },
+ "S5": {
+  "pass": true,
+  "detail": "J=2Z/2^3Z: phi: Z[x] ->> Z(+)J ring-epi (hom=True, surj=True); Z[x] Noetherian domain => small B IS a domain quotient | J=2Z/2^4Z: phi: Z[x] ->> Z(+)J ring-epi (hom=True, surj=True); Z[x] Noetherian domain => small B IS a domain quotient | pullback: phi Z-component = f(0) (True); phi^-1(M_2) = {f : f(0) even} = (2,x) maximal with residue Z[x]/(2,x) = F_2 (agreement True); K-O kill is PURELY cardinality (|B| <= |D|, K-O Lemma 2.1 |D| <= c) => huge B never a domain quotient; small B ARE quotients (t171-6 scoping consistent). J=2Z/2^3Z: phi: Z[x] ->> Z(+)J ring-epi (hom=True, surj=True); Z[x] Noetherian domain => small B IS a domain quotient"
+ },
+ "S6": {
+  "pass": true,
+  "detail": "(a) 2Z: idempotents=[0], j^2=-j=[0] (only 0: True) | (a) 2Z[sqrt2]: idempotents=[(0, 0)], j^2=-j=[(0, 0)] (only 0: True) | (a) 2Z[x] deg<=4 sampled: idempotents=[[0, 0, 0, 0, 0]], j^2=-j=[[0, 0, 0, 0, 0]] (only 0: True) | (a) neg-control 2Z/6Z (2 zero-divisor): idempotents [0, 4] (4 in 2Z/6Z => (3) fails, correctly rejected) | (b) bijection I <-> W = {r : 2r in I} on Z[sqrt2] grids (bound 7, box caveat): 30 generated J-ideals, 18 distinct, I == 2W on grids: True, 2R0-stability of W (2*(jg*w) in I): True; injectivity via 2 nzd | (c) W-wall: I_W = 2W + 4R0 J-ideal for random additive W (all products land in 4R0 subset I_W): True | (d) Z[x] obstruction: W'_n = W_n + 2Z[x] = {p : coeffs above degree n even}; chain strictly increasing (x^{n+1} parity argument); I_n = 2W'_n strictly increasing c"
+ },
+ "V1": {
+  "pass": true,
+  "detail": "P(+)-V ring axioms (assoc/comm/dist), P=2Z sampled, sigma(A)=A mod p, V=Z/p, p in {3,5,7}: 0 violations over 12000 random triples. Mult (A1+v1)(A2+v2) = (A1A2, sigma(A1)v2 + sigma(A2)v1), V^2 = 0."
+ },
+ "V2": {
+  "pass": true,
+  "detail": "p=3: idempotents=[(0, 0)], j^2=-j=[(0, 0)] (only (0,0): True) | p=5: idempotents=[(0, 0)], j^2=-j=[(0, 0)] (only (0,0): True) | p=7: idempotents=[(0, 0)], j^2=-j=[(0, 0)] (only (0,0): True) | neg-control P=Z (unital): idempotent (1,0) present=True (J idempotent-free <=> P idempotent-free: A^2 = A in 2Z forces A = 0 - 2a = 1 has no integer solution)"
+ },
+ "V3": {
+  "pass": true,
+  "detail": "p=3: J^k P-part subset 2^kZ=True; (0,w) in J^k witnesses all k<=6=True (2^5 invertible mod p); T P-part intersection=[0]={0}: True; T=(0,V) HUGE when V huge (R unital collapse); T^2=0 subsetneq T (Theorem-C consistent): True | p=5: J^k P-part subset 2^kZ=True; (0,w) in J^k witnesses all k<=6=True (2^5 invertible mod p); T P-part intersection=[0]={0}: True; T=(0,V) HUGE when V huge (R unital collapse); T^2=0 subsetneq T (Theorem-C consistent): True | p=7: J^k P-part subset 2^kZ=True; (0,w) in J^k witnesses all k<=6=True (2^5 invertible mod p); T P-part intersection=[0]={0}: True; T=(0,V) HUGE when V huge (R unital collapse); T^2=0 subsetneq T (Theorem-C consistent): True"
+ },
+ "V4": {
+  "pass": true,
+  "detail": "p=3: (I_P,W) pair structure: 8 candidates, (I!=0, W=0) correctly rejected via IV subset W (sigma(I)V = V not subset 0), all surviving candidates closure-consistent (structural membership): True | p=5: (I_P,W) pair structure: 8 candidates, (I!=0, W=0) correctly rejected via IV subset W (sigma(I)V = V not subset 0), all surviving candidates closure-consistent (structural membership): True | p=7: (I_P,W) pair structure: 8 candidates, (I!=0, W=0) correctly rejected via IV subset W (sigma(I)V = V not subset 0), all surviving candidates closure-consistent (structural membership): True || General theorem: J Noetherian <= P Noetherian + V Noetherian P-module: J-ideals are pairs (I,W), I P-ideal, W P-submodule of V, IV subset W; ACC diagonal: I_n stabilizes (P Noeth) + W_n stabilizes (V Noeth P-mod"
+ },
+ "V5": {
+  "pass": true,
+  "detail": "(a) p=3: tau: J ->> F_p rng epi (hom=True, surj=True) acting as scalars=True => L5 APPLIES: T = V finite-dim over F_p (dim 1) CONSISTENT (small R case) | (a) p=5: tau: J ->> F_p rng epi (hom=True, surj=True) acting as scalars=True => L5 APPLIES: T = V finite-dim over F_p (dim 1) CONSISTENT (small R case) | (a) p=7: tau: J ->> F_p rng epi (hom=True, surj=True) acting as scalars=True => L5 APPLIES: T = V finite-dim over F_p (dim 1) CONSISTENT (small R case) | (b) s=3: tau(A,v) = A mod s rng epi (hom=True); scalar-on-V=False (expected False); sigma(P) = Z/15 surjective (2 invertible mod 15): True => scalar factorization needs |R| <= |S|: finite s + huge R => NO scalar factorization => NON-SCALAR action (L5-proof mechanism) | (b) s=5: tau(A,v) = A mod s rng epi (hom=True); scalar-on-V=False (e"
+ },
+ "V6": {
+  "pass": true,
+  "detail": "p=3 k=1: A_k=2 in 2^1Z=True; (1+u_k)T=0 exact=True; sigma(u_k)=-1 mod p=True; 1+u_k non-unit (1+A_k = +-1 would force p|1)=True | p=3 k=2: A_k=8 in 2^2Z=True; (1+u_k)T=0 exact=True; sigma(u_k)=-1 mod p=True; 1+u_k non-unit (1+A_k = +-1 would force p|1)=True | p=3 k=3: A_k=8 in 2^3Z=True; (1+u_k)T=0 exact=True; sigma(u_k)=-1 mod p=True; 1+u_k non-unit (1+A_k = +-1 would force p|1)=True | p=3: sigma_k: J ->> F_p rng epi=True; sigma_k(J^3) = F_3-ish via witnesses (2^3 m, 0) (covers all residues=True) - Theorem A (iv) consistent | p=3: J^+ = Z(+)J NON-LOCAL: M_3 = {p=3 | z} maximal (residue F_3, S4 mechanism), M_5 maximal, M_3 != M_5 separated by (3,0): True => Theorem A (ii) confirmed | p=5 k=1: A_k=4 in 2^1Z=True; (1+u_k)T=0 exact=True; sigma(u_k)=-1 mod p=True; 1+u_k non-unit (1+A_k = +-1 w"
+ },
+ "Q1": {
+  "pass": true,
+  "detail": "Z/2^4: 2 zero-divisor (2*8 = 0 mod 16): True => EXCLUDED (2 nzd needed) | Z/3^4: 2 unit (2*41 = 1 mod 81): True => 2R0 = R0 unital, idempotent 1 in 2R0 => EXCLUDED | Z[sqrt2]: 2 nzd (domain, 2 != 0): True; N(2) = 4 not +-1 (non-unit): True => QUALIFIES (countable) | Z[x]: 2 nzd (domain); units(Z[x]) = +-1 (degree additivity) => 2 non-invertible => QUALIFIES arithmetically, but the 2R0-lattice ACC FAILS (S6d: I_n = 2W'_n strictly increasing) => NOT a J-gate instance || The qualifying set (2 nzd + 2 non-invertible) among KNOWN shapes is countable; huge qualifying R0 remains OPEN (t171/t172 wall audit: D+M huge ideal => non-Noetherian; k[x] shapes: 2 unit or 0; Z_(2)[[t]]: |R| = c). The 2R route <=> such R0 + 2R0-lattice ACC."
+ },
+ "_summary": {
+  "total": 13,
+  "pass": 13,
+  "fail": 0
+ }
+}

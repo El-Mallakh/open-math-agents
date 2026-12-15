@@ -1,0 +1,15 @@
+import Mathlib
+#check @Nat.mul_sub_left_distrib
+#check @Nat.sub_add_cancel
+#check @Nat.mul_div_cancel'
+#check @Nat.le_of_mul_le_mul_right
+#check @Nat.totient_mul
+#check @Nat.Prime.coprime_iff_not_dvd
+#check @Nat.dvd_add_iff_right
+#check @Nat.prime_of_mem_primeFactors
+#check @Nat.dvd_of_mem_primeFactors
+#check @Nat.isUnit_iff
+#check @Nat.mul_div_cancel'
+#check @Nat.div_pos
+#check @Nat.le_of_dvd
+#check @Nat.mul_lt_mul_of_pos_left

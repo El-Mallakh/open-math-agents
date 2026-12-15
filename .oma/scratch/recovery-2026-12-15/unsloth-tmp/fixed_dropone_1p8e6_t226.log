@@ -1,0 +1,2 @@
+STRICT drop-one at X=1.8e6: 38441 checked, 54s | improving: 0 | best net -5.556e-07 (r=1799983)
+greedy sum_f = 0.855904198

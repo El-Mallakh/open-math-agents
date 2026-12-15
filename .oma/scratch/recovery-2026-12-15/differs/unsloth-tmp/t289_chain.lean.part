@@ -1,0 +1,232 @@
+-- ============ the H1 step (density kill) - blueprint items 1-8 of the R2 header ============
+
+/-- H1 of the R2 reduction (step P9.R2.H1): the bounded branch |L| <= 844 dies by the
+density argument. Local copy of the reduction's H1 statement (the R2 module is not
+merged yet; on merge the step file is this + the import + OMA.solution := h1_kill). -/
+def H1 : Prop := ∀ n : ℕ, n ≠ 0 → Squarefree n → n % 96 = 95 → ¬ 3 ∣ n → ¬ 5 ∣ n →
+  98 ≤ n.primeFactors.card →
+  (n.primeFactors.filter (fun q => 541 < q)).card ≤ 844 →
+  n + 1 ≠ 3 * n.totient
+
+theorem h1_kill : H1 := by
+  intro n hn0 hsq h95 h3 h5 hge98 hLcard heq
+  have hf7 : ∀ q ∈ n.primeFactors, 7 ≤ q := fun q hq => factor_ge_7 n h95 h3 h5 q hq
+  set A := n.primeFactors.filter (fun q => q ≤ 541) with hAdef
+  set L := n.primeFactors.filter (fun q => 541 < q) with hLdef
+  set O' := SP97fin \ A with hOdef
+  have hLcardL : L.card ≤ 844 := by
+    rw [hLdef]
+    exact hLcard
+  -- A = S ∩ SP97fin (the small factors are exactly the SP97fin ones)
+  have hAsub : A ⊆ SP97fin := by
+    intro q hq
+    have hqS : q ∈ n.primeFactors := (Finset.mem_filter.mp hq).1
+    have hq541 : q ≤ 541 := (Finset.mem_filter.mp hq).2
+    have hq7 : 7 ≤ q := hf7 q hqS
+    by_contra hnb
+    exact (coversSP97 q (by omega) hq7 hnb) (Nat.prime_of_mem_primeFactors hqS)
+  have hAeq : A = n.primeFactors ∩ SP97fin := by
+    ext q
+    constructor
+    · intro hq
+      exact Finset.mem_inter.mpr ⟨(Finset.mem_filter.mp hq).1, hAsub q hq⟩
+    · intro hq
+      have hqS : q ∈ n.primeFactors := (Finset.mem_inter.mp hq).1
+      have hqB : q ∈ SP97fin := (Finset.mem_inter.mp hq).2
+      exact Finset.mem_filter.mpr ⟨hqS, (boundsSP97 q hqB).2⟩
+  -- the 14 clauses hold for O' (cover derivation from pairwise rigidity)
+  have hcl : ∀ q ∈ C14fin, q ∈ O' ∨ WqFin q ⊆ O' := by
+    intro q hq
+    have h := clause_deriv n hn0 hsq heq q hq
+    rw [← hAeq] at h
+    exact h
+  have hO2 : ∀ q ∈ O', 2 ≤ q := by
+    intro q hq
+    have hq' : q ∈ SP97fin \ A := hq
+    exact SP97fin_ge2 q (Finset.mem_sdiff.mp hq').1
+  have hboost : (B14N : ℚ) / B14D ≤ boost O' := boost_ge_B14_master O' hO2 hcl
+  -- P(S) = phi(n)/n = (n+1)/(3n)
+  have hPSval : ∏ q ∈ n.primeFactors, (1 - (q : ℚ)⁻¹) = ((n + 1 : ℕ) : ℚ) / (3 * (n : ℚ)) := by
+    rw [prod_one_sub_inv n.primeFactors hf7]
+    have hphi : ((∏ q ∈ n.primeFactors, (q - 1) : ℕ) : ℚ) = (n.totient : ℚ) := by
+      exact_mod_cast (phi_eq_prod_pred n hn0 hsq).symm
+    have hprod : ((∏ q ∈ n.primeFactors, q : ℕ) : ℚ) = (n : ℚ) := by
+      exact_mod_cast Nat.prod_primeFactors_of_squarefree hsq
+    rw [hphi, hprod]
+    have hphi3 : (n.totient : ℚ) = ((n + 1 : ℕ) : ℚ) / 3 := by
+      have hc : ((n + 1 : ℕ) : ℚ) = 3 * (n.totient : ℚ) := by exact_mod_cast heq
+      linarith
+    rw [hphi3]
+    have hnq : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hn0
+    field_simp
+  -- S = A ∪ L (disjoint)
+  have hAL : A ∪ L = n.primeFactors := by
+    ext x
+    simp only [hAdef, hLdef, Finset.mem_union, Finset.mem_filter]
+    constructor
+    · rintro (⟨hS, _⟩ | ⟨hS, _⟩) <;> exact hS
+    · intro hS
+      by_cases hx : x ≤ 541
+      · exact Or.inl ⟨hS, hx⟩
+      · exact Or.inr ⟨hS, by omega⟩
+  have hdisjAL : Disjoint A L := by
+    rw [Finset.disjoint_left]
+    intro x hxA hxL
+    have h1 : x ≤ 541 := (Finset.mem_filter.mp hxA).2
+    have h2 : 541 < x := (Finset.mem_filter.mp hxL).2
+    omega
+  have hPSsplit : ∏ q ∈ n.primeFactors, (1 - (q : ℚ)⁻¹) =
+      (∏ q ∈ A, (1 - (q : ℚ)⁻¹)) * (∏ q ∈ L, (1 - (q : ℚ)⁻¹)) := by
+    rw [← hAL, Finset.prod_union hdisjAL]
+  -- A ∪ (SP97fin \ A) = SP97fin, disjoint (hoisted: card count + hprodB)
+  have hAO2 : A ∪ (SP97fin \ A) = SP97fin := by
+    ext x
+    simp only [Finset.mem_union, Finset.mem_sdiff]
+    constructor
+    · rintro (hA | ⟨hB, _⟩)
+      · exact hAsub x hA
+      · exact hB
+    · intro hB
+      by_cases hA : x ∈ A
+      · exact Or.inl hA
+      · exact Or.inr ⟨hB, hA⟩
+  have hdAO2 : Disjoint A (SP97fin \ A) := by
+    rw [Finset.disjoint_left]
+    intro x hxA hx
+    exact (Finset.mem_sdiff.mp hx).2 hxA
+  -- card count: |SP97fin \ A| + 1 <= |L|  (omega >= 98)
+  have hc1 : A.card + L.card = n.primeFactors.card := by
+    rw [← hAL]
+    exact (Finset.card_union_of_disjoint hdisjAL).symm
+  have hc2 : A.card + (SP97fin \ A).card = 97 := by
+    calc A.card + (SP97fin \ A).card = (A ∪ (SP97fin \ A)).card :=
+          (Finset.card_union_of_disjoint hdAO2).symm
+      _ = SP97fin.card := by rw [hAO2]
+      _ = 97 := cardSP97
+  have hcardL' : (SP97fin \ A).card + 1 ≤ L.card := by omega
+  -- L's elements are >= 547; SP97fin \ A's are <= 541
+  have hL547 : ∀ q ∈ L, 547 ≤ q := by
+    intro q hq
+    have hqS : q ∈ n.primeFactors := (Finset.mem_filter.mp hq).1
+    have hq541 : 541 < q := (Finset.mem_filter.mp hq).2
+    exact prime_gt_541_ge_547 q hq541 (Nat.prime_of_mem_primeFactors hqS)
+  have hB541 : ∀ q ∈ SP97fin \ A, q ≤ 541 := by
+    intro q hq
+    exact (boundsSP97 q (Finset.mem_sdiff.mp hq).1).2
+  -- n >= nmin98 = R97 * 547 (the 98-smallest-prime product bound)
+  have hnmin : nmin98 ≤ n := by
+    have hprodS : (∏ q ∈ n.primeFactors, q) = (∏ q ∈ A, q) * (∏ q ∈ L, q) := by
+      rw [← hAL, Finset.prod_union hdisjAL]
+    have hprodB : R97 = (∏ q ∈ A, q) * (∏ q ∈ SP97fin \ A, q) := by
+      rw [← prod_SP97fin_id]
+      conv_lhs => rw [← hAO2, Finset.prod_union hdAO2]
+    have h1L : (∏ q ∈ L, q) ≥ 547 ^ L.card := by
+      calc (∏ q ∈ L, q) ≥ ∏ q ∈ L, 547 :=
+            Finset.prod_le_prod (fun q hq => by norm_num) (fun q hq => hL547 q hq)
+        _ = 547 ^ L.card := by rw [Finset.prod_const]
+    have h2L : (∏ q ∈ SP97fin \ A, q) ≤ 547 ^ (SP97fin \ A).card := by
+      calc (∏ q ∈ SP97fin \ A, q) ≤ ∏ q ∈ SP97fin \ A, 541 :=
+            Finset.prod_le_prod (fun q hq => Nat.zero_le q) (fun q hq => hB541 q hq)
+        _ = 541 ^ (SP97fin \ A).card := by rw [Finset.prod_const]
+        _ ≤ 547 ^ (SP97fin \ A).card :=
+            pow_le_pow_left' (by norm_num) (SP97fin \ A).card
+    have h3L : 547 ^ ((SP97fin \ A).card + 1) ≤ 547 ^ L.card :=
+      pow_le_pow_right' (by norm_num) hcardL'
+    calc nmin98 = R97 * 547 := rfl
+      _ = ((∏ q ∈ A, q) * (∏ q ∈ SP97fin \ A, q)) * 547 := by rw [hprodB]
+      _ ≤ ((∏ q ∈ A, q) * (547 ^ (SP97fin \ A).card)) * 547 :=
+          Nat.mul_le_mul (Nat.mul_le_mul_left _ h2L) (Nat.le_refl 547)
+      _ = (∏ q ∈ A, q) * (547 ^ (SP97fin \ A).card * 547) := by ring
+      _ = (∏ q ∈ A, q) * 547 ^ ((SP97fin \ A).card + 1) := by rw [← pow_succ]
+      _ ≤ (∏ q ∈ A, q) * 547 ^ L.card := Nat.mul_le_mul_left _ h3L
+      _ ≤ (∏ q ∈ A, q) * (∏ q ∈ L, q) := Nat.mul_le_mul_left _ h1L
+      _ = n := by rw [← hprodS, Nat.prod_primeFactors_of_squarefree hsq]
+  -- P(A) = (M97/R97) * boost(O') >= (M97/R97) * B14
+  have hm97 : ∏ q ∈ SP97fin, (1 - (q : ℚ)⁻¹) = (M97 : ℚ) / (R97 : ℚ) := by
+    rw [prod_one_sub_inv SP97fin (fun q h => (boundsSP97 q h).1), prod_SP97fin_pred, prod_SP97fin_id]
+  have hPO : ∏ q ∈ O', (1 - (q : ℚ)⁻¹) = (boost O')⁻¹ := by
+    have hterm : ∀ q ∈ O', (1 - (q : ℚ)⁻¹) = ((q : ℚ) / ((q : ℚ) - 1))⁻¹ := by
+      intro q hq
+      have hq7 : 7 ≤ q := (boundsSP97 q (Finset.mem_sdiff.mp hq).1).1
+      have hq0 : (q : ℚ) ≠ 0 := by positivity
+      have hq1 : (q : ℚ) - 1 ≠ 0 := by
+        have : (7 : ℚ) ≤ (q : ℚ) := by exact_mod_cast hq7
+        linarith
+      field_simp
+    rw [Finset.prod_congr rfl hterm, Finset.prod_inv_distrib]
+  have hneboost : boost O' ≠ 0 := by
+    have h1 : 1 ≤ boost O' := one_le_boost O' hO2
+    linarith
+  have hnePO : (∏ q ∈ O', (1 - (q : ℚ)⁻¹)) ≠ 0 := by
+    rw [hPO]
+    exact inv_ne_zero hneboost
+  have hdisjAO : Disjoint A O' := by
+    rw [hOdef]
+    exact hdAO2
+  have hAO : A ∪ O' = SP97fin := by
+    rw [hOdef]
+    exact hAO2
+  have hAOU : (∏ q ∈ A, (1 - (q : ℚ)⁻¹)) * (∏ q ∈ O', (1 - (q : ℚ)⁻¹)) = (M97 : ℚ) / (R97 : ℚ) := by
+    rw [← Finset.prod_union hdisjAO, hAO, hm97]
+  have hPA : ∏ q ∈ A, (1 - (q : ℚ)⁻¹) = (M97 : ℚ) / (R97 : ℚ) * boost O' := by
+    calc ∏ q ∈ A, (1 - (q : ℚ)⁻¹)
+        = (∏ q ∈ A, (1 - (q : ℚ)⁻¹)) * (∏ q ∈ O', (1 - (q : ℚ)⁻¹)) *
+            (∏ q ∈ O', (1 - (q : ℚ)⁻¹))⁻¹ := by
+          rw [mul_assoc, mul_inv_cancel₀ hnePO, mul_one]
+      _ = ((M97 : ℚ) / (R97 : ℚ)) * boost O' := by
+          rw [hAOU, hPO, inv_inv]
+  have hPAge : (M97 : ℚ) / (R97 : ℚ) * ((B14N : ℚ) / B14D) ≤ ∏ q ∈ A, (1 - (q : ℚ)⁻¹) := by
+    rw [hPA]
+    have hm : 0 ≤ (M97 : ℚ) / (R97 : ℚ) := div_nonneg (Nat.cast_nonneg M97) (Nat.cast_nonneg R97)
+    exact mul_le_mul_of_nonneg_left hboost hm
+  -- P(L) >= P844N/P844D (swap lemma instantiated at B844fin + the sieve cover)
+  have hPL : (P844N : ℚ) / P844D ≤ ∏ q ∈ L, (1 - (q : ℚ)⁻¹) := by
+    have hT : ∀ q ∈ L, q.Prime ∧ 547 ≤ q := by
+      intro q hq
+      have hqS : q ∈ n.primeFactors := (Finset.mem_filter.mp hq).1
+      have hq541 : 541 < q := (Finset.mem_filter.mp hq).2
+      exact ⟨Nat.prime_of_mem_primeFactors hqS,
+        prime_gt_541_ge_547 q hq541 (Nat.prime_of_mem_primeFactors hqS)⟩
+    exact P844_le L hT hLcardL covers844
+  -- the certificate: (nmin98+1)/(3*nmin98) < (M97/R97) * B14 * P844
+  have hcert : ((nmin98 + 1 : ℕ) : ℚ) / (3 * (nmin98 : ℕ)) <
+      ((M97 : ℚ) / (R97 : ℚ)) * ((B14N : ℚ) / B14D) * ((P844N : ℚ) / P844D) := by
+    have heq1 : ((M97 : ℚ) / (R97 : ℚ)) * ((B14N : ℚ) / B14D) * ((P844N : ℚ) / P844D) =
+        ((M97 * B14N * P844N : ℕ) : ℚ) / ((R97 * B14D * P844D : ℕ) : ℚ) := by
+      have hR97n : (R97 : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by decide +kernel : R97 ≠ 0)
+      have hB14n : (B14D : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by decide +kernel : B14D ≠ 0)
+      have hP844n : (P844D : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (by decide +kernel : P844D ≠ 0)
+      push_cast
+      field_simp
+      ring
+    have h3n : (0 : ℚ) < 3 * (nmin98 : ℕ) :=
+      mul_pos (by norm_num) (Nat.cast_pos.mpr (by decide +kernel : 0 < nmin98))
+    have hRB : (0 : ℚ) < (R97 * B14D * P844D : ℕ) :=
+      Nat.cast_pos.mpr (by decide +kernel : 0 < R97 * B14D * P844D)
+    rw [heq1, div_lt_div_iff₀ h3n hRB]
+    exact_mod_cast (by nlinarith [omega98_large_cap_cert_B14])
+  -- step 1: (nmin98+1)/(3*nmin98) < (n+1)/(3n)
+  have hposA : 0 ≤ ∏ q ∈ A, (1 - (q : ℚ)⁻¹) := by
+    apply Finset.prod_nonneg
+    intro q hq
+    have hq7 : 7 ≤ q := hf7 q ((Finset.mem_filter.mp hq).1)
+    have : (0 : ℚ) ≤ 1 - (q : ℚ)⁻¹ := by
+      have : (q : ℚ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by exact_mod_cast (by omega : 1 ≤ q))
+      linarith
+    exact this
+  have hchain : ((M97 : ℚ) / (R97 : ℚ)) * ((B14N : ℚ) / B14D) * ((P844N : ℚ) / P844D)
+      ≤ (∏ q ∈ A, (1 - (q : ℚ)⁻¹)) * (∏ q ∈ L, (1 - (q : ℚ)⁻¹)) :=
+    mul_le_mul hPAge hPL (div_nonneg (Nat.cast_nonneg P844N) (Nat.cast_nonneg P844D)) hposA
+  have hstep1 : ((nmin98 + 1 : ℕ) : ℚ) / (3 * (nmin98 : ℕ)) < ((n + 1 : ℕ) : ℚ) / (3 * (n : ℕ)) := by
+    linarith [hPSsplit, hPSval, hchain, hcert]
+  -- step 2: (n+1)/(3n) <= (nmin98+1)/(3*nmin98)  (n >= nmin98)
+  have hstep2 : ((n + 1 : ℕ) : ℚ) / (3 * (n : ℕ)) ≤ ((nmin98 + 1 : ℕ) : ℚ) / (3 * (nmin98 : ℕ)) := by
+    have hnmin' : (nmin98 : ℚ) ≤ (n : ℚ) := by exact_mod_cast hnmin
+    have hn0' : (0 : ℚ) < (n : ℚ) := by exact_mod_cast (by omega : 0 < n)
+    have hnmin0 : (0 : ℚ) < (nmin98 : ℚ) := by exact_mod_cast (by decide +kernel : 0 < nmin98)
+    have hb : (0 : ℚ) < 3 * (n : ℕ) := mul_pos (by norm_num) hn0'
+    have hd : (0 : ℚ) < 3 * (nmin98 : ℕ) := mul_pos (by norm_num) hnmin0
+    rw [div_le_div_iff₀ hb hd]
+    push_cast
+    nlinarith
+  linarith [hstep1, hstep2]

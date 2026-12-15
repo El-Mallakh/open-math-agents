@@ -1,0 +1,24 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/.oma/scratch/overlap_structure_t273.lean:138:29: error: Application type mismatch: The argument
+  hC₁nA
+has type
+  C₁ ≠ A
+but is expected to have type
+  A ≠ C₁
+in the application
+  hnc4 A B C₁ C₂ hAB hC₁nA
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/.oma/scratch/overlap_structure_t273.lean:139:29: error: Application type mismatch: The argument
+  hC₁nA
+has type
+  C₁ ≠ A
+but is expected to have type
+  A ≠ C₁
+in the application
+  hnc4 A B C₁ C₃ hAB hC₁nA
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/sandbox/.oma/scratch/overlap_structure_t273.lean:140:29: error: Application type mismatch: The argument
+  hC₂nA
+has type
+  C₂ ≠ A
+but is expected to have type
+  A ≠ C₂
+in the application
+  hnc4 A B C₂ C₃ hAB hC₂nA

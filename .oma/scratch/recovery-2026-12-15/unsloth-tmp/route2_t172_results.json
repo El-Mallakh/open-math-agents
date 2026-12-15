@@ -1,0 +1,18 @@
+{
+ "turn": 172,
+ "date": "2026-12-10",
+ "batteries": {
+  "N1_finite_kill": {
+   "ok": true,
+   "detail": "rings checked: 66 (skip 0); connected => local AND T=0: HOLDS; T!=0 witnesses (all disconnected): ['Z/6', 'Z/10', 'Z/12', 'Z/2xZ/2', 'Z/2xZ/3', 'Z/2xZ/4', 'Z/3xZ/2', 'Z/3xZ/3', 'Z/3xZ/4', 'Z/4xZ/2', 'Z/4xZ/3', 'Z/4xZ/4', 'F_2[x]/(0,1,1)', 'F_2[x]/(0,0,1,1)', 'F_2[x]/(0,1,0,1)', 'F_2[x]/(0,1,1,1)', 'F_2[x]/(1,0,0,1)', 'F_2[x]/(0,0,0,1,1)', 'F_2[x]/(0,0,1,0,1)', 'F_2[x]/(0,0,1,1,1)', 'F_2[x]/(0,1,0,0,1)', 'F_2[x]/(0,1,0,1,1)', 'F_2[x]/(0,1,1,0,1)', 'F_2[x]/(0,1,1,1,1)', 'F_2[x]/(1,0,1,1,1)', 'F_2[x]/(1,1,0,1,1)', 'F_2[x]/(1,1,1,0,1)', 'F_3[x]/(0,1,1)', 'F_3[x]/(0,2,1)', 'F_3[x]/(2,0,1)', 't160 F_2[t,u]/(t^2-t,u^2)', 'M7a-h1 F_2[t,u]/(t^2-t,u^2-t)']"
+  },
+  "N2_splitting_census": {
+   "ok": true,
+   "detail": "Z/4 seed 2: no-split; Z/9 seed 3: no-split; Z/27 seed 3: no-split; F_2[x]/(x^2): [(2, \"SPLIT (|B'|=2, B'=[0, 1]...)\")]; F_2[x,y]/(x^2,y^2): [(2, \"SPLIT (|B'|=4, B'=[0, 1, 4, 5]...)\"), (4, \"SPLIT (|B'|=4, B'=[0, 1, 2, 3]...)\"), (6, \"SPLIT (|B'|=4, B'=[0, 1, 2, 3]...)\"), (8, 'NO-SPLIT'), (10, \"SPLIT (|B'|=4, B'=[0, 1, 4, 5]...)\"), (12, \"SPLIT (|B'|=4, B'=[0, 1, 2, 3]...)\"), (14, \"SPLIT (|B'|=4, B'=[0, 1, 2, 3]...)\")]; F_2[x,y]/(x^2,xy,y^2): [(2, \"SPLIT (|B'|=4, B'=[0, 1, 4, 5]...)\"), (4, \"SPLIT (|B'|=4, B'=[0, 1, 2, 3]...)\"), (6, \"SPLIT (|B'|=4, B'=[0, 1, 2, 3]...)\")]; F_2[x,y]/(x^2,y^3,xy-y^2): [(4, 'NO-SPLIT'), (8, 'NO-SPLIT'), (12, 'NO-SPLIT')]; t160 F_2[t,u]/(t^2-t,u^2): [(2, \"SPLIT (|B'|=4, B'=[0, 1, 4, 5]...)\"), (8, \"SPLIT (|B'|=8, B'=[0, 1, 4, 5, 10, 11]...)\"), (10, \"SPLIT (|B'|=8, B'=[0, 1, 4, 5, 8, 9]...)\")]; M7a-h1 F_2[t,u]/(t^2-t,u^2-t): [(6, \"SPLIT (|B'|=4, B'=[0, 1, 4, 5]...)\"), (10, \"SPLIT (|B'|=8, B'=[0, 1, 4, 5, 8, 9]...)\"), (12, \"SPLIT (|B'|=8, B'=[0, 1, 4, 5, 10, 11]...)\")]; RB0-trunc D=2 F_2[t,x]/(x^2,x(1-t)): [(4, 'NO-SPLIT'), (8, \"SPLIT (|B'|=8, B'=[0, 1, 2, 3, 4, 5]...)\"), (12, 'NO-SPLIT')]"
+  },
+  "Q_bookkeeping": {
+   "ok": true,
+   "detail": "T172-1 (finite kill): finite commutative R + T_m != 0 => nontrivial idempotent => disconnected; finite connected => local => m nilpotent => T_m = 0. Torsion route purely about HUGE B. T172-2 (splitting census): see N2; splitting model-dependent; finite non-split (Z/p^k k>=3) irrelevant (T172-1); huge-B splitting remains the open gate. Route status after t171+t172: finite dead; connected families surveyed dead (t171 M7a/M7b); non-nilpotent structure idempotent-case proven (t171 T171-4); remaining: huge connected Noeth B + finite-residue m + T_m != 0 (non-nilpotent route) OR square-zero seed + splitting analysis for huge B."
+  }
+ }
+}

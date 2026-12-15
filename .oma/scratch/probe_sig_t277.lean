@@ -1,0 +1,15 @@
+import Mathlib
+#check @List.mem_cons_self
+#check @List.mem_cons_of_mem
+#check @Finset.mem_toFinset
+#check @List.mem_toFinset
+#check @List.getD_cons_succ
+#check @List.getD_cons_zero
+#check @List.sum_toFinset
+#check @Finset.sum_union
+#check @Finset.disjoint_empty_left
+#check @List.nodup_cons
+#check @List.mem_map
+#check @Finset.sum_range_succ'
+#check @List.map_map
+#check @Finset.sum_le_sum_of_subset_of_nonneg

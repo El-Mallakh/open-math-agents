@@ -1,0 +1,217 @@
+BridgeMass.lean:282:5: warning: Variable name `hPmem` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hPmem
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+BridgeMass.lean:315:12: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨0, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨0, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨1, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨1, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨2, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨2, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨3, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨3, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨4, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨4, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨5, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨5, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨6, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨6, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨7, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨7, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨8, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨8, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨9, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨9, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨10, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨10, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨11, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨11, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨12, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨12, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨13, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨13, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨14, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨14, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨15, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨15, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨16, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨16, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨17, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨17, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨18, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨18, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨19, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨19, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨20, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨20, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨21, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨21, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨22, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨22, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨23, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨23, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨24, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨24, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:330:12: error: Expected type must not contain free variables
+  PX.getD (E200.get ⟨25, ⋯⟩).1 0 ∣ PX.getD (E200.get ⟨25, ⋯⟩).2 0 - 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨0, ⋯⟩).1 ≠ (E200.get ⟨0, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨1, ⋯⟩).1 ≠ (E200.get ⟨1, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨2, ⋯⟩).1 ≠ (E200.get ⟨2, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨3, ⋯⟩).1 ≠ (E200.get ⟨3, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨4, ⋯⟩).1 ≠ (E200.get ⟨4, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨5, ⋯⟩).1 ≠ (E200.get ⟨5, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨6, ⋯⟩).1 ≠ (E200.get ⟨6, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨7, ⋯⟩).1 ≠ (E200.get ⟨7, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨8, ⋯⟩).1 ≠ (E200.get ⟨8, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨9, ⋯⟩).1 ≠ (E200.get ⟨9, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨10, ⋯⟩).1 ≠ (E200.get ⟨10, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨11, ⋯⟩).1 ≠ (E200.get ⟨11, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨12, ⋯⟩).1 ≠ (E200.get ⟨12, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨13, ⋯⟩).1 ≠ (E200.get ⟨13, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨14, ⋯⟩).1 ≠ (E200.get ⟨14, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨15, ⋯⟩).1 ≠ (E200.get ⟨15, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨16, ⋯⟩).1 ≠ (E200.get ⟨16, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨17, ⋯⟩).1 ≠ (E200.get ⟨17, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨18, ⋯⟩).1 ≠ (E200.get ⟨18, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨19, ⋯⟩).1 ≠ (E200.get ⟨19, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨20, ⋯⟩).1 ≠ (E200.get ⟨20, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨21, ⋯⟩).1 ≠ (E200.get ⟨21, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨22, ⋯⟩).1 ≠ (E200.get ⟨22, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨23, ⋯⟩).1 ≠ (E200.get ⟨23, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨24, ⋯⟩).1 ≠ (E200.get ⟨24, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+BridgeMass.lean:337:12: error: Expected type must not contain free variables
+  (E200.get ⟨25, ⋯⟩).1 ≠ (E200.get ⟨25, ⋯⟩).2
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables

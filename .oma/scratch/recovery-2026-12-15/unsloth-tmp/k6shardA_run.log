@@ -1,0 +1,18 @@
+[   0.0s] shardA i1[0,161): resume: 0 i1's already done
+[   0.1s] shardA i1[0,161): progress i1=20 (r1=5209) shard_total=484 elapsed=0s
+[   0.3s] shardA i1[0,161): progress i1=30 (r1=5303) shard_total=17580 elapsed=0s
+[   0.9s] shardA i1[0,161): progress i1=40 (r1=5407) shard_total=188828 elapsed=1s
+[   2.7s] shardA i1[0,161): progress i1=50 (r1=5477) shard_total=737828 elapsed=3s
+[   6.5s] shardA i1[0,161): progress i1=60 (r1=5557) shard_total=2152758 elapsed=7s
+[  15.7s] shardA i1[0,161): progress i1=70 (r1=5651) shard_total=6075234 elapsed=16s
+[  31.6s] shardA i1[0,161): progress i1=80 (r1=5717) shard_total=13492717 elapsed=32s
+[  60.0s] shardA i1[0,161): progress i1=90 (r1=5813) shard_total=28240483 elapsed=60s
+[ 102.6s] shardA i1[0,161): progress i1=100 (r1=5869) shard_total=51857517 elapsed=103s
+[ 165.3s] shardA i1[0,161): progress i1=110 (r1=5987) shard_total=89403401 elapsed=165s
+[ 266.8s] shardA i1[0,161): progress i1=120 (r1=6079) shard_total=156246877 elapsed=267s
+[ 402.0s] shardA i1[0,161): progress i1=130 (r1=6163) shard_total=250586978 elapsed=402s
+[ 582.6s] shardA i1[0,161): progress i1=140 (r1=6257) shard_total=385386770 elapsed=583s
+[ 804.4s] shardA i1[0,161): progress i1=150 (r1=6323) shard_total=559614669 elapsed=804s
+[1056.1s] shardA i1[0,161): progress i1=160 (r1=6389) shard_total=769138729 elapsed=1056s
+[1056.1s] shardA i1[0,161): DONE -> k6shardA_t91_summary.json (total=769138729, complete=True)
+EXIT_CODE=0 

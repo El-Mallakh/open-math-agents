@@ -1,0 +1,63 @@
+{
+ "turn": 170,
+ "date": "2026-12-10",
+ "batteries": {
+  "S1_P2eqPG": {
+   "ok": true,
+   "detail": "S1 G=(0, 2):ok; S1 G=(0, 2, 4):ok; S1 G=(0, 6, 10):ok; S1 G=(0, 2, 4, 6, 8, 10):ok; S1 neg-control G=(0,6):ok"
+  },
+  "S2_index_bound": {
+   "ok": true,
+   "detail": "S2 N=4 G=(0, 2):ok; S2 N=4 G=(0, 2, 4):ok; S2 N=6 G=(0, 2):ok; S2 N=6 G=(0, 2, 4):ok; S2 N=8 G=(0, 2):ok; S2 N=8 G=(0, 2, 4):ok"
+  },
+  "S3_layers_injective": {
+   "ok": true,
+   "detail": "S3 N=4:ok; S3 N=6:ok; S3 N=8:ok"
+  },
+  "S4_squeeze_on_2Z": {
+   "ok": true,
+   "detail": "S4 cap2Z=0:ok; S4 quotients:ok; S4 |P| <= c:ok"
+  },
+  "S5_e_failure_huge_coeff": {
+   "ok": true,
+   "detail": "S5 d=2:ok; S5 d=3:ok; S5 d=4:ok"
+  },
+  "S6_Wwall_tFq_t": {
+   "ok": true,
+   "detail": "S6 d=3:ok; S6 d=4:ok"
+  },
+  "S7_PplusT_escape": {
+   "ok": true,
+   "detail": "S7 J rng axioms:ok; S7 cap J^n = T:ok; S7 route dead:ok"
+  },
+  "S8_wall_theorem": {
+   "ok": true,
+   "detail": "S8 sigma_c rng epi:ok; S8 wall theorem:ok"
+  },
+  "S9_mindependence": {
+   "ok": true,
+   "detail": "S9 M-free squeeze:ok"
+  },
+  "Q1_Jprime_tension": {
+   "ok": true,
+   "detail": "Q1 J' tension:ok"
+  },
+  "Q2_consequences": {
+   "ok": true,
+   "detail": "bookkeeping recorded: P-Q1 NO; P(+)-T dead; wall theorem + W-wall extension to tF_q[t]; J+ frontier survives (mandatory torsion); remaining paths (i)-(iii); Q3 open/lowered"
+  },
+  "SUMMARY": {
+   "ok": true,
+   "detail": "t170 batteries S1-S9 + Q1-Q2: ALL PASS - P-Q1 squeeze kill verified"
+  }
+ },
+ "consequences": {
+  "P-Q1": "NO - unconditionally (squeeze: Noeth + cap P^n = 0 + (e) finite G ==> |P| <= c; huge K contradiction). Sliver case-split MOOT (squeeze is M-free). W-wall conjecture SUBSUMED (no coefficient-layer shape needed). E-series (E1/E2/E5/E6/E7) = consistent corollaries. t169 near-miss orthogonal.",
+  "P_plus_T_route": "DEAD (t168 construction needed exactly (c)+(e)+Noeth+huge K on P - the squeeze hypotheses + contradiction).",
+  "new_lemma": "(e) ==> P^2 = PG (P^2 subset PG always; PG subset P(PG) subset PG needs P = G+PG). Sharp: neg-control G=(0,6) on 2Z - (e) fails and P^2 != PG.",
+  "wall_theorem": "Huge field quotient + Noetherian + cap P^n = 0 ==> NOT (e). Model family tF_q[t]: (e) fails (gen-set >= d) AND Noetherian fails for huge F_q (W-wall EXTENDS to tF_q[t]: L_W = Wt + t^2F_q[t] rng-ideal for every additive W) - both escape hatches, squeeze sharp.",
+  "Jplus_L4_frontier": "SURVIVES the squeeze: J+ = F_q (+) J needs huge J + (1) Noeth-as-rng + (3)(4) connectedness [(2) per t165 iff as stated, but NOT needed for the J+ K-O kill - (2) is automatic in the J=m direction]. Squeeze sharpening: any huge J+-instance has T = cap J^n HUGE automatically (T-SEP contrapositive + t165(v)) => condition (c) fails for J automatically => J can never be a squeeze instance. Remaining J-frontier: huge J + (1)(3)(4) [+ (2)] with non-scalar T-action (t167) - unchanged, now the SOLE construction route besides non-square-zero torsion.",
+  "remaining_paths": "(i) general huge J construction (L4 iff; non-scalar action hunt t167; Theorem C killed T^2=T; shadow countable); (ii) non-square-zero torsion route (t165 item 3 - now the PRIMARY remaining path per t168 decision tree 'NO ==> non-square-zero torsion route becomes the remaining path'); (iii) other huge connected Noeth finite-residue constructions (shape open, t165).",
+  "Q3_status": "OPEN in general (non-split J knot); priority lowered - its role (gating Theorem C's J-version for the 70pt hunt) diminished by P(+)-T death; J' tension re-verified on model (Q1)."
+ }
+}

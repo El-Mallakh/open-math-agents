@@ -1,0 +1,5 @@
+[setup] small97=97 L845=845 (q_top=7459) A7=96 Lsw=844 QP=8647 total_corners=160841
+[selftest] OK: formula == direct big-int on 5 primes x 12 random corners each (erasure E=0..3 + swaps)
+[FOUND] u=547 kills ALL 160,841 corners (mod-u equation fails everywhere). tried=1 primes, 0.2s
+[verify] found u=547 re-check: {"batch": "ALL", "survivors": 0}
+[done] EXIT 0

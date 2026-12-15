@@ -1,0 +1,15 @@
+probe_bridge_t232.lean:1:0: error: unknown module prefix 'BridgeDataX200'
+
+No directory 'BridgeDataX200' or file 'BridgeDataX200.olean' in the search path entries:
+C:\fc\formal-conjectures\.lake\packages\Cli\.lake\build\lib\lean
+C:\fc\formal-conjectures\.lake\packages\batteries\.lake\build\lib\lean
+C:\fc\formal-conjectures\.lake\packages\Qq\.lake\build\lib\lean
+C:\fc\formal-conjectures\.lake\packages\aesop\.lake\build\lib\lean
+C:\fc\formal-conjectures\.lake\packages\proofwidgets\.lake\build\lib\lean
+C:\fc\formal-conjectures\.lake\packages\importGraph\.lake\build\lib\lean
+C:\fc\formal-conjectures\.lake\packages\LeanSearchClient\.lake\build\lib\lean
+C:\fc\formal-conjectures\.lake\packages\plausible\.lake\build\lib\lean
+C:\fc\formal-conjectures\.lake\packages\mathlib\.lake\build\lib\lean
+C:\fc\formal-conjectures\.lake\build\lib\lean
+c:\Users\George\.elan\toolchains\leanprover--lean4---v4.33.1\lib\lean
+c:\Users\George\.elan\toolchains\leanprover--lean4---v4.33.1\lib\lean

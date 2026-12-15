@@ -1,0 +1,32 @@
+{
+ "model": "B_2 = Z_2[x]/(x^2,2x) truncation Z/256; script reruns checks; results identical to run 1 except J_iso_Bm FIXED (harness formula bug, math unchanged)",
+ "results": {
+  "connected": true,
+  "Ann_x_eq_even": true,
+  "x2_zero": true,
+  "J": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "J2_zero": true,
+  "B_m_order": 2,
+  "J_iso_Bm": true,
+  "m2_eq_4": true,
+  "x_not_in_m2": true,
+  "mk_eq_2pow": true,
+  "T_m_zero": true,
+  "x_not_in_Tm": true,
+  "p2_nonzero": true,
+  "m_not_principal": true,
+  "local": true,
+  "J_subset_Jac": true,
+  "axioms_30k": true,
+  "comm_full": true
+ }
+}

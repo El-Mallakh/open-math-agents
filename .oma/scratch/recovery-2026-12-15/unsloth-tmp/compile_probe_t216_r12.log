@@ -1,0 +1,58 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:74:27: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:74:29: warning: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:246:8: warning: This simp argument is unused:
+  MvPolynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t216_algMap]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:273:13: error: Invalid argument: Variable `hfst` is not a proposition or let-declaration
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:273:6: error: Type mismatch: After simplification, term
+  h1
+ has type
+  True
+but is expected to have type
+  (∑ i, (0, c i • gens i)).1 = 0
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:274:13: error: Invalid argument: Variable `hsnd` is not a proposition or let-declaration
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:274:6: error: Type mismatch: After simplification, term
+  h2
+ has type
+  True
+but is expected to have type
+  (∑ i, (0, c i • gens i)).2 = ∑ i, c i • gens i
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:287:20: warning: Variable name `instC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _instC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:287:41: warning: Variable name `instD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _instD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:287:62: warning: Variable name `instN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _instN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\sandbox\unsloth-tmp\probe_t216.lean:346:4: error: Type mismatch
+  IsDomain.to_noZeroDivisors (t216Idealization ℤ ℤ)
+has type
+  @NoZeroDivisors (t216Idealization ℤ ℤ) instDistribOfSemiring.toMul instMulZeroClassOfSemiring.toZero
+but is expected to have type
+  @NoZeroDivisors (t216Idealization ℤ ℤ) t216Idealization.instMul t216Idealization.instZero
+RC=1

@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "t": "T85 exact swap-budget census shell 845",
+  "lease": "86582f51",
+  "builds_on": "crown_t84_results.json"
+ },
+ "constants": {
+  "p845": 7459,
+  "p846": 7477,
+  "crown": 14593,
+  "budget_R_minus_1": "6.56329983173683e-05",
+  "delta_min": "3.22791987140828e-07",
+  "swap_units_exact_decimal": "203.329082"
+ },
+ "xcheck_t84": {
+  "crown_t84": 14593,
+  "crown_recomputed_used": 14593,
+  "r2_le_t84": 9871,
+  "rmin_le_t84": 2447,
+  "pool_t84": 1610,
+  "pool_recomputed": 1610,
+  "window_lo_t84": "0.70891149464",
+  "window_lo_recomputed": "0.70891149464",
+  "window_hi_t84": "0.708958022627",
+  "window_hi_recomputed": "0.708958022627",
+  "minswap_t84": "3.22792e-07",
+  "minswap_recomputed": "3.22792e-07",
+  "swap_units_t84": "203.3",
+  "swap_units_recomputed": "203.3",
+  "T1_recomputed": "0.99993155797",
+  "T2_recomputed": "0.999797464963",
+  "all_match": true
+ },
+ "frozen_core": {
+  "r_sw": 5021,
+  "frozen_members": 572,
+  "frozen_le_2447": 263,
+  "swappable_members": 273,
+  "statement": "every r in F_min below r_sw is unswappable in any admissible L (k>=1)"
+ },
+ "k_cap": {
+  "Kmax_exact_power": 203,
+  "kcap_knapsack_floor": 203,
+  "statement": "at most Kmax simultaneous swaps in any admissible family"
+ },
+ "single_swap_census": {
+  "N1": 95587,
+  "Q_of_p845": 14593,
+  "n_of_p845": 765,
+  "Q_of_r_sw": 7487,
+  "n_of_r_sw": 3,
+  "Q_monotone_in_r": true,
+  "pin2_automatic": true,
+  "window_binds_tighter_than_crown_for_singles": false,
+  "reach_distribution": {
+   "members": 273,
+   "n_min": 3,
+   "n_median": 340,
+   "n_max": 765,
+   "members_with_full_pool_reach(765)": 2,
+   "full_reach_range": [
+    7457,
+    7459
+   ],
+   "total_N1": 95587
+  }
+ },
+ "pair_census": {
+  "N2": 303845961,
+  "q1_self_cap_pinB": 9859,
+  "pins": "j=1,j=2 exact; j>=3 implied (3rd-largest >= u_843 for k<=2)",
+  "elapsed_s": 10.9
+ },
+ "reverification": {
+  "families_checked": 697,
+  "pair_families_checked": 58,
+  "violations": 0,
+  "brute_force_crosschecks": {
+   "N1_full_scan": "95587 == 95587 PASS",
+   "N2_fixed_D_7451_7459_bruteforce_vs_formula": "89297 == 89297 PASS"
+  }
+ },
+ "total_admissible_known": {
+  "k0": 1,
+  "k1": 95587,
+  "k2": 303845961,
+  "note": "k0 = F_min itself (window alive per t84); k>=3 cap Kmax, census next",
+  "k0_plus_k1_plus_k2": 303941549
+ }
+}

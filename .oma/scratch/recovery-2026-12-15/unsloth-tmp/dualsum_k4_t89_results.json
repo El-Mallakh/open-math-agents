@@ -1,0 +1,38 @@
+{
+ "meta": {
+  "t": 107.23626780509949,
+  "lease": "86582f51-a63f-45f6-b55a-1c4aad0ed13d",
+  "builds_on": "t88 N3=167447032579; t86 N_D4=17914122",
+  "method": "streaming dual-sum N4 = sum_E4 G(R/T(E4)); searchsorted + exact fits4 verification"
+ },
+ "regressions": {
+  "b2cap_q2": 9859,
+  "b2cap4_q3": 9859,
+  "N_D3": 860277,
+  "N_E3": 4343865,
+  "N_D4": 17914122
+ },
+ "bestD4": [
+  7433,
+  7451,
+  7457,
+  7459
+ ],
+ "S_bestD4_f": 1.0005370939898588,
+ "cap_bestD4_f": 0.9995287920913942,
+ "N_E4": 112494540,
+ "complete": true,
+ "two_pointer": {
+  "suspicious": 5744760,
+  "adjustments": 502,
+  "margin": 1e-12
+ },
+ "samples_collected": 400,
+ "checks": {
+  "a_G_bottom4_eq_ND4": true,
+  "b_sample_mismatches": 0,
+  "n_samples": 400,
+  "d_bound_ok": true
+ },
+ "N4_exact": 26866522430094
+}

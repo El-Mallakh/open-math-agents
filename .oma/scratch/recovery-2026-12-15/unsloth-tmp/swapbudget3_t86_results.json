@@ -1,0 +1,147 @@
+{
+ "meta": {
+  "t": "T86 exact k3 census + set-level k-cap",
+  "lease": "86582f51",
+  "builds_on": [
+   "crown_t84_results.json",
+   "swapbudget_t85_results.json"
+  ]
+ },
+ "xcheck": {
+  "crown_t84": 14593,
+  "crown_used": 14593,
+  "pool_t84": 1610,
+  "pool_recomputed": 1610,
+  "N1_t85": 95587,
+  "N2_t85": 303845961,
+  "Kmax_t85": 203,
+  "Kmax_recomputed": 203,
+  "budget_t85": "6.56329983173683e-05",
+  "budget_recomputed": "6.56329983173683e-05",
+  "all_match": true
+ },
+ "k_cap_theorem": {
+  "k_max_set": 19,
+  "knapsack_Kmax_t85": 203,
+  "sharpening_factor": 10.7,
+  "f19_margin": "-4.945166e-06",
+  "f20_margin": "1.385481e-06",
+  "statement": "f(k)=Smin(k)*Tmin(k) strictly increasing (exact factors >1); f(19)<=R<f(20) exact => no admissible k-swap family with k>=20 at shell 845"
+ },
+ "D_census_k3": {
+  "N_D3": 860277,
+  "r_lo_3": 5051,
+  "distinct_feasible_r1": 270,
+  "candidates_C273_3": 3353896,
+  "bestD": [
+   7451,
+   7457,
+   7459
+  ],
+  "statement": "exact # of D-triples with SOME admissible E (bottom-3 triple always satisfies (B'))"
+ },
+ "E_census_k3": {
+  "N_E_bestD": 4343865,
+  "window_cells_bestD": 21231,
+  "B2_self_cap_q2": 9859,
+  "pins": "j=1 pool-automatic (crown); j=2 = (B') on (q2,q3) exact; j>=3 AUTOMATIC (prod_top_j <= prod_top_2 <= T2 < T_j lemma, sample-verified)"
+ },
+ "N3_bracket": {
+  "lower_N_E_bestD": 4343865,
+  "lower_N_D3": 860277,
+  "upper_trivial": 3736927150605,
+  "upper_banded": 1031155059314,
+  "statement": "N3 = # admissible k=3 swap families (window + pins); exact bracket"
+ },
+ "band_probes": [
+  {
+   "band_r1": [
+    5021,
+    5500
+   ],
+   "n_D": 34525,
+   "D_star_minsS": [
+    5483,
+    7457,
+    7459
+   ],
+   "S_star": "1.00045068646472",
+   "N_E_D_star": 48962
+  },
+  {
+   "band_r1": [
+    5501,
+    6000
+   ],
+   "n_D": 233007,
+   "D_star_minsS": [
+    5987,
+    7457,
+    7459
+   ],
+   "S_star": "1.00043532363332",
+   "N_E_D_star": 362471
+  },
+  {
+   "band_r1": [
+    6001,
+    6500
+   ],
+   "n_D": 415894,
+   "D_star_minsS": [
+    6491,
+    7457,
+    7459
+   ],
+   "S_star": "1.00042234689344",
+   "N_E_D_star": 1145338
+  },
+  {
+   "band_r1": [
+    6501,
+    7000
+   ],
+   "n_D": 162661,
+   "D_star_minsS": [
+    6997,
+    7457,
+    7459
+   ],
+   "S_star": "1.00041119952152",
+   "N_E_D_star": 2525335
+  },
+  {
+   "band_r1": [
+    7001,
+    7400
+   ],
+   "n_D": 14170,
+   "D_star_minsS": [
+    7393,
+    7457,
+    7459
+   ],
+   "S_star": "1.00040354003072",
+   "N_E_D_star": 4079518
+  },
+  {
+   "band_r1": [
+    7401,
+    7459
+   ],
+   "n_D": 20,
+   "D_star_minsS": [
+    7451,
+    7457,
+    7459
+   ],
+   "S_star": "1.00040248655087",
+   "N_E_D_star": 4343865
+  }
+ ],
+ "reverification": {
+  "feasible_samples": 150,
+  "infeasible_boundary_pushes": 150,
+  "violations": 0
+ }
+}

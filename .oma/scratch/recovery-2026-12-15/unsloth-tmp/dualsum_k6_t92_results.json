@@ -1,0 +1,45 @@
+{
+ "meta": {
+  "t": 15192.592280387878,
+  "lease": "86582f51-a63f-45f6-b55a-1c4aad0ed13d",
+  "builds_on": "t91 N_D6=1881721055 N_E6=18394322974 bracket [18394322974, 34612984832646017570]",
+  "method": "streaming dual-sum N6 = sum_E6 G(R/T(E6)); structured-array sorted D side; searchsorted + exact fits6 walks",
+  "margin": 3e-15
+ },
+ "regressions": {
+  "N_D3": 860277,
+  "N_E3": 4343865,
+  "N_D6_crosscheck": true,
+  "N_E6_crosscheck": true,
+  "bestD6_banked": true
+ },
+ "bestD6": [
+  7411,
+  7417,
+  7433,
+  7451,
+  7457,
+  7459
+ ],
+ "cap_bestD6_f": 0.9992591774306075,
+ "N_D6": 1881721055,
+ "N_E6": 18394322974,
+ "complete": true,
+ "two_pointer": {
+  "suspicious": 48738321,
+  "adjustments": 1636320,
+  "margin": 3e-15
+ },
+ "samples_collected": 367,
+ "checks": {
+  "a_G_bottom6_eq_ND6": true,
+  "b_sample_mismatches": 0,
+  "n_samples": 367,
+  "d_bound_ok": true
+ },
+ "N6_exact": 44140249727306076,
+ "bracket_collapsed_from": {
+  "lower": 18394322974,
+  "upper": 34612984832646017570
+ }
+}

@@ -1,0 +1,153 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:71:15: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.37 ∈ ?m.37 :: ?m.38
+
+Note: Expected a function because this term is being applied to the argument
+  a
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:81:67: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.75 ∈ ?m.75 :: ?m.76
+
+Note: Expected a function because this term is being applied to the argument
+  i
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:102:16: error: unsolved goals
+case cons
+a : ℚ
+l : List ℚ
+ih : ∑ k ∈ Finset.range l.length, l.getD k 0 = l.sum
+h1 : ∑ k ∈ Finset.range l.length, (a :: l).getD (k + 1) 0 = ∑ k ∈ Finset.range l.length, l.getD k 0
+h2 : (a :: l).getD 0 0 = a
+⊢ l.sum + a = a + l.sum
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:125:48: error(lean.unknownIdentifier): Unknown constant `Finset.mem_toFinset.mp`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:135:11: error: Function expected at
+  Nodup
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (l.map Prod.fst)
+
+Hint: The identifier `Nodup` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:140:60: error: unsolved goals
+x✝ : Sort u_1
+Nodup : x✝
+Y : List ℚ
+l : List (ℕ × ℚ)
+hlt : ∀ kv ∈ l, kv.1 < Y.length
+hcons : ∀ kv ∈ l, kv.2 = Y.getD kv.1 0
+hnd : sorry
+⊢ (List.map (fun kv => Y.getD kv.1 0) l).sum = (List.map ((fun k => Y.getD k 0) ∘ Prod.fst) l).sum
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:150:14: error: Function expected at
+  Nodup
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  ((inc q).map Prod.fst)
+
+Hint: The identifier `Nodup` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:170:34: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.250 ∈ ?m.250 :: ?m.251
+
+Note: Expected a function because this term is being applied to the argument
+  i
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:173:19: error: Function expected at
+  Nodup
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  ((inc i).map Prod.fst)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:178:28: error: Function expected at
+  Nodup
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  ((inc q).map Prod.fst)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:193:25: error(lean.unknownIdentifier): Unknown constant `Finset.mem_toFinset.mp`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:223:20: error: Function expected at
+  Nodup
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  ((inc q).map Prod.fst)
+
+Hint: The identifier `Nodup` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:228:18: error(lean.unknownIdentifier): Unknown constant `Finset.not_mem_empty`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:226:65: error: unsolved goals
+x✝ : Sort u_1
+Nodup : x✝
+Y : List ℚ
+hY : ∀ k < Y.length, 0 ≤ Y.getD k 0
+S : List ℕ
+inc : ℕ → List (ℕ × ℚ)
+hSnd : S.Nodup
+hidx : ∀ q ∈ S, ∀ kv ∈ inc q, kv.1 < Y.length
+hcons : ∀ q ∈ S, ∀ kv ∈ inc q, kv.2 = Y.getD kv.1 0
+hnd : (q : ℕ) → q ∈ S → sorry
+hdisj :
+  ∀ q₁ ∈ S, ∀ q₂ ∈ S, q₁ ≠ q₂ → Disjoint (List.map Prod.fst (inc q₁)).toFinset (List.map Prod.fst (inc q₂)).toFinset
+⊢ (List.map (fun q => (List.map Prod.snd (inc q)).sum) S).sum ≤ Y.sum
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:243:20: error: Function expected at
+  Nodup
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  ((inc q).map Prod.fst)
+
+Hint: The identifier `Nodup` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:246:81: error: unsolved goals
+x✝ : Sort u_1
+Nodup : x✝
+W kap : ℕ → ℚ
+Y Z : List ℚ
+S : List ℕ
+inc : ℕ → List (ℕ × ℚ)
+hY : ∀ k < Y.length, 0 ≤ Y.getD k 0
+hZ : ∀ k < Z.length, 0 ≤ Z.getD k 0
+hnode : ∀ q ∈ S, W q ≤ (List.map Prod.snd (inc q)).sum + kap q
+hkap : ∀ q ∈ S, kap q = Z.getD q 0
+hSlt : ∀ q ∈ S, q < Z.length
+hSnd : S.Nodup
+hidx : ∀ q ∈ S, ∀ kv ∈ inc q, kv.1 < Y.length
+hcons : ∀ q ∈ S, ∀ kv ∈ inc q, kv.2 = Y.getD kv.1 0
+hnd : (q : ℕ) → q ∈ S → sorry
+hdisj :
+  ∀ q₁ ∈ S, ∀ q₂ ∈ S, q₁ ≠ q₂ → Disjoint (List.map Prod.fst (inc q₁)).toFinset (List.map Prod.fst (inc q₂)).toFinset
+⊢ (List.map (fun q => (List.map Prod.snd (inc q)).sum + kap q) S).sum ≤ Y.sum + Z.sum
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:270:20: error: Function expected at
+  Nodup
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  ((inc q).map Prod.fst)
+
+Hint: The identifier `Nodup` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_mass_t277.lean:273:37: error: unsolved goals
+x✝ : Sort u_1
+Nodup : x✝
+W kap : ℕ → ℚ
+Y Z : List ℚ
+S : List ℕ
+inc : ℕ → List (ℕ × ℚ)
+hY : ∀ k < Y.length, 0 ≤ Y.getD k 0
+hZ : ∀ k < Z.length, 0 ≤ Z.getD k 0
+hnode : ∀ q ∈ S, W q ≤ (List.map Prod.snd (inc q)).sum + kap q
+hkap : ∀ q ∈ S, kap q = Z.getD q 0
+hSlt : ∀ q ∈ S, q < Z.length
+hSnd : S.Nodup
+hidx : ∀ q ∈ S, ∀ kv ∈ inc q, kv.1 < Y.length
+hcons : ∀ q ∈ S, ∀ kv ∈ inc q, kv.2 = Y.getD kv.1 0
+hnd : (q : ℕ) → q ∈ S → sorry
+hdisj :
+  ∀ q₁ ∈ S, ∀ q₂ ∈ S, q₁ ≠ q₂ → Disjoint (List.map Prod.fst (inc q₁)).toFinset (List.map Prod.fst (inc q₂)).toFinset
+h1 : (List.map W S).sum ≤ (List.map (fun q => (List.map Prod.snd (inc q)).sum + kap q) S).sum
+⊢ (List.map W S).sum ≤ Y.sum + Z.sum

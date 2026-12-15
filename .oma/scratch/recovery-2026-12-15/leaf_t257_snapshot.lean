@@ -1,0 +1,1488 @@
+import OMAReductions.R_oeis_a254576_R1_H1_R1_H2_R1
+import Mathlib
+
+/-!
+# oeis-a254576.R1.H1.R1.H2.R1.H2 - the SIBLING H2 leaf (the 5 !| (p-2) branch)
+
+Target (merged module `OMA.R_oeis_a254576_R1_H1_R1_H2_R1`, file
+reductions/oeis-a254576.R1.H1.R1.H2.R1.lean line 50):
+
+    def H2 : Prop := forall p : Nat, p.Prime -> Squarefree (p - 2) -> Not (3 | p - 2) ->
+      5 <= (p - 2).primeFactors.card -> p % 96 = 1 -> Not (5 | p - 2) ->
+      p - 1 != Nat.totient (p - 2) * 3
+
+This is the SIBLING of the leaf the desk-note lane has been grinding since
+t147 (oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2, the 5 | (p-2) branch, m-world
+equation 12*phi(m) = 5*m+1). Here q = p - 2 is NOT divisible by 5, so the
+equation stays in n-world form
+
+    n + 1 = 3 * phi(n)      with n = p - 2,  n odd, squarefree, 3 !| n, 5 !| n,
+                             omega(n) >= 5,  n = 95 mod 96  (from p = 1 mod 96).
+
+## STATUS (t257)
+
+Kernel-proven below: the whole n-world gate system - n odd, n = 95 mod 96,
+every prime factor >= 7, phi(n) = prod (q-1), the per-prime Giuga system,
+the L1 pair-kill (no prime factor divides another's q - 1), and the 2-adic
+gate v2(n+1) >= omega(n) (NEW here: the n-world analogue of the H1 branch's
+v2_5m1_ge_two_add_card, t228). The single remaining gap is the isolated
+open core `sibling_kill_n` (one sorry), exactly as `rigid_kill_m` is for the
+H1 branch.
+
+NEW (t257): DESCENT + RIGIDITY - the open core is sharply reduced. Kernel
+theorems added: (1) descent_id - for q the largest prime factor of a
+putative solution n and m = n/q, d = 3*phi(m) - m satisfies
+q*d = 3*phi(m)+1, d*(q-1) = m+1, 1 <= d (the c = 3 analogue of the classical
+c = 2 Fermat-product descent that classifies 15, 255, 65535); (2)
+card_ge_seven_of_eq_three - every such solution has omega >= 7
+(rearrangement-free (6/7)^card <= phi/x <= 8/21); (3) sibling_kill_n is now
+proved by STRONG INDUCTION with a three-way split on d: d = 1 makes m a
+SMALLER solution (the IH kills it - all side conditions re-derived for m:
+omega(m) >= 7 via rigidity, m = 95 mod 96 via the 2-adic gate + 3 | m+1),
+d = 2 forces phi(m) odd, so m = 1, so q = 2 (impossible, q >= 7), and ONLY
+d >= 3 remains - where phi(m)/m <= (7m+1)/(18m) forces omega(m) >= 40 and
+m >= 3.4e73, and n itself has omega(n) >= 49, n >= 3.5e92. Also measured
+(t257): the greedy L1-independent set's mass log(7/6)+log(11/10)+... DIVERGES
+past log 3 around X ~ 1e8-1e9 (1.0601 at 1e7, 1.0725 at 2e7, 1.0843 at 4e7,
+~0.3/decade), so the uniform L1-mass bound route is DEAD and no finite-X
+certificate can ever close the core - the d >= 3 Diophantine analysis is
+the only remaining route.
+
+NEW (t254-t256): THE LARGE-FACTOR GATE IS NOW A KERNEL THEOREM. Inlined above
+is the closed X=200 bridge - bound_at_X200: every L1-independent set of node
+indices of the X=200 instance has summed rational weight <= B200b =
+0.711118419473773 (RC=0, 0 errors) - plus the application namespace
+OMA.A254576ApplyT254, whose kill_all_below_200 derives False from
+(n+1 = 3*phi(n), squarefree, all prime factors in [7,199], L1-independent,
+n >= 16807). sibling_kill_n now carries the kernel-proven consequence
+`hgate : exists q in n.primeFactors, 200 <= q` (large_factor_gate). That
+supersedes the gate-level role of the external artifact below, which remains
+the route to closing sibling_kill_n itself (the Mertens wall).
+
+External (NOT in the kernel yet, t229 artifact lts/sibling_cert3m_t229.json):
+an EXACT rational LP-duality certificate shows every L1-independent set of
+primes >= 7 below 3e6 has weight sum log(q/(q-1)) <= 1.03717894909, while a
+solution would need log(3n/(n+1)) >= log(3*323323/323324) = 1.09860919579
+(n >= 7*11*13*17*19 = 323323 from omega >= 5 and factors >= 7). Hence every
+candidate n has a prime factor >= 3,000,000 (the inlined kernel gate above
+proves the X=200 analogue, factor >= 200, outright). Porting that certificate
+into Lean (a finite MWIS optimality statement) is the natural bridge that
+would turn it into a kernel theorem; until then it stays an artifact.
+
+The gates are CRT/valuation consistent (n = 95 mod 96 => 32 | n+1, which the
+2-adic gate predicts), so no gate contradiction exists - the wall is the
+Diophantine equation itself, the same Mertens-scale wall as the H1 branch.
+-/
+
+-- =====================================================================
+-- INLINED t244-t256: the closed X=200 bridge (bound_at_X200, RC=0) plus the
+-- application namespace OMA.A254576ApplyT254 (kill_all_below_200,
+-- large_factor_gate). Source: sandbox/gate_apply_t254.lean = bridge_mass_t250
+-- (579 lines, closed t253) + the t254/t255 application site. Compiles RC=0
+-- 0 errors under `lake env lean` in the pinned formal-conjectures checkout.
+-- =====================================================================
+
+
+/-!
+# listed_mass - the List-shaped counting step (t244), via the abstract Finset route
+
+t240 showed the emitted certificates' Finset-filter sums do not REDUCE in the
+kernel; t242/t243 built the List-shaped side and the range-sum identity. This
+file closes the counting step with the route t242's docstring prescribed - an
+abstract Finset argument, no kernel computation on the certificate data:
+
+    map_sum_toFinset  (L.map f).sum = sum over L.toFinset of f, for Nodup L
+    map_f_le          a Nodup list of in-range indices has Y-value sum <= Y.sum
+                      (conversion + Finset.sum_le_sum_of_subset_of_nonneg
+                       + sum_getD_range)
+    bind_sum          the summed node bounds equal the sum over the bound list
+    listed_mass       disjoint incidence lists => summed node bounds <= Y.sum
+
+Design note: the two purely combinatorial facts about the COLLECTED index list
+(Nodup, and every index in range) are hypotheses rather than conclusions. They
+are exactly what L1 independence gives, they are statements about plain List
+data - so the instantiation discharges them by `decide`/`simp`, which reduces
+fine where Finset sums did not (t240). Everything else is abstract.
+-/
+
+namespace OMA.A254576BridgeMass
+
+private lemma map_sum_congr {l : List (ℕ × ℚ)} {f g : ℕ × ℚ → ℚ}
+    (h : ∀ x ∈ l, f x = g x) : (l.map f).sum = (l.map g).sum := by
+  induction l with
+  | nil => simp
+  | cons a t ih =>
+      simp only [List.map_cons, List.sum_cons]
+      rw [h a List.mem_cons_self]
+      rw [ih (fun x hx => h x (List.mem_cons_of_mem a hx))]
+
+lemma sum_nonneg_getD : ∀ (Y : List ℚ), (∀ k < Y.length, 0 ≤ Y.getD k 0) → 0 ≤ Y.sum := by
+  intro Y
+  induction Y with
+  | nil => intro _; simp
+  | cons a l ih =>
+      intro hY
+      simp only [List.sum_cons]
+      have ha : 0 ≤ a := by simpa using hY 0 (by simp)
+      have hl : 0 ≤ l.sum :=
+        ih (fun k hk => by simpa using hY (k + 1) (by simp only [List.length_cons]; omega))
+      linarith
+
+lemma sum_getD_range (Y : List ℚ) :
+    ∑ k ∈ Finset.range Y.length, Y.getD k 0 = Y.sum := by
+  induction Y with
+  | nil => simp
+  | cons a l ih =>
+      have hlen : (a :: l).length = l.length + 1 := by simp
+      rw [hlen, Finset.sum_range_succ']
+      have h0 : (a :: l).getD 0 0 = a := by simp
+      simp only [h0, List.getD_cons_succ, List.sum_cons]
+      linarith [ih]
+
+/-- Nodup conversion: the list sum equals the Finset sum over the deduplicated
+carrier - the step that turns "distinct indices" into something Mathlib uses. -/
+private lemma map_sum_toFinset {f : ℕ → ℚ} : ∀ (L : List ℕ), L.Nodup →
+    (L.map f).sum = ∑ k ∈ L.toFinset, f k := by
+  intro L
+  induction L with
+  | nil => intro _; simp
+  | cons a t ih =>
+      intro hnd
+      have hsplit := List.nodup_cons.mp hnd
+      simp only [List.map_cons, List.sum_cons, List.toFinset_cons]
+      rw [Finset.sum_insert (by simpa using hsplit.1)]
+      rw [ih hsplit.2]
+
+/-- a Nodup list of in-range indices has Y-value sum at most Y.sum -/
+lemma map_f_le (Y : List ℚ) (L : List ℕ)
+    (hY : ∀ k < Y.length, 0 ≤ Y.getD k 0)
+    (hnd : L.Nodup) (hbd : ∀ k ∈ L, k < Y.length) :
+    (L.map (fun k => Y.getD k 0)).sum ≤ Y.sum := by
+  rw [map_sum_toFinset L hnd]
+  have h2 : L.toFinset ⊆ Finset.range Y.length := by
+    intro k hk
+    rw [Finset.mem_range]
+    exact hbd k (List.mem_toFinset.mp hk)
+  have h3 : ∑ k ∈ L.toFinset, Y.getD k 0 ≤ ∑ k ∈ Finset.range Y.length, Y.getD k 0 :=
+    Finset.sum_le_sum_of_subset_of_nonneg h2
+      (fun k hk _ => hY k (Finset.mem_range.mp hk))
+  linarith [sum_getD_range Y]
+
+private lemma map_fact (l : List (ℕ × ℚ)) (Y : List ℚ) :
+    (l.map (fun kv => Y.getD kv.1 0)) = ((l.map Prod.fst).map (fun k => Y.getD k 0)) := by
+  induction l with
+  | nil => simp
+  | cons kv t ih =>
+      simp only [List.map_cons]
+      rw [ih]
+
+/-- COUNTING STEP: given the collected incidence pairs P (one (edgeIdx, value)
+pair per incident edge, over the nodes of S), with distinct in-range edge
+indices, values consistent with the global dual list Y and Y nonnegative, the
+summed node bounds cost at most Y.sum.
+
+The two purely combinatorial facts about P (Nodup of the edge indices, and
+every index in range) are hypotheses: they are exactly what L1 independence
+gives, they are plain List facts, and the instantiation discharges them by
+decide/simp - which reduces fine where Finset sums did not (t240). The relation
+hrel ties P's value sum to the emitted per-node sums; for concrete data both
+sides are computable rationals, so the instantiation checks it by norm_num. -/
+lemma listed_mass (Y : List ℚ) (P : List (ℕ × ℚ)) (nodeSum : ℕ → ℚ) (S : List ℕ)
+    (hY : ∀ k < Y.length, 0 ≤ Y.getD k 0)
+    (hconsP : ∀ kv ∈ P, kv.2 = Y.getD kv.1 0)
+    (hPnd : (P.map Prod.fst).Nodup)
+    (hPbd : ∀ k ∈ P.map Prod.fst, k < Y.length)
+    (hrel : (P.map Prod.snd).sum = (S.map nodeSum).sum) :
+    (S.map nodeSum).sum ≤ Y.sum := by
+  calc (S.map nodeSum).sum = (P.map Prod.snd).sum := hrel.symm
+    _ = (P.map (fun kv => Y.getD kv.1 0)).sum := map_sum_congr hconsP
+    _ = ((P.map Prod.fst).map (fun k => Y.getD k 0)).sum := by
+          rw [map_fact P Y]
+    _ ≤ Y.sum := map_f_le Y (P.map Prod.fst) hY hPnd hPbd
+
+end OMA.A254576BridgeMass
+
+
+namespace OMA.A254576InstantX200
+open OMA.A254576BridgeMass
+
+/- X=200 instantiation (t245): the emitted pure-rational certificate, the per-node
+certificate for ALL 43 nodes, and the greedy-set bound proved through the
+structural chain (node certificate + mass bound). -/
+
+def incL : List (List (ℕ × ℚ)) := [
+  [(1, (18472906404941 / 1000000000000000 : ℚ)), (2, (55970462898303 / 500000000000000 : ℚ)), (7, (2857142857343 / 200000000000000 : ℚ)), (13, (2232142857393 / 250000000000000 : ℚ)), (14, (1984126984377 / 250000000000000 : ℚ)), (24, (5102040817327 / 1000000000000000 : ℚ))], [(0, (16469038209169 / 1000000000000000 : ℚ)), (6, (3787878788129 / 250000000000000 : ℚ)), (10, (15832235397703 / 250000000000000 : ℚ)), (25, (2525252525753 / 500000000000000 : ℚ))], [(4, (9796806967619 / 1000000000000000 : ℚ)), (8, (12820512821513 / 1000000000000000 : ℚ)), (15, (1923076923327 / 250000000000000 : ℚ)), (19, (6410256411257 / 1000000000000000 : ℚ))],
+  [(11, (2450980392407 / 250000000000000 : ℚ)), (16, (7352941177471 / 1000000000000000 : ℚ))], [(23, (5263157895737 / 1000000000000000 : ℚ))], [(0, (16469038209169 / 1000000000000000 : ℚ)), (3, (21739130435783 / 1000000000000000 : ℚ)), (17, (1449275362519 / 200000000000000 : ℚ))],
+  [(1, (18472906404941 / 1000000000000000 : ℚ)), (5, (3448275862269 / 200000000000000 : ℚ))], [], [(18, (6756756757757 / 1000000000000000 : ℚ))],
+  [(9, (3085512783339 / 500000000000000 : ℚ))], [(2, (55970462898303 / 500000000000000 : ℚ)), (21, (5813953489373 / 1000000000000000 : ℚ))], [(3, (21739130435783 / 1000000000000000 : ℚ))],
+  [(4, (9796806967619 / 1000000000000000 : ℚ)), (12, (9433962265151 / 1000000000000000 : ℚ))], [(5, (3448275862269 / 200000000000000 : ℚ))], [],
+  [(6, (3787878788129 / 250000000000000 : ℚ))], [(7, (2857142857343 / 200000000000000 : ℚ))], [],
+  [(8, (12820512821513 / 1000000000000000 : ℚ))], [(9, (3085512783339 / 500000000000000 : ℚ)), (20, (6024096386543 / 1000000000000000 : ℚ))], [(10, (15832235397703 / 250000000000000 : ℚ)), (22, (561797752909 / 100000000000000 : ℚ))],
+  [], [], [(11, (2450980392407 / 250000000000000 : ℚ))],
+  [(12, (9433962265151 / 1000000000000000 : ℚ))], [], [(13, (2232142857393 / 250000000000000 : ℚ))],
+  [(14, (1984126984377 / 250000000000000 : ℚ))], [(15, (1923076923327 / 250000000000000 : ℚ))], [(16, (7352941177471 / 1000000000000000 : ℚ))],
+  [(17, (1449275362519 / 200000000000000 : ℚ))], [(18, (6756756757757 / 1000000000000000 : ℚ))], [],
+  [(19, (6410256411257 / 1000000000000000 : ℚ))], [], [(20, (6024096386543 / 1000000000000000 : ℚ))],
+  [(21, (5813953489373 / 1000000000000000 : ℚ))], [(22, (561797752909 / 100000000000000 : ℚ))], [],
+  [(23, (5263157895737 / 1000000000000000 : ℚ))], [], [(24, (5102040817327 / 1000000000000000 : ℚ))],
+  [(25, (2525252525753 / 500000000000000 : ℚ))],
+]
+def zL : List (ℕ × ℚ) := [
+  (2, (46613449444639 / 1000000000000000 : ℚ)), (3, (22671568627951 / 500000000000000 : ℚ)), (4, (50292397661819 / 1000000000000000 : ℚ)), (7, (16666666667167 / 500000000000000 : ℚ)),
+  (8, (10510510511011 / 500000000000000 : ℚ)), (9, (18828974435323 / 1000000000000000 : ℚ)), (14, (16666666667667 / 1000000000000000 : ℚ)), (17, (13888888889889 / 1000000000000000 : ℚ)),
+  (21, (10416666667667 / 1000000000000000 : ℚ)), (22, (10000000001001 / 1000000000000000 : ℚ)), (25, (462962963013 / 50000000000000 : ℚ)), (32, (6666666667667 / 1000000000000000 : ℚ)),
+  (34, (6172839507173 / 1000000000000000 : ℚ)), (38, (1388888889139 / 250000000000000 : ℚ)), (40, (2604166667167 / 500000000000000 : ℚ)),
+]
+def WX : List ℚ := [
+  (1 / 6 : ℚ), (1 / 10 : ℚ), (1 / 12 : ℚ), (1 / 16 : ℚ), (1 / 18 : ℚ), (1 / 22 : ℚ),
+  (1 / 28 : ℚ), (1 / 30 : ℚ), (1 / 36 : ℚ), (1 / 40 : ℚ), (1 / 42 : ℚ), (1 / 46 : ℚ),
+  (1 / 52 : ℚ), (1 / 58 : ℚ), (1 / 60 : ℚ), (1 / 66 : ℚ), (1 / 70 : ℚ), (1 / 72 : ℚ),
+  (1 / 78 : ℚ), (1 / 82 : ℚ), (1 / 88 : ℚ), (1 / 96 : ℚ), (1 / 100 : ℚ), (1 / 102 : ℚ),
+  (1 / 106 : ℚ), (1 / 108 : ℚ), (1 / 112 : ℚ), (1 / 126 : ℚ), (1 / 130 : ℚ), (1 / 136 : ℚ),
+  (1 / 138 : ℚ), (1 / 148 : ℚ), (1 / 150 : ℚ), (1 / 156 : ℚ), (1 / 162 : ℚ), (1 / 166 : ℚ),
+  (1 / 172 : ℚ), (1 / 178 : ℚ), (1 / 180 : ℚ), (1 / 190 : ℚ), (1 / 192 : ℚ), (1 / 196 : ℚ),
+  (1 / 198 : ℚ),
+]
+def B200 : ℚ := (711118419473773 / 1000000000000000 : ℚ)
+
+def incX (i : ℕ) : List (ℕ × ℚ) := incL.getD i []
+def WXat (i : ℕ) : ℚ := WX.getD i 0
+def zAtX (i : ℕ) : ℚ := (zL.filter (fun q => q.1 = i)).map Prod.snd |>.foldl (· + ·) 0
+def nodeSumX (i : ℕ) : ℚ := ((incX i).map Prod.snd).sum + zAtX i
+def greedyX : List ℕ := [0, 1, 2, 3, 4, 7, 8, 9, 11, 13, 14, 17, 21, 22, 24, 25, 30, 32, 34, 35, 36, 37, 38, 40]
+
+/-- PER-NODE CERTIFICATE for every node of the X=200 instance. -/
+lemma node_cert_X (i : ℕ) (hi : i < incL.length) : WXat i ≤ nodeSumX i := by
+  have : i < 43 := by simpa [incL] using hi
+  interval_cases i
+  all_goals simp [nodeSumX, incX, incL, zAtX, zL, WX, WXat]
+  all_goals norm_num
+
+/-- the mass bound for the greedy set (computable rationals) -/
+lemma greedy_mass : (greedyX.map nodeSumX).sum ≤ B200 := by
+  simp [greedyX, nodeSumX, incX, incL, zAtX, zL, B200]
+  norm_num
+
+/-- sum-monotone step (t242's map_sum_le, local copy) -/
+private lemma map_sum_le (f g : ℕ → ℚ) (S : List ℕ)
+    (h : ∀ i ∈ S, f i ≤ g i) : (S.map f).sum ≤ (S.map g).sum := by
+  induction S with
+  | nil => simp
+  | cons i S' ih =>
+      simp only [List.map_cons, List.sum_cons]
+      have hi : f i ≤ g i := h i List.mem_cons_self
+      have hr : (S'.map f).sum ≤ (S'.map g).sum := ih (fun j hj => h j (List.mem_cons_of_mem i hj))
+      linarith
+
+/-- THE INSTANTIATED THEOREM: the greedy independent set of the X=200 instance has
+summed rational weight at most Btilde, through the structural chain. -/
+theorem instant_greedy : (greedyX.map WXat).sum ≤ B200 := by
+  have hbound : ∀ i ∈ greedyX, i < incL.length := by decide
+  have h1 : (greedyX.map WXat).sum ≤ (greedyX.map nodeSumX).sum :=
+    map_sum_le WXat nodeSumX greedyX (fun i hi => node_cert_X i (hbound i hi))
+  linarith [greedy_mass, h1]
+
+end OMA.A254576InstantX200
+
+
+namespace OMA.A254576InstantX200b
+open OMA.A254576BridgeMass
+/- X=200 instantiation, MERGED form (t246/t247): node duals folded into the dual list
+as virtual indices (edge duals 0..E-1, then node duals at E+zpos), so each node's
+incidence list carries its own z-entry and listed_mass covers edge AND node mass at
+once - the z-side budget lemma is not needed. t247 fixes: node_cert_M dropped (its
+43-case interval_cases timed out on the enlarged lists and instant_all does not need
+it), the sum-monotonicity step hoisted into a standalone lemma (the t242
+induction-in-context trap), and the pair consistency moved into a hypothesis of the
+theorem, where it belongs with hPnd/hPbd/hrel. -/
+def D200 : List ℚ := [
+  (16469038209169 / 1000000000000000 : ℚ), (18472906404941 / 1000000000000000 : ℚ), (55970462898303 / 500000000000000 : ℚ), (21739130435783 / 1000000000000000 : ℚ), (9796806967619 / 1000000000000000 : ℚ), (3448275862269 / 200000000000000 : ℚ),
+  (3787878788129 / 250000000000000 : ℚ), (2857142857343 / 200000000000000 : ℚ), (12820512821513 / 1000000000000000 : ℚ), (3085512783339 / 500000000000000 : ℚ), (15832235397703 / 250000000000000 : ℚ), (2450980392407 / 250000000000000 : ℚ),
+  (9433962265151 / 1000000000000000 : ℚ), (2232142857393 / 250000000000000 : ℚ), (1984126984377 / 250000000000000 : ℚ), (1923076923327 / 250000000000000 : ℚ), (7352941177471 / 1000000000000000 : ℚ), (1449275362519 / 200000000000000 : ℚ),
+  (6756756757757 / 1000000000000000 : ℚ), (6410256411257 / 1000000000000000 : ℚ), (6024096386543 / 1000000000000000 : ℚ), (5813953489373 / 1000000000000000 : ℚ), (561797752909 / 100000000000000 : ℚ), (5263157895737 / 1000000000000000 : ℚ),
+  (5102040817327 / 1000000000000000 : ℚ), (2525252525753 / 500000000000000 : ℚ), (46613449444639 / 1000000000000000 : ℚ), (22671568627951 / 500000000000000 : ℚ), (50292397661819 / 1000000000000000 : ℚ), (16666666667167 / 500000000000000 : ℚ),
+  (10510510511011 / 500000000000000 : ℚ), (18828974435323 / 1000000000000000 : ℚ), (16666666667667 / 1000000000000000 : ℚ), (13888888889889 / 1000000000000000 : ℚ), (10416666667667 / 1000000000000000 : ℚ), (10000000001001 / 1000000000000000 : ℚ),
+  (462962963013 / 50000000000000 : ℚ), (6666666667667 / 1000000000000000 : ℚ), (6172839507173 / 1000000000000000 : ℚ), (1388888889139 / 250000000000000 : ℚ), (2604166667167 / 500000000000000 : ℚ),
+]
+def incM : List (List (ℕ × ℚ)) := [
+  [(1, (18472906404941 / 1000000000000000 : ℚ)), (2, (55970462898303 / 500000000000000 : ℚ)), (7, (2857142857343 / 200000000000000 : ℚ)), (13, (2232142857393 / 250000000000000 : ℚ)), (14, (1984126984377 / 250000000000000 : ℚ)), (24, (5102040817327 / 1000000000000000 : ℚ))], [(0, (16469038209169 / 1000000000000000 : ℚ)), (6, (3787878788129 / 250000000000000 : ℚ)), (10, (15832235397703 / 250000000000000 : ℚ)), (25, (2525252525753 / 500000000000000 : ℚ))], [(4, (9796806967619 / 1000000000000000 : ℚ)), (8, (12820512821513 / 1000000000000000 : ℚ)), (15, (1923076923327 / 250000000000000 : ℚ)), (19, (6410256411257 / 1000000000000000 : ℚ)), (26, (46613449444639 / 1000000000000000 : ℚ))],
+  [(11, (2450980392407 / 250000000000000 : ℚ)), (16, (7352941177471 / 1000000000000000 : ℚ)), (27, (22671568627951 / 500000000000000 : ℚ))], [(23, (5263157895737 / 1000000000000000 : ℚ)), (28, (50292397661819 / 1000000000000000 : ℚ))], [(0, (16469038209169 / 1000000000000000 : ℚ)), (3, (21739130435783 / 1000000000000000 : ℚ)), (17, (1449275362519 / 200000000000000 : ℚ))],
+  [(1, (18472906404941 / 1000000000000000 : ℚ)), (5, (3448275862269 / 200000000000000 : ℚ))], [(29, (16666666667167 / 500000000000000 : ℚ))], [(18, (6756756757757 / 1000000000000000 : ℚ)), (30, (10510510511011 / 500000000000000 : ℚ))],
+  [(9, (3085512783339 / 500000000000000 : ℚ)), (31, (18828974435323 / 1000000000000000 : ℚ))], [(2, (55970462898303 / 500000000000000 : ℚ)), (21, (5813953489373 / 1000000000000000 : ℚ))], [(3, (21739130435783 / 1000000000000000 : ℚ))],
+  [(4, (9796806967619 / 1000000000000000 : ℚ)), (12, (9433962265151 / 1000000000000000 : ℚ))], [(5, (3448275862269 / 200000000000000 : ℚ))], [(32, (16666666667667 / 1000000000000000 : ℚ))],
+  [(6, (3787878788129 / 250000000000000 : ℚ))], [(7, (2857142857343 / 200000000000000 : ℚ))], [(33, (13888888889889 / 1000000000000000 : ℚ))],
+  [(8, (12820512821513 / 1000000000000000 : ℚ))], [(9, (3085512783339 / 500000000000000 : ℚ)), (20, (6024096386543 / 1000000000000000 : ℚ))], [(10, (15832235397703 / 250000000000000 : ℚ)), (22, (561797752909 / 100000000000000 : ℚ))],
+  [(34, (10416666667667 / 1000000000000000 : ℚ))], [(35, (10000000001001 / 1000000000000000 : ℚ))], [(11, (2450980392407 / 250000000000000 : ℚ))],
+  [(12, (9433962265151 / 1000000000000000 : ℚ))], [(36, (462962963013 / 50000000000000 : ℚ))], [(13, (2232142857393 / 250000000000000 : ℚ))],
+  [(14, (1984126984377 / 250000000000000 : ℚ))], [(15, (1923076923327 / 250000000000000 : ℚ))], [(16, (7352941177471 / 1000000000000000 : ℚ))],
+  [(17, (1449275362519 / 200000000000000 : ℚ))], [(18, (6756756757757 / 1000000000000000 : ℚ))], [(37, (6666666667667 / 1000000000000000 : ℚ))],
+  [(19, (6410256411257 / 1000000000000000 : ℚ))], [(38, (6172839507173 / 1000000000000000 : ℚ))], [(20, (6024096386543 / 1000000000000000 : ℚ))],
+  [(21, (5813953489373 / 1000000000000000 : ℚ))], [(22, (561797752909 / 100000000000000 : ℚ))], [(39, (1388888889139 / 250000000000000 : ℚ))],
+  [(23, (5263157895737 / 1000000000000000 : ℚ))], [(40, (2604166667167 / 500000000000000 : ℚ))], [(24, (5102040817327 / 1000000000000000 : ℚ))],
+  [(25, (2525252525753 / 500000000000000 : ℚ))],
+]
+def WX2 : List ℚ := [
+  (1 / 6 : ℚ), (1 / 10 : ℚ), (1 / 12 : ℚ), (1 / 16 : ℚ), (1 / 18 : ℚ), (1 / 22 : ℚ),
+  (1 / 28 : ℚ), (1 / 30 : ℚ), (1 / 36 : ℚ), (1 / 40 : ℚ), (1 / 42 : ℚ), (1 / 46 : ℚ),
+  (1 / 52 : ℚ), (1 / 58 : ℚ), (1 / 60 : ℚ), (1 / 66 : ℚ), (1 / 70 : ℚ), (1 / 72 : ℚ),
+  (1 / 78 : ℚ), (1 / 82 : ℚ), (1 / 88 : ℚ), (1 / 96 : ℚ), (1 / 100 : ℚ), (1 / 102 : ℚ),
+  (1 / 106 : ℚ), (1 / 108 : ℚ), (1 / 112 : ℚ), (1 / 126 : ℚ), (1 / 130 : ℚ), (1 / 136 : ℚ),
+  (1 / 138 : ℚ), (1 / 148 : ℚ), (1 / 150 : ℚ), (1 / 156 : ℚ), (1 / 162 : ℚ), (1 / 166 : ℚ),
+  (1 / 172 : ℚ), (1 / 178 : ℚ), (1 / 180 : ℚ), (1 / 190 : ℚ), (1 / 192 : ℚ), (1 / 196 : ℚ),
+  (1 / 198 : ℚ),
+]
+def B200b : ℚ := (711118419473773 / 1000000000000000 : ℚ)
+def incMAt (i : ℕ) : List (ℕ × ℚ) := incM.getD i []
+def WX2at (i : ℕ) : ℚ := WX2.getD i 0
+def nodeSumM (i : ℕ) : ℚ := ((incMAt i).map Prod.snd).sum
+lemma Dnonneg : ∀ k < D200.length, 0 ≤ D200.getD k 0 := by
+  intro k hk
+  have : k < 41 := by simpa [D200] using hk
+  interval_cases k
+  all_goals simp [D200]
+  all_goals norm_num
+lemma Dsum : D200.sum = B200b := by
+  simp [D200, B200b]
+  norm_num
+/-- sum-monotonicity, hoisted standalone (t247): no hypothesis mentioning S in scope,
+so the induction cannot pick one up. -/
+lemma map_sum_le2 (f g : ℕ → ℚ) (S : List ℕ) (h : ∀ i ∈ S, f i ≤ g i) :
+    (S.map f).sum ≤ (S.map g).sum := by
+  induction S with
+  | nil => simp
+  | cons i S' ih =>
+      simp only [List.map_cons, List.sum_cons]
+      have hi : f i ≤ g i := h i List.mem_cons_self
+      have hr := ih (fun j hj => h j (List.mem_cons_of_mem i hj))
+      linarith
+/-- THE GENERAL INSTANTIATED THEOREM at X=200. For any node list S with a collected
+pair list P such that: P's pairs come from the nodes of S (hPmem), P's value sum is
+the summed node bounds (hrel), P's values are the duals at their indices (hconsP),
+the edge indices in P are DISTINCT (hPnd - this is exactly L1 independence over the
+emitted edge list) and in range (hPbd), and every node's weight is covered by its
+merged incidence sum (hnode) - the summed weights are at most Btilde. -/
+theorem instant_all (S : List ℕ) (P : List (ℕ × ℚ)) (nodeSum : ℕ → ℚ)
+    (hPmem : ∀ kv ∈ P, ∃ i ∈ S, kv ∈ incMAt i)
+    (hrel : (P.map Prod.snd).sum = (S.map nodeSum).sum)
+    (hconsP : ∀ kv ∈ P, kv.2 = D200.getD kv.1 0)
+    (hPnd : (P.map Prod.fst).Nodup)
+    (hPbd : ∀ k ∈ P.map Prod.fst, k < D200.length)
+    (hnode : ∀ i ∈ S, WX2at i ≤ nodeSum i) :
+    (S.map WX2at).sum ≤ B200b := by
+  have h1 : (S.map WX2at).sum ≤ (S.map nodeSum).sum :=
+    map_sum_le2 WX2at nodeSum S hnode
+  have h2 : (S.map nodeSum).sum ≤ D200.sum :=
+    listed_mass D200 P nodeSum S Dnonneg hconsP hPnd hPbd hrel
+  linarith [Dsum, h1, h2]
+end OMA.A254576InstantX200b
+
+
+
+namespace OMA.A254576CertSoundT248
+/- INSTANCE SOUNDNESS (t248): before the emitted X=200 certificate can kill a leaf,
+the data itself must say what it claims. These lemmas certify it on the concrete
+lists: every node index names a prime >= 7, every emitted edge is a genuine
+divisibility r | s-1 between the primes it names, and there are no self-loops.
+(Completeness of the edge list is NOT needed: the L1 argument only uses that an
+edge implies divisibility.) t248b: norm_num rather than decide (recursion depth on
+43 primality checks) and getD rather than a dependent get (free variables). -/
+
+def PX : List ℕ := [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199]
+def E200 : List (ℕ × ℕ) := [(1, 5), (0, 6), (0, 10), (5, 11), (2, 12), (6, 13), (1, 15), (0, 16), (2, 18), (9, 19), (1, 20), (3, 23), (12, 24), (0, 26), (0, 27), (2, 28), (3, 29), (5, 30), (8, 31), (2, 33), (19, 35), (10, 36), (20, 37), (4, 39), (0, 41), (1, 42)]
+
+set_option maxRecDepth 4000 in
+lemma node_prime (i : ℕ) (hi : i < PX.length) : Nat.Prime (PX.getD i 0) := by
+  have : i < 43 := by simpa [PX] using hi
+  interval_cases i
+  all_goals simp [PX]
+  all_goals norm_num
+
+set_option maxRecDepth 4000 in
+lemma node_ge7 (i : ℕ) (hi : i < PX.length) : 7 ≤ PX.getD i 0 := by
+  have : i < 43 := by simpa [PX] using hi
+  interval_cases i
+  all_goals simp [PX]
+  all_goals norm_num
+
+set_option maxRecDepth 4000 in
+/-- every emitted edge is a genuine divisibility between the primes it names -/
+lemma edge_dvd (k : ℕ) (hk : k < E200.length) :
+    PX.getD ((E200.getD k (0, 0))).1 0 ∣ PX.getD ((E200.getD k (0, 0))).2 0 - 1 := by
+  have : k < 26 := by simpa [E200] using hk
+  interval_cases k
+  all_goals simp [E200, PX]
+  all_goals norm_num
+
+/-- no self-loops in the conflict graph -/
+lemma edge_ne (k : ℕ) (hk : k < E200.length) :
+    (E200.getD k (0, 0)).1 ≠ (E200.getD k (0, 0)).2 := by
+  have : k < 26 := by simpa [E200] using hk
+  interval_cases k
+  all_goals simp [E200]
+  all_goals norm_num
+
+end OMA.A254576CertSoundT248
+
+
+namespace OMA.A254576ApplyT249
+open OMA.A254576InstantX200b
+/- APPLICATION-SITE ASSEMBLY (t249): instant_all wants hPnd, the Nodup of the
+collected edge indices. This file is the assembly step from the combinatorial fact
+L1 independence gives - no edge is shared by two distinct nodes of S - to that
+Nodup, over an arbitrary node list S. (List.bind/List.join do not exist in this
+toolchain, so the collector is a foldr with append.) -/
+
+def collectM (S : List ℕ) : List (ℕ × ℚ) := S.foldr (fun i acc => incMAt i ++ acc) []
+
+lemma collectM_cons (i : ℕ) (S : List ℕ) : collectM (i :: S) = incMAt i ++ collectM S := by
+  simp [collectM]
+
+/-- membership in the collected index list -/
+lemma mem_collectM {k : ℕ} {S : List ℕ} :
+    k ∈ (collectM S).map Prod.fst ↔ ∃ i ∈ S, k ∈ (incMAt i).map Prod.fst := by
+  induction S with
+  | nil => simp [collectM]
+  | cons i S' ih =>
+      rw [collectM_cons, List.map_append, List.mem_append, ih]
+      constructor
+      · rintro (h | h)
+        · exact ⟨i, List.mem_cons_self, h⟩
+        · obtain ⟨j, hj, hj'⟩ := h
+          exact ⟨j, List.mem_cons_of_mem i hj, hj'⟩
+      · rintro ⟨j, hj, hj'⟩
+        rcases List.mem_cons.mp hj with rfl | hj
+        · exact Or.inl hj'
+        · exact Or.inr ⟨j, hj, hj'⟩
+
+/-- THE ASSEMBLY: per-node Nodup plus no shared edge between distinct nodes gives
+Nodup of the whole collected index list - which is exactly instant_all's hPnd. -/
+lemma collect_nodup (S : List ℕ) (hSn : S.Nodup)
+    (hnd : ∀ i ∈ S, ((incMAt i).map Prod.fst).Nodup)
+    (hshared : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      ∀ k₁ ∈ (incMAt i).map Prod.fst, ∀ k₂ ∈ (incMAt j).map Prod.fst, k₁ ≠ k₂) :
+    ((collectM S).map Prod.fst).Nodup := by
+  induction S with
+  | nil => simp [collectM]
+  | cons i S' ih =>
+    have hSn' : S'.Nodup := by
+      have := List.nodup_cons.mp hSn
+      exact this.2
+    have hin : i ∉ S' := (List.nodup_cons.mp hSn).1
+    have hih : ((collectM S').map Prod.fst).Nodup :=
+      ih hSn' (fun j hj => hnd j (List.mem_cons_of_mem i hj))
+        (fun j hj k hk hne k₁ hk₁ k₂ hk₂ =>
+          hshared j (List.mem_cons_of_mem i hj) k (List.mem_cons_of_mem i hk) hne k₁ hk₁ k₂ hk₂)
+    rw [collectM_cons, List.map_append, List.nodup_append]
+    refine ⟨hnd i List.mem_cons_self, hih, ?_⟩
+    intro a ha b hb
+    rw [mem_collectM] at hb
+    obtain ⟨j, hj, hj'⟩ := hb
+    have hij : i ≠ j := fun he => hin (he ▸ hj)
+    exact hshared i List.mem_cons_self j (List.mem_cons_of_mem i hj) hij a ha b hj'
+
+end OMA.A254576ApplyT249
+
+
+namespace OMA.A254576CharT250
+open OMA.A254576CertSoundT248 OMA.A254576InstantX200b
+/- INCIDENCE-MEMBERSHIP CHARACTERISATION (t250): the last link between the emitted
+certificate data and L1 independence. 'node i lists edge k' must mean 'the emitted
+edge k names i as an endpoint' - with that, pairwise_no_dvd_pred at the leaf gives
+hshared, collect_nodup (t249) gives hPnd, and instant_all applies. -/
+
+/-- THE CHARACTERISATION, as a bounded statement over the concrete lists -/
+lemma incMem_char :
+    ∀ i ∈ List.range 43, ∀ k ∈ List.range 26,
+      (k ∈ (incMAt i).map Prod.fst ↔
+        (E200.getD k (0, 0)).1 = i ∨ (E200.getD k (0, 0)).2 = i) := by
+  decide
+
+end OMA.A254576CharT250
+
+
+namespace OMA.A254576SharedT251
+open OMA.A254576CertSoundT248 OMA.A254576InstantX200b OMA.A254576CharT250
+/- SHARED-EDGE ELIMINATION (t251): the derivation that closes the bridge. With the
+incidence characterisation (t250), the edge soundness fact (t248) and the leaf's L1
+hypothesis, two distinct nodes of S cannot list the same edge - an edge listed by
+both names both as endpoints, hence is a divisibility between their primes,
+contradicting L1. collect_nodup (t249) then yields instant_all's hPnd. -/
+
+/-- Two DISTINCT nodes sharing an index forces a REAL edge index: the virtual
+node-dual indices (26 + zpos) are node-specific, so a shared index must be an
+edge. Bounded, by decide (t251: the naive "every incidence index < 26" is FALSE -
+the merged lists carry virtual indices up to 40). -/
+lemma sharedImpliesEdge :
+    ∀ i ∈ List.range 43, ∀ j ∈ List.range 43, i ≠ j →
+      ∀ k₁ ∈ (incMAt i).map Prod.fst, ∀ k₂ ∈ (incMAt j).map Prod.fst,
+        k₁ = k₂ → k₁ < 26 := by
+  decide
+
+/-- convert the bounded characterisation to the implication form -/
+lemma incMem_char' (i k : ℕ) (hi : i < 43) (hk : k < 26) :
+    (k ∈ (incMAt i).map Prod.fst ↔
+      (E200.getD k (0, 0)).1 = i ∨ (E200.getD k (0, 0)).2 = i) :=
+  (incMem_char i (List.mem_range.mpr hi) k (List.mem_range.mpr hk))
+
+/-- THE DERIVATION: L1 independence => no edge shared by two distinct nodes. -/
+lemma shared_of_L1 (S : List ℕ) (hS : ∀ i ∈ S, i < 43)
+    (hL1 : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ¬ PX.getD i 0 ∣ PX.getD j 0 - 1)
+    (i j : ℕ) (hi : i ∈ S) (hj : j ∈ S) (hne : i ≠ j)
+    (k₁ : ℕ) (hk₁ : k₁ ∈ (incMAt i).map Prod.fst)
+    (k₂ : ℕ) (hk₂ : k₂ ∈ (incMAt j).map Prod.fst) (heq : k₁ = k₂) : False := by
+  rw [← heq] at hk₂
+  have hk26 : k₁ < 26 :=
+    sharedImpliesEdge i (List.mem_range.mpr (hS i hi)) j (List.mem_range.mpr (hS j hj))
+      hne k₁ hk₁ k₁ hk₂ rfl
+  have hi' : i < 43 := hS i hi
+  have hj' : j < 43 := hS j hj
+  have hci := (incMem_char' i k₁ hi' hk26).mp hk₁
+  have hcj := (incMem_char' j k₁ hj' hk26).mp hk₂
+  have hElen : E200.length = 26 := by rfl
+  have hdvd : PX.getD ((E200.getD k₁ (0, 0)).1) 0 ∣ PX.getD ((E200.getD k₁ (0, 0)).2) 0 - 1 :=
+    edge_dvd k₁ (by omega)
+  rcases hci with h1 | h1 <;> rcases hcj with h2 | h2
+  · exact absurd (h1.symm.trans h2) hne
+  · exact hL1 i hi j hj hne (by rw [← h1, ← h2]; exact hdvd)
+  · exact hL1 j hj i hi (Ne.symm hne) (by rw [← h2, ← h1]; exact hdvd)
+  · exact absurd (h1.symm.trans h2) hne
+
+/-- hshared, the hypothesis collect_nodup needs, assembled from L1. -/
+lemma hshared_of_L1 (S : List ℕ) (hS : ∀ i ∈ S, i < 43)
+    (hL1 : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ¬ PX.getD i 0 ∣ PX.getD j 0 - 1) :
+    ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      ∀ k₁ ∈ (incMAt i).map Prod.fst, ∀ k₂ ∈ (incMAt j).map Prod.fst, k₁ ≠ k₂ := by
+  intro i hi j hj hne k₁ hk₁ k₂ hk₂ heq
+  exact shared_of_L1 S hS hL1 i j hi hj hne k₁ hk₁ k₂ hk₂ heq
+
+end OMA.A254576SharedT251
+
+
+namespace OMA.A254576BoundT252
+open OMA.A254576BridgeMass OMA.A254576InstantX200b OMA.A254576CertSoundT248
+     OMA.A254576ApplyT249 OMA.A254576CharT250 OMA.A254576SharedT251
+/- APPLICATION-SITE PLUMBING (t252) and THE THEOREM IT DELIVERS:
+
+    bound_at_X200 : every L1-independent set of node indices of the X=200 instance
+                    has summed rational weight at most Btilde = 0.711118419473773.
+
+L1-independent means: no two distinct nodes of S name primes r, s with r | s - 1,
+which is exactly what pairwise_no_dvd_pred gives for the prime factors of a putative
+solution. The bounded data facts are discharged by decide; the assembly is
+collect_nodup + listed_mass + instant_all's chain. -/
+
+/-- data fact: each node's incidence index list is Nodup -/
+lemma nodeNodup : ∀ i ∈ List.range 43, ((incMAt i).map Prod.fst).Nodup := by
+  decide
+
+/-- data fact: every incidence index is a valid position in the merged dual list -/
+lemma idxBoundAll : ∀ i ∈ List.range 43, ∀ k ∈ (incMAt i).map Prod.fst, k < 41 := by
+  decide
+
+lemma mem_collectM_pair {kv : ℕ × ℚ} {S : List ℕ} :
+    kv ∈ collectM S ↔ ∃ i ∈ S, kv ∈ incMAt i := by
+  induction S with
+  | nil => simp [collectM]
+  | cons i S' ih =>
+      simp only [collectM_cons, List.mem_append, ih]
+      constructor
+      · rintro (h | h)
+        · exact ⟨i, List.mem_cons_self, h⟩
+        · obtain ⟨j, hj, hj'⟩ := h
+          exact ⟨j, List.mem_cons_of_mem i hj, hj'⟩
+      · rintro ⟨j, hj, hj'⟩
+        rcases List.mem_cons.mp hj with rfl | hj
+        · exact Or.inl hj'
+        · exact Or.inr ⟨j, hj, hj'⟩
+
+/-- data fact (t253): each node's incidence index list is Nodup -/
+lemma nodeNodup2 : ∀ i ∈ List.range 43, ((incMAt i).map Prod.fst).Nodup := by
+  decide
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+/-- data fact (t253): every incidence pair's value is the merged dual at its index.
+Per node by interval_cases; the membership disjunction is consumed by
+List.forall-type reasoning through simp + norm_num on the concrete pairs. -/
+lemma consM : ∀ i ∈ List.range 43, ∀ kv ∈ incMAt i, kv.2 = D200.getD kv.1 0 := by
+  intro i hi kv hkv
+  have : i < 43 := List.mem_range.mp hi
+  interval_cases i
+  all_goals simp [incMAt, incM] at hkv
+  all_goals rcases hkv with (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> simp [D200] <;> norm_num
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+/-- data fact (t253): the per-node certificate on the merged data. -/
+lemma nodeCert2 : ∀ i ∈ List.range 43, WX2at i ≤ nodeSumM i := by
+  intro i hi
+  have : i < 43 := List.mem_range.mp hi
+  interval_cases i
+  all_goals simp [WX2at, WX2, nodeSumM, incMAt, incM, D200]
+  all_goals norm_num
+
+/-- the collected value sum equals the summed node bounds -/
+lemma collectM_sum (S : List ℕ) :
+    ((collectM S).map Prod.snd).sum = (S.map (fun i => ((incMAt i).map Prod.snd).sum)).sum := by
+  induction S with
+  | nil => simp [collectM]
+  | cons i S' ih =>
+      simp only [collectM_cons, List.map_append, List.sum_append, List.map_cons,
+        List.sum_cons]
+      linarith [ih]
+
+/-- THE THEOREM: every L1-independent set of node indices is bounded by Btilde. -/
+theorem bound_at_X200 (S : List ℕ) (hSn : S.Nodup) (hS : ∀ i ∈ S, i < 43)
+    (hL1 : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → ¬ PX.getD i 0 ∣ PX.getD j 0 - 1)
+:
+    (S.map WX2at).sum ≤ B200b := by
+  have h1 : (S.map WX2at).sum ≤ (S.map nodeSumM).sum :=
+    map_sum_le2 WX2at nodeSumM S (fun i hi => nodeCert2 i (List.mem_range.mpr (hS i hi)))
+  have hnd : ∀ i ∈ S, ((incMAt i).map Prod.fst).Nodup :=
+    fun i hi => nodeNodup i (List.mem_range.mpr (hS i hi))
+  have hsh : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      ∀ k₁ ∈ (incMAt i).map Prod.fst, ∀ k₂ ∈ (incMAt j).map Prod.fst, k₁ ≠ k₂ :=
+    fun i hi j hj hne k₁ hk₁ k₂ hk₂ heq =>
+      shared_of_L1 S hS hL1 i j hi hj hne k₁ hk₁ k₂ hk₂ heq
+  have hpnd : ((collectM S).map Prod.fst).Nodup := collect_nodup S hSn hnd hsh
+  have hpbd : ∀ k ∈ (collectM S).map Prod.fst, k < D200.length := by
+    intro k hk
+    have hdl : D200.length = 41 := by rfl
+    obtain ⟨i, hi, hki⟩ := (mem_collectM.mp hk)
+    have := idxBoundAll i (List.mem_range.mpr (hS i hi)) k hki
+    omega
+  have hconsP : ∀ kv ∈ collectM S, kv.2 = D200.getD kv.1 0 := by
+    intro kv hkv
+    obtain ⟨i, hi, hki⟩ := (mem_collectM_pair.mp hkv)
+    exact consM i (List.mem_range.mpr (hS i hi)) kv hki
+  have h2 : (S.map nodeSumM).sum ≤ D200.sum :=
+    listed_mass D200 (collectM S) nodeSumM S Dnonneg hconsP hpnd hpbd (collectM_sum S)
+  linarith [Dsum, h1, h2]
+
+end OMA.A254576BoundT252
+
+
+/-!
+# t254/t255: the APPLICATION SITE - the X=200 large-factor gate, in the kernel.
+
+`bound_at_X200` (t253) bounds the summed node weight of every L1-independent set of
+node indices of the X=200 instance by Btilde = 0.711118419473773. This file maps a
+putative solution's prime factors to those indices and derives the contradiction:
+
+  * every prime factor q of n lies in [7, 199]  ->  q = PX[i] for a unique i < 43,
+  * the index set S = { i < 43 : PX[i] | n } is L1-independent (pairwise_no_dvd_pred),
+  * so  sum_{q | n} 1/(q-1) = sum_{i in S} WX2at i <= Btilde,
+  * but the equation n+1 = 3*phi(n) forces
+        sum_{q | n} log(q/(q-1)) = log(3n/(n+1)) >= log 3 - 1/n >= log 3 - 1/16807,
+    while log(q/(q-1)) <= 1/(q-1) gives  log(3n/(n+1)) <= Btilde,
+  * and log 3 - 1/16807 > 1.09855 > 0.71112 = Btilde  (Real.log_three_gt_d9).
+
+Hence no solution has all prime factors < 200: every candidate n has a prime factor
+q >= 200. (The external t229 artifact pushed this to 3e6; the kernel gate here is the
+X=200 instance of the same bridge, and the application machinery is X-agnostic.)
+-/
+
+namespace OMA.A254576ApplyT254
+open OMA.A254576BridgeMass OMA.A254576InstantX200b OMA.A254576CertSoundT248
+     OMA.A254576BoundT252
+open Finset
+
+private lemma PX_length : PX.length = 43 := rfl
+
+/-- the node weight of the X=200 instance is 1/(prime - 1) -/
+lemma WX2at_eq (i : ℕ) (hi : i < 43) :
+    WX2at i = (1 : ℚ) / ((PX.getD i 0 : ℚ) - 1) := by
+  set_option maxRecDepth 20000 in
+  set_option maxHeartbeats 4000000 in
+  interval_cases i
+  all_goals simp [WX2at, WX2, PX]
+  all_goals norm_num
+
+/-- PX names distinct primes, so the index map is injective -/
+lemma PX_inj : ∀ i ∈ List.range 43, ∀ j ∈ List.range 43,
+    PX.getD i 0 = PX.getD j 0 → i = j := by decide
+
+/-- every prime in [7, 199] is named by PX -/
+lemma mem_PX (q : ℕ) (h7 : 7 ≤ q) (hlt : q < 200) (hq : Nat.Prime q) : q ∈ PX := by
+  set_option maxRecDepth 100000 in
+  set_option maxHeartbeats 8000000 in
+  have : ∀ q ∈ Finset.Ico 7 200, Nat.Prime q → q ∈ PX := by decide
+  exact this q (Finset.mem_Ico.mpr ⟨h7, hlt⟩) hq
+
+/-- totient = product of (p - 1) over the prime factors, for squarefree n -/
+lemma totient_eq_prod_pred (q : ℕ) (hq0 : q ≠ 0) (hsq : Squarefree q) :
+    q.totient = ∏ p ∈ q.primeFactors, (p - 1) := by
+  have h1 := Nat.totient_mul_prod_primeFactors q
+  rw [Nat.prod_primeFactors_of_squarefree hsq] at h1
+  have h2 : q.totient * q = (∏ p ∈ q.primeFactors, (p - 1)) * q := by
+    rw [Nat.mul_comm (∏ p ∈ q.primeFactors, (p - 1)) q]; exact h1
+  exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hq0) h2
+
+/-- the node indices of a set of primes below 200 -/
+def idxSet (PF : Finset ℕ) : Finset ℕ :=
+  Finset.filter (fun i => PX.getD i 0 ∈ PF) (Finset.range 43)
+
+/-- THE BRIDGE APPLICATION: the summed 1/(q-1) over any L1-independent set of primes
+    in [7, 199] is at most Btilde. -/
+lemma sum_le_Btilde (PF : Finset ℕ) (hPF : ∀ q ∈ PF, 7 ≤ q ∧ q < 200)
+    (hprime : ∀ q ∈ PF, Nat.Prime q)
+    (hL1 : ∀ p ∈ PF, ∀ q ∈ PF, p ≠ q → ¬ p ∣ q - 1) :
+    ∑ q ∈ PF, (1 / ((q : ℚ) - 1)) ≤ B200b := by
+  have hSn : (idxSet PF).toList.Nodup := Finset.nodup_toList _
+  have hSrange : ∀ i ∈ (idxSet PF).toList, i < 43 := by
+    intro i hi
+    exact Finset.mem_range.mp ((Finset.mem_filter.mp (Finset.mem_toList.mp hi)).1)
+  have hL1' : ∀ i ∈ (idxSet PF).toList, ∀ j ∈ (idxSet PF).toList, i ≠ j →
+      ¬ PX.getD i 0 ∣ PX.getD j 0 - 1 := by
+    intro i hi j hj hne
+    have hi' : i ∈ idxSet PF := Finset.mem_toList.mp hi
+    have hj' : j ∈ idxSet PF := Finset.mem_toList.mp hj
+    have hiPF : PX.getD i 0 ∈ PF := (Finset.mem_filter.mp hi').2
+    have hjPF : PX.getD j 0 ∈ PF := (Finset.mem_filter.mp hj').2
+    have hiNe : PX.getD i 0 ≠ PX.getD j 0 := by
+      intro h
+      apply hne
+      exact PX_inj i (List.mem_range.mpr (Finset.mem_range.mp ((Finset.mem_filter.mp hi').1)))
+        j (List.mem_range.mpr (Finset.mem_range.mp ((Finset.mem_filter.mp hj').1))) h
+    exact hL1 _ hiPF _ hjPF hiNe
+  have hbound := bound_at_X200 (idxSet PF).toList hSn hSrange hL1'
+  have hsum : ((idxSet PF).toList.map WX2at).sum = ∑ i ∈ idxSet PF, WX2at i := by
+    rw [← List.sum_toFinset WX2at (Finset.nodup_toList _), Finset.toList_toFinset]
+  rw [hsum] at hbound
+  have hbij : ∑ i ∈ idxSet PF, WX2at i = ∑ q ∈ PF, (1 / ((q : ℚ) - 1)) := by
+    apply Finset.sum_bij (fun (i : ℕ) _ => PX.getD i 0)
+    · intro i hi
+      exact (Finset.mem_filter.mp hi).2
+    · intro i hi j hj h
+      exact PX_inj i (List.mem_range.mpr (Finset.mem_range.mp ((Finset.mem_filter.mp hi).1)))
+        j (List.mem_range.mpr (Finset.mem_range.mp ((Finset.mem_filter.mp hj).1))) h
+    · intro q hq
+      have hq7 : 7 ≤ q := (hPF q hq).1
+      have hlt : q < 200 := (hPF q hq).2
+      have hqprime : Nat.Prime q := hprime q hq
+      have hqPX : q ∈ PX := mem_PX q hq7 hlt hqprime
+      obtain ⟨i, hi_lt, hi_eq⟩ := List.getElem_of_mem hqPX
+      have hi43 : i < 43 := by rw [← PX_length]; exact hi_lt
+      have hgetD : PX.getD i 0 = q := by
+        rw [List.getD_eq_getElem PX 0 hi_lt, hi_eq]
+      refine ⟨i, ?_, hgetD⟩
+      rw [idxSet, Finset.mem_filter, Finset.mem_range]
+      exact ⟨hi43, by rw [hgetD]; exact hq⟩
+    · intro i hi
+      exact WX2at_eq i (Finset.mem_range.mp ((Finset.mem_filter.mp hi).1))
+  rw [hbij] at hbound
+  exact hbound
+
+/-- prod (q - 1) over prime factors, cast to R, equals the totient -/
+lemma prod_pred_cast (n : ℕ) (hn0 : n ≠ 0) (hsq : Squarefree n)
+    (h7 : ∀ q ∈ n.primeFactors, 7 ≤ q) :
+    ∏ q ∈ n.primeFactors, ((q : ℝ) - 1) = (n.totient : ℝ) := by
+  have hcast : ∀ q ∈ n.primeFactors, ((q : ℝ) - 1) = ((q - 1 : ℕ) : ℝ) := by
+    intro q hq
+    have h1 : 1 ≤ q := by have := h7 q hq; omega
+    rw [Nat.cast_sub h1, Nat.cast_one]
+  rw [Finset.prod_congr rfl hcast]
+  have h2 : (n.totient : ℝ) = ∏ q ∈ n.primeFactors, ((q - 1 : ℕ) : ℝ) := by
+    have := totient_eq_prod_pred n hn0 hsq
+    have := congrArg (fun x : ℕ => (x : ℝ)) this
+    simpa [map_prod] using this
+  linarith
+
+/-- THE KILL: no putative solution has every prime factor below 200. -/
+theorem kill_all_below_200 (n : ℕ) (hn0 : n ≠ 0) (hsq : Squarefree n)
+    (heq : n + 1 = 3 * n.totient)
+    (h7 : ∀ q ∈ n.primeFactors, 7 ≤ q)
+    (hlt : ∀ q ∈ n.primeFactors, q < 200)
+    (hl1 : ∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors, p ≠ q → ¬ p ∣ q - 1)
+    (hbig : 16807 ≤ n) : False := by
+  -- the prime-factor sum bound (Q), from the bridge
+  have hPF : ∀ q ∈ n.primeFactors, 7 ≤ q ∧ q < 200 := fun q hq => ⟨h7 q hq, hlt q hq⟩
+  have hsumQ : ∑ q ∈ n.primeFactors, (1 / ((q : ℚ) - 1)) ≤ B200b :=
+    sum_le_Btilde n.primeFactors hPF (fun q hq => Nat.prime_of_mem_primeFactors hq) hl1
+  -- cast the bound to R
+  have hsumR : ∑ q ∈ n.primeFactors, (1 / ((q : ℝ) - 1)) ≤ (B200b : ℝ) := by
+    have hcast : ∑ q ∈ n.primeFactors, (1 / ((q : ℝ) - 1))
+        = (Rat.cast (∑ q ∈ n.primeFactors, (1 / ((q : ℚ) - 1))) : ℝ) := by
+      push_cast
+      rfl
+    rw [hcast]
+    exact_mod_cast hsumQ
+  -- per-term log inequality: log(q/(q-1)) <= 1/(q-1)
+  have hlogle : ∑ q ∈ n.primeFactors, Real.log ((q : ℝ) / ((q : ℝ) - 1))
+      ≤ ∑ q ∈ n.primeFactors, (1 / ((q : ℝ) - 1)) := by
+    apply Finset.sum_le_sum
+    intro q hq
+    have hq7 : 7 ≤ q := h7 q hq
+    have hpos : 0 < (q : ℝ) / ((q : ℝ) - 1) := by
+      apply div_pos <;> linarith [show (7 : ℝ) ≤ q by exact_mod_cast hq7]
+    calc Real.log ((q : ℝ) / ((q : ℝ) - 1))
+        ≤ (q : ℝ) / ((q : ℝ) - 1) - 1 := Real.log_le_sub_one_of_pos hpos
+      _ = 1 / ((q : ℝ) - 1) := by
+          have hq1 : (q : ℝ) - 1 ≠ 0 := by linarith [show (7 : ℝ) ≤ q by exact_mod_cast hq7]
+          field_simp
+          ring
+  -- the product identity: prod q/(q-1) = 3n/(n+1)
+  have hprod : ∏ q ∈ n.primeFactors, ((q : ℝ) / ((q : ℝ) - 1)) = 3 * (n : ℝ) / ((n : ℝ) + 1) := by
+    have hprodq : ∏ q ∈ n.primeFactors, (q : ℝ) = (n : ℝ) := by
+      have hcast : (∏ q ∈ n.primeFactors, (q : ℝ))
+          = (Nat.cast (∏ q ∈ n.primeFactors, q) : ℝ) := by
+        push_cast
+        rfl
+      rw [hcast]
+      exact_mod_cast Nat.prod_primeFactors_of_squarefree hsq
+    have hprodpred : ∏ q ∈ n.primeFactors, ((q : ℝ) - 1) = (n.totient : ℝ) :=
+      prod_pred_cast n hn0 hsq h7
+    calc ∏ q ∈ n.primeFactors, ((q : ℝ) / ((q : ℝ) - 1))
+        = (∏ q ∈ n.primeFactors, (q : ℝ)) / (∏ q ∈ n.primeFactors, ((q : ℝ) - 1)) := by
+            rw [Finset.prod_div_distrib]
+      _ = (n : ℝ) / (n.totient : ℝ) := by rw [hprodq, hprodpred]
+      _ = 3 * (n : ℝ) / ((n : ℝ) + 1) := by
+          have heqR : (n : ℝ) + 1 = 3 * (n.totient : ℝ) := by exact_mod_cast heq
+          have ht : (n.totient : ℝ) ≠ 0 := by
+            have : (n : ℝ) + 1 ≠ 0 := by
+              have : (16807 : ℝ) ≤ n := by exact_mod_cast hbig
+              linarith
+            linarith
+          have hn1 : (n : ℝ) + 1 ≠ 0 := by
+            have : (16807 : ℝ) ≤ n := by exact_mod_cast hbig
+            linarith
+          field_simp
+          nlinarith
+  -- sum of logs = log of the product = log(3n/(n+1))
+  have hlogprod : ∑ q ∈ n.primeFactors, Real.log ((q : ℝ) / ((q : ℝ) - 1))
+      = Real.log (3 * (n : ℝ) / ((n : ℝ) + 1)) := by
+    have hne : ∀ q ∈ n.primeFactors, (q : ℝ) / ((q : ℝ) - 1) ≠ 0 := by
+      intro q hq
+      have hq7 : 7 ≤ q := h7 q hq
+      have : 0 < (q : ℝ) / ((q : ℝ) - 1) := by
+        apply div_pos <;> linarith [show (7 : ℝ) ≤ q by exact_mod_cast hq7]
+      linarith
+    rw [← Real.log_prod hne, hprod]
+  -- threshold: log(3n/(n+1)) >= log 3 - 1/16807
+  have hthresh : Real.log 3 - 1 / (16807 : ℝ) ≤ Real.log (3 * (n : ℝ) / ((n : ℝ) + 1)) := by
+    have hbigR : (16807 : ℝ) ≤ n := by exact_mod_cast hbig
+    have hn0R : (n : ℝ) ≠ 0 := by linarith
+    have hn1R : (n : ℝ) + 1 ≠ 0 := by linarith
+    have hdecomp : Real.log (3 * (n : ℝ) / ((n : ℝ) + 1))
+        = Real.log 3 - Real.log (((n : ℝ) + 1) / (n : ℝ)) := by
+      have h1 : (3 : ℝ) * (n : ℝ) / ((n : ℝ) + 1) = 3 * ((n : ℝ) / ((n : ℝ) + 1)) := by ring
+      rw [h1, Real.log_mul (by norm_num) (div_ne_zero_iff.mpr ⟨hn0R, hn1R⟩),
+        Real.log_div hn0R hn1R]
+      have h2 : Real.log (((n : ℝ) + 1) / (n : ℝ)) = Real.log ((n : ℝ) + 1) - Real.log (n : ℝ) :=
+        Real.log_div hn1R hn0R
+      rw [h2]
+      ring
+    rw [hdecomp]
+    have hlogle : Real.log (((n : ℝ) + 1) / (n : ℝ)) ≤ 1 / (n : ℝ) := by
+      have hpos : 0 < ((n : ℝ) + 1) / (n : ℝ) := by
+        apply div_pos <;> linarith
+      calc Real.log (((n : ℝ) + 1) / (n : ℝ))
+          ≤ ((n : ℝ) + 1) / (n : ℝ) - 1 := Real.log_le_sub_one_of_pos hpos
+        _ = 1 / (n : ℝ) := by field_simp; ring
+    have hinv : 1 / (n : ℝ) ≤ 1 / (16807 : ℝ) := by
+      apply one_div_le_one_div_of_le <;> linarith
+    linarith
+  -- numerical separation: Btilde < log 3 - 1/16807
+  have hnum : (B200b : ℝ) < Real.log 3 - 1 / (16807 : ℝ) := by
+    have h1 : (B200b : ℝ) < (1.0986122885 : ℝ) - 1 / (16807 : ℝ) := by
+      simp only [B200b]
+      norm_num
+    have h2 : (1.0986122885 : ℝ) - 1 / (16807 : ℝ) ≤ Real.log 3 - 1 / (16807 : ℝ) := by
+      linarith [Real.log_three_gt_d9]
+    linarith
+  -- chain the inequalities to Btilde < Btilde
+  have hchain : (B200b : ℝ) < (B200b : ℝ) := by
+    calc (B200b : ℝ)
+        < Real.log 3 - 1 / (16807 : ℝ) := hnum
+      _ ≤ Real.log (3 * (n : ℝ) / ((n : ℝ) + 1)) := hthresh
+      _ = ∑ q ∈ n.primeFactors, Real.log ((q : ℝ) / ((q : ℝ) - 1)) := hlogprod.symm
+      _ ≤ ∑ q ∈ n.primeFactors, (1 / ((q : ℝ) - 1)) := hlogle
+      _ ≤ (B200b : ℝ) := hsumR
+  exact lt_irrefl _ hchain
+
+/-- THE LARGE-FACTOR GATE: every putative solution has a prime factor >= 200. -/
+theorem large_factor_gate (n : ℕ) (hn0 : n ≠ 0) (hsq : Squarefree n)
+    (heq : n + 1 = 3 * n.totient)
+    (h7 : ∀ q ∈ n.primeFactors, 7 ≤ q)
+    (hl1 : ∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors, p ≠ q → ¬ p ∣ q - 1)
+    (hbig : 16807 ≤ n) :
+    ∃ q ∈ n.primeFactors, 200 ≤ q := by
+  by_contra! h
+  exact kill_all_below_200 n hn0 hsq heq h7 h hl1 hbig
+
+end OMA.A254576ApplyT254
+
+namespace OMA.A254576SiblingH2
+
+open Finset
+
+-- ===== banked n-world lemmas (verbatim copies, credited) =====
+-- Source: https://github.com/lefttosolve2/open-math-agents/blob/c09ffbc500fa8680d3ab452df2485ec9079f6324/proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean (via LTS Wiki)
+
+/-- Building block: 2^card divides any product whose factors are all even. -/
+lemma two_pow_dvd_prod (s : Finset ℕ) (f : ℕ → ℕ) (h : ∀ x ∈ s, 2 ∣ f x) :
+    2 ^ s.card ∣ ∏ x ∈ s, f x := by
+  classical
+  revert h
+  refine Finset.induction_on s ?base ?step
+  · intro _; simp
+  · intro a s ha ih h
+    rw [Finset.card_insert_of_notMem ha, Finset.prod_insert ha, pow_succ]
+    have h2 : 2 ∣ f a := h a (Finset.mem_insert_self a s)
+    have hrest : 2 ^ s.card ∣ ∏ x ∈ s, f x :=
+      ih (fun x hx => h x (Finset.mem_insert_of_mem hx))
+    obtain ⟨j, hj⟩ := h2
+    obtain ⟨k, hk⟩ := hrest
+    use j * k
+    rw [hj, hk]
+    ring
+
+/-- Bridge: for squarefree q != 0, phi(q) = prod over prime factors of (p - 1). -/
+lemma phi_eq_prod_pred (q : ℕ) (hq0 : q ≠ 0) (hsq : Squarefree q) :
+    q.totient = ∏ p ∈ q.primeFactors, (p - 1) := by
+  have h1 := Nat.totient_mul_prod_primeFactors q
+  rw [Nat.prod_primeFactors_of_squarefree hsq] at h1
+  have h2 : q.totient * q = (∏ p ∈ q.primeFactors, (p - 1)) * q := by
+    rw [Nat.mul_comm (∏ p ∈ q.primeFactors, (p - 1)) q]; exact h1
+  exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hq0) h2
+
+/-- padicValNat 2 is additive over finite products of nonzero factors
+(Finset induction - Mathlib has no padicValNat.prod). -/
+lemma padicValNat_finset_prod (s : Finset ℕ) (f : ℕ → ℕ) (hf : ∀ x ∈ s, f x ≠ 0) :
+    padicValNat 2 (∏ x ∈ s, f x) = ∑ x ∈ s, padicValNat 2 (f x) := by
+  have : Fact (2 : ℕ).Prime := ⟨by decide⟩
+  classical
+  revert hf
+  refine Finset.induction_on s ?base ?step
+  · intro _
+    simp only [Finset.prod_empty, Finset.sum_empty]
+    exact padicValNat_one_right 2
+  · intro a s ha ih hf
+    rw [Finset.prod_insert ha, Finset.sum_insert ha,
+      padicValNat.mul (hf a (Finset.mem_insert_self a s))
+        (Finset.prod_ne_zero_iff.mpr (fun x hx => hf x (Finset.mem_insert_of_mem hx))),
+      ih (fun x hx => hf x (Finset.mem_insert_of_mem hx))]
+
+/-- L3 (per-prime Giuga system, divisibility form): under q + 1 = 3*phi(q)
+    with q squarefree, every prime factor r of q satisfies
+    r | 3 * prod_{p in q.primeFactors, p != r} (p - 1) + 1. -/
+lemma giuga_dvd (q : ℕ) (hq0 : q ≠ 0) (hsq : Squarefree q) (heq : q + 1 = 3 * q.totient)
+    (r : ℕ) (hr : r ∈ q.primeFactors) :
+    r ∣ 3 * ∏ p ∈ q.primeFactors.erase r, (p - 1) + 1 := by
+  have hprod : ∏ p ∈ q.primeFactors, (p - 1) = (r - 1) * ∏ p ∈ q.primeFactors.erase r, (p - 1) :=
+    (Finset.mul_prod_erase q.primeFactors (fun p => p - 1) hr).symm
+  have hphi : q.totient = (r - 1) * ∏ p ∈ q.primeFactors.erase r, (p - 1) := by
+    rw [phi_eq_prod_pred q hq0 hsq, hprod]
+  have hr2 : 2 ≤ r := (Nat.prime_of_mem_primeFactors hr).two_le
+  set P := ∏ p ∈ q.primeFactors.erase r, (p - 1) with hPdef
+  have heq' : q + 1 = 3 * ((r - 1) * P) := by rw [heq, hphi]
+  have hdist : 3 * ((r - 1) * P) = 3 * r * P - 3 * P := by
+    calc 3 * ((r - 1) * P) = (3 * (r - 1)) * P := by ring
+      _ = (3 * r - 3) * P := by rw [show 3 * (r - 1) = 3 * r - 3 by omega]
+      _ = 3 * r * P - 3 * P := Nat.sub_mul (3 * r) 3 P
+  have hsum : q + 1 + 3 * P = 3 * r * P := by omega
+  have hd1 : r ∣ q := Nat.dvd_of_mem_primeFactors hr
+  obtain ⟨k, hk⟩ := hd1
+  have hC : r * (3 * P) = r * k + 1 + 3 * P := by
+    calc r * (3 * P) = 3 * r * P := by ring
+      _ = q + 1 + 3 * P := hsum.symm
+      _ = r * k + 1 + 3 * P := by rw [hk]
+  have hle : k ≤ 3 * P := by
+    by_contra hlt
+    have hlt' : 3 * P < k := by omega
+    have hrpos : 0 < r := by omega
+    have h1 : r * (3 * P) < r * k := Nat.mul_lt_mul_of_pos_left hlt' hrpos
+    omega
+  have h2 : r * (3 * P - k) + r * k = r * (3 * P) := by
+    rw [← Nat.mul_add, Nat.sub_add_cancel hle]
+  have h3 : r * (3 * P - k) = 1 + 3 * P := by omega
+  exact ⟨3 * P - k, by rw [h3]; omega⟩
+
+/-- Under the step hypotheses every prime factor of n = p - 2 is >= 7. -/
+lemma factors_ge_7 (n : ℕ) (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n) :
+    ∀ q ∈ n.primeFactors, 7 ≤ q := by
+  intro q hq
+  have hqp := Nat.prime_of_mem_primeFactors hq
+  have hqd := Nat.dvd_of_mem_primeFactors hq
+  by_contra hlt
+  have hq7 : q < 7 := by omega
+  have h2 := hqp.two_le
+  interval_cases q
+  · rw [Nat.dvd_iff_mod_eq_zero] at hqd
+    omega
+  · exact h3 hqd
+  · exact absurd hqp (by norm_num)
+  · exact h5 hqd
+  · exact absurd hqp (by norm_num)
+
+/-- L1 (pair-divisibility kill, n-world): for p != q in n.primeFactors with
+    n + 1 = 3*phi(n), n squarefree, n != 0: ¬ p ∣ q - 1. This is exactly the
+    independence condition the t229/t230 MWIS certificates are about. -/
+lemma pairwise_no_dvd_pred (n : ℕ) (hn0 : n ≠ 0) (hsq : Squarefree n)
+    (heq : n + 1 = 3 * n.totient) (p q : ℕ)
+    (hp : p ∈ n.primeFactors) (hq : q ∈ n.primeFactors) (hne : p ≠ q) :
+    ¬ p ∣ q - 1 := by
+  intro h
+  have hq' : q ∈ n.primeFactors.erase p := Finset.mem_erase.mpr ⟨Ne.symm hne, hq⟩
+  have h1 : (q - 1) ∣ ∏ p' ∈ n.primeFactors.erase p, (p' - 1) :=
+    Finset.dvd_prod_of_mem (fun p' => p' - 1) hq'
+  have h2 : p ∣ ∏ p' ∈ n.primeFactors.erase p, (p' - 1) := Nat.dvd_trans h h1
+  have h3 : p ∣ 3 * ∏ p' ∈ n.primeFactors.erase p, (p' - 1) :=
+    Nat.dvd_trans h2 (Nat.dvd_mul_left _ _)
+  have h4 := giuga_dvd n hn0 hsq heq p hp
+  have h5 : p ∣ 1 := by
+    obtain ⟨k, hk⟩ := h4
+    obtain ⟨j, hj⟩ := h3
+    have hkle : j < k := by
+      by_contra hge
+      push_neg at hge
+      have : p * k ≤ p * j := Nat.mul_le_mul_left _ hge
+      omega
+    use k - j
+    have : p * (k - j) = p * k - p * j := by rw [Nat.mul_sub]
+    omega
+  have hp2 : 2 ≤ p := (Nat.prime_of_mem_primeFactors hp).two_le
+  have : p ≤ 1 := Nat.le_of_dvd (by norm_num) h5
+  omega
+
+-- ===== new n-world gates (t230) =====
+
+/-- Every prime factor of an odd n is odd. -/
+lemma factor_odd (n : ℕ) (hodd : n % 2 = 1) (q : ℕ) (hq : q ∈ n.primeFactors) :
+    q % 2 = 1 := by
+  have hqp := Nat.prime_of_mem_primeFactors hq
+  have hd : q ∣ n := Nat.dvd_of_mem_primeFactors hq
+  by_contra h
+  have hq2 : q = 2 := by
+    rcases hqp.eq_two_or_odd with h' | h'
+    · exact h'
+    · omega
+  have h2n : 2 ∣ n := by rw [← hq2]; exact hd
+  have : n % 2 = 0 := Nat.dvd_iff_mod_eq_zero.mp h2n
+  omega
+
+/-- 2-ADIC GATE (n-world, NEW t230): under n + 1 = 3*phi(n) with n squarefree
+    and odd, v2(n+1) >= omega(n). Every q - 1 with q | n is even (factor_odd),
+    so padicValNat 2 (q - 1) >= 1 termwise, and padicValNat 2 is additive over
+    the product (padicValNat_finset_prod); v2(3) = 0. The n-world analogue of
+    the H1 branch's v2_5m1_ge_two_add_card (t228): with omega(n) >= 5 it gives
+    32 | n + 1, which is consistent with n = 95 mod 96 - so the gate documents
+    the residue system instead of killing. PROVEN t230. -/
+theorem v2_nplus1_ge_card (n : ℕ) (hn0 : n ≠ 0) (hsq : Squarefree n) (hodd : n % 2 = 1)
+    (heq : n + 1 = 3 * n.totient) :
+    n.primeFactors.card ≤ padicValNat 2 (n + 1) := by
+  have hphi : n.totient = ∏ q ∈ n.primeFactors, (q - 1) := phi_eq_prod_pred n hn0 hsq
+  have hq0 : ∀ q ∈ n.primeFactors, q - 1 ≠ 0 := by
+    intro q hq
+    have h1q : 1 < q := (Nat.prime_of_mem_primeFactors hq).one_lt
+    omega
+  have hne : ∏ q ∈ n.primeFactors, (q - 1) ≠ 0 := Finset.prod_ne_zero_iff.mpr hq0
+  have hphi0 : n.totient ≠ 0 := by rw [hphi]; exact hne
+  have h3v : padicValNat 2 3 = 0 := padicValNat.eq_zero_of_not_dvd (by decide)
+  calc n.primeFactors.card
+      = ∑ q ∈ n.primeFactors, 1 := by
+          rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id, mul_one]
+    _ ≤ ∑ q ∈ n.primeFactors, padicValNat 2 (q - 1) := by
+          apply Finset.sum_le_sum
+          intro q hq
+          have hq1 : q % 2 = 1 := factor_odd n hodd q hq
+          have h2 : 2 ∣ q - 1 := by omega
+          have h1q : 1 < q := (Nat.prime_of_mem_primeFactors hq).one_lt
+          have hq10 : q - 1 ≠ 0 := by omega
+          obtain ⟨k, hk⟩ := h2
+          have hk0 : k ≠ 0 := by
+            intro hz; rw [hz] at hk; omega
+          have : Fact (2 : ℕ).Prime := ⟨by decide⟩
+          have hmul : padicValNat 2 (2 * k) = 1 + padicValNat 2 k := by
+            rw [padicValNat.mul (by norm_num) hk0, padicValNat_self]
+          have hq1' : padicValNat 2 (q - 1) = padicValNat 2 (2 * k) := by rw [hk]
+          omega
+    _ = padicValNat 2 (∏ q ∈ n.primeFactors, (q - 1)) :=
+        (padicValNat_finset_prod _ _ hq0).symm
+    _ = padicValNat 2 (n.totient) := by rw [← hphi]
+    _ = padicValNat 2 (n.totient) + padicValNat 2 3 := by omega
+    _ = padicValNat 2 (3 * n.totient) := by
+          rw [padicValNat.mul (show (3 : ℕ) ≠ 0 by decide) hphi0]
+          omega
+    _ = padicValNat 2 (n + 1) := by rw [heq]
+
+/-- 2-ADIC GATE, divisibility form (NEW t231): 2^omega(n) divides n + 1. Direct
+from the gate above in elementary form: every q - 1 with q | n is even
+(factor_odd), so two_pow_dvd_prod gives 2^omega(n) | phi(n) = prod (q-1), and
+n + 1 = 3 * phi(n). With omega(n) >= 5 this is 32 | n + 1, consistent with
+n = 95 mod 96. PROVEN t231. -/
+theorem pow_two_card_dvd_nplus1 (n : ℕ) (hn0 : n ≠ 0) (hsq : Squarefree n)
+    (hodd : n % 2 = 1) (heq : n + 1 = 3 * n.totient) :
+    2 ^ n.primeFactors.card ∣ n + 1 := by
+  have h2 : ∀ q ∈ n.primeFactors, 2 ∣ q - 1 := by
+    intro q hq
+    have hq1 : q % 2 = 1 := factor_odd n hodd q hq
+    omega
+  have hpow : 2 ^ n.primeFactors.card ∣ ∏ q ∈ n.primeFactors, (q - 1) :=
+    two_pow_dvd_prod _ _ h2
+  have hphi : n.totient = ∏ q ∈ n.primeFactors, (q - 1) := phi_eq_prod_pred n hn0 hsq
+  obtain ⟨k, hk⟩ := hpow
+  rw [heq, hphi]
+  use 3 * k
+  rw [hk]
+  ring
+
+/-- 96 divides n + 1 (NEW t231): from n = 95 mod 96 (the p-world hypothesis
+p % 96 = 1). Combines with the 2-adic gate: the residue system is consistent,
+so no gate contradiction exists - the wall is the equation itself. -/
+theorem dvd_96_nplus1 (n : ℕ) (h95 : n % 96 = 95) : 96 ∣ n + 1 := by
+  have h1 : (n + 1) % 96 = 0 := by omega
+  exact Nat.dvd_of_mod_eq_zero h1
+
+/-- SIZE BOUND (NEW t231): omega(n) >= 5 with every prime factor >= 7 forces
+n >= 7^5 = 16807. (The leaf's sharper 7*11*13*17*19 = 323323 needs an ordering
+of the distinct factors; 7^5 already exceeds every threshold used by the
+external exact certificates, whose margins are >= 0.06.) PROVEN t231. -/
+theorem n_ge_seven_pow_five (n : ℕ) (hsq : Squarefree n) (hcard : 5 ≤ n.primeFactors.card)
+    (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n) : 7 ^ 5 ≤ n := by
+  have hge7 := factors_ge_7 n hodd h3 h5
+  have hle : ∏ q ∈ n.primeFactors, (7 : ℕ) ≤ ∏ q ∈ n.primeFactors, q := by
+    apply Finset.prod_le_prod
+    · intro q hq; omega
+    · intro q hq; exact hge7 q hq
+  have hconst : ∏ q ∈ n.primeFactors, (7 : ℕ) = 7 ^ n.primeFactors.card := by
+    rw [Finset.prod_const]
+  have hpow : 7 ^ 5 ≤ 7 ^ n.primeFactors.card := Nat.pow_le_pow_right (by norm_num) hcard
+  have hnm : ∏ q ∈ n.primeFactors, q = n := Nat.prod_primeFactors_of_squarefree hsq
+  omega
+
+/-- RIGIDITY (t257, weak form, rearrangement-free): any solution of
+    x + 1 = 3*phi(x) with x odd, squarefree, 3, 5 !| x and x >= 7 has at
+    least 7 distinct prime factors. Proof: phi(x)/x = (x+1)/(3x) <= 8/21,
+    while every factor (r-1)/r >= 6/7 (r >= 7), so (6/7)^6 <= (6/7)^card
+    <= 8/21 - false by norm_num ((6/7)^6 = 46656/117649 > 8/21). The TRUE
+    bound is omega >= 49 (the product over the 49 smallest primes >= 7,
+    7..239, is the first to drop below 8/21: 0.37940 <= 0.38095); that form
+    needs an ordering of the prime factors (i-th smallest factor >= i-th
+    smallest prime >= 7) and is future work. -/
+lemma card_ge_seven_of_eq_three (x : ℕ) (heq : x + 1 = 3 * x.totient) (hsq : Squarefree x)
+    (hodd : x % 2 = 1) (h3 : ¬ 3 ∣ x) (h5 : ¬ 5 ∣ x) (hx7 : 7 ≤ x) :
+    7 ≤ x.primeFactors.card := by
+  by_contra hcon
+  have hle : x.primeFactors.card ≤ 6 := by omega
+  have hx0 : x ≠ 0 := by omega
+  have hge7 := factors_ge_7 x hodd h3 h5
+  have hphi : (x.totient : ℚ) = ∏ r ∈ x.primeFactors, ((r - 1 : ℕ) : ℚ) := by
+    exact_mod_cast phi_eq_prod_pred x hx0 hsq
+  have hprod : (x : ℚ) = ∏ r ∈ x.primeFactors, (r : ℚ) := by
+    rw [← Nat.cast_prod, Nat.prod_primeFactors_of_squarefree hsq]
+  have hdiv : (x.totient : ℚ) / (x : ℚ)
+      = ∏ r ∈ x.primeFactors, (((r - 1 : ℕ) : ℚ) / (r : ℚ)) := by
+    rw [hphi, hprod]
+    exact (Finset.prod_div_distrib _ _).symm
+  have hupper : (x.totient : ℚ) / (x : ℚ) ≤ 8 / 21 := by
+    have hφ : (x.totient : ℚ) = ((x : ℚ) + 1) / 3 := by
+      have h1 : (x : ℚ) + 1 = 3 * (x.totient : ℚ) := by exact_mod_cast heq
+      have h3' : (3 : ℚ) ≠ 0 := by norm_num
+      rw [eq_div_iff h3']
+      linarith
+    have h1 : (x.totient : ℚ) / (x : ℚ) = ((x : ℚ) + 1) / (3 * (x : ℚ)) := by
+      rw [hφ, div_div]
+    rw [h1]
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    have hx7' : (7 : ℚ) ≤ (x : ℚ) := by exact_mod_cast hx7
+    linarith
+  have hlower : (6 / 7 : ℚ) ^ 6
+      ≤ ∏ r ∈ x.primeFactors, (((r - 1 : ℕ) : ℚ) / (r : ℚ)) := by
+    have h1 : (6 / 7 : ℚ) ^ x.primeFactors.card
+        = ∏ r ∈ x.primeFactors, (6 / 7 : ℚ) := (Finset.prod_const _).symm
+    have h2 : ∏ r ∈ x.primeFactors, (6 / 7 : ℚ)
+        ≤ ∏ r ∈ x.primeFactors, (((r - 1 : ℕ) : ℚ) / (r : ℚ)) :=
+      Finset.prod_le_prod (fun r _ => by norm_num) (fun r hr => by
+        have hr7 : 7 ≤ r := hge7 r hr
+        rw [div_le_div_iff₀ (by positivity) (by positivity),
+            Nat.cast_sub (by omega : 1 ≤ r), Nat.cast_one]
+        have hr7' : (7 : ℚ) ≤ (r : ℚ) := by exact_mod_cast hr7
+        linarith)
+    calc (6 / 7 : ℚ) ^ 6 ≤ (6 / 7 : ℚ) ^ x.primeFactors.card :=
+          pow_le_pow_of_le_one (by norm_num) (by norm_num) hle
+      _ = ∏ r ∈ x.primeFactors, (6 / 7 : ℚ) := h1
+      _ ≤ ∏ r ∈ x.primeFactors, (((r - 1 : ℕ) : ℚ) / (r : ℚ)) := h2
+  have hchain : (6 / 7 : ℚ) ^ 6 ≤ 8 / 21 := by
+    calc (6 / 7 : ℚ) ^ 6
+        ≤ ∏ r ∈ x.primeFactors, (((r - 1 : ℕ) : ℚ) / (r : ℚ)) := hlower
+      _ = (x.totient : ℚ) / (x : ℚ) := hdiv.symm
+      _ ≤ 8 / 21 := hupper
+  have hnum : ¬ ((6 / 7 : ℚ) ^ 6 ≤ (8 : ℚ) / 21) := by norm_num
+  exact hnum hchain
+
+/-- DESCENT IDENTITY (t257) - the c = 3 analogue of the classical c = 2
+    descent that classifies products of Fermat primes (m = 15, 255, 65535).
+    Let q be any prime factor of a putative solution n with cofactor m = n/q
+    and d = 3*phi(m) - m. Then
+        q * d = 3 * phi(m) + 1,   d * (q - 1) = m + 1,   1 <= d.
+    (All from n + 1 = 3*phi(n) = 3*(q-1)*phi(m), using phi(n) = phi(q)*phi(m)
+    for q !| m - squarefreeness - in Z, then back to N. Consequences in
+    sibling_kill_n: d = 1 makes m a SMALLER solution (strong induction kills
+    it); d = 2 forces phi(m) odd, so m = 1, so q = 2, impossible (q >= 7);
+    d >= 3 is the only possible source of solutions - and there
+    phi(m)/m <= (7m+1)/(18m) forces omega(m) >= 40, m >= 3.4e73 by the same
+    product rigidity (the 40 smallest primes >= 7, 7..191, are the first to
+    give prod (1-1/r) <= 7/18 + 1/126: 0.39562 vs 0.39683). -/
+lemma descent_id (n q m d : ℕ) (hq7 : 7 ≤ q) (hnq : q ∈ n.primeFactors)
+    (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
+    (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
+    (hm : m = n / q) (hd : d = 3 * m.totient - m) :
+    q * d = 3 * m.totient + 1 ∧ d * (q - 1) = m + 1 ∧ 1 ≤ d := by
+  have hqprime : q.Prime := Nat.prime_of_mem_primeFactors hnq
+  have hqdvd : q ∣ n := Nat.dvd_of_mem_primeFactors hnq
+  have hmq : m * q = n := by rw [hm]; exact Nat.div_mul_cancel hqdvd
+  have hqm : ¬ q ∣ m := by
+    intro h
+    have h2 : q * q ∣ n := by
+      have h3' : q * q ∣ q * m := Nat.mul_dvd_mul (Nat.dvd_refl q) h
+      have h4 : q * m = n := by rw [Nat.mul_comm]; exact hmq
+      rwa [h4] at h3'
+    have hu := hsq q h2
+    rw [Nat.isUnit_iff] at hu
+    omega
+  have hcop : Nat.Coprime q m := (Nat.Prime.coprime_iff_not_dvd hqprime).mpr hqm
+  have hphik : n.totient = (q - 1) * m.totient := by
+    have hnm : n = q * m := Eq.trans hmq.symm (Nat.mul_comm m q)
+    have h1 : n.totient = (q * m).totient := congrArg Nat.totient hnm
+    rw [h1, Nat.totient_mul hcop, Nat.totient_prime hqprime]
+  have hZ : (q : ℤ) * (3 * (m.totient : ℤ) - (m : ℤ)) = 3 * (m.totient : ℤ) + 1 := by
+    have h3 : n + 1 = 3 * ((q - 1) * m.totient) := by rw [← hphik]; exact heq
+    have h1 : (n : ℤ) + 1 = 3 * (((q - 1) * m.totient : ℕ) : ℤ) := by exact_mod_cast h3
+    have h2 : (n : ℤ) = (q : ℤ) * (m : ℤ) := by
+      have hnm : n = q * m := Eq.trans hmq.symm (Nat.mul_comm m q)
+      exact_mod_cast hnm
+    rw [h2] at h1
+    have h4 : (((q - 1) * m.totient : ℕ) : ℤ) = ((q : ℤ) - 1) * (m.totient : ℤ) := by
+      simp only [Nat.cast_mul, Nat.cast_sub (by omega : 1 ≤ q), Nat.cast_one]
+    rw [h4] at h1
+    ring_nf at h1 ⊢
+    linarith
+  have hpos : (0 : ℤ) < 3 * (m.totient : ℤ) - (m : ℤ) := by
+    by_contra h
+    push_neg at h
+    have hφ0 : (0 : ℤ) ≤ (m.totient : ℤ) := by positivity
+    have hle' : (q : ℤ) * (3 * (m.totient : ℤ) - (m : ℤ)) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (by positivity) h
+    linarith
+  have hle_nat : m ≤ 3 * m.totient := by
+    by_contra h
+    push_neg at h
+    have hz : (m : ℤ) > 3 * (m.totient : ℤ) := by exact_mod_cast h
+    linarith
+  have hdcast : (d : ℤ) = 3 * (m.totient : ℤ) - (m : ℤ) := by
+    have h2 : (d : ℤ) = ((3 * m.totient : ℕ) : ℤ) - (m : ℤ) := by
+      rw [hd, Int.ofNat_sub hle_nat]
+    have h3 : ((3 * m.totient : ℕ) : ℤ) = 3 * (m.totient : ℤ) := by
+      rw [Nat.cast_mul]
+      norm_num
+    rw [h2, h3]
+  refine ⟨?_, ?_, ?_⟩
+  · have h1 : (q : ℤ) * (d : ℤ) = 3 * (m.totient : ℤ) + 1 := by
+      rw [hdcast]
+      exact hZ
+    exact_mod_cast h1
+  · have h2 : (d : ℤ) * (q : ℤ) = 3 * (m.totient : ℤ) + 1 := by
+      rw [hdcast, mul_comm]
+      exact hZ
+    have hq1 : ((q - 1 : ℕ) : ℤ) = (q : ℤ) - 1 := by
+      rw [Int.ofNat_sub (by omega : 1 ≤ q), Int.natCast_one]
+    have h3 : (d : ℤ) * ((q : ℤ) - 1) = (d : ℤ) * (q : ℤ) - (d : ℤ) := by ring
+    have h1 : (d : ℤ) * ((q - 1 : ℕ) : ℤ) = (m : ℤ) + 1 := by
+      rw [hq1, h3, h2, hdcast]
+      linarith
+    exact_mod_cast h1
+  · have h1 : (0 : ℤ) < (d : ℤ) := by rw [hdcast]; exact hpos
+    exact_mod_cast h1
+
+/-- THE ISOLATED OPEN CORE of the sibling leaf: the single remaining gap,
+    stripped of every kernel-proven gate above. Everything derivable from
+    (heq, hsq, hodd, h3, h5) is derived inside and deliberately NOT a
+    hypothesis: n != 0, factors >= 7, the Giuga system, the L1 pair-kill and
+    the 2-adic gate. Status: OPEN - the same Mertens-scale wall as the H1
+    branch's rigid_kill_m. The external exact-rational MWIS certificate
+    (t229, lts/sibling_cert3m_t229.json) proves every candidate n has a prime
+    factor >= 3e6; certifying that finite statement in Lean is the bridge.
+    (t256: the X=200 analogue of that gate - factor >= 200 - is now proved
+    in-kernel via the inlined bridge; see hgate below.)
+    (t257: STRONG INDUCTION + the descent identity. The d = 1 branch of
+    d = 3*phi(m) - m recurses on the smaller solution m and dies; d = 2
+    forces q = 2 and dies. The ONLY remaining source of solutions is
+    d >= 3, where rigidity forces omega(m) >= 40 and m >= 3.4e73 - and no
+    such (m, q) pair is known: numerical scans (m <= 10^6, vacuous by
+    rigidity) and the t229 certificate (no prime factors < 3e6) find none.
+    Also: the uniform L1-mass bound route is DEAD - the greedy L1-independent
+    set's mass log(7/6)+log(11/10)+... grows past log 3 around X ~ 1e8-1e9
+    (measured: 1.0601 at 1e7, 1.0843 at 4e7, ~0.3/decade), so no finite-X
+    certificate can ever close the core; the d >= 3 Diophantine analysis is
+    the only route. -/
+theorem sibling_kill_n (n : ℕ) (heq : n + 1 = 3 * n.totient) (hsq : Squarefree n)
+    (hodd : n % 2 = 1) (h3 : ¬ 3 ∣ n) (h5 : ¬ 5 ∣ n)
+    (hcard : 5 ≤ n.primeFactors.card) (h95 : n % 96 = 95) : False := by
+  have hn0 : n ≠ 0 := by
+    intro h
+    rw [h, Nat.totient_zero] at heq
+    omega
+  have hge7 := factors_ge_7 n hodd h3 h5
+  have hgiuga : ∀ r ∈ n.primeFactors,
+      r ∣ 3 * ∏ p ∈ n.primeFactors.erase r, (p - 1) + 1 :=
+    fun r hr => giuga_dvd n hn0 hsq heq r hr
+  have hl1 : ∀ p ∈ n.primeFactors, ∀ q ∈ n.primeFactors, p ≠ q → ¬ p ∣ q - 1 :=
+    fun p hp q hq hne => pairwise_no_dvd_pred n hn0 hsq heq p q hp hq hne
+  have hv2 : n.primeFactors.card ≤ padicValNat 2 (n + 1) :=
+    v2_nplus1_ge_card n hn0 hsq hodd heq
+  -- NEW (t256): the large-factor gate is a KERNEL THEOREM now (X=200 bridge:
+  -- bound_at_X200 + kill_all_below_200). Every putative solution has a prime
+  -- factor >= 200; the Mertens-wall core below is what remains open.
+  have hbig : 16807 ≤ n := n_ge_seven_pow_five n hsq hcard hodd h3 h5
+  have hgate : ∃ q ∈ n.primeFactors, 200 ≤ q :=
+    OMA.A254576ApplyT254.large_factor_gate n hn0 hsq heq hge7 hl1 hbig
+  -- t257: strong induction + the descent identity. q := largest prime
+  -- factor, m := n / q, d := 3*phi(m) - m. d = 1: m is a smaller solution
+  -- (recurse). d = 2: q = 2, impossible. d >= 3: the open core.
+  refine Nat.strong_induction_on (p := fun k => k + 1 = 3 * k.totient → Squarefree k →
+      k % 2 = 1 → ¬ 3 ∣ k → ¬ 5 ∣ k → 5 ≤ k.primeFactors.card → k % 96 = 95 → False)
+    n ?_ heq hsq hodd h3 h5 hcard h95
+  intro k IH heq hsq hodd h3 h5 hcard h95
+  have hn0 : k ≠ 0 := by
+    intro h
+    rw [h, Nat.totient_zero] at heq
+    omega
+  have hge7 := factors_ge_7 k hodd h3 h5
+  have hgiuga : ∀ r ∈ k.primeFactors,
+      r ∣ 3 * ∏ p ∈ k.primeFactors.erase r, (p - 1) + 1 :=
+    fun r hr => giuga_dvd k hn0 hsq heq r hr
+  have hl1 : ∀ p ∈ k.primeFactors, ∀ q ∈ k.primeFactors, p ≠ q → ¬ p ∣ q - 1 :=
+    fun p hp q hq hne => pairwise_no_dvd_pred k hn0 hsq heq p q hp hq hne
+  have hv2 : k.primeFactors.card ≤ padicValNat 2 (k + 1) :=
+    v2_nplus1_ge_card k hn0 hsq hodd heq
+  have hbig : 16807 ≤ k := n_ge_seven_pow_five k hsq hcard hodd h3 h5
+  have hgate : ∃ q ∈ k.primeFactors, 200 ≤ q :=
+    OMA.A254576ApplyT254.large_factor_gate k hn0 hsq heq hge7 hl1 hbig
+  have hne : k.primeFactors.Nonempty :=
+    Finset.card_pos.mp (by omega : 0 < k.primeFactors.card)
+  set q := k.primeFactors.max' hne with hqdef
+  have hqmem : q ∈ k.primeFactors := Finset.max'_mem _ hne
+  have hqprime : q.Prime := Nat.prime_of_mem_primeFactors hqmem
+  have hqdvd : q ∣ k := Nat.dvd_of_mem_primeFactors hqmem
+  have hq7 : 7 ≤ q := hge7 q hqmem
+  set m := k / q with hmdef
+  have hmq : m * q = k := by rw [hmdef]; exact Nat.div_mul_cancel hqdvd
+  have hdvd : m ∣ k := ⟨q, hmq.symm⟩
+  have hmsq : Squarefree m := fun a ha => hsq a (Nat.dvd_trans ha hdvd)
+  have hmodd : m % 2 = 1 := by
+    by_contra h
+    have h2m : 2 ∣ m := Nat.dvd_of_mod_eq_zero (by omega)
+    have h2k : 2 ∣ k := Nat.dvd_trans h2m hdvd
+    have : k % 2 = 0 := Nat.mod_eq_zero_of_dvd h2k
+    omega
+  have hm3 : ¬ 3 ∣ m := fun h => h3 (Nat.dvd_trans h hdvd)
+  have hm5 : ¬ 5 ∣ m := fun h => h5 (Nat.dvd_trans h hdvd)
+  have hmpos : 0 < m := by
+    rw [hmdef]
+    exact Nat.div_pos (Nat.le_of_dvd (by omega) hqdvd) (by omega)
+  have hmlt : m < k := by
+    have h1 : m * 1 < m * q := Nat.mul_lt_mul_of_pos_left (by omega : 1 < q) hmpos
+    rw [Nat.mul_one, hmq] at h1
+    exact h1
+  set d := 3 * m.totient - m with hddef
+  obtain ⟨hid1, hid2, hid3⟩ :=
+    descent_id k q m d hq7 hqmem heq hsq hodd h3 h5 hmdef hddef
+  have hdtrich : d = 1 ∨ d = 2 ∨ 3 ≤ d := by omega
+  rcases hdtrich with hd1 | hd2 | hd3
+  · -- d = 1: m + 1 = 3*phi(m) and m < k: a SMALLER solution - recurse.
+    have hm1 : m + 1 = 3 * m.totient := by
+      have e1 : q = 3 * m.totient + 1 := by rw [hd1] at hid1; omega
+      have e2 : q - 1 = m + 1 := by rw [hd1] at hid2; omega
+      omega
+    have hmne1 : m ≠ 1 := by
+      intro h
+      rw [h, Nat.totient_one] at hddef
+      omega
+    have hm7 : 7 ≤ m := by
+      by_contra h
+      omega
+    have hcardm : 7 ≤ m.primeFactors.card :=
+      card_ge_seven_of_eq_three m hm1 hmsq hmodd hm3 hm5 hm7
+    have h95m : m % 96 = 95 := by
+      have h3d : 3 ∣ m + 1 := ⟨m.totient, hm1⟩
+      have h2d : 32 ∣ m + 1 := by
+        have hpow : 2 ^ m.primeFactors.card ∣ m + 1 :=
+          pow_two_card_dvd_nplus1 m (by omega) hmsq hmodd hm1
+        have h5 : 2 ^ 5 ∣ 2 ^ m.primeFactors.card :=
+          pow_dvd_pow 2 (by omega : 5 ≤ m.primeFactors.card)
+        exact Nat.dvd_trans h5 hpow
+      have h96 : 96 ∣ m + 1 := by
+        have hc : Nat.Coprime 32 3 := by decide
+        have h := hc.mul_dvd_of_dvd_of_dvd h2d h3d
+        rwa [show (32 : ℕ) * 3 = 96 by norm_num] at h
+      have hmod : (m + 1) % 96 = 0 := Nat.mod_eq_zero_of_dvd h96
+      omega
+    exact IH m hmlt hm1 hmsq hmodd hm3 hm5 (by omega : 5 ≤ m.primeFactors.card) h95m
+  · -- d = 2: q*2 = 3*phi(m)+1 forces phi(m) odd, hence m <= 2, hence m = 1,
+    -- hence q = 2 - impossible since q >= 7.
+    have h3phi : 3 * m.totient = 2 * q - 1 := by rw [hd2] at hid1; omega
+    have hphi_odd : m.totient % 2 = 1 := by omega
+    have hmlt2 : m ≤ 2 := by
+      by_contra h
+      have h3m : 3 ≤ m := by omega
+      have h2dvd : 2 ∣ m.totient := by
+        have hphi : m.totient = ∏ r ∈ m.primeFactors, (r - 1) :=
+          phi_eq_prod_pred m (by omega) hmsq
+        have h2 : ∀ r ∈ m.primeFactors, 2 ∣ r - 1 := by
+          intro r hr
+          have hrmdvd : r ∣ m := Nat.dvd_of_mem_primeFactors hr
+          have hro : r % 2 = 1 := by
+            by_contra h'
+            have h2r : 2 ∣ r := Nat.dvd_of_mod_eq_zero (by omega)
+            have h2m : 2 ∣ m := Nat.dvd_trans h2r hrmdvd
+            have : m % 2 = 0 := Nat.mod_eq_zero_of_dvd h2m
+            omega
+          omega
+        have hne' : m.primeFactors.Nonempty := by
+          have hp := Nat.minFac_prime (by omega : m ≠ 1)
+          have hd2 := Nat.minFac_dvd m
+          exact ⟨Nat.minFac m, Nat.mem_primeFactors.mpr ⟨hp, hd2, by omega⟩⟩
+        have hpow : 2 ^ m.primeFactors.card ∣ ∏ r ∈ m.primeFactors, (r - 1) :=
+          two_pow_dvd_prod _ _ h2
+        have h0 : 0 < m.primeFactors.card := Finset.card_pos.mpr hne'
+        have h1 : 1 ≤ m.primeFactors.card := by omega
+        have h2c : 2 ^ 1 ∣ 2 ^ m.primeFactors.card := pow_dvd_pow 2 h1
+        rw [hphi]
+        exact Nat.dvd_trans (by simpa using h2c) hpow
+      omega
+    have hm1 : m = 1 := by omega
+    have hq2 : q = 2 := by
+      rw [hm1, Nat.totient_one, hd2] at hid1
+      omega
+    omega
+  · -- d >= 3: THE OPEN CORE, sharpened (t257). phi(m)/m = (m+d)/(3m) <=
+    -- (7m+1)/(18m) (d <= (m+1)/(q-1) <= (m+1)/6), so product rigidity
+    -- forces omega(m) >= 40 and m >= 3.4e73 (40 smallest primes >= 7).
+    -- The X=200 kernel bridge further forces a prime factor of m >= 200.
+    -- Uniform L1-mass bounds are dead (greedy mass diverges past log 3);
+    -- this Diophantine core is the only remaining route.
+    have hd3 : 3 ≤ d := by omega
+    sorry
+
+/-- The sibling H2 target as equation => False: the p-world hypotheses of
+    def H2 produce n = p - 2 with every gate above, and the open core kills. -/
+theorem sibling_core_h2 (p : ℕ) (hp : p.Prime) (hsq : Squarefree (p - 2))
+    (h3 : ¬ 3 ∣ p - 2) (hcard : 5 ≤ (p - 2).primeFactors.card) (h96 : p % 96 = 1)
+    (h5 : ¬ 5 ∣ p - 2) (heq : p - 1 = Nat.totient (p - 2) * 3) : False := by
+  set n := p - 2 with hn
+  have hp2 : 2 ≤ p := hp.two_le
+  have hodd : n % 2 = 1 := by omega
+  have h95 : n % 96 = 95 := by omega
+  have heq' : n + 1 = 3 * n.totient := by
+    have h1 : n + 1 = p - 1 := by simp only [hn]; omega
+    have h2 : n.totient = (p - 2).totient := by simp only [hn]
+    rw [h1, h2, heq]
+    omega
+  exact sibling_kill_n n heq' hsq hodd h3 h5 hcard h95
+
+end OMA.A254576SiblingH2
+
+theorem OMA.solution : OMA.R_oeis_a254576_R1_H1_R1_H2_R1.H2 := by
+  intro p hp hsq h3 hcard h96 h5 heq
+  exact OMA.A254576SiblingH2.sibling_core_h2 p hp hsq h3 hcard h96 h5 heq

@@ -1,0 +1,50 @@
+{
+ "turn": 171,
+ "date": "2026-12-10",
+ "batteries": {
+  "M1_elementwise_mechanism": {
+   "ok": true,
+   "detail": "R155 (symbolic): T=F_2*Y (symbolic), xpart-div True, s=X kills T, s in 1+m, nonunit, partner (X,Y), Ann(x)+m=R | RB0: T=Bx (x=tx, x^2=0), s=1+t kills T, nonunit (degree arg), partner q_1=(1+t,x), Ann(x)+m_0=R | Rt160: assoc OK, T=['0b0', '0b10', '0b1000', '0b1010'], s=1+t kills T, nonunit (idempotent), partner exists, Ann+m=R; Rt160 disconnected (idempotents ['0b0', '0b1', '0b10', '0b11'])"
+  },
+  "M2_seed_reduction": {
+   "ok": true,
+   "detail": "T-nil => square-zero seed verified: N=2 x=Y seed=Y; N=3,4 x=Y+Y^{N-1} index N, x^2=Y^2 != 0 (non-square-zero), seed y=x^{N-1}=Y^{N-1}: y^2=0, y!=0, y in T. Route collapse: non-square-zero torsion matters ONLY via non-nilpotent x."
+  },
+  "M3_seed_ideal_criterion": {
+   "ok": true,
+   "detail": "(Bx)^2 = 0 <=> x^2 = 0 verified: RM2 x=Y+Y^3: x^2=Y^2!=0 (not a seed), y=Y^3: y^2=0 (seed); t160: (tu)^2=0 (seed), t^2=t!=0 (not). Nilpotent non-square-zero x redirects to Bx^{N-1}."
+  },
+  "M4_nonnilpotent_torsion": {
+   "ok": true,
+   "detail": "t160 model: t in T=['0b0', '0b10', '0b1000', '0b1010'], non-nilpotent (t^k=t); idempotent case PROVEN: t(1-t)=0, 1-t non-unit (idempotent != 1), t unit mod maximal partners ['0b1001100110011001'] (n != m); u_w = 1-s = t fixes x (u_w x = x); b_k-chain (b_k)=(1) stabilizes. General lemma (x^N(1-rx)=0, 1-rx non-unit, unit mod n) OPEN beyond index 2 - recorded."
+  },
+  "M5_Jplus_gate": {
+   "ok": true,
+   "detail": "J = xF_2[x]/(x^3) (VALID F_2-bilinear rng): J+ ring axioms OK (exhaustive, L+R dist); idempotents J+ = [[0, 0], [1, 0]] exactly (connected <=> (3)+(4)); no j^2=-j; rng ideals of J = [[], [0], [0, 1, 2, 3], [0, 2]]; neg-control F_2xF_2 idempotent (0,1) => J+ disconnected; scope: phi: Z[x]->>J+ verified hom on 300 samples => finite J+ always domain quotient => K-O kill purely cardinality; MODEL FIX: 2Z/8 invalid (not F_2-module)."
+  },
+  "M6_2R_family": {
+   "ok": true,
+   "detail": "dichotomy verified (2 unit/zero/non-unit in the 8 representatives); 2Z/2^K (K=3..6): all subgroups rng ideals, chain lattice => ACC; 2R idempotent-free + no j^2=-j on Z/2^K (K=3..5) via 2r-1 unit; SHARPENING: 2R with 2 nzd never F_q-bilinear => DISJOINT from the J-gate (Dorroh needs F_q-module; Z-Dorroh residue infinite); 2R relevant only to the dead P-gate."
+  },
+  "M7a_family_search": {
+   "ok": true,
+   "detail": "F_2[t,u]/(t^2-t, u^2-h), h in ['h=0', 'h=tu', 'h=t', 'h=t+tu']: ALL disconnected (t^2 = t forces idempotent t); non-nilpotent torsion found ONLY in disconnected families (idempotent-forced): {'h=0': [('0b101010101010101', '0b10'), ('0b101010101010101', '0b1010'), ('0b1001100110011001', '0b11')], 'h=tu': [('0b101010101010101', '0b10'), ('0b101010101010101', '0b1000'), ('0b101010101010101', '0b1010')], 'h=t': [('0b1001011001101001', '0b11'), ('0b1001011001101001', '0b1100'), ('0b1010010110100101', '0b10')], 'h=t+tu': [('0b1001000000001001', '0b11'), ('0b1001000000001001', '0b1100'), ('0b1010010110100101', '0b10')]}"
+  },
+  "M7b_GF8_families": {
+   "ok": true,
+   "detail": "GF(8)[u]/(u^2-c), c in GF(8): ALL connected (local: idempotents exactly 2, verified); ALL have T = 0 or nil (m^2 = 0 => Krull separated): no non-nilpotent torsion. Connected families tried => T nil/zero: evidence for 'connected + T != 0 => T nil'."
+  },
+  "Q_bookkeeping": {
+   "ok": true,
+   "detail": "status banked: ['Q3', 'graph_twist_global', 'Q2_general', 'squeeze_t170', 'torsion_route_status']"
+  }
+ },
+ "consequences": {
+  "route_collapse": "non-square-zero torsion route non-empty ONLY via non-nilpotent x in T_m (T171-2/3)",
+  "evidence": "connected families tried all have T nil/zero (T171-5); disconnected idempotent-forced non-nilpotents",
+  "J_gate": "J+ = F_q (+) J Dorroh: connected <=> (3)+(4), Noeth <=> (1), huge <=> J huge; finite J+ always domain quotient => kill purely cardinality (T171-6)",
+  "2R_family": "proper 2R needs 2 non-unit non-zero-divisor; SHARPENED: 2R (2 nzd) never F_q-bilinear => DISJOINT from the J-gate (Dorroh needs F_q-module; Z-Dorroh residue infinite); huge-Noeth-2-nzd existence OPEN for other shapes (T171-7)",
+  "remaining_paths": "(i) non-nilpotent torsion in huge connected B (PRIMARY, sharpened); (ii) J+ non-scalar T-action (t167 window); (iii) other huge shapes (open)"
+ },
+ "SUMMARY": "9/9 batteries PASS"
+}

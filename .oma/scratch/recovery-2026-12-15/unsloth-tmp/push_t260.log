@@ -1,0 +1,5 @@
+remote: fatal error in commit_refs_rules        
+To https://github.com/El-Mallakh/open-math-agents.git
+ ! [remote rejected]         oma/handoff-2026-12-11 -> oma/handoff-2026-12-11 (fatal error in commit_refs_rules
+)
+error: failed to push some refs to 'https://github.com/El-Mallakh/open-math-agents.git'

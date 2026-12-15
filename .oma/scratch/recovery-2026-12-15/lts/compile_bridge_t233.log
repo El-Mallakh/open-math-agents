@@ -1,0 +1,13 @@
+BridgeDataX200.lean:66:71: error: unexpected token '/--'; expected 'lemma'
+BridgeDataX200.lean:77:2: error: Tactic `decide` failed for proposition
+  nodeOk = true
+because its `Decidable` instance
+  instDecidableEqBool nodeOk true
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLe`, reduction got stuck at the `Decidable` instance
+  match nodeOk, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯

@@ -1,0 +1,9 @@
+     10 `push_neg` has been deprecated. Prefer using `push Not` instead.
+      4 this tactic is never executed
+      3 Unused tactic linter: `all_goals norm_num` does nothing
+      2 Variable name `hN` is not explicitly referenced.
+      1 declaration uses `sorry`
+      1 Variable name `hodd` is not explicitly referenced.
+      1 Variable name `hPmem` is not explicitly referenced.
+      1 Unused tactic linter: `norm_num` does nothing
+      1 This simp argument is unused:

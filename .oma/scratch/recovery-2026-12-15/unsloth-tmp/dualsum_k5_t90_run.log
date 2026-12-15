@@ -1,0 +1,43 @@
+[   0.0s] consts: R_f = 1.0000656329983173 ; RN digits = 2957
+[   0.0s] Phase R0: b2cap == 9859 (regression OK)
+[   0.4s] Phase R1: k=3 D-count == 860277 (regression OK) in 0.4s
+[   0.5s] Phase R2: k=3 E-count == 4343865 (regression OK) in 0.1s
+[ 283.7s] Phase A: enumerated 227651584 feasible D-5-tuples (== N_D5 regression 227651584) in 283.2s
+[ 283.7s] Phase A: bestD5 = (7417, 7433, 7451, 7457, 7459) ; S_bestD5 = 1.0006720099949815
+[ 283.7s] Phase A self-check: 300 random unpacks feasible + S-consistent; bestD5 round-trip OK
+[ 330.8s] Phase A: S sorted; S_f range [1.00067200999498, 1.00073380513999]
+[ 330.8s] Phase A: cap_bestD5_f = 0.99939403022108386
+[ 330.8s] Phase B0: (B'5) self-cap q4 <= 9859 (consistent with b2cap 9859)
+[ 330.9s] Phase B progress: i4=3 (q4=7489) N_E5=700 N5=18705783888 cells+=1 susp=34 adj=0 elapsed=331s
+[ 331.3s] Phase B progress: i4=13 (q4=7559) N_E5=644033 N5=13462941220308 cells+=1001 susp=25309 adj=234 elapsed=331s
+[ 334.9s] Phase B progress: i4=23 (q4=7639) N_E5=6320749 N5=102531919240464 cells+=10626 susp=207167 adj=1885 elapsed=335s
+[ 345.2s] Phase B progress: i4=33 (q4=7717) N_E5=25000664 N5=303965750032613 cells+=46376 susp=664030 adj=5969 elapsed=345s
+[ 364.8s] Phase B progress: i4=43 (q4=7823) N_E5=65810926 N5=590275956451455 cells+=135751 susp=1390704 adj=12546 elapsed=365s
+[ 394.5s] Phase B progress: i4=53 (q4=7907) N_E5=136611298 N5=887033681658747 cells+=316251 susp=2242851 adj=20395 elapsed=394s
+[ 434.7s] Phase B progress: i4=63 (q4=8011) N_E5=243859354 N5=1149147460829897 cells+=635376 susp=3087017 adj=27849 elapsed=435s
+[ 484.4s] Phase B progress: i4=73 (q4=8101) N_E5=387590446 N5=1337563094086096 cells+=1150626 susp=3773803 adj=34005 elapsed=484s
+[ 543.4s] Phase B progress: i4=83 (q4=8209) N_E5=565480203 N5=1465310846972204 cells+=1929501 susp=4291491 adj=38457 elapsed=543s
+[ 611.0s] Phase B progress: i4=93 (q4=8287) N_E5=767599712 N5=1543881054758168 cells+=3049219 susp=4644178 adj=41502 elapsed=611s
+[ 686.8s] Phase B progress: i4=103 (q4=8377) N_E5=979407743 N5=1590005702303903 cells+=4566673 susp=4871177 adj=43521 elapsed=687s
+[ 765.9s] Phase B progress: i4=113 (q4=8467) N_E5=1177325576 N5=1613780742507116 cells+=6409320 susp=4999720 adj=44714 elapsed=766s
+[ 841.3s] Phase B progress: i4=123 (q4=8581) N_E5=1341932513 N5=1625023889455443 cells+=8310226 susp=5066354 adj=45321 elapsed=841s
+[ 905.5s] Phase B progress: i4=133 (q4=8669) N_E5=1471885245 N5=1630576799642505 cells+=10068948 susp=5101920 adj=45669 elapsed=906s
+[ 959.6s] Phase B progress: i4=143 (q4=8737) N_E5=1571365700 N5=1633390330139807 cells+=11624043 susp=5121548 adj=45825 elapsed=960s
+[1002.4s] Phase B progress: i4=153 (q4=8821) N_E5=1643485133 N5=1634726112211300 cells+=12897959 susp=5131604 adj=45902 elapsed=1002s
+[1034.3s] Phase B progress: i4=163 (q4=8923) N_E5=1692817894 N5=1635292814260354 cells+=13859463 susp=5136305 adj=45937 elapsed=1034s
+[1055.6s] Phase B progress: i4=173 (q4=9007) N_E5=1724028229 N5=1635494888318302 cells+=14517019 susp=5138205 adj=45953 elapsed=1056s
+[1070.1s] Phase B progress: i4=183 (q4=9103) N_E5=1743841570 N5=1635567409502113 cells+=14982013 susp=5139002 adj=45962 elapsed=1070s
+[1079.2s] Phase B progress: i4=193 (q4=9187) N_E5=1755204487 N5=1635588000111206 cells+=15275440 susp=5139243 adj=45966 elapsed=1079s
+[1084.9s] Phase B progress: i4=203 (q4=9281) N_E5=1761659799 N5=1635593824923956 cells+=15468071 susp=5139325 adj=45966 elapsed=1085s
+[1088.3s] Phase B progress: i4=213 (q4=9371) N_E5=1764900166 N5=1635595097114641 cells+=15581189 susp=5139340 adj=45966 elapsed=1088s
+[1090.1s] Phase B progress: i4=223 (q4=9437) N_E5=1766357295 N5=1635595333160713 cells+=15644141 susp=5139345 adj=45966 elapsed=1090s
+[1091.1s] Phase B progress: i4=233 (q4=9521) N_E5=1766939920 N5=1635595372624004 cells+=15679290 susp=5139346 adj=45966 elapsed=1091s
+[1091.4s] Phase B progress: i4=243 (q4=9629) N_E5=1767058260 N5=1635595374842076 cells+=15689821 susp=5139346 adj=45966 elapsed=1091s
+[1091.5s] Phase B progress: i4=253 (q4=9721) N_E5=1767067353 N5=1635595374886967 cells+=15691283 susp=5139346 adj=45966 elapsed=1091s
+[1091.5s] Phase B: q4 monotone break at q4=9749 (min-T5 over cap)
+[1091.5s] Phase B: streaming done in 760.6s; N_E5 = 1767067373 ; N5(partial-acc) = 1635595374886997 ; cells+ = 15691293 ; susp = 5139346 ; adj = 45966
+[1091.5s] Phase C(a): G(cap(bottom5)) float=227651584 exact-walk=227651584 vs N_D5=227651584 : OK
+[1091.5s] Phase C(b): 400 sample E5's pure-exact bisect vs accumulated G: 0 mismatches
+[1091.5s] Phase C(d): N5 <= N_D5*N_E5 = 402275686498168832 : True
+[1091.5s] DONE -> dualsum_k5_t90_results.json ; N5 = 1635595374886997
+EXIT_CODE=0 
