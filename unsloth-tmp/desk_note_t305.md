@@ -10,7 +10,7 @@ CONTEXT: t304's Lean kit (H2core_window_t304.lean, 295 lines, 17 theorems, kerne
 
 LESSONS banked: (a) t303's printed "0.051608" was 6-dp ROUNDING of 0.0516075020 - never assert against a rounded display (first run failed exactly this way: assert R > 51608/10^6); use 0.051607 / 0.0516. (b) receive-pack "fatal error in commit_refs_rules" = GitHub server-side hook crash; retry futile (3 attempts over ~6 min). REST chain blob->tree->commit->PATCH-ref via gh api is the recovery path; server SHAs differ from local (committer timestamp), trees identical - verify with git diff.
 
-PUSH: t304 (b4b6351fd16) + t305 land via the REST chain this turn; server SHAs recorded in NOTES Turn 305.
+PUSH: both commits are on origin/oma/handoff-2026-12-11 (dd16b8d0ade..678b0db49d7, SHAs identical). The receive-pack commit_refs_rules 500s were TRANSIENT GitHub backend degradation: a probe-branch push (oma/t305-push-probe, deleted after recovery) succeeded mid-window and the direct push succeeded on retry ~21:33Z. REST-chain fallback unsloth-tmp/rest_push_t305.py (429 45s backoff + 1.5s pacing + 5xx retry) was staged but the blob API also 502/429'd during the window - banked as last resort.
 
 VERDICTS ~23:2xZ (unauth API): #299090 / #296670 / #299670 / #299498 all still OPEN.
 

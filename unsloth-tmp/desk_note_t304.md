@@ -3,7 +3,7 @@ DONE: (t304) F1-F3 LEAN-IFIED - kernel-accepted mass-window kit for the D>=3 wal
 DELIVERABLE: H2core_window_t304.lean (295 lines, 17 theorems) - standalone (import Mathlib only,
 NO OMA modules), kernel-checked at pin v4.33.1: RC=0, zero warnings, and all five headline
 theorems carry exactly [propext, Classical.choice, Quot.sound]. 3 compile rounds (9 errors -> 1
--> 0); pattern probes first, then the full file. Commit b4b6351fd16 (pushed via REST chain at t305 - GitHub receive-pack commit_refs_rules 500 x3; server sha differs, tree identical).
+-> 0); pattern probes first, then the full file. Commit b4b6351fd16 (pushed to origin at t305 after transient receive-pack commit_refs_rules 500s; sha identical).
 
 KERNEL-CHECKED RIGID CONSTRAINTS on the wall (n+1 = 3*phi(n), squarefree n, L1: q%r != 1,
 13 in S(n), n%96=95, not-3|n, not-5|n):
