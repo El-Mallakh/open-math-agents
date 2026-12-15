@@ -1,0 +1,18 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:786:10: error: Tactic `tauto` failed
+
+O' : Finset ℕ
+hO2 : ∀ q ∈ O', 2 ≤ q
+hcl : ∀ q ∈ C14fin, q ∈ O' ∨ WqFin q ⊆ O'
+H : Finset ℕ := {q ∈ C14fin | q ∈ O'}
+N : Finset ℕ := {q ∈ C14fin | q ∉ O'}
+hHN : H ∪ N = C14fin
+hUfin : C14fin.biUnion WqFin = Ufin
+hge2U : ∀ w ∈ Ufin, 2 ≤ w
+hnotU : ∀ q ∈ C14fin, q ∉ Ufin
+hsubU : H.biUnion WqFin ∪ N.biUnion WqFin ⊆ Ufin
+hVsub : H ∪ N.biUnion WqFin ⊆ O'
+hdisjHU : Disjoint H (N.biUnion WqFin)
+hnnUN : 0 ≤ boost (N.biUnion WqFin)
+x : ℕ
+⊢ ((∃ a ∈ H, x ∈ WqFin a) ∨ ∃ a ∈ N, x ∈ WqFin a) ↔ ∃ a, (a ∈ H ∨ a ∈ N) ∧ x ∈ WqFin a
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:804:8: error: No goals to be solved

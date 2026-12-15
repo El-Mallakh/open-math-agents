@@ -1,0 +1,64 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:130:43: error: Type mismatch
+  Eq.symm (Finset.prod_insert ha)
+has type
+  @HMul.hMul ?m.185 ?m.185 ?m.185 instHMul (?m.183 a) (∏ x ∈ s, ?m.183 x) = ∏ x ∈ insert a s, ?m.183 x
+but is expected to have type
+  @HMul.hMul ℚ ℚ ℚ instHMul (boost (f a)) (∏ i ∈ s, boost (f i)) = ∏ i ∈ insert a s, boost (f i)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:697:30: error(lean.unknownIdentifier): Unknown constant `Finset.mem_toFinset`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:698:18: error: Tactic `rcases` failed: `List.foldr (fun x IH => if ∀ y ∈ IH, (fun x1 x2 => x1 ≠ x2) x y then x :: IH else IH) []
+  [11, 13, 17, 19, 31, 37, 41, 47, 61, 73, 97, 173, 179]` is not a free variable
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:697:51: warning: This simp argument is unused:
+  List.mem_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [C14fin, C14list, Finset.mem_toFinset, List.mem_nil_iff, or_false] at hq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:697:66: warning: This simp argument is unused:
+  List.mem_nil_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [C14fin, C14list, Finset.mem_toFinset, List.mem_cons, or_false] at hq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:697:84: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [C14fin, C14list, Finset.mem_toFinset, List.mem_cons, List.mem_nil_iff] at hq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:741:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership ℕ Prop
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:778:63: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ N.biUnion WqFin
+but is expected to have type
+  x ∈ H.biUnion WqFin ∪ N.biUnion WqFin
+in the application
+  hsubU hx
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:782:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Finset.biUnion ?m.547 ?m.548 ∪ Finset.biUnion ?m.547 ?m.549
+in the target expression
+  boost Ufin = boost (H.biUnion WqFin ∪ N.biUnion WqFin)
+
+O' : Finset ℕ
+hO2 : ∀ q ∈ O', 2 ≤ q
+hcl : ∀ q ∈ C14fin, sorry
+H : Finset ℕ := {q ∈ C14fin | q ∈ O'}
+N : Finset ℕ := {q ∈ C14fin | q ∉ O'}
+hHN : H ∪ N = C14fin
+hUfin : C14fin.biUnion WqFin = Ufin
+hge2U : ∀ w ∈ Ufin, 2 ≤ w
+hnotU : ∀ q ∈ C14fin, q ∉ Ufin
+hsubU : H.biUnion WqFin ∪ N.biUnion WqFin ⊆ Ufin
+hVsub : H ∪ N.biUnion WqFin ⊆ O'
+hdisjHU : Disjoint H (N.biUnion WqFin)
+hnnUN : 0 ≤ boost (N.biUnion WqFin)
+⊢ boost Ufin = boost (H.biUnion WqFin ∪ N.biUnion WqFin)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:799:8: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:804:0: warning: declaration uses `sorry`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_master.lean:808:0: warning: declaration uses `sorry`
