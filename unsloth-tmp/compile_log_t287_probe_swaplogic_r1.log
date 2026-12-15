@@ -1,0 +1,5 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t287_probe_swaplogic.lean:56:51: error: unsolved goals
+q : ℕ
+hq : 2 ≤ q
+hq0 : ↑q ≠ 0
+⊢ Int.negSucc 0 + ↑q = ↑(q - 1)
