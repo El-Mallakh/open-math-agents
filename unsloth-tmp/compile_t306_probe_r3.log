@@ -1,0 +1,56 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:36:52: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:36:106: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:36:42: warning: Unused tactic linter: `funext z` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:36:52: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:36:106: warning: Unused tactic linter: `(norm_num; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:48:52: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:48:187: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:48:42: warning: Unused tactic linter: `funext z` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:48:52: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:48:187: warning: Unused tactic linter: `(norm_num; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:57:64: error: unsolved goals
+x : ℝ
+hx0 : 0 < x
+hx1 : x < 1
+t : ℝ
+ht : t ∈ Ioo 0 1
+ht1' : 1 - t ≠ 0
+this : HasDerivAt (fun y => 2 * (1 - y)) (2 * -1) t
+⊢ HasDerivAt (fun s => 2 * (1 - s)) (-2) t
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:59:12: error(lean.unknownIdentifier): Unknown identifier `this`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:60:4: error: No goals to be solved
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:106:56: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:106:191: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:106:46: warning: Unused tactic linter: `funext z` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:106:56: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t306.lean:106:191: warning: Unused tactic linter: `(norm_num; ring)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

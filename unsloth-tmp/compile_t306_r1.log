@@ -1,0 +1,47 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\H2core_sharp_t306.lean:210:4: error: No goals to be solved
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\H2core_sharp_t306.lean:311:17: error(lean.unknownIdentifier): Unknown identifier `div_le_iff`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\H2core_sharp_t306.lean:294:72: error: unsolved goals
+L : Finset ℕ
+hL : ∀ q ∈ L, 547 ≤ q
+P : ℝ
+hPdef : P = ∏ q ∈ L, factor q
+hPpos : 0 < P
+hPLE : P ≤ ↑Pun / ↑Pud
+hnz : ∀ q ∈ L, factor q ≠ 0
+hsum2 : ∑ q ∈ L, -(25023 / 25000) * (1 / ↑q) ≤ ∑ q ∈ L, log (factor q)
+hsum3 : ∑ q ∈ L, -(25023 / 25000) * (1 / ↑q) = -(25023 / 25000) * ∑ q ∈ L, 1 / ↑q
+hsum4 : -(25023 / 25000) * ∑ q ∈ L, 1 / ↑q = -(25023 / 25000 * ∑ q ∈ L, 1 / ↑q)
+hlogP : log P = ∑ q ∈ L, log (factor q)
+h3 : -log P ≤ 25023 / 25000 * ∑ q ∈ L, 1 / ↑q
+h4 : -log (↑Pun / ↑Pud) ≤ -log P
+hc : 0 < 25023 / 25000
+⊢ -log (↑Pun / ↑Pud) / (25023 / 25000) ≤ ∑ q ∈ L, 1 / ↑q
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\H2core_sharp_t306.lean:333:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  log (↑Pun / ↑Pud / ↑Pud)
+in the target expression
+  -log (↑Pun / ↑Pud) = log (↑Pud / ↑Pun)
+
+hPu : 0 < ↑Pun / ↑Pud
+hPud : 0 < ↑Pud
+hPun : 0 < ↑Pun
+⊢ -log (↑Pun / ↑Pud) = log (↑Pud / ↑Pun)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\H2core_sharp_t306.lean:336:45: error: unsolved goals
+hPu : 0 < ↑Pun / ↑Pud
+hPud : 0 < ↑Pud
+hPun : 0 < ↑Pun
+hinv : -log (↑Pun / ↑Pud) = log (↑Pud / ↑Pun)
+⊢ ↑Pud = ↑Pun + (↑Pud - ↑Pun)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\H2core_sharp_t306.lean:356:17: error(lean.unknownIdentifier): Unknown identifier `lt_div_iff`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\H2core_sharp_t306.lean:354:81: error: unsolved goals
+hc : 0 < 25023 / 25000
+⊢ 51607 / 10 ^ 6 < -log (↑Pun / ↑Pud) / (25023 / 25000)
+'neg_log_one_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'log_one_add_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'factor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'factor_log_bound_sharp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'sum_lower_sharp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'sum_lower_clean_sharp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'sum_lower_Rlog' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'neg_log_Pu_gt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'R_log_gt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'sum_lower_gt_decimal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

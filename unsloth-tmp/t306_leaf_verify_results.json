@@ -1,0 +1,8 @@
+{
+ "status": "ALL ASSERTS CLEAN; idempotent rewrite OK; sandbox mirror OK",
+ "Pun_digits": 164,
+ "Pud_digits": 164,
+ "S4_margin_vs_N": "4.223e-07",
+ "theorems": 10,
+ "leaf_lines": 384
+}
