@@ -1,0 +1,57 @@
+
+-- ============================================================
+-- T308 GLUE SECTION: the R-to-Q cast step.
+-- Closes the ONE documented non-kernel link (t307 NOTES item 2):
+-- t306 `sum_lower_gt_decimal` certifies the real-side mass
+--   sum_L 1/q > 51607/10^6  (L = large-prime Finset, R arithmetic);
+-- census_card_ge_34 above consumes the rational-side
+--   (51607:Q)/1000000 < sum_L 1/q.
+-- `R_to_Q` is the transfer; `census_step` is the 1-line combination.
+-- Pin: Mathlib v4.33.1 (C:/fc/formal-conjectures, lake env lean).
+-- ============================================================
+
+/-- Cast lemma: the rational reciprocal sum casts to the real one.
+(No `Rat.cast_sum` exists at pin v4.33.1 - only Nat/Int/NNRat versions -
+so this is Finset induction: sum_insert + cast_add/cast_div/cast_one/
+cast_natCast. LESSON (probe r1): a single `rw [Finset.sum_insert ha]`
+instantiates f ONCE (M := Q) and never touches the M := R occurrence;
+`simp only [...]` traverses both sides.) -/
+theorem cast_sum_one_div (L : Finset ℕ) :
+    ((∑ q ∈ L, (1:ℚ)/(q:ℚ) : ℚ) : ℝ) = ∑ q ∈ L, (1:ℝ)/(q:ℝ) := by
+  induction L using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    simp only [Finset.sum_insert ha, Rat.cast_add, ih, Rat.cast_div, Rat.cast_one,
+      Rat.cast_natCast]
+
+/-- Literal cast: the real `51607/10^6` IS the cast of the rational
+literal - plain `norm_num` (evaluates the power AND normalizes Rat.cast
+of literals; `push_cast; norm_num` also passed probe r1, trimmed). -/
+theorem lit_cast_t308 : ((51607/1000000 : ℚ) : ℝ) = (51607/10^6 : ℝ) := by
+  norm_num
+
+/-- **GLUE (t306 R -> t307 Q)**: the real-side mass inequality transfers
+to the rational side. This is the 3-line step t307's NOTES queued.
+Route: `cast_lt` (binder K, NOT alpha) backwards, then the sum-cast
+lemma, then the literal cast. `exact_mod_cast` is DEAD here (t306
+lesson re-confirmed at probe r1: mod_cast leaves "(51607:R)/up(10^6)"
+vs "(51607:Q)/1000000" - it does not normalize the power). -/
+theorem R_to_Q (L : Finset ℕ)
+    (h : (51607/10^6 : ℝ) < ∑ q ∈ L, (1:ℝ)/(q:ℝ)) :
+    (51607:ℚ)/1000000 < ∑ q ∈ L, (1:ℚ)/(q:ℚ) := by
+  rw [← Rat.cast_lt (K := ℝ), cast_sum_one_div, lit_cast_t308]
+  exact h
+
+/-- **COMBINED (solution-side closure)**: ValidPrime membership + the
+t306 R-side bridge (stated in its native `>` form - GT.gt feeds LT.lt by
+defeq, probe P5) => at least 34 large primes. Any lane holding
+`sum_lower_gt_decimal L hL P hPdef hPpos hPLE : sum_L 1/q > 51607/10^6`
+closes with `census_step L hVP hR`. -/
+theorem census_step (L : Finset ℕ) (hVP : ∀ q ∈ L, ValidPrime q)
+    (hR : ∑ q ∈ L, (1:ℝ)/q > 51607/10^6) : 34 ≤ L.card :=
+  census_card_ge_34 L hVP (R_to_Q L hR)
+
+-- t308 axiom profile (evidence): expect [propext, Classical.choice, Quot.sound]
+#print axioms cast_sum_one_div
+#print axioms R_to_Q
+#print axioms census_step

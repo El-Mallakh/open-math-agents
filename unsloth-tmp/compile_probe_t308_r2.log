@@ -1,0 +1,6 @@
+@Finset.sum_insert : ∀ {ι : Type u_1} {M : Type u_2} {s : Finset ι} {a : ι} [inst : AddCommMonoid M] {f : ι → M}
+  [inst_1 : DecidableEq ι], a ∉ s → ∑ x ∈ insert a s, f x = f a + ∑ x ∈ s, f x
+@Rat.cast_lt : ∀ {p q : ℚ} {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K],
+  ↑p < ↑q ↔ p < q
+'cast_sum_one_div_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R_to_Q_probe' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+@Finset.sum_insert : ∀ {ι : Type u_1} {M : Type u_2} {s : Finset ι} {a : ι} [inst : AddCommMonoid M] {f : ι → M}
+  [inst_1 : DecidableEq ι], a ∉ s → ∑ x ∈ insert a s, f x = f a + ∑ x ∈ s, f x
+@Rat.cast_lt : ∀ {p q : ℚ} {K : Type u_1} [inst : Field K] [inst_1 : LinearOrder K] [IsStrictOrderedRing K],
+  ↑p < ↑q ↔ p < q
+@Finset.induction_on : ∀ {α : Type u_1} {motive : Finset α → Prop} [inst : DecidableEq α] (s : Finset α),
+  motive ∅ → (∀ (a : α) (s : Finset α), a ∉ s → motive s → motive (insert a s)) → motive s
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_t308.lean:14:21: error: unsolved goals
+case insert
+a : ℕ
+s : Finset ℕ
+ha : a ∉ s
+ih : ↑(∑ q ∈ s, 1 / ↑q) = ∑ q ∈ s, 1 / ↑q
+⊢ 1 / ↑a + ∑ q ∈ s, 1 / ↑q = ∑ q ∈ insert a s, 1 / ↑q
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_t308.lean:43:2: error: mod_cast has type
+  (51607 : ℝ) / ↑(10 ^ 6) < ∑ x ∈ L, 1 / ↑x
+but is expected to have type
+  (51607 : ℚ) / 1000000 < ∑ x ∈ L, 1 / ↑x
+'cast_sum_one_div_probe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'R_to_Q_probe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'R_to_Q_modcast' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

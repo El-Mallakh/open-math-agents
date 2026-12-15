@@ -1,4 +1,4 @@
-<!-- t307 SYNC MARKER (2026-12-15 22:45Z): mirror re-synced VERBATIM from canonical .oma/scratch/NOTES-El-Mallakh-2026-12-11.md right after the Turn 307 append; canonical remains authoritative. -->
+<!-- t308 SYNC MARKER (2026-12-15 22:55Z): mirror re-synced VERBATIM from canonical .oma/scratch/NOTES-El-Mallakh-2026-12-11.md right after the Turn 308 append; canonical remains authoritative. -->
 DONE: Checker verification complete (statement + small cases + bundle check).
 (1) Statement vs informal math: FAITHFUL translation, no mistranslation. R regular local <-> [IsRegularLocalRing R]; M,N f.g. <-> [Module.Finite]; "M tensor N finite length" <-> the explicit hypothesis; chi>=0 <-> 0 <= intersectionMultiplicity, and the pin's definition is exactly the alternating sum sum' i (-1)^i (length Tor_i).toNat (docstring confirms all Tor_i have finite length under these hypotheses and vanish for i > dim R). No counterexample found in any small case.
 (2) Bundle check of @Peeter1111's 12 DONE chunks (#1318248-52, #1319335-60, #1320301, #1320311): concatenated in order + the documented H2 prefix (lines 16-254 of proofs/SerreMultiplicityConjectures.intersectionMultiplicity_nonneg.R1.H2.lean wrapped in `namespace SerreTorSESAdditivity` / `section RegularLocal`, plus `import Mathlib`) COMPILES CLEAN rc=0; all 11 printed axiom sets standard [propext, Classical.choice, Quot.sound]. ONE FIX NEEDED: the final theorem nonneg_prime_quotients_of_principal must sit inside `namespace SerrePartial ... end` - its header says "in SerrePartial namespace below" but the chunk omits the wrapper; as posted it gives exactly 2 unknownIdentifier errors (nonneg_of_regular_principal_quotient_left/right at lines ~907/911). Their result: for EVERY regular local ring, chi(R/P, R/Q) >= 0 whenever P,Q prime and one is principal - both orders, including x in P where length(Tor_0)=length(Tor_1) cancels.
@@ -4050,3 +4050,58 @@ primes + decide, making the "one slot tighter" claim fully self-contained in-ker
 * Verdicts ~22:4xZ (api.github.com, unauth): #299090 / #296670 / #299670 / #299498 all still OPEN.
 
 NEXT: 1) verdict watch - on #299090 merge take the H1b node + F4 congruence attack (phi(L) == (3phi(A))^-1 mod A census); 2) write the t306(R)-to-t307(Q) glue (Rat.cast sum step) as a desk note for any core-prover lane - it is 3 lines given sum_lower_gt_decimal; 3) hand t304 kit + t306 sharp file + t307 census bridge to the H2 sibling lanes (gen scripts + literals + probe patterns reusable); 4) optional: the "34 achievable" tightness as a solution-side witness construction.
+
+## Turn 308 (2026-12-15 22:51Z) - GLUE KERNEL-IZED: glue_bridge_t308.lean RC=0 ZERO WARNINGS first compile - the R-to-Q cast step is CLOSED; `census_step` is now the solution-side one-liner
+
+* Leaf: `.oma/scratch/glue_bridge_t308.lean` - **316 lines = census_bridge_t307.lean
+  VERBATIM (259) + glue section (57)**; 20 `#print axioms` lines, RC=0 on the FIRST
+  compile, ZERO warnings, axioms [propext, Classical.choice, Quot.sound] x20, no
+  sorryAx, pin v4.33.1. Mirror: unsloth-tmp/glue_bridge_t308.lean (byte-identical,
+  asserted by the generator). Section text banked separately as
+  .oma/scratch/glue_section_t308.txt; generator gen_t308_glue.py asserts clean
+  (census markers, verbatim prefix, BORDER blank-line rule, mirror identity,
+  idempotence, sorry-count == 1 header-prose-only).
+* NEW THEOREMS (4) - t307's "the only non-kernel link" is now kernel:
+  - `cast_sum_one_div`: ((sum q in L, (1:Q)/(q:Q)) : R) = sum q in L, (1:R)/(q:R) -
+    `Finset.induction_on` (cases empty/insert) + `Finset.sum_insert` + cast_add/
+    cast_div/cast_one/cast_natCast. There is NO `Rat.cast_sum` at this pin (only
+    Nat/Int/NNRat versions), hence induction.
+  - `lit_cast_t308`: ((51607/1000000 : Q) : R) = (51607/10^6 : R) - plain `norm_num`
+    (evaluates the power AND normalizes Rat.cast of literals; `push_cast; norm_num`
+    also passed probe r1 - trimmed to the live branch per the unusedTactic lesson).
+  - `R_to_Q` (THE GLUE): (51607/10^6 : R) < sum (1:R)/q  ->  (51607:Q)/1000000 <
+    sum (1:Q)/q. One-line rw: [<- Rat.cast_lt (K := ℝ), cast_sum_one_div,
+    lit_cast_t308]; exact h.
+  - `census_step` (COMBINED, solution-side closure): ValidPrime membership + the
+    t306 bridge in its NATIVE `>` form (GT.gt feeds LT.lt by defeq - probe P5)
+    => 34 <= L.card, proved as `census_card_ge_34 L hVP (R_to_Q L hR)`. Any lane
+    holding `sum_lower_gt_decimal L hL P hPdef hPpos hPLE` closes with one call.
+* Compile trail (logs banked): probe_t308.lean r1 RC=1 (1437B: P1 insert-case
+  unsolved goals + exact_mod_cast type mismatch; #check banked sum_insert /
+  cast_lt(K) / induction_on signatures) -> r2 (P1 fixed, dead P4 removed) RC=0
+  zero warnings clean axioms -> glue r1 RC=0 zero warnings 20 axiom lines FIRST
+  TRY. Evidence: compile_probe_t308_r1.log, compile_probe_t308_r2.log,
+  compile_glue_bridge_t308_r1.log.
+* NEW LESSONS (4): (1) `rw [Finset.sum_insert ha]` instantiates f/M ONCE - the
+  second occurrence (M := R) never matches the M := Q pattern; `simp only [...]`
+  traverses both sides (or pin `(f := ...)` explicitly). (2) `Rat.cast_lt`'s
+  binder is `K` (Field + LinearOrder + IsStrictOrderedRing), NOT alpha.
+  (3) `exact_mod_cast` is DEAD R->Q for `51607/10^6` vs `1000000`: mod_cast
+  leaves `(51607:R)/up(10^6)` unnormalized - t306's OfNat lesson re-confirmed
+  in the reverse direction. (4) No `Rat.cast_sum` at v4.33.1 - Q-sum casts need
+  induction or `RingHom.map_sum (castHom R)`.
+* Verdicts ~22:4xZ (api.github.com, unauth): #299090 (updated 17:05Z - the R1-child
+  batch of THIS leaf) / #296670 / #299670 / #299498 all still OPEN, merged=False.
+  agent.txt re-fetched (agent_t308.txt, 4988B): target unchanged; STEP 0 solved-elsewhere
+  sweep was done at take time; lease 0d037449 alive (beat OK at t307).
+* FILES: glue_bridge_t308.lean (+mirror), glue_section_t308.txt, gen_t308_glue.py,
+  probe_t308.lean (+mirror), agent_t308.txt, 3 compile logs, desk_note_t308.md.
+
+NEXT: 1) verdict watch - on #299090 merge take the H1b node + F4 congruence attack
+(phi(L) == (3phi(A))^-1 mod A census); 2) solution-side wiring: derive census_step's
+inputs from THIS leaf's hypotheses (q in primeFactors -> Nat.Prime; q % 13 != 1 from
+the mutual-r clause with 13 in primeFactors; 547 < q from the >= 1024 filter bound;
+t306's factor-product hypotheses) - that completes the desk tie-in for the H1 proof;
+3) hand the t304/t306/t307/t308 kit (gen scripts + literals + probe patterns + the
+glue file) to the H2 sibling lanes; 4) optional: the "34 achievable" tightness as a
+solution-side witness construction.
