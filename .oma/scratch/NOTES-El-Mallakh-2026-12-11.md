@@ -3664,3 +3664,39 @@ NEXT (step 2): n >= nmin98 (power-counting: |L| >= k+1 from 98 <= |S|; 547^|L| >
   * Non-triviality of >=244@1024 (why the wall/core is real): the minimal config (244 smallest primes >=1024, 244th = 2861; P244 = 0.8717) times all 72 primes of (541,1024) (Pmid = 0.9087) gives P = 0.7921 > cap, but L extends: the greedy L1-independent set (>541, avoiding 1 mod 13) enters the mass window P(L) in [boundary/(m97*B*), boundary/(m97*B14)] = [0.70437, 0.70896] (mass [0.343959, 0.352256]) FIRST AT q = 18061 with 1324 primes >= 1024 already (>= 244 satisfied) and exits at size 1549 -> density-feasible instances EXIST, so the kill must be arithmetic (descent/core), not mass counting.
 - LESSONS: (1) local reductions/ copies go STALE vs upstream main (my copy = pre-#273193 generation) - `git show upstream/main:<path>` (depth-1 fetch, 41s) before citing any reduction def; (2) the equation assumption VACUUMIZES the Giuga + 2-adic hypotheses - core restatements can drop them; (3) the split variable is #(filter 541<q) vs 844, not their 1024-filter.
 - NEXT (t296, turn 2 of 3): (1) depth-1 fetch upstream main -> exact merged module + H1 def + sync the FC env; (2) assemble the step file: import + case split + <=844 branch filled (assembly2 pasted, h1_kill wrapper) + >=845 branch = wall_of_H1_and_D3 + the core obligation; check-compile; (3) the core hunt under inherited rigidity: 13|m forcing d*(q-1) == 1 [13], q =/= 1 [13], 12 | phi(m); per-level mass windows; the sibling-lane core gates (omega>=94, q>=239, 2^95, Giuga-on-m, parity) already survived - see whether 13-in + L1 change that; (4) if the core survives -> SEND THE REDUCTION: H1a [<=844 branch - PROVED by h1_kill, submit-ready] / H1b [>=845 + rigidity - the wall core], then check + submit (gh or owner push).
+
+## Turn 296 (2026-12-15 ~16:20Z) - REDUCTION LANDED, KERNEL-CLEAN: H1 of ...R1.H2.R1.H2.R1.H2.R1.H1 split into H1a (PROVED h1_kill) + H1b (strengthened D>=3 core), zero sorries, lint ok=True (reductions/oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean, 452 lines)
+
+- THE FILE: 452 lines, compiles RC=0 with -DautoImplicit=false -DrelaxedAutoImplicit=false,
+  ZERO warnings (final profile after _hrn/_hm0 renames), lint.py ok=True errors=[]. Structure:
+  * H1a := h1_kill verbatim (t289, PR #296670): <=844 density kill - do NOT rebuild, closes by port.
+  * H1b := the D>=3 core STRENGTHENED: pinned-pair obligation now carries the two rigidity
+    hypotheses the descent preserves EXACTLY at every level: (1) 13 in primeFactors(cofactor)
+    (r > 541 > 13 forces 13 into every cofactor - kernel lemma thirteen_mem_cofactor),
+    (2) L1-independence on the cofactor's primes (subset - kernel lemma L1_cofactor).
+    The leaf's 244 <= #filter(1024) hypothesis is provably NOT carryable (drops <=1 per D=1
+    descent - no fixed bound survives depth). FINDING: the strengthened core is strictly
+    harder than the leaf's H2 but inherits 13-in + L1 forever; the sibling lane (t266-t269)
+    gets no-factor-===1[MOD13], 12 | m+D, m === 0 [13] as extra constraints for free.
+  * wall_step_str + wall_str: t293's banked wall (t293_probe_kill.lean, RC=0 first round)
+    with surgical edits threading rigidity through the strong-induction hypothesis - the D=1
+    descent discharges at m < n carrying 13/L1; the D>=3 branch hits H1b.
+  * main : H1a -> H1b -> parent.H1 - the 4-line case split (by_cases |L| <= 844), NO sorry.
+- ERROR CLASSES + LESSONS: (1) Nat.mem_primeFactors is an IFF whose RHS carries n != 0 -
+  no standalone hn argument; write Nat.mem_primeFactors.mpr <prime, dvd, n0>. (2) The adapted
+  t293 body called L1_cofactor WITHOUT hn0 - the assembly must add it (L1_cofactor n m hn0
+  hm0 hmdvd hL1); grep the adapted text for every new-lemma call site BEFORE pasting.
+  (3) Adapted-body leftovers: the t293 hypothesis name hD3 must be renamed to h2 to match
+  this file's H1b binder - sed the adapted text and assert both the new name present and
+  old name absent. (4) File-level set_option is BANNED in reductions/ (lint) - this file
+  needs none (no heavy decides). (5) Unused binders in a pinned signature: rename to _x
+  (positional call sites unaffected) to zero the warning profile.
+- INFRA: local reductions/ copy was STALE (pre-#273193) - fetched the true parent module
+  (13 segments, 12,578 bytes) from GitHub raw (PR #273193), installed as
+  reductions/oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean + staged the 7-module
+  import chain into the FC build project; parent builds RC=0 (8713 jobs, 231s).
+  Scratch: unsloth-tmp/parent13_t296.lean, parent_merged_t296.lean, t296_wall_adapted.txt,
+  compile_t296_reduction_r_final.log (0 error/warning lines).
+- NEXT (turn 3 of 3, this turn): desk ritual - NOTES + commit + desk note POST + beat;
+  submit attempt via tools/oma.sh (gh auth may still be down - the reduction is banked in
+  git regardless); if auth returns, the strengthened-core H2 leaf lands for the sibling lane.
