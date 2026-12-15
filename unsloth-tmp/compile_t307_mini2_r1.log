@@ -1,0 +1,41 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t307_mini2.lean:4:30: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t307_mini2.lean:5:30: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t307_mini2.lean:6:32: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t307_mini2.lean:23:53: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t307_mini2.lean:28:40: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t307_mini2.lean:33:50: error: Tactic `decide` failed for proposition
+  prefSA 33 < 51607 / 1000000
+because its `Decidable` instance
+  (prefSA 33).instDecidableLt (51607 / 1000000)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLt`, reduction got stuck at the `Decidable` instance
+  match (prefSA 33).blt (51607 / 1000000), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t307_mini2.lean:35:50: error: Tactic `decide` failed for proposition
+  51607 / 1000000 < prefSA 34
+because its `Decidable` instance
+  (51607 / 1000000).instDecidableLt (prefSA 34)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLt`, reduction got stuck at the `Decidable` instance
+  match (51607 / 1000000).blt (prefSA 34), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
