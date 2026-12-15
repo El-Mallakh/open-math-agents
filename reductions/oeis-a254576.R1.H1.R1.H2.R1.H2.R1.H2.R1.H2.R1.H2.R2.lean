@@ -1,6 +1,6 @@
 import OMAReductions.R_oeis_a254576_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1
 
--- Reduction oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1 of step oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2
+-- Reduction oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2 of step oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2
 -- Credit: @El-Mallakh
 
 /-! Split of the equation-level core (step H2 of the merged n-world reduction module
@@ -76,7 +76,7 @@ main: by_cases on |L| <= 844; omega closes the complement (845 <= |L|). The targ
 113 bound is redundant: H2 implies it, H1 ignores it.
 -/
 
-namespace OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1
+namespace OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2
 
 /-- Bounded branch (|L| <= 844): the density kill - recipe and banked ingredients in
 the header (items 1-8); the two missing lemmas (boost >= B14, PminU(844) ordering) are
@@ -100,4 +100,4 @@ theorem main : H1 → H2 → OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1
   · exact h1 n hn0 hsq h95 h3 h5 hge98 hc
   · exact h2 n hn0 hsq h95 h3 h5 (by omega)
 
-end OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1
+end OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R2
