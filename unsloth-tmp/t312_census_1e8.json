@@ -1,0 +1,33 @@
+{
+ "tag": "t312_1e8",
+ "N": 100000000,
+ "seconds": 19.1,
+ "odd_m_range": [
+  3,
+  100000000
+ ],
+ "n_odd_m": 49999999,
+ "D_ge_3": 49999999,
+ "D_lt_3": 0,
+ "D_even": 0,
+ "D_dvd_mplus1_hits": 0,
+ "hit_examples_m_D": [],
+ "first_D_lt3_candidate": {
+  "m": 111546435,
+  "phi": 36495360,
+  "note": "odd primorial-8; 3*phi < m, D truncates to 0"
+ },
+ "slice_mod36": {
+  "n": 2777778,
+  "identity_hits": 0,
+  "D_mod6_counts": {
+   "0": 0,
+   "1": 2777778,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0
+  }
+ },
+ "verdict": "D | m+1 ZERO hits to 1e8"
+}

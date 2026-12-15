@@ -1,0 +1,4 @@
+sieve ok 17.9 s; boundary m = 111546435 phi = 36495360
+wall-core 1e8: ge3=49999999 lt3=0 evenD=0 hits=0
+slice 1e8: n=2777778 hits=0 Dmod6={0: 0, 1: 2777778, 2: 0, 3: 0, 4: 0, 5: 0}
+DONE D | m+1 ZERO hits to 1e8 19.1 s

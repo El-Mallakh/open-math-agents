@@ -1,0 +1,30 @@
+{
+ "tag": "t312_windows",
+ "old_cap_r_gt_541": {
+  "exact": "1670/5001",
+  "float": 0.3339332133573285,
+  "D_min": 3,
+  "m_min": 1667
+ },
+ "new_cap_r_gt_541": {
+  "exact": "928/2779",
+  "float": 0.33393306944944223,
+  "D_min": 5,
+  "m_min": 2779
+ },
+ "tighter": true,
+ "relative_shift": -4.309481073836494e-07,
+ "r13_slice": {
+  "D_mod6": 1,
+  "D_min": 7,
+  "m_min_12D_minus_1": 83
+ },
+ "mass_window_lower_end": {
+  "t310": 0.049767,
+  "t312": 0.0497669,
+  "note": "shift < 1e-7 absolute; gap to 0.0516075 STRUCTURAL"
+ },
+ "census_threshold": 0.0516075,
+ "gap_before": 0.0018405000000000019,
+ "gap_after": 0.0018405999999999978
+}
