@@ -3282,3 +3282,84 @@ NEXT (step 2): n >= nmin98 (power-counting: |L| >= k+1 from 98 <= |S|; 547^|L| >
   3(r-1)*phi(m) = r*m+1, branching on the candidate top factor) + the mod4_parity filter, or the
   exact-invariant search over restricted prime ranges for |L| in [845, 900]; (3) note-cap watch
   (12/lease - if hit: release reason=other, re-take, fresh budget).
+
+## Turn 291 (2026-12-15 ~09:40Z) - PINNED-TREE FILTER CHAIN kernel-verified (t291_probe_tree.lean 398 lines 19 lemmas 0 sorries, r4 RC=0 profile = baseline) - the mod-4 parity is now a TREE-LEVEL tool + the top pinning instantiated in the H2 context
+
+- **THE H2 WALL VECTOR (i) CONTINUATION** (t290 queue): the pinned tree is now modeled in
+  Lean as a filter chain. `unsloth-tmp/t291_probe_tree.lean` (398 lines, 19 lemmas, 0
+  sorries; r1 13 errors -> r2 1 -> r3 1 (even_iff) -> r4 RC=0, the only warning the
+  baseline-inherited `Finset.mem_coe` unused-simp-arg from the t279 mod4 copy -
+  normalized profile diff vs the t279 baseline EMPTY). 11 NEW lemmas on top of 8
+  kernel-verified copies (two_pow_dvd_prod / phi_eq_prod_pred / factor_ge_7 /
+  mod4_parity from t279; pinned_totient / pinned_eq_form / pinned_three_phi_gt /
+  pinned_D_odd from t290):
+  - **The top pinning (a)**: `pinned_top_nonempty/mem/prime/dvd` (r = primeFactors.max'
+    is prime + divides n, via max'-membership + card_pos), `pinned_top_not_dvd`
+    (squarefreeness: r | n/r would give r*r | n -> IsUnit r = 1, contradiction with
+    r >= 2), `pinned_top_pinning` - the t290 pinned equation INSTANTIATED AT THE TOP
+    FACTOR: (r-1)*3*phi(m) = r*m+1 with r = max', m = n/r, under the H2 context
+    (hn0/hsq/hcard/heq) - the tree NODE definition in the H2 world.
+  - **The mod-4 filter (b) - THE TREE PARITY STEP**: `pinned_mod4_split` (the
+    #{q = 3 mod 4} count SPLITS: filter-card over primeFactors(r*m) = filter-card over
+    primeFactors(m) + [r = 3 mod 4], via primeFactors_mul + Prime.primeFactors +
+    disjoint filter union + filter_singleton + if_pos/if_neg), `pinned_tree_parity` -
+    combined with mod4_parity (t83 bank: ODD for any solution with omega >= 2):
+    **r = 3 mod 4 => the cofactor m's 3-mod-4 count is EVEN; r = 1 mod 4 => ODD** -
+    the first tree step of the t84 plan ("count 3-mod-4 factors must stay ODD through
+    every tree step"), now kernel-checked.
+  - **The t82 node invariant (c)**: `pinned_top_m_ne_one` (m = 1 would force n = r,
+    omega = 1, contradicting 98 <= card), `pinned_top_m_odd` (n odd + r odd => m odd),
+    `pinned_top_D_odd` - D := 3*phi(m) - m is ODD at the top (m >= 3 via m != 1 + m
+    odd + m != 2; phi(m) even via totient_even; 3*phi(m) > m via pinned_three_phi_gt)
+    - the t82 "D odd >= 1" banked node invariant, kernel-checked at the top factor.
+- **Python pre-check (t291_tree_search.py, exact, before kernel work)**: (1) the mod-4
+  count split verified on 3000 random (r, m) pairs (r prime not dividing m): 0
+  failures; (2) the pinned-tree node search m <= 3e7 (coprime to 30, squarefree,
+  D = 3*phi(m)-m >= 1, the divisibility pair D | m+1 AND D | 3*phi(m)+1, r =
+  (3*phi(m)+1)/D prime, r not dividing m, r > max prime factor): **EXACTLY ONE node -
+  (m=1, r=2, n=2), the known solution** - the tree is SINGLE-branching given the
+  cofactor (r is DETERMINED by m via D), and zero H2-constrained nodes at small scale
+  (matches the t290 bare-equation search verdict: only n=2 <= 3e7).
+- **Compile rounds + lessons**: r1: RC=1, 13 errors - (1) a MISSING `|`-glyph in the
+  copied two_pow_dvd_prod statement (the product symbol became the first token after
+  `2 ^ s.card`, parser expected the declaration end) - LESSON: after copying or
+  generating a statement, GREP the copy for the divides glyph (U+2223 vs ASCII | vs
+  the missing-glyph class - the unicode pipeline can drop it); (2) `rw [<- h2,
+  Nat.mul_assoc]` with h2 : max' * (max' * k) = n - motive NOT type correct (rewriting
+  n breaks the `pinned_top_nonempty n hcard` proof-argument dependency) - LESSON:
+  when the rewrite target appears inside a proof-argument-carrying term, use the trans
+  route `h2.symm.trans (Nat.mul_assoc _ _ _).symm` (same family as the t290
+  rw-into-RHS-subtraction trap); (3) pinned_mod4_split has TWO `if`s in the goal
+  (the filter_singleton one AND the statement's RHS one) - ONE if_pos/if_neg rw is not
+  enough (rw hits the first occurrence only) - LESSON: count the `if`s before choosing
+  closers; (4) the pinned_tree_parity r-vs-max' mismatches - the equation hypotheses
+  (hr_def : r = max') must be rewritten INTO the goal before exact/cancel
+  (`rw [hm_def, hr_def]`) - a set-bound r is not syntactically max'; (5) the goal's
+  OWN `if` must be reduced before omega (omega abstracts it as an atom - the t287
+  omega-on-opaque family); (6) `Eq.symm hrm` direction (hrm was already max' = n);
+  (7) the hm3 omega-on-atoms trap (the set-bound m + the r atoms - the t290
+  omega-blind-to-Prime family again) - fixed via the explicit m != 0 / m != 1 / m != 2
+  case route; (8) `Nat.totient_even` returns `Even`, not `2 |` - the bridge is
+  `Nat.dvd_iff_mod_eq_zero.mpr (Nat.even_iff.mp ...)` - NOTE `Nat.even_iff` is
+  `Even n <-> n % 2 = 0`, NOT `<-> 2 | n` (the first `rw [<- Nat.even_iff]` attempt
+  failed on the mod-form pattern); (9) heq' needed the hrm rewrite on the LHS too.
+  r2: 1 error (the even_iff mod-form); r3: RC=0 with 3 unused-hn0 warnings; r4: the
+  3 hn0 -> _hn0 renames - **RC=0, the only warning the t279-baseline-inherited
+  mem_coe** (profile diff vs baseline empty).
+- **PR #296670** (the R2 reduction): still open, updated 06:19:52Z (~3.2h at write
+  time), 0 comments, check-run skipped - pure queue position in the 14k-deep batch
+  lane (unchanged diagnosis; merged batch PRs show the identical state). Steps
+  P9.R2.H1 / P9.R2.H2 remain takable on merge.
+- **State**: lease 6265bf36 ALIVE (beat ok, role lead, team none); notes 9/12 used
+  before this one; this turn's note = 10/12. H1: complete in probe form (t289). H2:
+  the tree filter chain is now kernel-checked (the parity filter + the top pinning +
+  the D-odd node invariant) - the exact-invariant search substrate (vector (i)) is
+  ready; the wall itself (the exact landing 3*prod(q-1) - prod q = 1 on the
+  omega >= 845 family) remains the open core.
+- NEXT (t292): (1) PR merge watch -> on merge TAKE P9.R2.H1 -> step file =
+  t289_probe_assembly2 + the R2 import + OMA.solution := h1_kill -> oma.sh check ->
+  submit; (2) H2 vector (i) continuation: the tree RECURSION in Lean - the cofactor
+  m's own pinned structure (the m-level identities when m itself pins its top factor),
+  or the exact-invariant search over restricted prime ranges for |L| in [845, 900]
+  (the crown-bounded L sets with the mod-4 parity filter applied to the census);
+  (3) note-cap watch (12/lease - if hit: release reason=other, re-take, fresh budget).
