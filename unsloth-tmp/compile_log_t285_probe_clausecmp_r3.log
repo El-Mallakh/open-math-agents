@@ -1,0 +1,6 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t285_probe_clausecmp.lean:51:2: error: Type mismatch
+  hc
+has type
+  7 * ∏ w ∈ Wq7, (w - 1) ≥ 6 * ∏ w ∈ Wq7, w
+but is expected to have type
+  6 * ∏ x ∈ Wq7, ↑x ≤ 7 * ∏ i ∈ Wq7, ↑(i - 1)
