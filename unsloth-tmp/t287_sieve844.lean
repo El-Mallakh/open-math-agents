@@ -194,8 +194,6 @@ example : B844list.length = 844 := by decide
 
 example : B844list.Nodup := by decide
 
-example : B844fin.card = 844 := by
-  rw [B844fin, Finset.card_toFinset_of_nodup B844list.nodup]
-  rfl
+example : B844fin.card = 844 := by decide
 
 example : ∀ q ∈ B844fin, 547 ≤ q ∧ q ≤ 7457 := by decide
