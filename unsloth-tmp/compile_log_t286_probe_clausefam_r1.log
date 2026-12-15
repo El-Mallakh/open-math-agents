@@ -1,0 +1,22 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:169:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:210:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:251:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:292:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:333:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:374:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:415:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:456:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:497:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:538:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:579:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:620:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:661:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:702:4: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:741:31: error: Type mismatch
+  hge2 w hw
+has type
+  2 ≤ w
+but is expected to have type
+  1 ≤ w
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:747:4: error: failed to prove nonzeroness, but it would be possible to prove nonnegativity if desired
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_clausefam.lean:748:4: error: failed to prove nonzeroness, but it would be possible to prove nonnegativity if desired

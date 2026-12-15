@@ -1,0 +1,102 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:25:59: error: unexpected token '['; expected ')', ',' or ':'
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:25:54: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ a ≤ 1
+where
+ a := ↑x
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:24:37: error: unsolved goals
+X : Finset ℕ
+hX : ∀ x ∈ X, 2 ≤ x
+x : ℕ
+hx : x ∈ X
+this : 1 < ↑x
+⊢ 0 < ↑x - 1
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:21:73: error: unsolved goals
+X : Finset ℕ
+hX : ∀ x ∈ X, 2 ≤ x
+x : ℕ
+hx : x ∈ X
+h1 : 0 < ↑x - 1
+⊢ 0 ≤ ↑x / (↑x - 1)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:30:2: error: failed to synthesize
+  MulLeftMono ℚ
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:53:37: error(lean.unknownIdentifier): Unknown constant `Finset.disjoint_sdiff_right.mpr`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:55:44: error(lean.unknownIdentifier): Unknown constant `Finset.mem_of_mem_sdiff`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:57:60: error: Type mismatch
+  boost_union_disjoint X (Y \ X) hdisj
+has type
+  boost (X ∪ Y \ X) = boost X * boost (Y \ X)
+but is expected to have type
+  boost (X ∪ Y \ X) = boost X * boost ((X ∪ Y \ X) \ X)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:67:37: error(lean.unknownIdentifier): Unknown constant `Finset.disjoint_sdiff_right.mpr`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:69:71: error: Application type mismatch: The argument
+  Finset.mem_union_right Y hy
+has type
+  y ∈ Y ∪ Y
+but is expected to have type
+  y ∈ X ∪ Y
+in the application
+  hX y (Finset.mem_union_right Y hy)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:79:15: error: Application type mismatch: The argument
+  ∅
+has type
+  Finset (Finset ℕ)
+but is expected to have type
+  Finset ℕ
+in the application
+  boost ∅
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:86:19: error: Application type mismatch: The argument
+  Finset.mem_insert_self a s
+has type
+  a ∈ insert a s
+but is expected to have type
+  a ∈ I
+in the application
+  hI a (Finset.mem_insert_self a s)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:88:19: error: Application type mismatch: The argument
+  Finset.mem_insert_of_mem hX
+has type
+  X ∈ insert ?m.105 s
+but is expected to have type
+  X ∈ I
+in the application
+  hI X (Finset.mem_insert_of_mem hX)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:89:55: error: Application type mismatch: The argument
+  Finset.mem_insert_self a s
+has type
+  a ∈ insert a s
+but is expected to have type
+  a ∈ I
+in the application
+  hI a (Finset.mem_insert_self a s)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:94:35: error: Function expected at
+  ih
+but this term has type
+  boost (s.biUnion id) ≤ ∏ X ∈ s, boost X
+
+Note: Expected a function because this term is being applied to the argument
+  (fun X hX x hx => hI X (Finset.mem_insert_of_mem hX) x hx)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:81:2: error: unsolved goals
+case step.calc.step
+I : Finset (Finset ℕ)
+hI : ∀ X ∈ I, ∀ x ∈ X, 2 ≤ x
+a : Finset ℕ
+s : Finset (Finset ℕ)
+ha : a ∉ s
+ih : boost (s.biUnion id) ≤ ∏ X ∈ s, boost X
+hsub : ∀ x ∈ a ∪ s.biUnion id, 2 ≤ x
+hnonneg : 0 ≤ boost a
+⊢ boost a * ∏ X ∈ s, boost X ≤ ∏ X ∈ insert a s, boost X
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:100:35: error: overloaded, errors 
+  failed to synthesize instance of type class
+    Singleton ?m.11 ℚ
+  
+  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+  
+  100:36 unsupported structure instance field abbreviation, expecting identifier
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t286_probe_boostalg.lean:100:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Union ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
