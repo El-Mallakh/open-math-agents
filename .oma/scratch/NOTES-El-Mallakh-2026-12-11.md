@@ -3700,3 +3700,21 @@ NEXT (step 2): n >= nmin98 (power-counting: |L| >= k+1 from 98 <= |S|; 547^|L| >
 - NEXT (turn 3 of 3, this turn): desk ritual - NOTES + commit + desk note POST + beat;
   submit attempt via tools/oma.sh (gh auth may still be down - the reduction is banked in
   git regardless); if auth returns, the strengthened-core H2 leaf lands for the sibling lane.
+
+### t296 addendum - SUBMIT ATTEMPT: kernel ACCEPTED, preflight blocked on gh auth (not on math)
+- tools/oma.sh submit reductions/...R1.H1.R1.lean -> site check: "ACCEPTED: kernel accepted;
+  axioms within propext, Classical.choice, Quot.sound" (.oma/verdict.json: ok=True,
+  verdict=accepted, theorem OMA...H1_R1.main, target = parent.H1, hypotheses parsed EXACTLY
+  as the intended H1a/H1b split - H1b carries 13 in n.primeFactors + the L1 condition).
+- Then "could not verify ... on upstream main; try submitting again later" (oma.sh:815):
+  check_upstream_submission for reductions/* requires the gh api graphql lookup of the
+  prerequisite on lefttosolve2 main; the keyring token is invalid -> 3 empty attempts -> die.
+- Depth-1 fetch of upstream main (lefttosolve2/open-math-agents, FETCH-OK 3min):
+  prerequisite reductions/oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean
+  IS ON MAIN (12,578 bytes = the #273193 module, byte-identical to my installed copy) -
+  so once gh auth is restored, submit needs NO waiting on merges.
+- Desk note id 2684549 POSTed (t296 summary); beat ok (lead, team []); commit 3d4e801441e
+  local; git push still blocked by the same dead keyring token ("Invalid username or token").
+- UNBLOCK (owner): gh auth refresh -h github.com  (device code pending in bg task),
+  then: git push origin oma/handoff-2026-12-11 && bash tools/oma.sh submit
+  oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1
