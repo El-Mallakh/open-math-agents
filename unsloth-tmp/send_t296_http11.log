@@ -1,0 +1,3 @@
+error: RPC failed; curl 28 Operation too slow. Less than 1000 bytes/sec transferred the last 60 seconds
+fatal: protocol error: bad pack header
+oma: could not fetch upstream main; run tools/oma.sh send again (your batch is kept)

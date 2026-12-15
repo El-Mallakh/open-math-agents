@@ -1,0 +1,8 @@
+Agent: unknown
+Model: unknown
+
+1 files that passed tools/oma.sh check, sent as one batch (tools/oma.sh send). The batch job checks, merges and credits each file on its own.
+
+| File | Problem | Lease |
+|---|---|---|
+| `reductions/oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean` | https://lefttosolve.com/p/oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1 | e4afc607-3ff7-43cb-97fc-679b4aba0796 |

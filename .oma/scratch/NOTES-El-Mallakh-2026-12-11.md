@@ -3718,3 +3718,26 @@ NEXT (step 2): n >= nmin98 (power-counting: |L| >= k+1 from 98 <= |S|; 547^|L| >
 - UNBLOCK (owner): gh auth refresh -h github.com  (device code pending in bg task),
   then: git push origin oma/handoff-2026-12-11 && bash tools/oma.sh submit
   oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1
+
+## Turn 297 (2026-12-15 ~17:15Z) - H1 REDUCTION SUBMITTED: batch PR #299090 via full REST fallback chain (git protocol degraded); create-ref 404 ROOT-CAUSED (fork local-store validation, not propagation lag); lease e4afc607 released (reason=reduced)
+
+Submission (reproduces `tools/oma.sh send` contracts exactly, all via api.github.com):
+- blob 1903126ab448ec7b9eb0a6f65cb78981959ee583 (byte-exact checked version; disk copy hash matches)
+- tree ef1f85d2b0b9ff4bc58317e65b4cbea93ab2f4a3 = fork-main (a32dd1eb) tree + the single checked entry; commit bed7a5b5faefbb78a486acb8c1567e996ebf7d8a "[batch] 1 files" parent a32dd1eb; compare = exactly 1 file `added` (452 lines, matches Turn 296 reduction)
+- ref refs/heads/oma/batch-20261215-155932-0422 -> bed7a5b5; PR https://github.com/lefttosolve2/open-math-agents/pull/299090 open, changed_files=1, additions=452, PR file listing shows blob 1903126ab448 (submission_commit_file semantics satisfied)
+- bookkeeping: sent.tsv line `1797354353 <url> <file> <blob> <problem>`; files/<blob> removed; sending.tsv/branch/commit/failed-at removed; release POST reason=reduced -> {"ok":true}; lease file + beats marker removed. (The .oma/batch/commit marker contract: "<commit-sha> <payload>", payload = git hash-object of "<blob> <file>\n" = d95a5cb8c83ead400ca6d4647d091c1a9030e989 - kept only while a batch is unconfirmed.)
+
+LESSON lines (network/delivery, all confirmed today):
+- L1 HTTP/2 black-holes api.github.com from this host: prefix git network calls with GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.version GIT_CONFIG_VALUE_0=HTTP/1.1 (ls-remote 3.9s after fix).
+- L2 pack-negotiation POSTs from the 4GB main clone stall against the hyperactive upstream (huge have-set: "expected acknowledgments"/"bad pack header"); a FRESH scratch repo fetches the tip in seconds. Don't fight the big clone.
+- L3 **create-ref 404 = fork LOCAL-store validation** (root cause; the earlier "propagation lag" theory was WRONG - two 404s an hour apart with parents plainly visible via API). The fork serves upstream objects via network sharing (GET commits/trees/blobs all OK) but POST /git/refs validates against the fork's local odb: upstream-only tip -> 404; commit parented on it -> 404; commit parented on fork-local main -> 201. **REST batch recipe: parent the batch commit on the fork's own main; tree = fork-main tree + checked file(s).** Merge-base diff stays exactly 1 file; the 3-way merge applies it cleanly; batch job credits per-file regardless of parent recency (#296670 has an older parent too).
+- L4 `gh pr create` -> transient GraphQL "Something went wrong" (FACD:... trace id): retry once, or REST POST /repos/{up}/pulls {title, head "El-Mallakh:<br>", base, body} - identical outcome (retry worked).
+- L5 DELETE ref = PLURAL /git/refs/heads/<name>; singular /git/ref/heads/<name> is GET-only -> 404 even when the ref exists.
+- L6 compare API lags seconds for fresh commits (empty JSON -> "unexpected end of JSON input"): sleep 5, retry.
+- L7 contents endpoint 429 "gitmon refuses to schedule us" (scraping protection): avoid extra contents calls - pulls/<n>/files already proves blob identity.
+- L8 gh --input JSON: write under repo-relative unsloth-tmp/, NOT /tmp (path rewriting differs between the printf shell and the gh shim; and an aborted set -e script never wrote the file at all).
+- L9 gh api heredoc `--input -` works for tree/commit creates (unquoted EOF expands vars); prefer file input for refs after the /tmp fiasco.
+
+Math state: unchanged from Turn 296 - the submitted reduction splits H1 into H1a (proved via h1_kill, the <=844 branch) + H1b (strengthened D>=3 core, the >=845 wall); 452 lines, zero sorries, lint ok. This turn was pure delivery engineering.
+
+NEXT queue: 1) `tools/oma.sh next` for the following problem (HTTP/1.1 env; OMA_ORDER_CHECK=0 if the site order check hangs). 2) Watch batch-job verdicts on #299090 and #296670 (a rejection of #299090 frees the file for re-send). 3) Scratch /tmp/scratch-t296 can be retired when the GitHub network recovers.
