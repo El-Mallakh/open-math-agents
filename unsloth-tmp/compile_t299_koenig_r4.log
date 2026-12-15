@@ -1,0 +1,8 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t299_koenig_core.lean:58:16: error: Application type mismatch: The argument
+  hf (k + 2) ?m.307
+has type
+  child (f (k + 2)) (f (k + 2 + 1))
+but is expected to have type
+  child (f (k + 1)) (f (k + 1 + 1))
+in the application
+  hk2 (hf (k + 2) ?m.307)

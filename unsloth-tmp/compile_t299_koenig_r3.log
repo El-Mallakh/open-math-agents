@@ -1,0 +1,20 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t299_koenig_core.lean:53:36: error: Type mismatch: After simplification, term
+  hf 1 (Decidable.byContradiction fun a => koenig_core._proof_1_2 child t s n a)
+ has type
+  child (f 1) (f 2)
+but is expected to have type
+  child t (f 1)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t299_koenig_core.lean:57:12: error: Function expected at
+  hk2 ?m.291
+but this term has type
+  False
+
+Note: Expected a function because this term is being applied to the argument
+  (hf (k + 2) (by omega))
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t299_koenig_core.lean:57:17: error: Type mismatch
+  k + 1
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  child (f (k + 1)) (f (k + 1 + 1))
+of sort `Prop`

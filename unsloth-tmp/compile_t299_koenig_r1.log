@@ -1,0 +1,39 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t299_koenig_core.lean:29:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t299_koenig_core.lean:38:10: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t299_koenig_core.lean:40:50: error: unsolved goals
+α : Type
+child : α → α → Prop
+root : α
+hfb : ∀ (t : α), ∃ s, ∀ (c : α), child t c → c ∈ s
+hdeep : DeepOf child root
+t : α
+ht : DeepOf child t
+s : Finset α
+hs : ∀ (c : α), child t c → c ∈ s
+hgood : ∀ (c : α), child t c → ¬DeepOf child c
+c : α
+a✝ : c ∈ s
+hct : ¬child t c
+x✝¹ : ℕ → α
+x✝ : x✝¹ 0 = c
+⊢ ¬child (x✝¹ 0) (x✝¹ 1)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t299_koenig_core.lean:42:21: error: Application type mismatch: The argument
+  n
+has type
+  (c : α) → c ∈ s → ℕ
+but is expected to have type
+  α → ?m.127
+in the application
+  s.sup n
