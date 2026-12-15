@@ -4104,3 +4104,68 @@ t306's factor-product hypotheses) - that completes the desk tie-in for the H1 pr
 3) hand the t304/t306/t307/t308 kit (gen scripts + literals + probe patterns + the
 glue file) to the H2 sibling lanes; 4) optional: the "34 achievable" tightness as a
 solution-side witness construction.
+
+## Turn 309 (2026-12-15 22:59Z) - WIRING CLOSED: wiring_t309.lean RC=0 ZERO WARNINGS first compile - the ENTIRE kit + leaf tie-in is now ONE kernel file; the census stage reduces to a single literature-side hypothesis
+
+* Leaf: `.oma/scratch/wiring_t309.lean` - **640 lines = t306 analysis VERBATIM
+  (319: set_option line to EOF of H2core_sharp_t306.lean) + t307/t308 census+glue
+  VERBATIM (245: abbrev ValidPrime to EOF of glue_bridge_t308.lean) + 76-line
+  header/wiring section**; 34 `#print axioms` lines (10+17+3+4), RC=0 on the
+  FIRST compile, ZERO warnings (log = 2594B, 34 lines, 0 error/warning matches),
+  all lines [propext, Classical.choice, Quot.sound] (big_subsumes: [propext,
+  Quot.sound]), no sorryAx, pin v4.33.1. Mirror: unsloth-tmp/wiring_t309.lean
+  (generator asserts byte identity + idempotence). Gen: gen_t309_wiring.py
+  (boundary uniqueness, kit markers, THREE-WAY zero name collision A vs B vs
+  wiring, no-sorry wiring, mirror identity).
+* NEW THEOREMS (t309 wiring section, all kernel):
+  - `largeP n` := n.primeFactors.filter (1024 <= .) - the leaf's large-prime set.
+  - `valid_of_mem_largeP`: h13 (13 in primeFactors) + hmut (mutual q % r != 1)
+    => ValidPrime q for every q in largeP n. Spine: obtain mem_filter (bound
+    RE-FETCHED via ascribed have - lesson 1), Nat.prime_of_mem_primeFactors,
+    omega (541 < q from 1024 <= q), hmut 13 h13 q hqF (q % 13 != 1).
+  - `census_of_leaf_mass`: + the t306 R-side mass bound => 34 <= card, one
+    census_step call.
+  - `census_of_leaf_prod`: + t306's product hypothesis (P = prod factor over
+    largeP, 0 < P, P <= Pun/Pud) => 34 <= card, via sum_lower_gt_decimal.
+    THE PRODUCT BOUND IS NOW THE ONLY literature-side hypothesis for the census
+    stage. (Pun/Pud = 0.9496564599..., -ln(Pun/Pud)*(1092/1093) = 0.0516077 -
+    Python audit this turn, matches t306's R_log_gt constant; both literals
+    164 digits.)
+  - `big_subsumes`: 244 <= k -> 34 <= k (omega) - the HONEST note: this leaf's
+    own hbig hypothesis (244 <= card filter >= 1024) SUBSUMES the census bound;
+    the kit's force lands on sibling nodes where the count is not a hypothesis.
+* Desk assessment (also in the file's comments): H1's remaining steps are
+  (a) instantiating the product bound for the actual large-prime set and
+  (b) the final contradiction n+1 != 3*n.totient from hdiv/h2pow/hmod/hmut -
+  both literature-side (reduction is @k-karthik-pai's; the 53-line agent.txt
+  cites no external ref). Everything downstream of the mass bound is kernel:
+  t306 -> t308 glue -> t307 census -> t309 wiring, all in one RC=0 file.
+* Probe trail: probe_t309.lean r1 RC=1 (665B, 3 error classes: stub-body
+  positivity/omega - irrelevant; omega blind to a DISCARDED filter bound) ->
+  r2 RC=0 zero warnings (axiom stubs + ascribed-bound re-fetch). Evidence:
+  compile_probe_t309_r1/r2.log, compile_wiring_t309_r1.log.
+* NEW LESSONS (4): (1) `obtain <_, ->` DISCARDS the filter bound - omega then
+  proves nothing about 541 < q; re-fetch with an ascribed `have h : 1024 <= q
+  := (Finset.mem_filter.mp hq).2` (ascription beta-reduces the predicate).
+  (2) Pattern probes should stub kit signatures as `axiom`s, not proved bodies
+  - a stub body trying to prove its own conclusion (positivity/omega) is a
+  false error class. (3) GitHub API 404 != rate limit: verdict PRs #299090/
+  #296670/#299670/#299498 live on **lefttosolve2/open-math-agents**
+  (google-deepmind/formal-conjectures 404s on 299090). (4) Merging two RC=0
+  files is safe iff the name sets are disjoint (regex-extract + assert): t306's
+  file-level `set_option maxHeartbeats 800000` + `open Set Real` did NOT
+  disturb the census/glue sections; the 640-line single job compiled first try.
+* Verdicts ~22:5xZ (api.github.com, unauth, lefttosolve2/open-math-agents):
+  #299090 (THIS leaf's R1-child batch) / #296670 / #299670 / #299498 all
+  OPEN, merged=False.
+* FILES: wiring_t309.lean (+mirror), probe_t309.lean (+mirror),
+  gen_t309_wiring.py, 3 compile logs, desk_note_t309.md.
+
+NEXT: 1) verdict watch - on #299090 merge take the H1b node + F4 congruence
+attack (phi(L) == (3phi(A))^-1 mod A census); 2) literature-side: attack the
+product bound (P <= Pun/Pud) for the leaf's large-prime set - candidate angles:
+hmut (no q == 1 mod 13) + hdiv (q | 3*prod_{r!=q}(r-1)+1) + hmod (n == 95
+mod 96) constrain the residue profile; Pun/Pud's t305-sieve construction
+suggests a density/counting argument on the valid primes; 3) hand the complete
+t304-t309 kit (5 lean files + 3 gen scripts + probe patterns) to the H2
+sibling lanes; 4) optional: solution-side witness for "34 achievable".
