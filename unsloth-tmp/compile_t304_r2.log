@@ -1,0 +1,13 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\H2core_window_t304.lean:137:45: error: Application type mismatch: The argument
+  factor_nonneg
+has type
+  ∀ (q : ℕ), 0 ≤ factor q
+but is expected to have type
+  ∀ i ∈ W, 0 ≤ factor i
+in the application
+  Finset.prod_le_prod_of_subset_of_le_one hA factor_nonneg
+'P0_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1_window_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'mass_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sum_lower_clean' depends on axioms: [propext, Classical.choice, Quot.sound]

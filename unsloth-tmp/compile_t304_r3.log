@@ -1,0 +1,5 @@
+'P0_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F1_window_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mass_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sum_lower_clean' depends on axioms: [propext, Classical.choice, Quot.sound]

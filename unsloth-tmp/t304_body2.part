@@ -1,0 +1,160 @@
+
+-- ============ F2: the equation caps the L-mass ============
+
+theorem Bs_val : (BsNum : ℝ) / BsDen = 1 / 3 + 1 / (3 * (1000000 : ℝ)) := by
+  simp only [BsNum, BsDen]
+  norm_num
+
+theorem Pu_val : (Pun : ℝ) / (Pud : ℝ) = ((BsNum : ℝ) / BsDen) / ((P0n : ℝ) / (P0d : ℝ)) := by
+  simp only [BsNum, BsDen, P0n, P0d, Pun, Pud]
+  field_simp
+  push_cast
+  decide
+
+/-- **F2** - if n = prod_{A∪L} q is squarefree with φ(n) = prod_{A∪L}(q-1), A ⊆ W,
+n + 1 = 3φ(n) and n >= 10^6, then the large-prime mass obeys ∏_{q∈L}(1-1/q) ≤ Pu. -/
+theorem mass_upper (A L : Finset ℕ) (hAL : Disjoint A L) (hA : A ⊆ W)
+    (n : ℕ) (hn : n = ∏ q ∈ A ∪ L, q)
+    (hphi : (n.totient : ℝ) = ∏ q ∈ A ∪ L, (q - 1 : ℝ))
+    (heq : (n : ℝ) + 1 = 3 * (n.totient : ℝ)) (hn10 : 1000000 ≤ n) :
+    ∏ q ∈ L, factor q ≤ (Pun : ℝ) / (Pud : ℝ) := by
+  rw [Pu_val]
+  -- Step 1: P(S) = ∏_{A∪L} factor = φ(n)/n
+  have hPS : ∏ q ∈ A ∪ L, factor q = (∏ q ∈ A ∪ L, (q - 1 : ℝ)) / (∏ q ∈ A ∪ L, (q : ℝ)) := by
+    simp only [factor]
+    rw [Finset.prod_div_distrib]
+  have hnum : ∏ q ∈ A ∪ L, (q - 1 : ℝ) = (n.totient : ℝ) := hphi.symm
+  have hden : ∏ q ∈ A ∪ L, (q : ℝ) = (n : ℝ) := by
+    rw [← Nat.cast_prod, ← hn]
+  have hphi3 : (n.totient : ℝ) = ((n : ℝ) + 1) / 3 := by linarith [heq]
+  have hPSval : ∏ q ∈ A ∪ L, factor q = ((n : ℝ) + 1) / 3 / (n : ℝ) := by
+    rw [hPS, hnum, hden, hphi3]
+  -- Step 2: P(S) = (n+1)/(3n) ≤ 1000001/3000000  (n ≥ 10^6)
+  have hPSle : ∏ q ∈ A ∪ L, factor q ≤ (BsNum : ℝ) / BsDen := by
+    rw [hPSval]
+    have hnz' : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (by linarith : 0 < n)
+    have h1 : ((n : ℝ) + 1) / 3 / (n : ℝ) = ((n : ℝ) + 1) / (3 * (n : ℝ)) := by field_simp
+    rw [h1]
+    rw [div_le_div_iff₀ (by positivity : (0 : ℝ) < 3 * (n : ℝ))
+      (by simp only [BsDen]; positivity)]
+    simp only [BsNum, BsDen]
+    have hnR : (1000000 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn10
+    linarith
+  -- Step 3: P(A)·P(L) = P(S), P0 ≤ P(A), P0 > 0, P(L) ≥ 0
+  have hunion : ∏ q ∈ A ∪ L, factor q = (∏ q ∈ A, factor q) * ∏ q ∈ L, factor q :=
+    Finset.prod_union hAL
+  have hPA : (P0n : ℝ) / P0d ≤ ∏ q ∈ A, factor q := by
+    rw [← P0_val]
+    exact F1_window_lower A hA
+  have hPApos : (0 : ℝ) < ∏ q ∈ A, factor q :=
+    Finset.prod_pos (fun q hq => factor_pos_of_mem_W q (hA hq))
+  have hPLnonneg : (0 : ℝ) ≤ ∏ q ∈ L, factor q :=
+    Finset.prod_nonneg (fun q _ => factor_nonneg q)
+  -- Step 4: P(L)·P0 ≤ P(S) ≤ Bs, hence P(L) ≤ Bs/P0 (cross-multiplied)
+  have hcross : (∏ q ∈ L, factor q) * ((P0n : ℝ) / P0d) ≤ (BsNum : ℝ) / BsDen := by
+    calc (∏ q ∈ L, factor q) * ((P0n : ℝ) / P0d)
+        ≤ (∏ q ∈ L, factor q) * (∏ q ∈ A, factor q) :=
+          mul_le_mul_of_nonneg_left hPA hPLnonneg
+      _ = (∏ q ∈ A, factor q) * ∏ q ∈ L, factor q := mul_comm _ _
+      _ = ∏ q ∈ A ∪ L, factor q := hunion.symm
+      _ ≤ (BsNum : ℝ) / BsDen := hPSle
+  exact (le_div_iff₀ P0_pos).mpr hcross
+
+-- ============ F3: reciprocal-mass lower bound for L ============
+
+/-- Per-factor algebraic log bound: for q ≥ 547,
+log(1 - 1/q) ≥ -(547/546)*(1/q). (From log x ≤ x-1 at x = q/(q-1) and 546q ≤ 547(q-1).) -/
+theorem factor_log_bound (q : ℕ) (hq : 547 ≤ q) :
+    Real.log (factor q) ≥ -(547 / 546 : ℝ) * (1 / (q : ℝ)) := by
+  have hq1 : (1 : ℝ) < q := by exact_mod_cast (by linarith : 1 < q)
+  have hne1 : ((q - 1 : ℝ)) ≠ 0 := by linarith
+  have hne2 : (q : ℝ) ≠ 0 := by linarith
+  have h1 : Real.log (((q - 1 : ℝ)) / q) = -Real.log ((q : ℝ) / ((q - 1 : ℝ))) := by
+    rw [Real.log_div hne1 hne2, Real.log_div hne2 hne1]
+    ring
+  have h2 : Real.log ((q : ℝ) / ((q - 1 : ℝ))) ≤ (q : ℝ) / ((q - 1 : ℝ)) - 1 :=
+    Real.log_le_sub_one_of_pos (by positivity)
+  have h3 : (q : ℝ) / ((q - 1 : ℝ)) - 1 = 1 / ((q : ℝ) - 1) := by
+    field_simp
+    ring
+  have h4 : (1 : ℝ) / ((q : ℝ) - 1) ≤ (547 : ℝ) / (546 * (q : ℝ)) := by
+    rw [div_le_div_iff₀ (by positivity : (0 : ℝ) < (q : ℝ) - 1)
+      (by positivity : (0 : ℝ) < 546 * (q : ℝ))]
+    have hqR : (547 : ℝ) ≤ q := by exact_mod_cast hq
+    nlinarith
+  have h5 : (547 : ℝ) / (546 * (q : ℝ)) = (547 / 546 : ℝ) * (1 / (q : ℝ)) := by
+    field_simp
+  simp only [factor]
+  linarith [h1, h2, h3, h4, h5]
+
+/-- **F3** - if every q ∈ L is ≥ 547 and P = ∏_{q∈L}(1-1/q) satisfies
+0 < P ≤ Pu, then ∑_{q∈L} 1/q ≥ (1 - Pu)*546/547 ≈ 0.05025. -/
+theorem sum_lower (L : Finset ℕ) (hL : ∀ q ∈ L, 547 ≤ q)
+    (P : ℝ) (hPdef : P = ∏ q ∈ L, factor q) (hPpos : 0 < P)
+    (hPLE : P ≤ (Pun : ℝ) / (Pud : ℝ)) :
+    ∑ q ∈ L, (1 : ℝ) / q ≥ (1 - (Pun : ℝ) / (Pud : ℝ)) * (546 / 547 : ℝ) := by
+  -- Step 1: sum the per-factor bound (via mul_sum + ring, no neg_sum needed)
+  have hnz : ∀ q ∈ L, factor q ≠ 0 := by
+    intro q hq
+    have hq547 : (547 : ℝ) ≤ q := by exact_mod_cast hL q hq
+    have hpos : (0 : ℝ) < factor q := by
+      simp only [factor]
+      exact div_pos (by linarith) (by linarith)
+    linarith
+  have hsum2 : ∑ q ∈ L, (-(547 / 546 : ℝ)) * (1 / (q : ℝ)) ≤ ∑ q ∈ L, Real.log (factor q) :=
+    Finset.sum_le_sum (fun q hq => factor_log_bound q (hL q hq))
+  have hsum3 : ∑ q ∈ L, (-(547 / 546 : ℝ)) * (1 / (q : ℝ)) =
+      (-(547 / 546 : ℝ)) * ∑ q ∈ L, (1 : ℝ) / q := by
+    rw [← Finset.mul_sum]
+  have hsum4 : (-(547 / 546 : ℝ)) * ∑ q ∈ L, (1 : ℝ) / q =
+      -((547 / 546 : ℝ) * ∑ q ∈ L, (1 : ℝ) / q) := by ring
+  have hlogP : Real.log P = ∑ q ∈ L, Real.log (factor q) := by
+    rw [hPdef]
+    exact Real.log_prod hnz
+  have h3 : -Real.log P ≤ (547 / 546 : ℝ) * ∑ q ∈ L, (1 : ℝ) / q := by
+    linarith [hsum2, hsum3, hsum4, hlogP]
+  -- Step 2: -log P ≥ -log Pu ≥ 1 - Pu
+  have hPu : (0 : ℝ) < (Pun : ℝ) / (Pud : ℝ) := by
+    simp only [Pun, Pud]
+    norm_num
+  have h4 : -Real.log ((Pun : ℝ) / (Pud : ℝ)) ≥ 1 - (Pun : ℝ) / (Pud : ℝ) := by
+    have h6 : Real.log ((Pun : ℝ) / (Pud : ℝ)) ≤ (Pun : ℝ) / (Pud : ℝ) - 1 :=
+      Real.log_le_sub_one_of_pos hPu
+    linarith
+  have h7 : Real.log P ≤ Real.log ((Pun : ℝ) / (Pud : ℝ)) :=
+    Real.log_le_log hPpos hPLE
+  -- Step 3: 1 - Pu ≤ (547/546)*Σ  ⇒  Σ ≥ (1 - Pu)*546/547
+  have h8 : 1 - (Pun : ℝ) / (Pud : ℝ) ≤ (547 / 546 : ℝ) * ∑ q ∈ L, (1 : ℝ) / q := by
+    linarith [h3, h4, h7]
+  have htrans : (1 - (Pun : ℝ) / (Pud : ℝ)) * (546 / 547 : ℝ) =
+      (1 - (Pun : ℝ) / (Pud : ℝ)) / (547 / 546 : ℝ) := by
+    field_simp
+  rw [htrans, ge_iff_le]
+  rw [div_le_iff₀ (by norm_num : (0 : ℝ) < (547 : ℝ) / 546)]
+  rw [mul_comm] at h8
+  exact h8
+
+/-- **F3-clean** - the human form: ∑_{q∈L} 1/q ≥ 1/20 (exact: R ≥ 1/20 by Nat decide). -/
+theorem sum_lower_clean (L : Finset ℕ) (hL : ∀ q ∈ L, 547 ≤ q)
+    (P : ℝ) (hPdef : P = ∏ q ∈ L, factor q) (hPpos : 0 < P)
+    (hPLE : P ≤ (Pun : ℝ) / (Pud : ℝ)) :
+    ∑ q ∈ L, (1 : ℝ) / q ≥ 1 / 20 := by
+  have hR : (1 - (Pun : ℝ) / (Pud : ℝ)) * (546 / 547 : ℝ) ≥ 1 / 20 := by
+    have hPud : (0 : ℝ) < (Pud : ℝ) := by
+      simp only [Pud]
+      norm_num
+    have h1 : (1 : ℝ) - (Pun : ℝ) / (Pud : ℝ) = ((Pud : ℝ) - Pun) / (Pud : ℝ) := by
+      rw [← div_self (ne_of_gt hPud), sub_div]
+    rw [h1, div_mul_div_comm]
+    rw [ge_iff_le, div_le_div_iff₀ (by norm_num : (0 : ℝ) < 20)
+      (by simp only [Pud]; positivity)]
+    simp only [Pun, Pud]
+    norm_num
+  exact (sum_lower L hL P hPdef hPpos hPLE).trans hR
+
+-- axiom profile (evidence): expect [propext, Classical.choice, Quot.sound] or better
+#print axioms P0_val
+#print axioms F1_window_lower
+#print axioms mass_upper
+#print axioms sum_lower
+#print axioms sum_lower_clean

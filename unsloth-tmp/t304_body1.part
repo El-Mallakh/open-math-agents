@@ -1,0 +1,70 @@
+
+theorem W_nodup : Wlist.Nodup := by decide
+
+theorem W_spec : ∀ q ∈ W, 7 ≤ q ∧ q ≤ 541 ∧ q % 13 ≠ 1 := by decide
+
+theorem E13_spec : (∀ q ∈ E13list, q % 13 = 1) ∧ (∀ q ∈ E13list, 7 ≤ q ∧ q ≤ 541) := by
+  constructor <;> decide
+
+/-- The mass factor 1 - 1/q as a real number (q : ℕ cast). -/
+def factor (q : ℕ) : ℝ := ((q - 1 : ℝ)) / q
+
+theorem factor_le_one (q : ℕ) : factor q ≤ 1 := by
+  rcases Nat.eq_zero_or_pos q with hq | hq
+  · simp [factor, hq]
+  · simp only [factor]
+    rw [div_le_one (by positivity : (0 : ℝ) < q)]
+    linarith
+
+theorem factor_nonneg (q : ℕ) : 0 ≤ factor q := by
+  rcases Nat.eq_zero_or_pos q with hq | hq
+  · simp [factor, hq]
+  · simp only [factor]
+    exact div_nonneg (by linarith) (by linarith)
+
+theorem factor_pos_of_mem_W (q : ℕ) (hq : q ∈ W) : 0 < factor q := by
+  have hq7 := (W_spec q hq).1
+  simp only [factor]
+  exact div_pos (by linarith) (by linarith)
+
+-- ============ kernel-evaluated Nat products over the 90-prime window ============
+
+theorem prodW_num : ∏ q ∈ W, (q - 1) = numW := by
+  simp only [W]
+  rw [List.prod_toFinset (f := fun q => q - 1) W_nodup]
+  rfl
+
+theorem prodW_den : ∏ q ∈ W, q = denW := by
+  simp only [W]
+  rw [List.prod_toFinset (f := fun q) W_nodup]
+  rfl
+
+-- ============ F1: the window product P0, exact value and monotone lower bound ============
+
+theorem P0_val : ∏ q ∈ W, factor q = (P0n : ℝ) / P0d := by
+  have hpt : ∏ q ∈ W, factor q = ∏ q ∈ W, (((q - 1 : ℕ) : ℝ) / (q : ℝ)) := by
+    refine Finset.prod_congr rfl (fun q hq => ?_)
+    have hq1 : 1 ≤ q := by linarith [(W_spec q hq).1]
+    simp only [factor]
+    rw [show ((q - 1 : ℝ)) = ((q - 1 : ℕ) : ℝ) from by
+      rw [← Nat.cast_one, Nat.cast_sub hq1]]
+  have h1 : ∏ q ∈ W, factor q = (∏ q ∈ W, ((q - 1 : ℕ) : ℝ)) / (∏ q ∈ W, (q : ℝ)) := by
+    rw [hpt, Finset.prod_div_distrib]
+  have h2 : ∏ q ∈ W, ((q - 1 : ℕ) : ℝ) = (numW : ℝ) := by
+    rw [← Nat.cast_prod, prodW_num]
+  have h3 : ∏ q ∈ W, (q : ℝ) = (denW : ℝ) := by
+    rw [← Nat.cast_prod, prodW_den]
+  rw [h1, h2, h3]
+  rw [div_eq_div_iff (by exact_mod_cast (by decide : denW ≠ 0))
+    (by exact_mod_cast (by decide : P0d ≠ 0))]
+  norm_cast
+  decide
+
+theorem P0_pos : (0 : ℝ) < (P0n : ℝ) / P0d := by
+  simp only [P0n, P0d]
+  norm_num
+
+/-- **F1** - every admissible small-prime set A (subset of W) has mass at least P0. -/
+theorem F1_window_lower (A : Finset ℕ) (hA : A ⊆ W) :
+    ∏ q ∈ W, factor q ≤ ∏ q ∈ A, factor q :=
+  Finset.prod_le_prod_of_subset_of_le_one' hA (fun i _ _ => factor_le_one i)

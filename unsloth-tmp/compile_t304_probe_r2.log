@@ -1,0 +1,36 @@
+@div_eq_div_iff : ∀ {G₀ : Type u_1} [inst : CommGroupWithZero G₀] {a b c d : G₀},
+  b ≠ 0 → d ≠ 0 → (a / b = c / d ↔ a * d = c * b)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:24:8: error(lean.unknownIdentifier): Unknown identifier `le_div_iff'`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:25:8: error(lean.unknownIdentifier): Unknown identifier `div_le_div_of_le_left`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:26:8: error(lean.unknownIdentifier): Unknown identifier `div_div_eq_div_mul`
+@Finset.prod_pos : ∀ {ι : Type u_1} {R : Type u_2} [inst : CommMonoidWithZero R] [inst_1 : PartialOrder R]
+  [ZeroLEOneClass R] [PosMulStrictMono R] [Nontrivial R] {f : ι → R} {s : Finset ι},
+  (∀ i ∈ s, 0 < f i) → 0 < ∏ i ∈ s, f i
+@Real.one_sub_inv_le_log_of_pos : ∀ {x : ℝ}, 0 < x → 1 - x⁻¹ ≤ Real.log x
+@Real.log_le_log : ∀ {x y : ℝ}, 0 < x → x ≤ y → Real.log x ≤ Real.log y
+@Real.log_prod : ∀ {α : Type u_1} {s : Finset α} {f : α → ℝ},
+  (∀ x ∈ s, f x ≠ 0) → Real.log (∏ i ∈ s, f i) = ∑ i ∈ s, Real.log (f i)
+@Finset.prod_le_prod_of_subset_of_le_one' : ∀ {ι : Type u_1} {N : Type u_2} [inst : CommMonoid N] [inst_1 : Preorder N]
+  {f : ι → N} {s t : Finset ι} [MulLeftMono N], s ⊆ t → (∀ i ∈ t, i ∉ s → f i ≤ 1) → ∏ i ∈ t, f i ≤ ∏ i ∈ s, f i
+@List.prod_toFinset : ∀ {ι : Type u_1} {M : Type u_2} [inst : DecidableEq ι] [inst_1 : CommMonoid M] (f : ι → M)
+  {l : List ι}, l.Nodup → l.toFinset.prod f = (List.map f l).prod
+@Finset.prod_union : ∀ {ι : Type u_1} {M : Type u_2} {s₁ s₂ : Finset ι} [inst : CommMonoid M] {f : ι → M}
+  [inst_1 : DecidableEq ι], Disjoint s₁ s₂ → ∏ x ∈ s₁ ∪ s₂, f x = (∏ x ∈ s₁, f x) * ∏ x ∈ s₂, f x
+@Nat.cast_prod : ∀ {R : Type u_1} {ι : Type u_2} [inst : CommSemiring R] (f : ι → ℕ) (s : Finset ι),
+  ↑(∏ i ∈ s, f i) = ∏ i ∈ s, ↑(f i)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:39:13: error: unexpected token 'in'; expected ','
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:45:13: error: unexpected token 'in'; expected ','
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:48:13: error: unexpected token 'in'; expected ','
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:57:36: error: unsolved goals
+⊢ 1 / 20 ≤ ↑Rn / ↑Rd
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:58:33: error: unsolved goals
+⊢ ↑Pun / ↑Pud < 1
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:59:39: error: unsolved goals
+⊢ 0 < ↑P0n / ↑P0d
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:60:37: error: unsolved goals
+⊢ 0 < ↑Rn / ↑Rd
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:66:2: error: No goals to be solved
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:68:13: error: unexpected token 'in'; expected ','
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304.lean:76:95: error: unsolved goals
+h : 0 < 1 / 2
+⊢ 0 < ?m.32

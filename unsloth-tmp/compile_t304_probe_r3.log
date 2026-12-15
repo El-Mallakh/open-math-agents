@@ -1,0 +1,80 @@
+@div_le_div_iff₀ : ∀ {G₀ : Type u_1} [inst : CommGroupWithZero G₀] [inst_1 : PartialOrder G₀] [PosMulReflectLT G₀]
+  {a b c d : G₀}, 0 < b → 0 < d → (a / b ≤ c / d ↔ a * d ≤ c * b)
+@le_div_iff₀ : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀},
+  0 < c → (a ≤ b / c ↔ a * c ≤ b)
+@div_le_iff₀ : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] [inst_1 : PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀},
+  0 < c → (b / c ≤ a ↔ b ≤ a * c)
+@Finset.mul_sum : ∀ {ι : Type u_1} {R : Type u_2} [inst : NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R), a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i
+@Finset.sum_le_sum : ∀ {ι : Type u_1} {N : Type u_2} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f g : ι → N}
+  {s : Finset ι} [AddLeftMono N], (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:27:8: error(lean.unknownIdentifier): Unknown constant `Finset.neg_sum`
+@mul_le_mul_of_nonneg_left : ∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c : α}
+  [PosMulMono α], b ≤ c → 0 ≤ a → a * b ≤ a * c
+@Finset.prod_nonneg : ∀ {ι : Type u_1} {R : Type u_2} [inst : CommMonoidWithZero R] [inst_1 : Preorder R]
+  [ZeroLEOneClass R] [PosMulMono R] {f : ι → R} {s : Finset ι}, (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∏ i ∈ s, f i
+@Finset.prod_div_distrib : ∀ {ι : Type u_1} {G : Type u_2} {s : Finset ι} [inst : DivisionCommMonoid G] (f g : ι → G),
+  ∏ x ∈ s, f x / g x = (∏ x ∈ s, f x) / ∏ x ∈ s, g x
+@Finset.prod_congr : ∀ {ι : Type u_1} {M : Type u_2} {s₁ s₂ : Finset ι} [inst : CommMonoid M] {f g : ι → M},
+  s₁ = s₂ → (∀ x ∈ s₂, f x = g x) → s₁.prod f = s₂.prod g
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:44:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (List.toFinset ?m.14).prod ?m.13
+in the target expression
+  ∏ q ∈ Wlist.toFinset, q = denW
+
+⊢ ∏ q ∈ Wlist.toFinset, q = denW
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:53:83: error: unsolved goals
+⊢ ↑1000001 *
+        ↑63135808027034070850108731016150311802613181970842758005970089800303355599556638830722623232167183645124242670585472381746893299112814946926270561495572172037 *
+      ↑66482853354911894431616795194010113426248343067962575975534080720576401114931523456835168717835770121284587474040376241479529529344000000000000000000000000000000000 =
+    ↑3000000 *
+        ↑22160951118303964810538931731336704475416114355987525325178026906858800371643841152278389572611923373761529158013458747159843176448000000000000000000000000000 *
+      ↑63135871162842097884179581124881327952924984584024728848728095770393155902912238387361453954790415812307887794828142967219275046006114059741217487766133667609172037
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:60:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MulLeftMono ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:60:54: error: Tactic `decide` proved that the proposition
+  {7, 11, 13, 53} ⊆ {7, 11, 13}
+is false
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:61:8: error: No goals to be solved
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:82:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.log ?x⁻¹
+in the target expression
+  Real.log (↑q - 1) - Real.log ↑q = -Real.log (↑q / (↑q - 1))
+
+q : ℕ
+hq : 547 ≤ q
+hq1 : 1 < ↑q
+hne1 : ↑q - 1 ≠ 0
+hne2 : ↑q ≠ 0
+⊢ Real.log (↑q - 1) - Real.log ↑q = -Real.log (↑q / (↑q - 1))
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:87:63: error: unsolved goals
+q : ℕ
+hq : 547 ≤ q
+hq1 : 1 < ↑q
+hne1 : ↑q - 1 ≠ 0
+hne2 : ↑q ≠ 0
+h1 : Real.log ((↑q - 1) / ↑q) = -Real.log (↑q / (↑q - 1))
+h2 : Real.log (↑q / (↑q - 1)) ≤ ↑q / (↑q - 1) - 1
+⊢ ↑q - (↑q - 1) = 1
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:107:79: error: unsolved goals
+hnat : 20 * 546 * (Pud - Pun) ≥ 547 * Pud
+⊢ 1 - ↑Pun / ↑Pud = (↑Pud - ↑Pun) / ↑Pud
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:112:62: error: No goals to be solved
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:112:5: error: unsolved goals
+hnat : 20 * 546 * (Pud - Pun) ≥ 547 * Pud
+h1 : 1 - ↑Pun / ↑Pud = (↑Pud - ↑Pun) / ↑Pud
+h2 : (↑Pud - ↑Pun) / ↑Pud * (546 / 547) = (↑Pud - ↑Pun) * 546 / (↑Pud * 547)
+this : 0 < ↑Pud
+⊢ 0 < ↑Pud * 547
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:114:2: error: mod_cast has type
+  547 * Pud ≤ 20 * 546 * (Pud - Pun)
+but is expected to have type
+  ↑(1 * (Pud * 547)) ≤ Int.subNatNat Pud Pun * 546 * 20
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t304_r3.lean:127:24: warning: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
