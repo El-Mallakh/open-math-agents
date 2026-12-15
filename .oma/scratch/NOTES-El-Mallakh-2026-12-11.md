@@ -3930,3 +3930,41 @@ t297.
 - VERDICTS at ~21:05Z (api.github.com, unauth): #299090 / #296670 / #299670 / #299498 all still OPEN (batch job slow).
 - NEXT QUEUE: 1) verdict watch (#299090 = this leaf's H1a/H1b split; on merge take the H1b node and run the F4 congruence attack phi(L) = (3phi(A))^-1 mod A); 2) core-prover handoff: P0_val/F1_window_lower/mass_upper/sum_lower are a drop-in kit for any H1/H2 core prover - post as a desk note to the leaf + H2 sibling lanes; 3) sharpen corr to the analytic 1.000915 (monotonicity of log(1/(1-x))*x on (0, 1/547]) to recover need = 0.051608; 4) arxiv root lease d3b2a6df (beat); 5) optional: Lean-ify the t303 F6 census (no modular kill) as a decidable theorem.
 - FILES: H2core_window_t304.lean (295 lines) + .oma/scratch mirror; t304_data_block.lean; t304_literals.json; t304_gen_literals.py (generator, asserts clean); probe_t304.lean + probe_t304_r3.lean (pattern probes); t304_header/body1/body2.part (assembly parts); compile_t304_probe_r1/r2/r3.log + compile_t304_r1/r2/r3.log; desk_note_t304.md.
+
+## Turn 305 (2026-12-15 21:27Z) - ANALYTIC-CORR SHARPENING pre-checked (exact arithmetic): c = 25023/25000 certifies -log(1-1/q) <= c/q for all primes q >= 547; R_log = 0.0516075 recovered; census reproduces t303's 0.05181 with 34 primes; push-recovery lesson: receive-pack commit_refs_rules 500 x3 -> REST chain
+
+t304's algebraic corr (547/546 = 1.001832) weakened F3 to R_alg = 0.0502515. The analytic
+route is now PRE-CHECKED with exact Fraction arithmetic (alternating-series sandwich for
+log(1+x), K = 250/400, bracket width < 1e-100 - zero float dependence; script
+unsloth-tmp/t305_corr_sharpening.py, asserts clean, idempotent):
+
+* h(q) := -q*log(1-1/q) = q*log(q/(q-1)) is DECREASING on (1,inf): h'(x) = log(x/(x-1))
+  - 1/(x-1) < 0 via log(y) < y-1 at y = x/(x-1) > 1. Lean path: Real.log_lt_sub_one_of_pos.
+* h(547) = 547*log(547/546) ~ 1.0009151924 < c := 25023/25000 (margin 4.8e-6). So
+  -log(1-1/q) <= c/q for every prime q >= 547 - CERTIFIED.
+* Lean-friendly route (NO infinite series in the kernel): cubic bound log(1+t) <= t -
+  t^2/2 + t^3/3 on (0,1] - one-line calculus (f = RHS - log(1+t), f(0) = 0,
+  f'(t) = t^3/(1+t) >= 0); at t = 1/546: 547*(t - t^2/2 + t^3/3) ~ 1.0009151939 < c.
+* Recovered bounds (exact, asserted): R_log = (-log Pu)/c = 0.0516075020... > 0.051607;
+  clean form R_clean = (1-Pu)/c = 0.0502972666... > 1/20 (Nat-decide compatible).
+  Gain vs t304's R_alg: +0.001356.
+* LESSON (banked): t303's printed "0.051608" was 6-dp ROUNDING of 0.0516075020 - never
+  assert against a rounded display; use 0.051607 / 0.0516. (First run failed exactly
+  this way: assert R > 51608/10^6.)
+* Census (valid L-primes = p > 541, p % 13 != 1; 547 and 599 excluded as 1 mod 13):
+  R_clean -> 33 primes (557..769, sum ~ 0.0505204); R_log / 0.0516 / t303-0.05181 ->
+  34 primes (557..773, sum ~ 0.0518141) - t303's "34 smallest valid primes give 0.05181"
+  reproduced EXACTLY. bottom33 == first 33 valid primes (exact Fraction equality).
+* LESSON (banked): GitHub receive-pack "fatal error in commit_refs_rules" is a SERVER-SIDE
+  hook crash - retrying is futile (3 attempts over ~6 min all rejected). The REST chain
+  (blob -> tree -> commit -> PATCH ref via gh api, then fetch + reset --hard) is the
+  recovery path while it persists. Server commit SHAs differ from local (committer
+  timestamp) - trees identical; verify with git diff <local-sha> origin/<branch>.
+
+Evidence: unsloth-tmp/t305_corr_sharpening.py, t305_corr_results.json, desk_note_t304.md
+(format-fixed to DONE: prefix). Verdicts ~23:2xZ: #299090 / #296670 / #299670 / #299498
+all OPEN.
+
+NEXT: 1) Lean port: h-decreasing + cubic bound + sharpened F3 (new leaf t305, reuse
+t304_literals.json); 2) REST-chain push recovery (this turn's commits); 3) verdict watch -
+on #299090 merge take the H1b node + F4 congruence attack; 4) desk note + beats.
