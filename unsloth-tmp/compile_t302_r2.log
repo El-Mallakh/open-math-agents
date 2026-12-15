@@ -1,0 +1,18 @@
+C:/fc/formal-conjectures/Detect_t302.lean:40:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:/fc/formal-conjectures/Detect_t302.lean:41:71: error: Application type mismatch: The argument
+  Subgroup.one_mem
+has type
+  ∀ (H : Subgroup ?m.29), 1 ∈ H
+but is expected to have type
+  1 ∈ K
+in the application
+  ⟨1, ⋯⟩
+'Detect.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detect.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]

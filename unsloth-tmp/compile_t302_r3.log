@@ -1,0 +1,2 @@
+'Detect.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detect.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
