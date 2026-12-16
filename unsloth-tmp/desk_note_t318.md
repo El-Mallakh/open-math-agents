@@ -1,0 +1,19 @@
+T318 DESK NOTE - leaf oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1 (El-Mallakh / unsloth-studio)
+
+HEADLINE: wiring_t318.lean (2202 lines, 145 decls) RC=0 ZERO WARNINGS (~60 s, 53 profiles clean, zero sorryAx). TIGHTENED T-bound via extended wheel screens: cutoff' at C=473 (vs parent 493) - kernel-verified over ALL 128 w=true screen combos by decide +kernel (headBound'). leaf_vbound_310_full : 310 <= card(filter 1024<=) UNCONDITIONALLY from the leaf's own hypotheses (eqn + card >= 98 + h13 + hmut + 3,5 notin) - +65 over t317's 245, +66 over the parent-era 244. Exact-integer refutation margin 3.01e11 (healthier than t317's 2.09e11).
+
+METHOD (the turn's core): the parent's cutoff screens only r in {7,11,13} while the leaf's hmut is the FULL mutual sieve. Python 256-combo scan: the parent constants 493/483 are EXACTLY TIGHT for the 3-screen headSet mechanism (max 200*ratio = 492.85 w=1 / 482.32 w=0) - so the only tightening route is extending the screens. Extended to the full wheel {17,19,23,29,31}: w=1 max = 472.1448 at (7in,11in,13in,17out,19in,23in,29out,31out) -> C=473; the binding combo is kernel-verified (probe_t318a, decide +kernel, RC=0 15.5 s). Full-sieve branch-and-bound (13 in T, mutual q%r!=1): best admissible set = 68 primes with 200*T* = 468.13 -> C*_full in [469,473]: the headSet mechanism captures nearly all available tightening (~0.9% gap).
+
+KILL THRESHOLDS (exact Fractions, t318_precheck.json): C=493 spaced -> |v| >= 245 (t317 reproduced) / true-product -> 460; C=473 spaced -> |v| >= 310 / true-product -> 693; C=469 spaced -> 324 / true-product -> 752. Chain (C=473, K=309): L=367920000 (unchanged), R=473^2*1640=366915560; 367920000*n^2 <= 366915560*(n+1)^2 + n >= 1024 -> 385792081920000 <= 385490660225000 FALSE.
+
+COMPILE ROUNDS: probe r1 RC=0. Merge r1 RC=1 - ONE error class: splitD missing its closing `ring` (TRANSCRIPTION DROP - the parent's splitD has it; after prod_sdiff rewrites the goal differs by multiplication commutativity, not defeq) - headBound'/cutoff' already clean in r1 (128-leaf decide+kernel < 1 min; the in-scoped maxRecDepth/Heartbeats pattern carries). Merge r2 RC=0 zero warnings. LESSON banked: audit trailing tactics of every copied parent block.
+
+HONEST ASSESSMENT: 310 <= |v| is a pillar STRENGTHENING, NOT the kill - OMA.solution sorry stands. The residual (kill for |v| >= 310) is now quantified: (1) the TRUE-PRODUCT route (order-statistics lemma: i-th smallest prime >= 1024 in v >= i-th prime >= 1024; then (C/200)*V(k) < 3072/1025) reaches |v| >= 693 at C=473 - the spaced bound's LINEAR (1022+2k)/1022 growth is the cap; true V(k) grows like log(p_k)/log(1024) (Mertens) - a 2.2x gap in k; this is the next strike (+383 over the current pillar). (2) C*_full in [469,473] - a full-sieve certificate would need the B&B tree formalized (2^169 combos, not decide-able); the extended-screen route is near-optimal among decide-able certificates. The census stage remains closed; when the kill lands, nothing above the leaf's own hypotheses is literature-side.
+
+VERDICT WATCH: #299090 (leaf batch), #296670 (leaf R2), #299670, #299498 - all OPEN, merged=False (live-checked).
+
+COMMIT: df763854472 on oma/handoff-2026-12-11, remote-verified (ls-remote match). 12 files, 2681 insertions.
+
+FILES (unsloth-tmp + .oma/scratch mirrors): wiring_t318.lean, t318_section.lean, probe_t318a.lean, t318_precheck.json, t318_bb.json, t318_greedy.json, 3 compile logs. proofs/...H1.lean: t318 UPDATE comment block (comment-only, sorry intact, CI shape unchanged).
+
+NEXT QUEUE: (1) TRUE-PRODUCT route probe (orderEmbOfFin + prime-counting comparison lemma; target |v| >= 693); (2) full-sieve exact T* (B&B completion - advisory); (3) verdict watch #299090 -> H1b node + F4 congruence attack; (4) kit handoff - wiring_t318.lean (145 decls) newest merge-ready member.

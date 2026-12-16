@@ -1,0 +1,35 @@
+{
+ "lin_target": 2.9970731707317073,
+ "sq_target": 8.98244759071981,
+ "C493": {
+  "spaced_kills_le": 244,
+  "spaced_proves_ge": 245,
+  "trueprod_kills_le": 459,
+  "trueprod_proves_ge": 460
+ },
+ "C473": {
+  "spaced_kills_le": 309,
+  "spaced_proves_ge": 310,
+  "trueprod_kills_le": 692,
+  "trueprod_proves_ge": 693
+ },
+ "C469": {
+  "spaced_kills_le": 323,
+  "spaced_proves_ge": 324,
+  "trueprod_kills_le": 751,
+  "trueprod_proves_ge": 752
+ },
+ "chain_C473_K309": {
+  "L": 367920000,
+  "R": 366915560,
+  "lhs": 385792081920000,
+  "rhs": 385490660225000,
+  "refutes": true,
+  "margin": 301421695000
+ },
+ "chain_C469_K323_advisory": {
+  "R": 366894948,
+  "refutes": true,
+  "margin": 323077177500
+ }
+}
