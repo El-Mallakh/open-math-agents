@@ -222,9 +222,9 @@ theorem m5_trueProd (v : Finset ℕ) (hv : ∀ q ∈ v, q.Prime ∧ 1031 ≤ q)
       ≤ ((M5.drop k).take (4 - k)).prod :=
     mdpref_tail_le _
   calc mdpref 4 * ∏ q ∈ v, q
-      = ((M5.drop k).take (4 - k)).map (fun p => p - 1)).prod
+      = (((M5.drop k).take (4 - k)).map (fun p => p - 1)).prod
         * (mdpref k * ∏ q ∈ v, q) := by rw [hd4]; ring
-    _ ≤ ((M5.drop k).take (4 - k)).map (fun p => p - 1)).prod
+    _ ≤ (((M5.drop k).take (4 - k)).map (fun p => p - 1)).prod
         * (mpref k * ∏ q ∈ v, (q - 1)) :=
         Nat.mul_le_mul_left _ hmain
     _ ≤ ((M5.drop k).take (4 - k)).prod * (mpref k * ∏ q ∈ v, (q - 1)) :=
