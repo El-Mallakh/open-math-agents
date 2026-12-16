@@ -1,0 +1,10 @@
+'valid_of_mem_wallLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wallLp_ge_547' depends on axioms: [propext, wall_r547_bridge, Classical.choice, Quot.sound]
+'wallLp_prod_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'census_of_leaf_Lp' depends on axioms: [census_step,
+ propext,
+ sum_lower_gt_decimal,
+ wall_mass_upper_Lp,
+ wall_r547_bridge,
+ Classical.choice,
+ Quot.sound]
