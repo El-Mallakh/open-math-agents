@@ -1,0 +1,77 @@
+'wall_mass_upper_Lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_five_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_mem_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_cov_A_subset_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'neg_log_one_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'log_one_add_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'factor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'factor_log_bound_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sum_lower_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sum_lower_clean_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sum_lower_Rlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'neg_log_Pu_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R_log_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sum_lower_gt_decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nthV_le_773' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nthV_injOn_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nthV_pos_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nthV_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'validList33_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rank_membership_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rank_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain33_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain34_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain33_lt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain34_gt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sum_le_chain_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'census_card_ge_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bottom34_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'eq_bottom34_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cast_sum_one_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R_to_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'census_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'valid_of_mem_largeP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'census_of_leaf_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'census_of_leaf_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'big_subsumes' depends on axioms: [propext, Quot.sound]
+'valid_of_mem_wallLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wallLp_ge_547' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wallLp_prod_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'census_of_leaf_Lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'single' depends on axioms: [propext, Quot.sound]
+'spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'totientProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'leaf_odd_of_96' depends on axioms: [propext, Quot.sound]
+'leaf_census_inst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'leaf_vbound_245' depends on axioms: [propext, Classical.choice, Quot.sound]
+'leaf_vbound_245_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/wiring_t318.lean:2110:67: error: unsolved goals
+n : ℕ
+hn0 : n ≠ 0
+hsq : Squarefree n
+hodd : n % 2 = 1
+hcard : 98 ≤ n.primeFactors.card
+eqn : n + 1 = 3 * φ n
+T : Finset ℕ := {q ∈ n.primeFactors | q < 1024}
+hT : 200 * ∏ q ∈ T, q ≤ 473 * ∏ q ∈ T, (q - 1)
+hTdef : T = {q ∈ n.primeFactors | q < 1024}
+v : Finset ℕ := {q ∈ n.primeFactors | 1024 ≤ q}
+hneg : v.card < 310
+hvdef : v = {q ∈ n.primeFactors | 1024 ≤ q}
+few : v.card ≤ 309
+hvp : ∀ q ∈ v, Nat.Prime q
+hvo : ∀ q ∈ v, q % 2 = 1
+hv1025 : ∀ q ∈ v, 1025 ≤ q
+sp' : 1022 * (∏ q ∈ v, q) ^ 2 ≤ 1640 * (∏ q ∈ v, (q - 1)) ^ 2
+hT2 : (200 * ∏ q ∈ T, q) ^ 2 ≤ (473 * ∏ q ∈ T, (q - 1)) ^ 2
+hvsdiff : v = n.primeFactors \ T
+splitP : n = (∏ q ∈ T, q) * ∏ q ∈ v, q
+⊢ (∏ x ∈ n.primeFactors \ {q ∈ n.primeFactors | q < 1024}, (x - 1)) * ∏ x ∈ n.primeFactors with x < 1024, (x - 1) =
+    (∏ q ∈ T, (q - 1)) * ∏ q ∈ n.primeFactors \ T, (q - 1)
+'headBound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cutoff'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'leaf_vbound_310' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'leaf_vbound_310_full' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+RC=1

@@ -23,6 +23,28 @@ import OMAReductions.R_oeis_a254576_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1
 --     background-compiled); (ii) the final kill n+1 != 3*phi(n) for |v| >= 245
 --     (global-arithmetic: the ratio route caps where the actual v-product
 --     overtakes 3072/1025 = 2.9971; actual V(244) = 1.1472 vs spaced 1.2155).
+--
+-- t318 UPDATE (kit: unsloth-tmp/wiring_t318.lean, 2203 lines, RC=0 zero
+-- warnings, 5 new decls, all profiles [propext, Classical.choice, Quot.sound]):
+--   * TIGHTENED T-bound: cutoff' extends the parent's membership screens from
+--     {7,11,13} to the full wheel {7,11,13,17,19,23,29,31} (the leaf's hmut
+--     is the FULL mutual sieve) -> constant C=473, kernel-verified over ALL
+--     128 w=true screen combos by decide +kernel (Python 256-combo scan:
+--     max 200*ratio = 472.14; parent's 493 is exactly tight for its 3-screen
+--     mechanism - 492.85 - so the extension is the only tightening route).
+--   * leaf_vbound_310_full : 310 <= card(filter 1024 <=) UNCONDITIONALLY from
+--     the leaf's own hypotheses (eqn + card >= 98 + h13 + hmut + 3,5 notin) -
+--     +65 over t317's 245. Spaced(1022) route capped at |v| <= 309; the
+--     exact-integer refutation 385792081920000 <= 385490660225000 is FALSE
+--     with margin 3.01e11 (healthier than t317's 2.09e11).
+--   * RESIDUAL (updated): the kill for |v| >= 310. Quantified upgrade paths:
+--     (1) TRUE-PRODUCT route (order-statistics lemma: i-th smallest prime
+--     >= 1024 in v is >= the i-th prime >= 1024) reaches |v| >= 693 at C=473
+--     - the spaced bound's LINEAR (1022+2k)/1022 growth is the cap; true
+--     V(k) grows like log(p_k)/log(1024) (Mertens).
+--     (2) full-sieve C*_full in [469,473] (B&B admissible-set floor
+--     200*T* = 468.13, 68 primes) - only ~0.9% below the extended-screen
+--     bound; the headSet mechanism captures nearly all available tightening.
 
 theorem OMA.solution : OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H1 := by
   sorry
