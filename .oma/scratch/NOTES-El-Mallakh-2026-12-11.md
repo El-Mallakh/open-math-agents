@@ -4470,3 +4470,9 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   (2) open cores: D>=3 (...R1.H1.R1.H2, with the inherited 13-in-set + L1-independence rigidity)
   and the rigid wall (...R2.H2, |L| >= 845) - cert pipeline (primes_2/3) feeds wiring_t319.lean;
   (3) verdict watch: #299670/#299498 (arxiv lane) queue in the same merger.
+
+## Turn 323 (2026-12-16 ~06:10Z) - UPLOAD AUDIT (owner question): ALL GAPS CLOSED - t322 push recovery + full NOTES re-POST
+- **GAP A CLOSED (critical)**: t322 commit 7a68ad3c9d0 (NOTES t321 retro+t322, BOTH staged step proofs at submission paths, step_t321_FH1/GH1 ports, all t321/t322 logs) was LOCAL-ONLY - the 22:5xZ/05:2xZ `commit_refs_rules` GitHub-500 window cleared; `git push origin oma/handoff-2026-12-11` PUSH-OK `ee08cb18244..7a68ad3c9d0` (fork El-Mallakh/open-math-agents). Whole lane history t226-t322 now on remote.
+- **GAP B CLOSED**: tail files committed (desk_note_t322.md - was POSTed id 2716864 but never committed; compile_step_t321_FH1_verify_r2.log; t320_pipeline.log tail) + this section.
+- **GAP C CLOSED**: desk full-notes copy was STALE at t225 (note #2420595, 1,109,502 B, 2026-12-12); turns 226-322 (~435KB, all wall/wiring/census/reduction work) existed only in git + per-turn desk summaries (ids 2704716...2716864). Full 1.55MB NOTES re-POSTed to desk node (result in beat/next turn log).
+- **INVENTORY (nothing else local-only)**: all Lean artifacts (wall_t312-t315, wiring_t309/t316/t318/t319, step_t321_*, staged proofs, census/probe scripts, logs) on remote handoff branch through t322; reduction PR contents on lefttosolve2 batch branches (#296670 head 5623b6c70e3, #299090 head 9b1b43a0caf, both GREEN - fetched+verified t322); submodule .oma/formal-conjectures dirty = build artifacts only (pointer 9097e2f90e6 unchanged); no other local branches/stashes with unpushed work.
