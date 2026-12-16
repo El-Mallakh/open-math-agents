@@ -1,0 +1,20 @@
+{
+ "tag": "t313_windows_recheck",
+ "cap_r_ge_557": "928/2779",
+ "cap_unchanged_vs_t312": true,
+ "sweep_primes_557_20000": "cap holds (exact Fractions, 2243 primes)",
+ "twin_branch_cap": "111546436/334639305",
+ "twin_below_cap": true,
+ "r547_subcase_cap": "2734/8187",
+ "r547_above_cap": true,
+ "r547_note": "only prime in (541,557); residual 1.1e-5 above cap, t310 range is r >= 557",
+ "kernel_backing": [
+  "wall_three_phi_eq_m_add_D",
+  "wall_D_split",
+  "wall_D_ge_5_m_lower",
+  "wall_D_mod6_cases",
+  "wall_D_eq_1_forces",
+  "slice_hm_auto"
+ ],
+ "conclusion": "queue item 5 done: cap 928/2779 unchanged, now unconditional-split-safe; hm dropped"
+}

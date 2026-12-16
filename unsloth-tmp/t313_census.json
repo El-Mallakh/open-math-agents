@@ -1,0 +1,45 @@
+{
+ "tag": "t313_census",
+ "N": 200000000,
+ "seconds": 48.5,
+ "odd_m_range": [
+  3,
+  200000000
+ ],
+ "n_odd_m": 99999999,
+ "D_dvd_mplus1_hits": 0,
+ "hit_examples_m_D": [],
+ "D_eq_1_hits": 0,
+ "D_even": 0,
+ "D_mod3_0_count": 33333333,
+ "m_mod3_0_count": 33333333,
+ "D_mod3_eq_m_mod3_exact": true,
+ "D_mod6_bad_count": 0,
+ "t312_repro_ge3_le_1e8": 49999999,
+ "t312_expected_ge3_le_1e8": 49999999,
+ "boundary_odd_primorial8": {
+  "m": 111546435,
+  "phi": 36495360,
+  "3phi_lt_m": true
+ },
+ "slice_mod36": {
+  "n": 5555556,
+  "identity_36phi_eq_13m_p1_hits": 0,
+  "int64_safe": true
+ },
+ "slice_D_mod6_counts": {
+  "0": 0,
+  "1": 5555556,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0
+ },
+ "kernel_crosschecks": {
+  "wall_D_mod3_eq": true,
+  "wall_D_mod6_cases": true,
+  "pinned_D_odd": true,
+  "twin_branch_D_eq_1_empty": true
+ },
+ "verdict": "ALL ZERO/EXACT at N=200000000"
+}

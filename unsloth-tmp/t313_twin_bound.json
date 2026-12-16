@@ -1,0 +1,12 @@
+{
+ "tag": "t313_twin_bound",
+ "P7": "110592/323323",
+ "P7_float": 0.3420480448344225,
+ "m_le_threshold_exact": "323323/8453",
+ "m_le_threshold_float": 38.24949721992192,
+ "floor_threshold": 38,
+ "small_m_D1_solutions": [],
+ "m8": 111546435,
+ "conclusion": "D=1 (twin branch) => m >= 111546435 and r = m+2 >= 111546437",
+ "census_consistency": "t313 census at 2e8 covers ALL m < m8: twin branch empty below 2e8"
+}
