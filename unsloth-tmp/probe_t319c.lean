@@ -173,11 +173,12 @@ theorem m5_trueProd_aux : ∀ k ≤ 4,
     have hprodd : ∏ r ∈ v, (r - 1) = (q - 1) * ∏ r ∈ s, (r - 1) := by
       rw [hsdef, ← Finset.mul_prod_erase v (fun r => r - 1) hqmem]
     have hstep : (M5.getD k 0 - 1) * q ≤ M5.getD k 0 * (q - 1) := by
-      have hq2 : 2 ≤ q := by omega
-      have hge' : (M5.getD k 0 : ℤ) ≤ (q : ℤ) := by exact_mod_cast hge
-      have hq2' : (2 : ℤ) ≤ (q : ℤ) := by exact_mod_cast hq2
-      zify
-      nlinarith
+      have h1 : (M5.getD k 0 - 1) * q = M5.getD k 0 * q - q := by
+        rw [tsub_mul, Nat.one_mul]
+      have h3 : M5.getD k 0 * (q - 1) = M5.getD k 0 * q - M5.getD k 0 := by
+        rw [mul_tsub, Nat.mul_one]
+      have h2 : M5.getD k 0 * q - q ≤ M5.getD k 0 * q - M5.getD k 0 := by omega
+      omega
     have hsucc_n : mpref (k+1) = mpref k * M5.getD k 0 := mpref_succ k (by omega)
     have hsucc_d : mdpref (k+1) = mdpref k * (M5.getD k 0 - 1) :=
       mdpref_succ k (by omega)
