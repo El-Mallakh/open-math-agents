@@ -1,0 +1,38 @@
+
+-- (B) the 245-refinement: eqn + card >= 98 + the T-bound => 245 <= |v|
+theorem leaf_vbound_245 (n : ℕ) (hn0 : n ≠ 0) (hsq : Squarefree n) (hodd : n % 2 = 1)
+    (hcard : 98 ≤ n.primeFactors.card)
+    (hT : 200 * (∏ q ∈ n.primeFactors.filter (fun q => q < 1024), q)
+      ≤ 493 * (∏ q ∈ n.primeFactors.filter (fun q => q < 1024), (q - 1)))
+    (eqn : n + 1 = 3 * n.totient) :
+    245 ≤ (n.primeFactors.filter (fun q => 1024 ≤ q)).card := by
+  by_contra! hneg
+  set T := n.primeFactors.filter (fun q => q < 1024) with hTdef
+  set v := n.primeFactors.filter (fun q => 1024 ≤ q) with hvdef
+  have few : v.card ≤ 244 := by omega
+  -- v members: prime, odd, >= 1025
+  have hvp : ∀ q ∈ v, q.Prime := fun q hq =>
+    Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hq).1
+  have hvo : ∀ q ∈ v, q % 2 = 1 := by
+    intro q hq
+    have hd : q ∣ n := Nat.dvd_of_mem_primeFactors (Finset.mem_filter.mp hq).1
+    have hq2 : q ≠ 2 := by
+      intro h2
+      rw [h2] at hd
+      have := Nat.mod_eq_zero_of_dvd hd
+      omega
+    rcases (hvp q hq).eq_two_or_odd with h2 | h
+    · exact absurd h2 hq2
+    · exact h
+  have hv1025 : ∀ q ∈ v, 1025 ≤ q := by
+    intro q hq
+    have h1 : 1024 ≤ q := (Finset.mem_filter.mp hq).2
+    have h2 : q % 2 = 1 := hvo q hq
+    omega
+  -- spaced on v, capped at |v| <= 244: 1022 + 2*|v| <= 1510
+  have sp' : 1022 * (∏ q ∈ v, q)^2 ≤ 1510 * (∏ q ∈ v, (q-1))^2 :=
+    (spaced v 1022 (fun q hq => ⟨hv1025 q hq, hvo q hq⟩)).trans
+      (Nat.mul_le_mul_right _ (by omega : 1022 + 2 * v.card ≤ 1510))
+  -- hT squared
+  have hT2 : (200 * ∏ q ∈ T, q)^2 ≤ (493 * ∏ q ∈ T, (q-1))^2 :=
+    Nat.pow_le_pow_left hT 2

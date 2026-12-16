@@ -1,0 +1,6 @@
+'single' depends on axioms: [propext, Quot.sound]
+'spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'totientProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'leaf_odd_of_96' depends on axioms: [propext, Quot.sound]
+'leaf_census_inst' depends on axioms: [census_of_leaf_Lp, propext, Classical.choice, Quot.sound]
+'leaf_vbound_245' depends on axioms: [propext, Classical.choice, Quot.sound]

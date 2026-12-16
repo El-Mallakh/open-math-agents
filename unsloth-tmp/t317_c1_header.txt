@@ -1,0 +1,44 @@
+-- ============================================================================
+-- t317 SECTION (new): leaf instantiation + the 245-refinement first strike.
+--
+-- (A) leaf_odd_of_96 / leaf_census_inst: census_of_leaf_Lp (t316 milestone)
+--     instantiated at leaf oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.
+--     Hypothesis sourcing (leaf brief, checked 2026-12-16):
+--       hsq  <- leaf hyp 2 (Squarefree n)                     [direct]
+--       hodd <- n%96=95 via omega (95 odd)                    [leaf_odd_of_96]
+--       h3   <- leaf hyp 4 (also derivable from n%96=95)      [direct]
+--       h5   <- leaf hyp 5                                    [direct]
+--       h13  <- leaf hyp 7 (13 in primeFactors)               [direct]
+--       hmut <- leaf hyp 9 (mutual q % r != 1)                [direct]
+--       heq  <- the critical equation n+1 = 3*phi(n) cast to R [exact_mod_cast]
+--       hbig <- leaf hyp 8 (244-count, IDENTICAL form)        [direct]
+--     (hn0, hcard, heqdiv, hdiv are NOT consumed by the census; they feed
+--     the contradiction stage - hn0/hcard by leaf_vbound_245 below; heqdiv/
+--     hdiv are AUTOMATIC under the critical equation for squarefree n -
+--     parent module's atEachPrime / powDvd, credit @k-karthik-pai.)
+--
+-- (B) leaf_vbound_245: FIRST STRIKE on the final contradiction n+1 != 3*phi(n).
+--     Under eqn + card >= 98 (=> n >= 1024) + the T-ratio bound
+--     200*prod_T q <= 493*prod_T (q-1) (the parent's headBound constant at
+--     13 in s), the spaced lemma (copied verbatim from the parent module)
+--     forces 245 <= card(filter 1024 <=) - one PAST the leaf's own hbig 244.
+--     Exact-integer route (t317_precheck.json, zero failures):
+--       |v| <= 244 + spaced(1022) + hT
+--         => 1022*(200*n)^2 <= 493^2*1510*phi^2
+--         => (9*eqn: 9*phi^2 = (n+1)^2) 367920000*n^2 <= 367003990*(n+1)^2
+--         => (n >= 1024: 1024*(n+1) <= 1025*n, squared)
+--            1024^2*367920000*n^2 <= 367003990*1025^2*n^2
+--         => cancel n^2 > 0: 385792081920000 <= 385583566993750  FALSE
+--            (exact margin 208514926250).
+--     SHARPNESS (precheck): the spaced route STOPS at 245 (at |v| <= 245 the
+--     final inequality reverses) - 245 is the sharp threshold of this kernel
+--     route. The actual v-product at 244 (1.1472) kills |v| = 244 with wide
+--     margin ((493/200)*1.1472 = 2.8278 < 3072/1025 = 2.9971); the spaced
+--     bound (1.2155, 12.3% loose) is what makes the kill kernel-provable.
+--     The T-bound hT is the parent's private headBound machinery (wheel +
+--     screens at 7/11/13 + decide +kernel over range 1024) - copied as
+--     t317_headbound_draft.lean for the unconditional assembly (next turn).
+--     Parent boundary evidence (precheck): the parent's 599-constant route
+--     holds at |v| <= 243 (493^2*1508 = 366517892 < 1022*599^2 = 366694622)
+--     and DIES at 244 (367003990 > 366694622) - hence the new route.
+-- ============================================================================

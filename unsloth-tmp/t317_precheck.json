@@ -1,0 +1,66 @@
+{
+ "b2_1510": 1510,
+ "b2": {
+  "pass": true,
+  "detail": "1022+2*244"
+ },
+ "C2": {
+  "pass": true,
+  "detail": "493^2"
+ },
+ "K_367003990": {
+  "pass": true,
+  "detail": "493^2*1510 = 367003990"
+ },
+ "L_367920000": {
+  "pass": true,
+  "detail": "9*1022*200^2 = 367920000"
+ },
+ "step1_identity": {
+  "pass": true,
+  "detail": ""
+ },
+ "final_contradiction": {
+  "pass": true,
+  "detail": "1024^2*367920000 = 385792081920000  vs  367003990*1025^2 = 385583566993750  margin = 208514926250"
+ },
+ "final_margin": 208514926250,
+ "ratio_bound_n": 0.9987543747851243,
+ "n_threshold_max": 801.8096959322964,
+ "threshold_below_1024": {
+  "pass": true,
+  "detail": "contradiction needs n >= ~802.8; big gives n >= 1024"
+ },
+ "parent_243_ok": {
+  "pass": true,
+  "detail": "493^2*1508 = 366517892 < 1022*599^2 = 366694622 (parent estimate holds at |v|<=243)"
+ },
+ "parent_244_599_fails": {
+  "pass": true,
+  "detail": "493^2*1510 = 367003990 > 1022*599^2 = 366694622 (599-route dies at 244 -> the new exact-integer route is needed)"
+ },
+ "real_margin": {
+  "pass": true,
+  "detail": "(493/200)^2*(1510/1022) = 8.9775927 < (3072/1025)^2 = 8.9824476, gap = 0.0048549"
+ },
+ "actual_v244_below_spaced": {
+  "pass": true,
+  "detail": "actual prod_244(q/(q-1))^2 = 1.316003 <= spaced (1510/1022) = 1.477495 (spaced loose by 12.3%)"
+ },
+ "actual_v244_ratio": 1.14717158682388,
+ "spaced_bound_244": 1.2155225656614088,
+ "actual_combined_kills_244": {
+  "pass": true,
+  "detail": "(493/200)*actual_V(244) = 2.827778 < 3072/1025 = 2.997073 (even the ACTUAL v-product kills |v|=244; the spaced kernel route is what makes it provable)"
+ },
+ "spaced_route_at_245": {
+  "pass": true,
+  "detail": ""
+ },
+ "spaced_route_at_245_fails": {
+  "pass": true,
+  "detail": "at |v|<=245: 1024^2*L = 385792081920000 vs K245*1025^2 = 386094273705000 -> route STOPS at 245 (245 is the sharp threshold of this kernel route)"
+ },
+ "spaced_route_at_245_closes": false,
+ "all_pass": true
+}

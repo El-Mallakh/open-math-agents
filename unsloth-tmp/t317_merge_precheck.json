@@ -1,0 +1,45 @@
+{
+ "kit_import_lines": [
+  "import Mathlib"
+ ],
+ "section_decls": [
+  "single",
+  "spaced",
+  "totientProduct",
+  "leaf_odd_of_96",
+  "leaf_census_inst",
+  "leaf_vbound_245"
+ ],
+ "collisions": {
+  "single": {
+   "kit_decl_hits": 0,
+   "bare_noncomment": 0
+  },
+  "spaced": {
+   "kit_decl_hits": 0,
+   "bare_noncomment": 0
+  },
+  "totientProduct": {
+   "kit_decl_hits": 0,
+   "bare_noncomment": 0
+  },
+  "leaf_odd_of_96": {
+   "kit_decl_hits": 0,
+   "bare_noncomment": 0
+  },
+  "leaf_census_inst": {
+   "kit_decl_hits": 0,
+   "bare_noncomment": 0
+  },
+  "leaf_vbound_245": {
+   "kit_decl_hits": 0,
+   "bare_noncomment": 0
+  }
+ },
+ "bleed_surface_mirrored_in_probe": true,
+ "final_bytes": 90546,
+ "final_lines": 1878,
+ "final_decl_count": 134,
+ "base_decl_count": 128,
+ "probe_rc": "RC=0 zero warnings (compile_probe_t317_r2.log)"
+}

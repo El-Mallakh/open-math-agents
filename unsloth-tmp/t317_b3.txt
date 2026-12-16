@@ -1,0 +1,43 @@
+  -- n >= 1024 (parent's big calc, card >= 98 >= 10)
+  have big : 1024 ≤ n := by
+    calc
+      1024 = 2^10 := by decide
+      _ ≤ 2^n.primeFactors.card :=
+        Nat.pow_le_pow_right (by decide) (by omega)
+      _ = ∏ q ∈ n.primeFactors, 2 := by rw [Finset.prod_const]
+      _ ≤ ∏ q ∈ n.primeFactors, q :=
+        Finset.prod_le_prod (fun _ _ => Nat.zero_le _)
+          (fun q hq => (Nat.prime_of_mem_primeFactors hq).two_le)
+      _ = n := Nat.prod_primeFactors_of_squarefree hsq
+  -- 1024 * (n+1) <= 1025 * n, squared
+  have hstep : 1024 * (n+1) ≤ 1025 * n := by omega
+  have hsq_step : 1024^2 * (n+1)^2 ≤ 1025^2 * n^2 := by
+    calc
+      1024^2 * (n+1)^2 = (1024 * (n+1))^2 := by ring
+      _ ≤ (1025 * n)^2 := Nat.pow_le_pow_left hstep 2
+      _ = 1025^2 * n^2 := by ring
+  -- chain to the exact-integer contradiction
+  have key' : 1022 * 40000 * n^2 ≤ 367003990 * n.totient^2 := by
+    calc
+      1022 * 40000 * n^2 = 1022 * (200 * n)^2 := by ring
+      _ ≤ 493^2 * 1510 * n.totient^2 := key
+      _ = 367003990 * n.totient^2 := by norm_num
+  have chain0 : 367920000 * n^2 ≤ 367003990 * (n+1)^2 := by
+    calc
+      367920000 * n^2 = 9 * (1022 * 40000 * n^2) := by ring
+      _ ≤ 9 * (367003990 * n.totient^2) := Nat.mul_le_mul_left _ key'
+      _ = 367003990 * (9 * n.totient^2) := by ring
+      _ = 367003990 * (n+1)^2 := by rw [h9]
+  have chain1 : 1024^2 * 367920000 * n^2 ≤ 1024^2 * 367003990 * (n+1)^2 := by
+    calc
+      1024^2 * 367920000 * n^2 = 1024^2 * (367920000 * n^2) := by ring
+      _ ≤ 1024^2 * (367003990 * (n+1)^2) :=
+        Nat.mul_le_mul_left _ chain0
+      _ = 1024^2 * 367003990 * (n+1)^2 := by ring
+  have contra : 1024^2 * 367920000 * n^2 ≤ 367003990 * 1025^2 * n^2 := by
+    calc
+      1024^2 * 367920000 * n^2 ≤ 1024^2 * 367003990 * (n+1)^2 := chain1
+      _ = 367003990 * (1024^2 * (n+1)^2) := by ring
+      _ = 367003990 * (1024 * (n+1))^2 := by ring
+      _ ≤ 367003990 * (1025 * n)^2 := Nat.mul_le_mul_left _ hsq_step
+      _ = 367003990 * 1025^2 * n^2 := by ring
