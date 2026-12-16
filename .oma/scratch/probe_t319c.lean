@@ -176,9 +176,8 @@ theorem m5_trueProd_aux : ∀ k ≤ 4,
       have hq2 : 2 ≤ q := by omega
       have hge' : (M5.getD k 0 : ℤ) ≤ (q : ℤ) := by exact_mod_cast hge
       have hq2' : (2 : ℤ) ≤ (q : ℤ) := by exact_mod_cast hq2
-      have hz : ((M5.getD k 0 : ℤ) - 1) * (q : ℤ) ≤ (M5.getD k 0 : ℤ) * ((q : ℤ) - 1) := by
-        nlinarith
-      exact_mod_cast hz
+      zify
+      nlinarith
     have hsucc_n : mpref (k+1) = mpref k * M5.getD k 0 := mpref_succ k (by omega)
     have hsucc_d : mdpref (k+1) = mdpref k * (M5.getD k 0 - 1) :=
       mdpref_succ k (by omega)
@@ -213,9 +212,11 @@ theorem m5_trueProd (v : Finset ℕ) (hv : ∀ q ∈ v, q.Prime ∧ 1031 ≤ q)
     rw [← take_split, Nat.add_sub_of_le (by omega : k ≤ 4)]
   have hd4 : mdpref 4 = mdpref k *
       (((M5.drop k).take (4 - k)).map (fun p => p - 1)).prod := by
-    rw [mdpref, h1, List.map_append, List.prod_append]
+    simp only [mdpref]
+    rw [h1, List.map_append, List.prod_append]
   have hn4 : mpref 4 = mpref k * ((M5.drop k).take (4 - k)).prod := by
-    rw [mpref, h1, List.prod_append]
+    simp only [mpref]
+    rw [h1, List.prod_append]
   have htail : (((M5.drop k).take (4 - k)).map (fun p => p - 1)).prod
       ≤ ((M5.drop k).take (4 - k)).prod :=
     mdpref_tail_le _
