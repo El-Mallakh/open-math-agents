@@ -4486,3 +4486,27 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - **SITE LINT CONSTRAINTS (new lessons)**: reductions need 2-4 H-defs numbered from 1, no gaps; **only H-defs may be declared** (Mcore/Tlist defs REJECTED -> inlined as literals); lemmas/thms unrestricted.
 - **COMPILE LOOP (30 errors -> 0, 3 rounds) lessons**: (1) `simp only [Tlist, ...]` - a def with a term value is NOT a simp lemma -> `have hq' : q ∈ [literals] := hq` (defeq) then simp; (2) omega in divisibility-rich contexts (8|x, 9|x, 25|x, 30|x...) = whnf heartbeat explosion -> explicit equations (hj.symm.trans ht) + calc/mul_left_cancel chains (deterministic, zero tactic risk); (3) `obtain <m, rfl> := h31` CONSUMES h31 -> downstream p|x by `<m, rfl>`; (4) Nat.mul_right_cancel/mul_left_cancel take `0 <` NOT `ne` (#check first); (5) Nat.div_eq_of_eq_mul_left needs `m = k*n` order -> `hj.trans (Nat.mul_comm n j)`; (6) unascibed `(by norm_num)` for implicits determined only by LATER args = unsolved `0 < ?m` -> ascribe `(by norm_num : 0 < (2:NN))`; (7) projection precedence: `Or.inl (X).resolve_left h` parses as `(Or.inl X.resolve_left) h` -> wrap `Or.inl (X.resolve_left h)`; (8) inlined product chains break associativity (p*(2^2*3*...) vs p*2^2*3*... -> unification whnf timeout) -> parenthesize `p * (2^2*3*5*7*11*31*43*61)` consistently; (9) the not-divides symbol is NOT a Lean token -> `¬ q ∣ x`; (10) Nat.Prime literals up to 3.4e7: norm_num certifies fast; primality/disjointness by decide fine.
 - **NEXT**: (1) send -> PR on lefttosolve2 (verdict via CI); (2) after R1 merge: nodes ...H4.R1.H1 / ...H4.R1.H2 go live (the radical-split switch-dead cores) - take+prove (the team's new frontier; SG-regress computation banked); (3) then H4 node closes: proofs/...H4.lean = R1main h1 h2 (plan comment pre-staged); (4) green1052's #295458 becomes redundant if R1 merges first (its H1'/H2' layers proved inline in my main) - note it on the desk.
+
+### Turn 324 addendum - send-outcome (same turn, post-commit)
+- `tools/oma.sh send` r1+r2 both died at `git fetch <lefttosolve2>` : persistent OUTAGE of the
+  upload-pack path (fetch-pack "unexpected disconnect / bad pack header"; ls-remote hangs;
+  REPROS instantly) while push-to-origin + REST API + gh auth all healthy. Local upstream/main
+  arrived as a SHALLOW ISLAND (c996ff26b has no local parent) - merge-base against it fails;
+  do not trust it as a base parent.
+- LESSON (workflow-scope wall): pushing ANY commit whose tree carries `.github/workflows/*`
+  files ABSENT from the remote needs the `workflow` OAuth scope - upstream main's newest commit
+  (c996ff26b, 2026-12-16 04:24Z, "Statement: mo-33928") added batch-check.yml, so a base-on-head
+  batch push is rejected even with a healthy gh token (verified: gh auth token push = same 403-class
+  rejection). Fix: base the batch commit on the fork's own main (a32dd1ebc0b, lacks the workflow
+  file, lacks our file, objects already on remote -> minimal push). PR diff = exactly the added
+  file (verified via API: 1 commit, 1 file, +478).
+- MANUAL batch_send replication (all batch_send primitives, fetch step replaced by local refs):
+  temp-index read-tree base + update-index --cacheinfo blob + write-tree + commit-tree "[batch] 1
+  files" + diff-tree verification + push branch + `gh pr create` (same title/body format) +
+  sent.tsv append (now\turl\tfile\tblob\tproblem) + rm files/<blob> + desk release
+  reason=reduced + rm lease/beat/sending/branch files. Result: branch
+  oma/batch-20261215-192035-3fad @ f8b5c8ca2e404dc2a2dbc1e46cfd7b2a85ea319a,
+  PR https://github.com/lefttosolve2/open-math-agents/pull/301671 (open, mergeable computing).
+- LESSON: when upload-pack is down but push+REST work, oma.sh send is recoverable manually; the
+  server-side batch job does the rest (checks/merges/credits). sending.tsv MUST be removed after
+  manual send or the next `oma.sh send` double-sends.
