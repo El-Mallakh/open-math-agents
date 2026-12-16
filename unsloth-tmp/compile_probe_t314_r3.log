@@ -1,0 +1,8 @@
+'wall_r_ne_547' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_r547_bridge' depends on axioms: [propext, Quot.sound]
+'wall_r_ge_557' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_main_m_ge_2779' depends on axioms: [propext, Quot.sound]
+'wall_main_n_ge_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_twin_n_ge_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_main_m_odd' depends on axioms: [pinned_D_id_2, propext, Classical.choice, Quot.sound]
+'wall_main_prod_not_dvd_3' depends on axioms: [propext, wall_m_not_dvd_3, Classical.choice, Quot.sound]

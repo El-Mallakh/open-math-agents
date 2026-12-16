@@ -1,0 +1,14 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\unsloth-tmp\probe_t314.lean:78:45: warning: Variable name `hr557` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr557
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'wall_r_ne_547' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_r547_bridge' depends on axioms: [propext, Quot.sound]
+'wall_r_ge_557' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_main_m_ge_2779' depends on axioms: [propext, Quot.sound]
+'wall_main_n_ge_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_twin_n_ge_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wall_main_m_odd' depends on axioms: [pinned_D_id_2, propext, Classical.choice, Quot.sound]
+'wall_main_prod_not_dvd_3' depends on axioms: [propext, wall_m_not_dvd_3, Classical.choice, Quot.sound]

@@ -1,0 +1,44 @@
+{
+ "tag": "t314_product_bound",
+ "Pu_identity": "Pu == (1000001/3000000)/P0 EXACT (re-verified)",
+ "P0_identity": "numW/denW == P0n/P0d EXACT (re-verified)",
+ "W_size": 90,
+ "E13": [
+  53,
+  79,
+  131,
+  157,
+  313,
+  443,
+  521
+ ],
+ "numerator_condition": "(n+1)/(3n) <= Bs <=> n >= 10^6 EXACT (equality at 10^6)",
+ "main_branch": {
+  "r_min": 557,
+  "m_min": 2779,
+  "n_min": 1547903,
+  "margin_over_1e6": 547903,
+  "monotone_r_557_10000": true
+ },
+ "twin_branch": {
+  "m_min": 111546435,
+  "n_min": 12442607384302095,
+  "automatic": true
+ },
+ "m_world_obstruction": "13/36 > Bs exact - m-world (13/12)-route can never reach Pu; n-world mass_upper bypasses",
+ "r547": {
+  "prime": true,
+  "mod13": 1,
+  "only_prime_in_541_557": true,
+  "bridge_composites_verified": true
+ },
+ "coverage_A_subset_W": {
+  "two_three_not_dvd_n": "kernel-provable (m odd, 3 not| m, r >= 557)",
+  "E13_exclusion": "= hmut (kernel-shaped)",
+  "primes_557_1023": 71,
+  "primes_542_1023": 72,
+  "m_factor_542_1023": "OPEN - residue profile",
+  "five_dvd_n": "OPEN - L5-type mod-5 rigidity (t146 sibling)"
+ },
+ "conclusion": "product-bound gap DECOMPOSES: numerator AUTOMATIC in all branches (exact margins); sole remaining condition = coverage profile A subset-of W"
+}
