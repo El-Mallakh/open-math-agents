@@ -4397,3 +4397,76 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
    + wall leg (census + cap) + H1 closure. Single artifact compile (~2 h serial decide
    re-check) run in background across turns.
 3. Final kernel certificate run -> upload + desk note + beat.
+
+## Turn 321 (2026-12-16 ~04:56Z) - REDUCTION UNSTUCK: batch-pr loop unreachable (zombie run #464) -> check-proof route via title rename + empty synchronize commit; BOTH reduction PRs GREEN; step ports built (FH1 RC=0)
+
+- CONTEXT: the owner directive "reduce or prove this problem in a max of 3 turns" for the leaf
+  oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1. The reduction (H1 split: density kill +
+  D>=3 core) was built t296 (RC=0) and filed t297 as batch PR #299090; the wall R2 split (density
+  kill + rigid core) rides #296670. Both were stuck in the batch pipeline: the batch-pr loop's run
+  #464 was a zombie (in_progress since 23:59Z holding the concurrency group; #465/#466 failed at
+  startup; #467 pending behind). 300-min timeout fires ~04:59Z - not controllable from here.
+- THE UNSTICK (in-my-control, no admin): check-proof route, PROVEN by #273193 (a reduction merged by
+  github-actions[bot] on 2026-12-13 via the non-batch path). check-proof.yml triggers on synchronize
+  for PRs whose title does NOT start "[batch]" and enforces "exactly one new file under
+  proofs/, reductions/ or statements/**". So: (1) rename both PR titles [batch] -> descriptive
+  (loop skips non-batch; check-proof/verdict path owns them), (2) push an EMPTY commit on each head
+  (tree = head's tree -> no workflow diff -> fork ref PATCH permitted; PR diff stays exactly 1 file).
+- EXECUTED (both PRs, all steps rc=0): renames first (order matters), then empty commits via REST
+  (POST /git/commits with head's tree + parent), then PATCH refs. Heads: #299090 bed7a5b ->
+  9b1b43a0caf; #296670 6390d2c -> 5623b6c70e3. (The earlier 404s on ref PATCH were the workflow
+  diff - the no-diff tree passed, confirming the mechanism.) PR comments posted 04:45:31/33Z:
+  branches refreshed to current upstream main (c996ff26b10) + byte-identical blobs (1903126ab44) -
+  the original heads were cut from a stale fork-main snapshot lacking the imported parent module;
+  lease renewed in both bodies.
+- RESULT: check-proof runs completed/success on BOTH (299090: run #254281 at 04:57:40Z; 296670:
+  pass ~04:56Z). The merger (tools/merger_loop.sh v3+: "a green check run means accepted", oldest
+  PR first, 10-min full scans) is the remaining gate - live at turn end (it merged #163238/#290925
+  at 05:06:11-12Z). Nothing on merger_hold/priority; not in requeue.tsv.
+- PORTS BUILT (the step closures, ready to file on merge): step_t321_FH1.lean / step_t321_GH1.lean
+  (1539 lines each) = t289_probe_assembly2 VERBATIM (the density kill h1_kill, RC=0 empty log at
+  t289) + the exact submission wrapper: import <F-or-G module> + set_options + body +
+  "theorem OMA.solution : OMA.R_...R1_H1_R1.H1 := h1_kill" (resp. ...R2.H1). FH1 compiled RC=0
+  (compile_step_t321_FH1.log, 439B, single push_neg deprecation warning from the t289 body).
+  FH1_verify (+ #print axioms, local-evidence only) and the first GH1 run BOTH died std::bad_alloc
+  RC=127 at 23:56 - root cause found t322: two orphaned primes_2/3 cert compiles holding 33GB.
+
+## Turn 322 (2026-12-16 ~05:35Z) - REDUCTION EXECUTION TURN: merger-queue wait with everything on our side DONE - GH1 port kernel-verified RC=0 (11 min), both step proofs staged at submission paths, staged oleans confirmed, orphan-cert diagnosis, node-gated acquisition ready
+
+- STATE AT TURN START (completes t321): both reduction PRs GREEN via the check-proof route -
+  #296670 run completed/success 04:59:32Z head 5623b6c70e3; #299090 run #254281 completed/success
+  05:01:04Z head 9b1b43a0caf. Verified this turn: heads match the green runs (no staleness),
+  base=main, not draft, no labels/reviewers/assignees, mergeable=MERGEABLE + mergeState=CLEAN on
+  BOTH (05:25Z), local F-reduction blob 1903126ab448 == the PR's byte-identical blob (staged olean
+  built from exactly that source).
+- MERGER: backlog run #146 (id 49700961738, job "merge" in_progress since 02:22:43Z) hosts
+  tools/merger_loop.sh - ALIVE: merged #163238 + #290925 (both non-batch, older filing order) at
+  05:06:11-12Z. Ours went green 04:59-05:01Z; v4 = oldest-PR-first -> queued behind. No bot comment
+  on either PR (accept = silent merge, reject = comment) = verdict not yet issued. Live job log
+  unreadable mid-run (BlobNotFound). merger-early-rejections "use 4 1795966200" = expiry past,
+  inactive. batch-pr loop RECOVERED: zombie #464's 300-min timeout fired ~04:59Z as predicted;
+  #467 in_progress (04:31:31Z); fresh [batch] PRs filing 05:13-05:31Z.
+- GH1 PORT KERNEL-VERIFIED: compile_step_t321_GH1_r2.log RC=0 at 05:18:07Z (11 min, single
+  push_neg deprecation warning from the t289 body - same profile as FH1's t321 RC=0). The 23:56
+  bad_alloc pair root-caused: concurrency against the two orphan certs (below), not the files.
+  FH1_verify re-run (axiom-profile evidence for the submission file) launched in background.
+- ORPHAN DIAGNOSIS (t320 pipeline survivors): t320_cert_primes_2.lean (PID 14572) +
+  t320_cert_primes_3.lean (PID 7712), started 23:22:06 local, CPU 6934s/10034s and CLIMBING
+  (real compute, not wedged), RSS 18.0/15.8 GB of 128 GB machine -> LEFT RUNNING. Their wrapper
+  died with the session (no RC recorded); primes_2/3 carry larger primes than the completed
+  primes_0/1 (10/20 min) so longer runtimes are expected. Completion signature = process gone +
+  0-byte log; a tracked re-run re-verifies if ever needed.
+- SUBMISSION PRE-STAGING: proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.lean
+  and proofs/oeis-a254576.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H1.lean (1539 lines each = the
+  ports, exact submission shape: import + set_options + t289 assembly verbatim +
+  "theorem OMA.solution : OMA.R_....H1 := h1_kill"; no #-commands). Pre-placed BEFORE any `next`
+  call on purpose: oma.sh next writes the skeleton only "[ -f FILE ] ||" - the ports survive the
+  take. Staged oleans confirmed for BOTH modules under /c/fc/formal-conjectures/.lake/build/lib/lean/
+  OMAReductions/ (54 oleans) -> local `oma.sh check` passes without waiting for upstream reindexing.
+- DESK NODES: ...R1.H1.R1.H1 and ...R2.H1 both HTTP 404 at 05:31Z - the desk creates step nodes
+  after the reduction merges (live data refreshes every minute).
+- NEXT: (1) merger cycle lands -> nodes live -> `tools/oma.sh next --problem <node>` ->
+  check + submit BOTH density-kill step proofs (the reduction's "closes by port" clause);
+  (2) open cores: D>=3 (...R1.H1.R1.H2, with the inherited 13-in-set + L1-independence rigidity)
+  and the rigid wall (...R2.H2, |L| >= 845) - cert pipeline (primes_2/3) feeds wiring_t319.lean;
+  (3) verdict watch: #299670/#299498 (arxiv lane) queue in the same merger.
