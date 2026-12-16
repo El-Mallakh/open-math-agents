@@ -1,0 +1,702 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1031
+numerals are polymorphic in Lean, but the numeral `1031` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1033
+numerals are polymorphic in Lean, but the numeral `1033` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1039
+numerals are polymorphic in Lean, but the numeral `1039` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1049
+numerals are polymorphic in Lean, but the numeral `1049` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1051
+numerals are polymorphic in Lean, but the numeral `1051` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3449: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6661
+numerals are polymorphic in Lean, but the numeral `6661` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3454: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6673
+numerals are polymorphic in Lean, but the numeral `6673` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3459: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6679
+numerals are polymorphic in Lean, but the numeral `6679` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3464: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6689
+numerals are polymorphic in Lean, but the numeral `6689` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3469: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6691
+numerals are polymorphic in Lean, but the numeral `6691` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3474: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6701
+numerals are polymorphic in Lean, but the numeral `6701` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3424: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6607
+numerals are polymorphic in Lean, but the numeral `6607` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3429: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6619
+numerals are polymorphic in Lean, but the numeral `6619` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3434: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6637
+numerals are polymorphic in Lean, but the numeral `6637` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3439: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6653
+numerals are polymorphic in Lean, but the numeral `6653` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3444: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6659
+numerals are polymorphic in Lean, but the numeral `6659` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3394: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6563
+numerals are polymorphic in Lean, but the numeral `6563` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3399: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6569
+numerals are polymorphic in Lean, but the numeral `6569` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3404: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6571
+numerals are polymorphic in Lean, but the numeral `6571` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3409: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6577
+numerals are polymorphic in Lean, but the numeral `6577` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3414: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6581
+numerals are polymorphic in Lean, but the numeral `6581` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3419: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6599
+numerals are polymorphic in Lean, but the numeral `6599` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3369: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6521
+numerals are polymorphic in Lean, but the numeral `6521` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3374: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6529
+numerals are polymorphic in Lean, but the numeral `6529` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3379: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6547
+numerals are polymorphic in Lean, but the numeral `6547` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3384: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6551
+numerals are polymorphic in Lean, but the numeral `6551` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3389: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6553
+numerals are polymorphic in Lean, but the numeral `6553` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3339: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6449
+numerals are polymorphic in Lean, but the numeral `6449` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3344: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6451
+numerals are polymorphic in Lean, but the numeral `6451` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3349: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6469
+numerals are polymorphic in Lean, but the numeral `6469` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3354: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6473
+numerals are polymorphic in Lean, but the numeral `6473` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3359: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6481
+numerals are polymorphic in Lean, but the numeral `6481` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3364: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6491
+numerals are polymorphic in Lean, but the numeral `6491` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3314: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6379
+numerals are polymorphic in Lean, but the numeral `6379` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3319: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6389
+numerals are polymorphic in Lean, but the numeral `6389` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3324: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6397
+numerals are polymorphic in Lean, but the numeral `6397` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3329: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6421
+numerals are polymorphic in Lean, but the numeral `6421` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3334: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6427
+numerals are polymorphic in Lean, but the numeral `6427` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3284: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6343
+numerals are polymorphic in Lean, but the numeral `6343` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3289: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6353
+numerals are polymorphic in Lean, but the numeral `6353` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3294: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6359
+numerals are polymorphic in Lean, but the numeral `6359` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3299: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6361
+numerals are polymorphic in Lean, but the numeral `6361` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3304: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6367
+numerals are polymorphic in Lean, but the numeral `6367` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3309: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6373
+numerals are polymorphic in Lean, but the numeral `6373` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3259: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6311
+numerals are polymorphic in Lean, but the numeral `6311` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3264: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6317
+numerals are polymorphic in Lean, but the numeral `6317` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3269: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6323
+numerals are polymorphic in Lean, but the numeral `6323` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3274: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6329
+numerals are polymorphic in Lean, but the numeral `6329` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3279: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6337
+numerals are polymorphic in Lean, but the numeral `6337` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3229: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6269
+numerals are polymorphic in Lean, but the numeral `6269` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3234: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6271
+numerals are polymorphic in Lean, but the numeral `6271` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3239: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6277
+numerals are polymorphic in Lean, but the numeral `6277` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3244: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6287
+numerals are polymorphic in Lean, but the numeral `6287` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3249: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6299
+numerals are polymorphic in Lean, but the numeral `6299` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3254: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6301
+numerals are polymorphic in Lean, but the numeral `6301` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3204: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6221
+numerals are polymorphic in Lean, but the numeral `6221` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3209: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6229
+numerals are polymorphic in Lean, but the numeral `6229` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3214: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6247
+numerals are polymorphic in Lean, but the numeral `6247` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3219: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6257
+numerals are polymorphic in Lean, but the numeral `6257` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3224: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6263
+numerals are polymorphic in Lean, but the numeral `6263` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3174: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6173
+numerals are polymorphic in Lean, but the numeral `6173` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3179: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6197
+numerals are polymorphic in Lean, but the numeral `6197` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3184: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6199
+numerals are polymorphic in Lean, but the numeral `6199` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3189: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6203
+numerals are polymorphic in Lean, but the numeral `6203` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3194: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6211
+numerals are polymorphic in Lean, but the numeral `6211` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3199: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6217
+numerals are polymorphic in Lean, but the numeral `6217` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3149: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6131
+numerals are polymorphic in Lean, but the numeral `6131` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3154: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6133
+numerals are polymorphic in Lean, but the numeral `6133` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3159: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6143
+numerals are polymorphic in Lean, but the numeral `6143` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3164: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6151
+numerals are polymorphic in Lean, but the numeral `6151` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3169: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6163
+numerals are polymorphic in Lean, but the numeral `6163` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3119: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6079
+numerals are polymorphic in Lean, but the numeral `6079` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3124: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6089
+numerals are polymorphic in Lean, but the numeral `6089` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3129: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6091
+numerals are polymorphic in Lean, but the numeral `6091` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3134: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6101
+numerals are polymorphic in Lean, but the numeral `6101` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3139: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6113
+numerals are polymorphic in Lean, but the numeral `6113` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3144: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6121
+numerals are polymorphic in Lean, but the numeral `6121` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3094: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6043
+numerals are polymorphic in Lean, but the numeral `6043` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3099: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6047
+numerals are polymorphic in Lean, but the numeral `6047` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3104: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6053
+numerals are polymorphic in Lean, but the numeral `6053` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3109: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6067
+numerals are polymorphic in Lean, but the numeral `6067` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3114: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6073
+numerals are polymorphic in Lean, but the numeral `6073` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3069: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5987
+numerals are polymorphic in Lean, but the numeral `5987` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3074: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6007
+numerals are polymorphic in Lean, but the numeral `6007` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3079: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6011
+numerals are polymorphic in Lean, but the numeral `6011` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3084: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6029
+numerals are polymorphic in Lean, but the numeral `6029` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3089: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 6037
+numerals are polymorphic in Lean, but the numeral `6037` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3044: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5923
+numerals are polymorphic in Lean, but the numeral `5923` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3049: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5927
+numerals are polymorphic in Lean, but the numeral `5927` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3054: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5939
+numerals are polymorphic in Lean, but the numeral `5939` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3059: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5953
+numerals are polymorphic in Lean, but the numeral `5953` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3064: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5981
+numerals are polymorphic in Lean, but the numeral `5981` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3014: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5867
+numerals are polymorphic in Lean, but the numeral `5867` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3019: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5869
+numerals are polymorphic in Lean, but the numeral `5869` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3024: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5879
+numerals are polymorphic in Lean, but the numeral `5879` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3029: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5881
+numerals are polymorphic in Lean, but the numeral `5881` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3034: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5897
+numerals are polymorphic in Lean, but the numeral `5897` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:3039: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5903
+numerals are polymorphic in Lean, but the numeral `5903` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:2989: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5843
+numerals are polymorphic in Lean, but the numeral `5843` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:2994: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5849
+numerals are polymorphic in Lean, but the numeral `5849` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/t320_test_monoL.lean:3:2999: error: maximum number of errors (100; from option `maxErrors`) reached, exiting
+MONOL-RC=1

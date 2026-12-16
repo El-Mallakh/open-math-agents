@@ -4336,3 +4336,64 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - PROBE C FINAL: C-RC=0 (~13 s), profile [m5_bounds, m5_gap, m5_mono, m5_prime, propext, Classical.choice, Quot.sound] (4 stub axioms -> decide-proven certs in the real wiring; NO sorryAx). Validated end-to-end: take_succ_getD, take_split (internal, no mathlib take deps), m5_primes_below (set equality via gap-freeness), m5_max_ge_nth (order statistics via subset+card), m5_trueProd_aux (k-induction peeling max', tsub_mul composition), m5_trueProd (tail bridge via mdpref_tail_le), mpref_succ/mdpref_succ.
 - PROBE B: still running at addendum time (>35 min on the single Lgap decide - the nested-ball decide proof term is likely too large for one declaration). Fallback ready: 691 per-gap decides (Q4 pattern, 1-33 numbers each) or block splits; the chunked 231/231/230 literal route is emitted in probe b for the fold connection.
 - TAIL COMMITS: 9ef75d763b9 (r8), 50e3b0b4509 (r9), 754a2505d2a (r10 RC=0) - all pushed, remote-verified.
+
+## Turn 320 (2026-12-15 22:35 EST) - per-gap fallback LIVE: 2/8 gap batches RC=0, ALL product certs validated, both monoliths killed, wrapper mechanism validated
+
+### Headline results (kernel, this turn)
+- t320_test_getd.lean RC=0 (97 s): getD-form decide certs WORK at worst-case gap idx 44
+  (1327->1361, width 34) + edge idx 0/690 + mid idx 300 + getD-form primality. Statement
+  form for the whole batch locked: getD-form, syntactically identical to wiring need.
+- t320_cert_gaps_0.lean RC=0 (22:29, ~6 min) and gaps_1 RC=0 (22:30, ~7 min): 87+87 = 174
+  of 691 gap certs done, ~4 s/decide incl. import amortized. 8-file batch (87/87/87/86x5).
+- Products ALL VALIDATED: npref_full RC=0 (37 s, r3 WITH set_option - r2 failed maxRecDepth
+  because the generator's regex dropped the option prefix), dpref_full RC=0 (72 s), bigdec
+  RC=0 (4892-digit GMP comparison; passes in PURE CORE, no Mathlib needed). Full-fold path
+  chosen - chunk certs + combining lemma NOT needed.
+- t320_test_ic.lean RC=0 (38 s): interval_cases at 691 scale + 691 goals - wrapper mechanism
+  validated (t315 "535 cases cheap" lesson re-confirmed at 691).
+
+### Monoliths: both dead (killed, verdict banked)
+- monoL (List.range-form Lgap, getD stmts): 9.8 GB RSS / ~10 min / 0-byte log -> taskkill
+  PID 15456. Same trajectory as the Finset monolith (38 GB @ 23 min). List form does NOT
+  save the nested decide.
+- monoF (Finset-form Lprime, 692 nested primality checks): 5.35 GB / ~8 min / 0-byte log ->
+  taskkill PID 6308. Corollary: probe b's Lprime was NOT a pass - it was likely stuck here;
+  per-element prime certs (4 files x 173) are REQUIRED, monolithic primality is dead too.
+- LESSON: nested-monolith decide over 691/692 Finset/List elements is unconditionally dead
+  (memory + time); per-element getD-form decide at ~4 s is the only validated path.
+
+### Precheck re-verification (t320_precheck2.json - ALL GREEN)
+- Scare resolved: t319 JSON stores bigs as STRINGS; py3.11 int-str 4300-digit cap needs
+  sys.set_int_max_str_digits(200000). After int(str(x)) conversion: N692/D692 json ==
+  prod(L) EXACT, BIGL == A*D^2, BIGR == B*N^2, npref_full == N692, bigdec literals ==
+  (A, D692, B, N692). NO stale-literal bug anywhere.
+- Threshold re-verified exact: killed692 (A*D^2 > B*N^2) TRUE, margin 4888 digits (both
+  sides 4892 digits); next prime after 6701 is 6703; killed693 FALSE. V692^2 < A/B <= V693^2.
+- dpref c2/c3 computed (missing from probe b) + stored in t320_chunks.json (fallback only).
+- Gap census re-confirmed: 691 gaps, max width 34 @ idx 44, 118 width-2 gaps, 4979 composites.
+
+### Tooling lessons (banked)
+- GENERATED-FILE SELF-CHECK MUST include: `import Mathlib` present + set_option prefix
+  present per theorem. Two failures this turn: (1) missing import -> OfNat cascade (100
+  errors, RC=1 in 3 s); (2) regex-extracted `theorem ... := by decide` WITHOUT its
+  `set_option maxRecDepth 200000 in / maxHeartbeats 0 in` prefix -> npref_full r2 depth-512
+  fail. Extract decl WITH preceding option lines or re-attach OPTS in the generator.
+- lean.exe PID mapping: tasklist CSV Mem Usage field is quote-comma-split (awk -F, misreads);
+  use //FO LIST + map by RSS + start order; taskkill //PID <pid> //F then verify count.
+- Chat background-task cap ~4-5 concurrent: 5th launch rejected ("most background tasks");
+  foreground calls unaffected. Keep <=4 bg + pipeline top-ups as slots free.
+- bigdec-style pure-literal theorems compile with PRELUDE only (no import needed) - handy
+  for fast isolated GMP checks.
+
+### Verdict watch (22:29, unauth GitHub API)
+#299090 open | #296670 open | #299670 open | #299498 open - none merged.
+
+### NEXT queue
+1. gaps_2..7 -> RC=0 (running/nearly), then primes_0..3 + misc (queued; primes ~4 s/decide
+   est -> ~12 min/file at 173).
+2. Leaf assembly `wiring_t319.lean`: probe c architecture at REAL scale - real L + per-elem
+   certs replacing the 4 axioms + interval_cases wrappers (Lprime/Lgap/Lmono/Lbounds
+   universal forms) + vcard leg (npref_full/dpref_full/bigdec chain, V692^2 < A/B <= V693^2)
+   + wall leg (census + cap) + H1 closure. Single artifact compile (~2 h serial decide
+   re-check) run in background across turns.
+3. Final kernel certificate run -> upload + desk note + beat.
