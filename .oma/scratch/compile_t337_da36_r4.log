@@ -1,0 +1,3 @@
+'OMA.Da36_827.fiber_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Da36_827.two_mul_da' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Da36_827.da_le' depends on axioms: [propext, Classical.choice, Quot.sound]

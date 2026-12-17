@@ -1,0 +1,32 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t337_da36.lean:298:13: error: don't know how to synthesize implicit argument `a`
+  @two_mul_da ?m.31 ?m.32 ρ
+context:
+X : Finset ℝ²
+gp : InGeneralPosition ↑X
+a : ℝ²
+ha : a ∈ X
+hX : #X = 37
+ρ : ℝ
+⊢ ℝ²
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t337_da36.lean:298:13: error: don't know how to synthesize implicit argument `X`
+  @two_mul_da ?m.31 ?m.32 ρ
+context:
+X : Finset ℝ²
+gp : InGeneralPosition ↑X
+a : ℝ²
+ha : a ∈ X
+hX : #X = 37
+ρ : ℝ
+⊢ Finset ℝ²
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t337_da36.lean:298:7: error: failed to infer `have` declaration type
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t337_da36.lean:297:85: error: unsolved goals
+X : Finset ℝ²
+gp : InGeneralPosition ↑X
+a : ℝ²
+ha : a ∈ X
+hX : #X = 37
+ρ : ℝ
+⊢ #({T ∈ powersetCard 3 X | a ∈ T ∧ OnCircleOfRadius T ρ}) ≤ 36
+'OMA.Da36_827.fiber_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Da36_827.two_mul_da' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Da36_827.da_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -5025,3 +5025,66 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   37-set (incidence count on circles through a fixed pair); (3) root-board ask:
   provenance of coefficients 43252 / 19 + the 21-lemma tree (open since t332);
   (4) Route C orthocentre search (untouched since t335).
+
+
+## Turn 337 (unsloth-studio, 2026-12-17) - H3 leaf: census re-run VERIFIED (byte-identical); d_a(rho) <= 36 kernelized (OMA.Fiber827.da_le + fiber_card_le + two_mul_da); leaf 1965 -> 2161 lines, single-sorry RC=0
+- RE-RUN VERIFICATION: re-ran .oma/scratch/t336_budget_census.py after the pending
+  set(B) <= set(T) fix -> .oma/scratch/t337_census_rerun.log is BYTE-IDENTICAL to
+  t336_census_run.log (diff empty, RC=0). Identities hold (base EX = -636,
+  Def' = 498); star 37-pt: EX = 697706, Def' = 11516, GP=False; caps 31968 /
+  threshold 497390 / ">= 16 near-extremal design-radii" consequence VALIDATED.
+  The fix was latent (B from combinations is a tuple; set(B) normalizes) - no
+  t336 number moves.
+- KERNELIZED (t336 NEXT QUEUE item 1): new decls inside OMA.Fiber827 (leaf);
+  scratch .oma/scratch/t337_da36.lean (296 lines, standalone with verbatim
+  helper copies; r4 RC=0 ZERO warnings):
+  * noncomputable def da X a rho := #{T in X.powersetCard 3 : a in T,
+    OnCircleOfRadius T rho} (noncomputable: classical decidability of the radius
+    predicate - dependsOnNoncomputable error class, r1).
+  * fiber_card_le: #{T : a,b in T, rad T = rho} <= 2. Spine: T = {a,b,c} ->
+    third point c in the split-fiber set ((X.erase a).erase b).filter
+    (OnCircleOfRadius (insert . {a,b}) rho); T \ {a,b} singleton (card_sdiff +
+    inter_eq_left + 3 - 2); image inclusion + card_image_le + pair_radius_fiber.
+  * two_mul_da (DOUBLE COUNTING; ha-binder-free => stronger): sum over b in
+    X.erase a of the per-b fiber counts = 2 * #{T : a in T, rad T = rho}.
+    Spine: P := ((X.erase a) x F).filter (q.1 in q.2) counted two ways via
+    explicit biUnion rewrites hbi/hbi2 (disjointness by first resp. second
+    component; card_product + card_singleton + onFun-unfold + disjoint_left);
+    per-T inner count = card (T.erase a) = 2 (hfeq by mem_erase element-chasing).
+  * da_le: 2 d_a = sum fibers <= sum_b 2 = 2(|X|-1) = 72 => d_a <= 36 (omega);
+    da_le' restates via da. Axioms: fiber_card_le / two_mul_da / da_le all
+    [propext, Classical.choice, Quot.sound] - NO sorryAx.
+- COMPILE ROUNDS (scratch): r1 (7136B log) 13 errors; r2 7 (shapes/casts);
+  r3 2 (implicit inference -> @two_mul_da X a); r4 RC=0 zero warnings.
+  Leaf splice: 1965 -> 2161 lines; single sorry at line 2161 (decl line 2024);
+  warning profile = 1 baseline (declaration uses sorry), unchanged; RC=0;
+  logs compile_t337_da36_r1..r4.log + compile_t337_leaf.log.
+- LESSON lines:
+  * simp only [hFdef] on a `set ... with hFdef` local unfolds F IN THE GOAL TOO
+    -> rintro pattern-count mismatch, surfacing as "rcases failed: Quot.lift
+    ... is not an inductive datatype". Keep folded names OUT of simp lists.
+  * rintro <p,q,r> on LEFT-associated (A and B) and C tries to destructure the
+    ATOM C. For Finset equalities prefer explicit mem_filter/mem_product/
+    mem_biUnion/mem_erase element-chasing over simp-shape guessing (r3 rewrite).
+  * nsmul_eq_mul (Nat) leaves an up-arrow cast: chain Nat.cast_id; rw's trailing
+    rfl does NOT evaluate (37-1)*2 = 72 at that transparency - append norm_num.
+  * Mathlib v4.33.1: card_sdiff takes NO subset hypothesis ((s\t).card =
+    s.card - (t inter s).card); mem_erase.mp gives (ne, mem) IN THAT ORDER;
+    mem_erase_notMem does NOT exist; card_biUnion's disjointness hypothesis is
+    Function.onFun-wrapped - simp only [Function.onFun] before disjoint_left.
+  * subst h (h : c = a) can CLEAR the binder names a/b from subsequent tactic
+    text ("unknown identifier a") - use rw [h] at hyp + exact instead.
+  * t314 lesson (4) re-applied: dropped the unused ha binder from two_mul_da
+    (stronger lemma, no unused-variable warning).
+- REDUCTION STATUS: PR lefttosolve2/open-math-agents#307452 (H3 -> H3.R1 with
+  steps H1 saturation-existence + H2 geometric closure) still OPEN (API-checked
+  this turn: state=open, merged=False). Lease aa7f969f alive (beat ok at turn
+  start). Plan stands: take H2 (more tractable half, pre-staged since t325
+  addendum2) once the reduction merges.
+- NEXT QUEUE: (1) per-radius EX cap 31968 as a Fiber827 corollary (easy from
+    da_le: d_a in [0,36] => d_a(d_a-12) <= 864 pointwise + sum bound 37*864;
+    needs the tiny integer lemma max of x(x-12) on [0,36]); (2) finitary
+    obstruction to 16 design-radii on one 37-set (the live route, t336(2));
+  (3) geometric-closure sorry = child H2 of #307452 post-merge; (4) root-board
+    ask on coefficients 43252/19 + the 21-lemma tree provenance (open since
+    t332).

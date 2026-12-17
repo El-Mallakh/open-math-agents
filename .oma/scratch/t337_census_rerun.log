@@ -1,0 +1,15 @@
+=== t336 BUDGET CENSUS (exact rational) ===
+[0] base (translate pair, GP, has collision): EX-check set size 6
+[0] identity EX == sum_a d(d-12): -636 OK
+[0] identity Def' == clause formula: 498 OK
+[1] random trial 0: no GP set found in 6 attempts
+[1] random trial 1: no GP set found in 6 attempts
+[1] random trial 2: no GP set found in 6 attempts
+[2] xy=1 reflection set: GP violation
+[3] star construction: 37 pts, complete=True
+[3] star rho=5: GP=False, EX = 697706, Def' = 11516, EX-19Def' = 478902
+[4] corrected per-radius caps (counting only):
+    d_a(rho) <= 36 ; m_rho <= 444 triples ; per-radius cap 31968 (lambda=2 design)
+    budget needs sum_rho >= 497390  =>  >= 16 near-extremal radii simultaneously
+    (old overcount line: d_a<=72, cap 185148 hardcoded - WRONG, factor-2 pair-slot error)
+    STS(37) single radius: EX-part = 37*18*6 = 3996 ; Def' = 23902; threshold = 497390
