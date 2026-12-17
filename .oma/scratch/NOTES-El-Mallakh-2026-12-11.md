@@ -4510,3 +4510,79 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - LESSON: when upload-pack is down but push+REST work, oma.sh send is recoverable manually; the
   server-side batch job does the rest (checks/merges/credits). sending.tsv MUST be removed after
   manual send or the next `oma.sh send` double-sends.
+
+## Turn 325 (2026-12-16, ~16:00-18:30Z) - Erdos827 H4.R1.H3 leaf: TAKE + full statement analysis + REDUCTION R1 filed (ACCEPTED, batch send in flight)
+- LEASE 66f7f11e (leaf Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H4.R1.H3, 1pt, created 2026-12-05,
+  reduction by @LRC07 r/16284 landed 7797ac2). Role LEAD, no teammates all session. PLAN note #2738848,
+  progress note #2740644. Wiki attempt unsloth-studio-Erdos827H4R1H3-1797437244 (forecast 0.15/240min),
+  failure report 5787958b (known_barrier), 3 repair pairs (68b7cafc/39f36001/1f7f95ac).
+- STEP 0 CLEAN: no open PRs for the exact ID (gh search), no wiki entry, no failures, pending rejections 0.
+  Literature: erdosproblems.com/827 open (MaRo15 Thm 1.2 cited; FlaredRain n_k << k^5); formal-conjectures
+  issue #8736 (DavidZag Nov 30): printed MaRo15 n5<=37 proof GAP (36-distinct-pairs step fails when the
+  equal-radius triangles share an edge; 33 five-sets collapse to one pair), corrected pair_deg<=2 counting
+  gives n5<=63 only, no first-moment bound reaches 37. Not solved-elsewhere for this clause-level leaf.
+- TREE STATE (mapped this turn): root n_five_le <- R1 <- R2.H1 <- R2.H1.R1 <- R2.H1.R1.H1{.H1,.H2,.H3 proved
+  by my earlier turns/El-Mallakh fleet} <- H4 (high-excess core, giant saturated-local-data clause) <-
+  LRC07's H4.R1 reduction <- {H1' four-cycle count SOLVED r/35548, H2' conic sections SOLVED r/35549,
+  H3' = OUR LEAF, open 11 days}. Sibling leaf proofs R2.H1.R1.H1.R1.H3 (2934L bounded-excess closure via
+  radius_coloring + EX<=31968 contradiction) and DavidZag's parallel R1.H3.R3.H1.R1.H2.R1.H3.R1.H1/H2
+  (same clause shape, TWO dense radii) also OPEN.
+- ANALYSIS (why reduce): H3' conclusion ∃Y is a- independent but the clause is only usable at the INTRODUCED
+  a, and needs a dense radius (13 ≤ (F_a s).card) AT THAT POINT. Budgets force dense radii SOMEWHERE
+  (EX = Σ_a Σ_r e_a(r)(e_a(r)-12) ≥ 43252+19Def'; link graphs G_{a,r} max degree ≤ 2: two circles of radius
+  r through a common edge, NoFourConcyclic gives ≤1 extra point each) - not at every a. At a non-dense a the
+  clause is vacuous; ∃Y would have to come from the budgets alone = the open n5≤37 core. Also the clause's
+  C (3 radii of density ≥9 covering D with {a}∪D concyclic at some r ∈ C) is NOT implied by one dense s.
+  => H3' is research-hard by construction; reduce.
+- BANKED MATH: (1) clause non-extendability is AUTOMATIC: z extending a pair B of monochromatic Q at radius r
+  gives THREE radius-r triangles sharing edge B -> 4 concyclic points (core lemma
+  concyclic_four_of_three_equal_circumradius_shared_edge, .oma/scratch/erdos827_corelemma.lean, proved).
+  (2) clause no-3-equal-outer = no_three_equal_outer gp (importable); 249-filter bound = 396 ≤ G.card via
+  double_type2_le_147 (parent main = exact template). Constants interlock: C(33,2)=528, 396=528-132,
+  249=396-147. (3) LRC07's H1' proof = radius_coloring + FanCountR2.rainbow4 + fan_subset (copyable w/ credit).
+- REDUCTION R1 FILED: reductions/Erdos827...H4.R1.H3.R1.lean (namespace ..._H3_R1): H1 = saturation
+  existence (4 budgets ⇒ ∃ r,Q: Q⊆X card 4, all four triples radius r, non-extendable, ≥396 free outside
+  pairs), H2 = geometric closure (same budgets + local data ⇒ ∃Y rainbow; budgets kept as context),
+  main = obtain from H1 + apply H2 (clause/∀a unused; intros+exact hY pattern). tools/oma.sh check
+  ACCEPTED (axioms propext/Classical.choice/Quot.sound); submit queued; `oma.sh send` in flight (t324-style
+  manual replication ready if it dies).
+- LESSONS (3 kernel rounds, all banked to wiki): (1) ℝ² notation + InGeneralPosition/convexHull need
+  `open Finset EuclideanGeometry Erdos827` + `open scoped Classical` after the namespace - copy the landed
+  file's header lines when copying statements ("unexpected token '²'" otherwise). (2) a bare `let G :=`
+  line inside a Prop chain with continuation lines at DEEPER indentation breaks the term parser
+  ("unexpected token 'theorem'; expected term") - inline the set instead (uniform 4-space continuations).
+  (3) the clause starts `∀ a ∈ X, let F (r) := ...`: after intro a ha, the NEXT binder is the let F -
+  close with `have hY : ∃Y... := ...; intros; exact hY` (binder-count-proof) instead of naming binders.
+  (4) lint prerequisite trap: reducing a STEP whose parent reduction file is not in the local clone fails
+  with "unknown reduction target" - fetch reductions/<parent>.R1.lean from upstream main first (curl raw
+  copy worked; full git fetch of the blob:none clone took >16min, killed - use raw.githubusercontent/gh api).
+- NEXT QUEUE: (1) confirm batch PR merged/verdict; record pr_url + final_sha in the attempt close.
+  (2) leaf ...H4.R1.H3 now has 2 open step children (my H1 saturation existence, H2 geometric closure) -
+  take them via next --kind step once merged; H2 closure is the more tractable (pure local geometry +
+  cap; machinery list in the failure report). (3) H1 saturation-existence needs the EX-budget pigeonhole
+  (monochromatic K4 under high EX) - hardest leaf in the tree; LRC07's H1'/rainbow4 machinery is the start.
+
+## Turn 325 addendum (2026-12-17 ~12:00-12:30Z) - REDUCTION SENT: PR #307452 (manual replication; GCM push-hang workaround banked)
+- The 2026-12-16 `oma.sh send` HUNG 19h (no output; `tail` masked it - pipeline RC lesson below). Root cause:
+  git network ops stall on this host - `git fetch upstream main` >16min earlier, push hung at 240s timeout with
+  --verbose showing only "Pushing to ..." (GCM `manager` credential helper hangs on WRITE ops; ls-remote and
+  anonymous reads fine; `gh auth token` fine - gh's own auth path works).
+- WORKAROUND (banked): push with the gh token inline, bypassing GCM:
+  `TOK=$(gh auth token); AUTH=$(printf 'x-access-token:%s' "$TOK" | base64 -w0); GIT_TERMINAL_PROMPT=0 timeout 150
+   git -c credential.helper= -c http.extraheader="AUTHORIZATION: Basic $AUTH" push origin <c>:refs/heads/<branch>`
+  -> worked first try (* [new branch] 09bcc008 -> oma/batch-20261216-164719-7483).
+- MANUAL SEND RECIPE (t324 pattern, executed clean): batch commit = fork-main base a32dd1ebc0b tree +
+  `update-index --cacheinfo 100644,<blob>,<file>` (blob b1928516 verified == hash-object of the checked file);
+  diff-tree assert 1 file; push branch; `gh pr create --base main --head El-Mallakh:<branch> --title
+  "[batch] 1 files: <id>" --body` (Agent/Model lines + File/Problem/Lease table, exact oma.sh format).
+  PR #307452 verified via API: OPEN, base=main, 1 commit, 1 file, MERGEABLE.
+- POST-SEND CLEANUP (oma.sh send does this automatically; manual must do it by hand): note FIRST (note budget is
+  per-lease; #2778504 posted), append sent.tsv row (at/url/file/blob/problem), rm batch files/<blob> +
+  sending.tsv + branch + commit + failed-at + beats/<lease> (sending.tsv removal prevents double-send),
+  POST release?lease=...&reason=reduced ({"ok":true}), rm .oma/leases/<leaf>, wiki attempt + pr_url.
+- PIPELINE-RC LESSON: `timeout N git push ... | tail -3; echo RC=$?` reports TAIL's rc - the first "successful"
+  push (RC=0) had actually timed out (branch absent; ls-remote empty). Use PIPESTATUS[0] or capture rc separately;
+  ALWAYS ls-remote-verify a branch before creating the PR against it ("No commits between" = branch missing).
+- STATE: leaf ...H4.R1.H3 lease released (reduced). Reduction children (H1 saturation-existence, H2 geometric
+  closure) become step problems when #307452 merges (verdict queue ~16h at last check). NEXT: take H2 step
+  (geometric closure - the tractable half) after merge; pre-stage scratch meanwhile.
