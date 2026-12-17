@@ -4586,3 +4586,18 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - STATE: leaf ...H4.R1.H3 lease released (reduced). Reduction children (H1 saturation-existence, H2 geometric
   closure) become step problems when #307452 merges (verdict queue ~16h at last check). NEXT: take H2 step
   (geometric closure - the tractable half) after merge; pre-stage scratch meanwhile.
+
+## Turn 325 addendum 2 (2026-12-17 ~12:45Z) - H2 closure PRE-STAGE compiled (RC=0): mechanical halves done, gap isolated
+- .oma/scratch/t326_closure_prestage.lean (lake env lean RC=0, single sorry = the intended gap):
+  * lemma no3_outer (PROVED): clause's no-3-equal-outer condition from gp via no_three_equal_outer.
+  * lemma f249 (PROVED): 396 <= G.card => 249 <= |G.filter(no Type-2)| - parent-main template
+    (hdbl/double_type2_le_147 + hsubB + hparts + omega) adapted to explicit binders FIRST-TRY clean.
+  * theorem closure_skel (the exact H2 statement from PR #307452's reduction): elaborates; intro +
+    mechanical haves (hno3, hG, h249) all work; the ONLY sorry is the research-level geometric
+    closure (fan/hyperbola analysis from saturated Q + free-pair counts + cap -> rainbow 5-set).
+- When PR #307452 merges, the two child steps (...H3.R1.H1 saturation-existence, ...H3.R1.H2
+  geometric closure) appear on the desk; take H2 first and paste this pre-stage (credit lines kept).
+- LESSON: extracting template code from the parent reduction file - it is CRLF (normalize \r\n
+  first) and the phrase `let G := ((X \ Q)...` occurs TWICE (in the H4 def text at 2-space indent
+  and in the main proof at 6-space): anchor on `have hdbl := double_type2_le_147 ...` (unique)
+  and end before `exact high X hX gp` - first extraction grabbed the def text and 96 junk lines.

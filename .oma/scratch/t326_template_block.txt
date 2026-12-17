@@ -1,0 +1,57 @@
+      have hdbl := double_type2_le_147 hX gp hQX hQ4 hQr
+      let G := ((X \ Q).powersetCard 2).filter (fun P => ∀ b ∈ Q, ¬ OnCircleOfRadius (insert b P) r)
+      let B₂ := ((X \ Q).powersetCard 2).filter (fun P =>
+        ∃ p ∈ Q, ∃ q ∈ Q, ∃ p' ∈ Q, ∃ q' ∈ Q,
+          ({p, q, p', q'} : Finset ℝ²) = Q ∧ p ≠ q ∧ p' ≠ q' ∧ p ≠ p' ∧ p ≠ q' ∧ q ≠ p' ∧ q ≠ q' ∧
+          ∃ x y, P = {x, y} ∧ x ≠ y ∧
+          (∃ c₁, OnCircleOfRadius {p, x, y} c₁ ∧ OnCircleOfRadius {q, x, y} c₁) ∧
+          (∃ c₂, OnCircleOfRadius {p', x, y} c₂ ∧ OnCircleOfRadius {q', x, y} c₂))
+      have hsubB : G.filter (fun P => ∃ B₁ ∈ Q.powersetCard 2, ∃ B₂' ∈ Q.powersetCard 2, Disjoint B₁ B₂' ∧
+          ∃ x y, P = {x, y} ∧ x ≠ y ∧
+            (∃ c₁, ∀ u ∈ B₁, OnCircleOfRadius {u, x, y} c₁) ∧
+            (∃ c₂, ∀ v ∈ B₂', OnCircleOfRadius {v, x, y} c₂)) ⊆ B₂ := by
+        intro P hP
+        obtain ⟨hPG, B₁, hB₁, B₂', hB₂, hdisj, x, y, rfl, xne, ⟨c₁, hc1⟩, ⟨c₂, hc2⟩⟩ := mem_filter.mp hP
+        obtain ⟨hB₁Q, hB₁c⟩ := mem_powersetCard.mp hB₁
+        obtain ⟨hB₂Q, hB₂c⟩ := mem_powersetCard.mp hB₂
+        obtain ⟨p, q, hpq, rfl⟩ := card_eq_two.mp hB₁c
+        obtain ⟨p', q', hp'q', rfl⟩ := card_eq_two.mp hB₂c
+        have hpp' : p ≠ p' := fun e => by
+          subst e; exact (disjoint_left.mp hdisj) (mem_insert_self ..) (mem_insert_self ..)
+        have hpq' : p ≠ q' := fun e => by
+          subst e; exact (disjoint_left.mp hdisj) (mem_insert_self ..) (mem_insert_of_mem (mem_singleton_self ..))
+        have hqp' : q ≠ p' := fun e => by
+          subst e; exact (disjoint_left.mp hdisj) (mem_insert_of_mem (mem_singleton_self ..)) (mem_insert_self ..)
+        have hqq' : q ≠ q' := fun e => by
+          subst e; exact (disjoint_left.mp hdisj) (mem_insert_of_mem (mem_singleton_self ..)) (mem_insert_of_mem (mem_singleton_self ..))
+        have hunion : ({p, q, p', q'} : Finset ℝ²) = Q := by
+          apply eq_of_subset_of_card_le
+          · intro z hz
+            simp only [mem_insert, mem_singleton] at hz
+            rcases hz with rfl | rfl | rfl | rfl
+            · exact hB₁Q (by simp)
+            · exact hB₁Q (by simp)
+            · exact hB₂Q (by simp)
+            · exact hB₂Q (by simp)
+          · rw [hQ4, card_insert_of_notMem (by simp [hpq, hpp', hpq']),
+              card_insert_of_notMem (by simp [hqp', hqq']), card_pair hp'q']
+        exact mem_filter.mpr ⟨(mem_filter.mp hPG).1,
+          p, hB₁Q (by simp), q, hB₁Q (by simp), p', hB₂Q (by simp), q', hB₂Q (by simp),
+          hunion, hpq, hp'q', hpp', hpq', hqp', hqq', x, y, rfl, xne,
+          ⟨c₁, hc1 p (by simp), hc1 q (by simp)⟩, ⟨c₂, hc2 p' (by simp), hc2 q' (by simp)⟩⟩
+      have hparts := card_filter_add_card_filter_not (s := G) (fun P =>
+        ∃ B₁ ∈ Q.powersetCard 2, ∃ B₂' ∈ Q.powersetCard 2, Disjoint B₁ B₂' ∧
+          ∃ x y, P = {x, y} ∧ x ≠ y ∧
+            (∃ c₁, ∀ u ∈ B₁, OnCircleOfRadius {u, x, y} c₁) ∧
+            (∃ c₂, ∀ v ∈ B₂', OnCircleOfRadius {v, x, y} c₂))
+      have h249 : 249 ≤ (G.filter (fun P => ¬ ∃ B₁ ∈ Q.powersetCard 2, ∃ B₂' ∈ Q.powersetCard 2,
+          Disjoint B₁ B₂' ∧ ∃ x y, P = {x, y} ∧ x ≠ y ∧
+            (∃ c₁, ∀ u ∈ B₁, OnCircleOfRadius {u, x, y} c₁) ∧
+            (∃ c₂, ∀ v ∈ B₂', OnCircleOfRadius {v, x, y} c₂))).card := by
+        have hb2 : (G.filter (fun P => ∃ B₁ ∈ Q.powersetCard 2, ∃ B₂' ∈ Q.powersetCard 2,
+            Disjoint B₁ B₂' ∧ ∃ x y, P = {x, y} ∧ x ≠ y ∧
+              (∃ c₁, ∀ u ∈ B₁, OnCircleOfRadius {u, x, y} c₁) ∧
+              (∃ c₂, ∀ v ∈ B₂', OnCircleOfRadius {v, x, y} c₂))).card ≤ 147 :=
+          (card_le_card hsubB).trans hdbl
+        change G.card ≥ 396 at hG
+        omega
