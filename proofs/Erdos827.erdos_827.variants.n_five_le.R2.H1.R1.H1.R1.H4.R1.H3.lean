@@ -1555,4 +1555,18 @@ theorem OMA.solution : OMA.R_Erdos827_erdos_827_variants_n_five_le_R2_H1_R1_H1_R
   --   eqRadSq_of_orthocentric': search X for a triangle whose orthocentre lies in
   --   X => monochromatic K4 at the common radius; saturation check via the 12
   --   Q-free face circles; then Route A on the constructed Q.
+  -- Route D (conic window, t332): under NOT-done the cap24 hypothesis is itself
+  --   a CONSEQUENCE of the importable HyperbolaEight.rectangular25 (>= 25 points
+  --   on a clause conic => rainbow five; #check-verified in this module's import
+  --   chain - LRC07's main uses exactly this implication). The ROOT-side lemma
+  --   rectangular_conic_case_of_twenty_one (gabrielmontufar validation tree:
+  --   RectangularConicUnrestricted + SixPoint* modules; provenance: root board
+  --   notes - NOT found in gabrielmontufar/open-math-agents trees at cb54a8db or
+  --   main, 68k entries searched) would shrink the open window from "sections
+  --   <= 24" to "sections <= 20" and covers reflected pairs. Open window remains:
+  --   every conic section <= 20 (resp. <= 24 under cap24) points. Root-level
+  --   context: e827-five-set-count.md (local copy) states the FULL 37-point
+  --   assertion remains open despite the branch bounds (D <= 12462) and the
+  --   boundary exclusions (12468/12466/12464) - the closure core is open at
+  --   root level, consistent with the team's 0.15 forecast.
   sorry

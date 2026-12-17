@@ -4861,3 +4861,35 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   core, with routes A/B/C commented at the site.
 - NEXT QUEUE: closure core - Route C (orthocentre search seeded from the dense radius) or
   Route A refinement (quantify the Q-rigidity collision count); or release with this state.
+
+## Turn 332 (2026-12-17 ~17:00Z) - H3 leaf: Route D mapped (conic window) + ROOT-level openness confirmed; leaf comment-only update
+- No new kernel theorems this turn (analysis + provenance + documentation); leaf recompiles
+  RC=0 single-sorry warning after a comment-only edit.
+- ROUTE D (conic window) MAPPED: `HyperbolaEight.rectangular25` is IMPORTABLE from the leaf's own
+  module chain (#check-verified): >= 25 points on a clause conic (the exact 4x-M family) => rainbow
+  five. Consequence: under NOT-done the cap24 hypothesis is REDUNDANT (it is the contrapositive of
+  rectangular25 - LRC07's main uses exactly this). The ROOT-side lemma
+  `rectangular_conic_case_of_twenty_one` (gabrielmontufar validation tree: "Twenty-one points on the
+  conic suffice, INCLUDING REFLECTED PAIRS" - no antipodal condition; line-condition <= 2 is
+  automatic from GP/NonTrilinear) would shrink the open window from "sections <= 24" to
+  "sections <= 20". Its dependency tree (RectangularConicUnrestricted + SixPointNormalizedRainbow +
+  SixPointAllWeightCases/SixPointRainbowTransfer/SixPointRadiusCrossing/
+  SixPointResidualPolynomialCases) is NOT local and NOT in gabrielmontufar/open-math-agents trees at
+  cb54a8db or main (68k entries searched both) - provenance: root board notes (precedent: brennan
+  notes were extracted from desk notes into .oma/scratch/erdos827_root/brennan_notes_full.md).
+  NEXT AGENT: look in the root problem's board notes (#1801729/#1803323/#1810857 lineage) or ask
+  there for the RectangularConicUnrestricted + SixPoint* modules.
+- ROOT-LEVEL OPENNESS CONFIRMED: e827-five-set-count.md (local copy @ erdos827_root): "The
+  high-parallelogram branch has D <= 12462. The FULL 37-POINT ASSERTION REMAINS OPEN." - with the
+  five-set counting framework (a(Y) = bad four-subsets, L(Y) monochromatic 3-paths, W+2L <= 4D+2I,
+  star/spanning-path classification at a(Y)=5, conic-cap inputs). The closure core is therefore
+  open at root level even WITH the leaf's extra hypotheses - consistent with the team's 0.15
+  forecast and the Dec-5 "genuine extremal geometry" verdicts.
+- TwoPaths file (E827TwoPaths.lean): general graph inequality 2|E| <= |V| + sum deg(deg-1)
+  (Cauchy-Schwarz + square nonnegativity) - root-boundary machinery (12468 exclusions), not
+  directly transferable to Route A.
+- LEAF STATE: 1570 lines (comment-only delta); helper blocks t327(+bridge)/t328/t329+(trio)/
+  t330(free396); ONE sorry = closure core with routes A/B/C/D commented at the site.
+- NEXT QUEUE: (1) fetch the SixPoint*/RectangularConic modules from root board notes and port
+  rectangular_conic_case_of_twenty_one (shrinks the conic window to <= 20); (2) Route A refinement
+  (Q-rigidity-restricted collision count < 396); (3) Route C orthocentre search; (4) or release.
