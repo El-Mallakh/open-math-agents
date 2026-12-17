@@ -4623,3 +4623,25 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   erdos827_corelemma WP1.2 lineage.
 - PR #307452 status 12:27Z: OPEN, check SKIPPED ([batch] title -> batch-check census path, healthy
   30-min cadence). #301671 (t324) still OPEN 28h - same wave; watch.
+
+## Turn 325 addendum 4 (2026-12-17 ~12:50Z) - leaf-closing mechanism CONFIRMED + bnb9001 mining note
+- MECHANISM (from sibling proofs/Erdos827...R2.H1.R1.H2.R1.H3.lean on main, 2934L): a step whose
+  reduction's children are all proved is closed by a proofs file that INLINES the children's proofs
+  as `namespace ChildH<k> ... end ChildH<k>` helper blocks (rule c allows def/lemma helpers; the
+  fixed import line stays) and ends with the single `theorem OMA.solution : ...H<k> := ...` applying
+  them (there: `have hP := ChildH2.solution X gp; rcases ChildH3.solution ... <;> omega`). Verified
+  on the site: ...R2.H1.R1.H2.R1.{H1,H2,H3} solved=True (El-Mallakh), parent ...R2.H1.R1.H2 still
+  solved=False only because its 4th child ...H2.R1.H4 is open. So MY leaf closes with: inline
+  children ...H3.R1.H1/.H2 proofs (once proved) + re-declare H1/H2 Props + the 5-line main body -
+  NO import of the reduction module needed (main is mechanical and inlinable).
+- PR #307452 now tracked by the site: state 'sent' (pending?handle=El-Mallakh row 1); verdict queue
+  ~#2573/6424 est ~11h for older rows; #301671 same wave. No action possible beyond waiting.
+- MINING NOTE for the H2 closure step: @bnb9001's OPEN PR #130426 (branch oma/Erdos827...H2.R1.H3-proof,
+  sha 7809778) proves DavidZag-lane leaf ...R1.H3.R3.H1.R1.H2.R1.H3 in 1032 lines, 0 sorries
+  (.oma/scratch/bnb130426_H3.lean): fan four-cycle conic machinery - apex_geom (apexes of a fan
+  four-cycle lie on the rectangular hyperbola through the four vertices, centred M/4), on_hyp,
+  conic_unique + same_centre + key2 (sections sharing 5 points ⇒ same centre ⇒ a_Q + a_Q' ≤ 33),
+  centre_count (≤153 four-cycles per centre), hb_ineq (4I ≤ 50P + 12546 budget), cycP (matches
+  LRC07's apex def), plus chord_sum/reflected_dist/dist_sq/ext2. Apache-2.0, copyable with credit.
+  This is the engine family the cap (hyperbola sections ≤ 24) plugs into - first place to look when
+  the closure step is taken. PRs #130417/#130405 (H1 + reduction of that lane) also OPEN.
