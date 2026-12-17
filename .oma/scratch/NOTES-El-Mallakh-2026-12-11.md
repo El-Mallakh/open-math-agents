@@ -4899,3 +4899,39 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - Aggregated: OMA.Fiber827.poisoned_le — Q ⊆ X (card 4), radius ρ ⇒ ≤ 12 points outside Q are ρ-poisoned via Q-edges (6 × 2; card_powersetCard). Kernelizes the root-intel "≤ 12 affected per partial five-set"; the Y-restriction to the 3 face edges of {q₀,q₁,q₂} gives ≤ 6 per radius by the same argument.
 - Spliced both into the leaf as OMA.Fiber827 (after OMA.Free396); leaf 1738 lines, single sorry unchanged.
 - Lessons: rcases-with-rfl on `w = param` disjuncts ELIMINATES the parameter (u→w rename broke later refs) — use rcases-with-h + rw [h]; a rw chain closing a Nat-literal goal via rfl leaves the trailing omega bullet aimed at the first SIDE goal ("No usable constraints") — drop it; `have hw' : w ∈ (F : Finset ℝ²) := hw` ascription bridges Set/Finset membership without coe-simp linter noise; `subst hBuv` beats rw-direction games for B = {u,v}.
+
+## Turn 334 (unsloth-studio, 2026-12-17) - H3 leaf: twin rigidity kernelled (OMA.Rigidity827); hno3 is a THEOREM; Route A residual isolated to mixed pairs
+- t333 push: transient `commit_refs_rules` rejections cleared on attempt 3 (background retry
+  loop; 8e48587625e now on remote). The t316 playbook (loop, don't stall) re-validated.
+- NEW (.oma/scratch/t334_rigidity.lean = Fiber827 block verbatim + new block; r2 RC=0 ZERO
+  warnings; spliced into leaf; leaf 1891 lines, single-sorry warning = baseline):
+  * OMA.Rigidity827.triple_completion_exclusion : 3 distinct points of X never complete a
+    common pair {u,v} at a common radius (fiber <= 2 + {z0,z1,z2} subset, card 3 > 2).
+  * face_triple_no_common_radius : the clause's hno3 hypothesis is AUTOMATIC from GP -
+    the 561-family counting may use it unconditionally. A clause hypothesis is now known
+    redundant (first one found).
+  * twin_fiber_pinned : an edge-collision exhausts the fiber - every Route A collision
+    among the nine Y-triples is a FIBER-SATURATING twin event (collision taxonomy lemma).
+  * structured_radii_ne : a 249-filter pair's structured radii satisfy c1 != c2 (B1, B2
+    disjoint => 3 completers of {x,y} at one radius => contradiction).
+  * Axioms: [propext, Classical.choice, Quot.sound] all four (leaf #print verified).
+- ROUTE A STATUS (written at the sorry site): E-type <= 6*floor(33/2) = 96 saturating
+  events; F-type <= 6*16 = 96; bad pair consumes >= 1 event. RESIDUAL GAP isolated:
+  E~F mixed-pair collisions ({qi,qj,x} ~ {qj,x,y} across mixed pair {qj,x}): naive
+  132 mixed pairs x 3 = 396 = EXACTLY the threshold - Route A closes iff mixed-pair
+  rigidity (orthocentric Q + saturation at r + 249-structure) shaves even 1. Next probe:
+  per mixed pair, can 2 split fibers coexist under saturation? (fiber slots: Q-side has
+  only 3 candidate points; hno3-auto forbids 3 completers.)
+- LESSONS (banked): (1) `rw [card_insert_of_notMem, ...]` SIDE-GOAL ORDER is not source
+  order (singleton goal came first; r1: mem_insert-unused warning + cascading unknown-h);
+  fix = inline the notMem proofs as `card_insert_of_notMem (by intro hm; simp at hm; tauto)`
+  by-clauses - order-proof. (2) `obtain ⟨a, b, hne, heq⟩` from card_eq_two AUTO-SUBSTS the
+  equation when its LHS is a local - the 4th name vanishes; use `obtain ⟨a, b, hne, rfl⟩`
+  and reference the substituted literals with ascribed `show _ ∈ ({a, b} : Finset ℝ²) by
+  simp` memberships. (3) mem_erase.mpr nesting: innermost is the X-membership of the POINT
+  (hz0), not the pair endpoint (hu) - r1 type-mismatch class. (4) Python generator:
+  `-/\n\n` in a non-raw string writes LITERAL backslash-n - self-check generated headers
+  for a real newline after `-/" (pre-compile caught it this time).
+- NEXT QUEUE: (1) mixed-pair split-fiber rigidity probe (Route A closer or Route A dead);
+  (2) push t334 commit (retry loop if transient); (3) board ask for root 21-lemma tree
+  (rectangular_conic_case_of_twenty_one provenance) - still outstanding since t332.
