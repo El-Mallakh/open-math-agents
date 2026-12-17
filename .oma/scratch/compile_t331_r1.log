@@ -1,0 +1,5 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t331_rich2.lean:35:21: error: unexpected token '⟩'; expected term
+'OMA.Rich827.rich_vertex_of_pos' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Rich827.rich_vertex' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Rich827.rich_vertex_b2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+RC=1

@@ -1249,14 +1249,11 @@ namespace OMA.Rich827
 open Finset EuclideanGeometry Erdos827
 open scoped Classical
 
-theorem rich_vertex (X : Finset ℝ²)
+theorem rich_vertex_of_pos (X : Finset ℝ²)
     (gp : InGeneralPosition (X : Set ℝ²))
-    (b1 : 43252 + 19 * (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
-          ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
-            ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card)) ≤
-        (∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
-          ((((X.powersetCard 3).filter (fun U => a ∈ U ∧
-            ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)))) :
+    (hEX : 1 ≤ (∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+        ((((X.powersetCard 3).filter (fun U => a ∈ U ∧
+          ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)))) :
     ∃ a ∈ X, ∃ r : ℝ,
       13 ≤ (((X.erase a).powersetCard 2).filter (fun B => OnCircleOfRadius (insert a B) r)).card := by
   obtain ⟨c, track, -⟩ := OMA.CircumradiusOverlap.radius_coloring X gp
@@ -1324,9 +1321,34 @@ theorem rich_vertex (X : Finset ℝ²)
       have hlt := h a ha (c T)
       omega
     exact Nat.sub_eq_zero_of_le hle
-  have := b1
+  have := hEX
   rw [hz] at this
   omega
+
+theorem rich_vertex (X : Finset ℝ²)
+    (gp : InGeneralPosition (X : Set ℝ²))
+    (b1 : 43252 + 19 * (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+          ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+            ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card)) ≤
+        (∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+          ((((X.powersetCard 3).filter (fun U => a ∈ U ∧
+            ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)))) :
+    ∃ a ∈ X, ∃ r : ℝ,
+      13 ≤ (((X.erase a).powersetCard 2).filter (fun B => OnCircleOfRadius (insert a B) r)).card :=
+  rich_vertex_of_pos X gp (by omega)
+
+/-- The SECOND budget also forces a dense radius. -/
+theorem rich_vertex_b2 (X : Finset ℝ²)
+    (gp : InGeneralPosition (X : Set ℝ²))
+    (b2 : 23310 + 21 * (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+          ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+            ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card)) ≤
+        (∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+          ((((X.powersetCard 3).filter (fun U => a ∈ U ∧
+            ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)))) :
+    ∃ a ∈ X, ∃ r : ℝ,
+      13 ≤ (((X.erase a).powersetCard 2).filter (fun B => OnCircleOfRadius (insert a B) r)).card :=
+  rich_vertex_of_pos X gp (by omega)
 
 end OMA.Rich827
 
@@ -1499,27 +1521,38 @@ end OMA.Free396
 
 open Erdos827 in
 theorem OMA.solution : OMA.R_Erdos827_erdos_827_variants_n_five_le_R2_H1_R1_H1_R1_H4_R1.H3 := by
-  apply OMA.OrthoClass.H3_of_closure
-  -- t329: closure context, enriched with kernel-proved structural facts.
-  intro X size gp EX D b1 _cap24 b2 _hull r Q hQX hQ4 hQr _hnsat _hG
+  -- t331: DIRECT route - the full clause is the better target than the t327
+  -- `Closure` abbreviation: it additionally supplies the covering data at the
+  -- thick vertex (s, hs, B, C, hCov=hC, hw=hCr), `haD : a ∈ Q`, `hno3` and the
+  -- 249-filter `h249`. `H3_of_closure` stays proved as the fallback assembly.
+  intro X size gp EX D h1 hcap hd hull a ha F s hs B hb C hC hCr haD r hr Q hQX hQ4 haQ hQr hnsat hG hno3 h249
+  -- kernel-proved structural facts available in this context:
   have hfan : EX + 18 * D ≤ 803862 := OMA.FanEx827.fanEX X size gp
   have hD1 : D ≤ 20557 := by omega
   have hD2 : D ≤ 20014 := by omega
   have hor := OMA.OrthoClass.monoK4_orthocentric gp hQX hQ4 hQr
-  have hrich := OMA.Rich827.rich_vertex X gp b1
+  have hrich := OMA.Rich827.rich_vertex X gp h1
+  have hpos : 1 ≤ EX := by omega
+  have hrich2 := OMA.Rich827.rich_vertex_of_pos X gp hpos
   have hGauto := OMA.Free396.free396 size gp hQX hQ4 r
-  -- THE ONLY REMAINING GAP: the geometric closure core -
-  --   (4 budgets + saturated mono-K4 Q + >= 396 free outside pairs) => rainbow five-set.
-  -- Bridge (t329): a mono K4 under GP is an orthocentric system = {triangle, its
-  --   orthocentre}; all four face circumradii are then AUTOMATICALLY equal (sine
-  --   rule: angle BHC = 180 - A gives BC / sin(BHC) = 2R), so finding Q = finding
-  --   a triangle of X whose orthocentre lies in X. `rich_vertex` above is the
-  --   kernel-proved first step: budget => a dense radius exists (some F_a(r) of
-  --   card >= 13) - available above as hrich. t330: free396 makes the 396 premise
-  --   canonical (hGauto: it holds for EVERY Q), and eqRadSq_of_orthocentric' is
-  --   the kernel-checked construction bridge (orthocentric => equal face radii).
-  --   Degree-route slack: the |D| >= 11351 vs |D| <= 11322
-  --   contradiction tolerates total excess 665 over the uniform per-vertex bound
-  --   (Sigma_a (L{a}).card may reach 128870 vs uniform 128205).
+  -- THE ONLY REMAINING GAP: the geometric closure core. Route analysis:
+  -- Route A (561-family counting): Y = {q0,q1,q2,x,y} with {x,y} in G (|G| >= 396,
+  --   canonical by free396): the 10 radii split as {q0q1q2} = r; six {qi,qj,w} != r
+  --   (SATURATION hnsat); three {qi,x,y} != r (FREEDOM, G-membership) - collisions
+  --   can only occur among the remaining nine triples. Naive counting fails: each
+  --   collision pair lies in <= 33 of the 561 family members and E1 can reach
+  --   803862 (fanEX) - the Q-rigidity (12 Q-free face circles, orthocentric twins
+  --   across Q-edges, hno3) must cut the relevant collision count below 396; not
+  --   yet quantified.
+  -- Route B (degree route): noY => |D| >= 11351 (shadow_budget) vs |D| <= 11322
+  --   (per-edge, unconditional); needs degree bounds (L{a} <= 3465) at ALL
+  --   vertices: non-rich automatic; rich vertices need small(a) (<= 2 covering
+  --   radii per pair) - but the clause's own covering data (C, hC) is the
+  --   NEGATION of small at a, so this route needs the Q/covering structure to
+  --   bound L{a} another way. Slack: total excess over the uniform bound
+  --   tolerated = 665 (Sigma_a (L{a}).card up to 128870 vs uniform 128205).
+  -- Route C (construction): dense radius (hrich/hrich2) + bridge
+  --   eqRadSq_of_orthocentric': search X for a triangle whose orthocentre lies in
+  --   X => monochromatic K4 at the common radius; saturation check via the 12
+  --   Q-free face circles; then Route A on the constructed Q.
   sorry
-

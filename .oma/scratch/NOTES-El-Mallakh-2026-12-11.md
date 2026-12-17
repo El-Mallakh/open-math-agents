@@ -4820,3 +4820,44 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - NEXT QUEUE: closure core - construction route (find triangle+orthocentre from the dense-radius
   structure, then bridge to mono-K4, then saturation check) or degree route with the 665 slack;
   or release with this state.
+
+## Turn 331 (2026-12-17 ~16:00Z) - H3 leaf: DIRECT full-clause route + rich_vertex generalized (both budgets => dense radius) + route analysis A/B/C at the sorry
+- Push retry SUCCEEDED: a4681b7c075 (t330) is on the remote (4 transient GitHub Internal Server
+  Errors blocked it last turn; remote was stuck at 1a58799ba3c).
+- NEW (.oma/scratch/t331_rich2.lean, RC=0 ZERO warnings, std-3 axioms; spliced into the leaf -
+  leaf RC=0, single-sorry warning = baseline profile):
+  * rich_vertex_of_pos : (1 <= EX) => exists a in X, r with 13 <= (F_a r).card - the GENERAL
+    form; every positive-EX budget instantiates it.
+  * rich_vertex (budget-1 shape) := rich_vertex_of_pos X gp (by omega); rich_vertex_b2
+    (budget-2 shape) likewise. The trio replaces t329's single rich_vertex in OMA.Rich827.
+- STRATEGIC RESTRUCTURE: OMA.solution now intros the FULL H3 clause directly (same intro line as
+  H3_of_closure) instead of routing through the t327 `Closure` abbrev. Rationale: the full clause
+  strictly dominates Closure's hypotheses - it ADDS the thick-vertex covering data (s, hs, B, C,
+  hCov, hw), `haD : a ∈ Q`, `hno3` and the 249-filter. H3_of_closure stays proved as the fallback
+  assembly. The sorry's context now carries: hfan, hD1 (D <= 20557), hD2 (D <= 20014), hor,
+  hrich, hpos, hrich2, hGauto - all kernel-proved.
+- ROUTE ANALYSIS (written into the leaf at the sorry site):
+  * Route A (561-family counting): Y = {q0,q1,q2,x,y}, {x,y} in G (|G| >= 396, canonical by
+    free396): the 10 radii split - {q0q1q2} = r; six {qi,qj,w} != r (SATURATION); three
+    {qi,x,y} != r (FREEDOM) - collisions can only occur among the remaining nine triples. Naive
+    bound FAILS: each collision pair lies in <= 33 of the 561 family members and E1 can reach
+    803862 (fanEX) - a Q-rigidity-restricted collision count (12 Q-free face circles;
+    orthocentric twins across Q-edges; hno3 kills all-equal-3 events) must come in below 396;
+    not yet quantified.
+  * Route B (degree route): noY => |D| >= 11351 (shadow_budget) vs |D| <= 11322 (per-edge,
+    unconditional); degree bounds automatic at non-rich vertices; rich vertices need small(a)
+    (<= 2 covering radii per pair) - but the clause's OWN covering data (C, hCov) is the
+    negation of small(a), so this route needs an alternate L{a} bound from the Q/covering
+    structure. Slack quantified: total excess over the uniform 3465 bound tolerated = 665.
+  * Route C (construction): dense radius (hrich/hrich2) + bridge eqRadSq_of_orthocentric' -
+    search X for a triangle whose orthocentre lies in X => mono-K4 at the common radius;
+    saturation check via the 12 Q-free face circles; then Route A on the constructed Q.
+- COMPILE LESSONS (banked): (1) string surgery on theorem blocks: VERIFY the ":= by" junction -
+  an off-by-one produced ":= byy" (parse error "unexpected token '>'"); grep generated files for
+  doubled tokens before compiling. (2) annotation-less `have` again sidestepped DecidablePred
+  synthesis (t330 lesson re-validated).
+- LEAF STATE: 1559 lines; helper blocks: t327 (classification + H3_of_closure + bridge),
+  t328 (fanEX interlock), t329+ (rich_vertex trio), t330 (free396); ONE sorry = the closure
+  core, with routes A/B/C commented at the site.
+- NEXT QUEUE: closure core - Route C (orthocentre search seeded from the dense radius) or
+  Route A refinement (quantify the Q-rigidity collision count); or release with this state.
