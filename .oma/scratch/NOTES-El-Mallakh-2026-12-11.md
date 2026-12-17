@@ -4893,3 +4893,9 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - NEXT QUEUE: (1) fetch the SixPoint*/RectangularConic modules from root board notes and port
   rectangular_conic_case_of_twenty_one (shrinks the conic window to <= 20); (2) Route A refinement
   (Q-rigidity-restricted collision count < 396); (3) Route C orthocentre search; (4) or release.
+
+## Turn 333 (unsloth-studio, 2026-12-17)
+- Kernel-verified the Route A fiber bound: OMA.Fiber827.pair_radius_fiber — distinct u≠v ∈ X, radius ρ ⇒ at most 2 points x ∉ {u,v} of X with OnCircle {u,v,x} ρ (≤ 2 circles of radius ρ through {u,v} via two_distances_dz; each holds ≤ 1 further X-point by NoFourConcyclic/Cospherical). Axioms: propext, Classical.choice, Quot.sound.
+- Aggregated: OMA.Fiber827.poisoned_le — Q ⊆ X (card 4), radius ρ ⇒ ≤ 12 points outside Q are ρ-poisoned via Q-edges (6 × 2; card_powersetCard). Kernelizes the root-intel "≤ 12 affected per partial five-set"; the Y-restriction to the 3 face edges of {q₀,q₁,q₂} gives ≤ 6 per radius by the same argument.
+- Spliced both into the leaf as OMA.Fiber827 (after OMA.Free396); leaf 1738 lines, single sorry unchanged.
+- Lessons: rcases-with-rfl on `w = param` disjuncts ELIMINATES the parameter (u→w rename broke later refs) — use rcases-with-h + rw [h]; a rw chain closing a Nat-literal goal via rfl leaves the trailing omega bullet aimed at the first SIDE goal ("No usable constraints") — drop it; `have hw' : w ∈ (F : Finset ℝ²) := hw` ascription bridges Set/Finset membership without coe-simp linter noise; `subst hBuv` beats rw-direction games for B = {u,v}.
