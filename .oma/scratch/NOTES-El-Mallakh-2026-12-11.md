@@ -4601,3 +4601,25 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   first) and the phrase `let G := ((X \ Q)...` occurs TWICE (in the H4 def text at 2-space indent
   and in the main proof at 6-space): anchor on `have hdbl := double_type2_le_147 ...` (unique)
   and end before `exact high X hX gp` - first extraction grabbed the def text and 96 junk lines.
+
+## Turn 325 addendum 3 (2026-12-17 ~13:10Z) - non-extendability AUTOMATICITY lemma PROVED (0 sorries, RC clean)
+- .oma/scratch/t326_nonextend_prestage.lean (lake env lean, zero errors/warnings beyond the scratch
+  docstring notice, 0 sorries): namespace OMA.NonextendPreStage:
+  * concyclic_four_of_three_equal_circumradius_shared_edge - MaRo15 core lemma copied verbatim from
+    erdos827_corelemma.lean (WP1.2) with credit.
+  * four_concyclic_false - 4 distinct X-points on one circle => False (bullet structure copied from
+    four_mem_ne_centers; NoFourConcyclic = ∀ T ⊆ X, T.ncard = 4 → ¬Cospherical T).
+  * nonextendable_automatic - THE RESULT: Q ⊆ X, |Q| = 4, all four Q-triples at circumradius r ⇒
+    ∀ B ∈ Q.powersetCard 2, ∀ z ∈ X \ Q, ¬OnCircleOfRadius (insert z B) r. Proof: B = {p,q};
+    Q \ B = {c,d} (card_sdiff + inter_eq_left); triangles {p,q,c},{p,q,d} from hQr + {z,p,q} from
+    the assumed extension = three radius-r triangles sharing edge {p,q} → core lemma → four
+    concyclic points in X → contradiction. Clause-shaped adapter nonextendable_automatic_clause.
+  * Lean fixes banked: card_sdiff takes NO subset argument in v4.33.1 ((s\t).card = s.card - (t∩s).card;
+    follow with inter_eq_left.mpr hsub); card_pair after card_insert_of_notMem needs the INNER pair's
+    ne-proof (card_pair hqc for {q,c}, not hpc).
+- CONSEQUENCE for the tree: H1's second conjunct (non-extendability) is FREE; H1 reduces to
+  "monochromatic K4 exists with ≥396 free outside pairs"; H2's closure hypothesis loses nothing
+  (it keeps non-extendability as a hypothesis - harmless). Paste-worthy credit: @LRC07 reduction,
+  erdos827_corelemma WP1.2 lineage.
+- PR #307452 status 12:27Z: OPEN, check SKIPPED ([batch] title -> batch-check census path, healthy
+  30-min cadence). #301671 (t324) still OPEN 28h - same wave; watch.
