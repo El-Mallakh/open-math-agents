@@ -4705,3 +4705,47 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - NEXT QUEUE: (1) try the closure in orthocentric form OR release with this state; (2) leaf file to carry
   the inlined classification + `apply H3_of_closure; sorry` shape once the next compile check passes;
   (3) desk note + wiki reports posted this turn.
+
+## Turn 328 (2026-12-17 ~13:10Z) - H3 leaf: FAN-BOUND INTERLOCK kernel-proved (fanEX) + spliced into leaf
+- NEW (.oma/scratch/t328_fanex.lean, RC=0 ZERO warnings; all three theorems std-3 axioms only;
+  spliced into the leaf file - leaf RC=0, single-sorry warning, profile = baseline):
+  * OMA.FanEx827.fanEX : for EVERY 37-point GP set, EX + 18 * Def' <= 803862 (the clause's own
+    Nat-truncated sums).
+  * budget1_def_le : 43252 + 19 Def' <= EX  =>  Def' <= 20557.
+  * budget2_def_le : 23310 + 21 Def' <= EX  =>  Def' <= 20014.
+- METHOD: OMA.CircumradiusOverlap.radius_coloring (reductions/...R2.lean - ANCESTOR of the leaf's
+  import chain, no copying needed) rewrites the equal-circumradius filters into colour classes;
+  @mht77's merged fan_bound (sum(class-1) + 18 Def' <= 803862) + pointwise (n - 12) <= (n - 1).
+  Copied with credit: exchange/vertex_fiber/Gv_card/fan_degree'/fan_le/card_filter_prod/
+  pair_ordered_le (R1.H3.R3.lean, OMA.DenseMany), adj_upper_def (R1.H3.R3.H1.R1.lean, @bnb9001),
+  FanBound827 block (@mht77, two namespace adaptations only). edge_fiber stays QUALIFIED
+  (OMA.CircumradiusOverlap.edge_fiber - already importable).
+- TRUNCATION CORRECTION (banked): the clause's EX/Def' are Nat-TRUNCATED sums, so the t327-turn
+  sketch "EX <= 547452 - 18 Def'" is WRONG as a Nat statement; correct interlock = EX + 18 Def'
+  <= 803862. Constants cross-verified: 803862 = 17*23310 + 18*22644, 23310 = 37*630,
+  22644 = 34*666, C(37,5) = 435897.
+- STRUCTURAL MAP (analysis): OMA.CircumradiusOverlap.rainbow_five (R2.lean, complete proof read)
+  = edges + thin => rainbow five; its `small` lemma (<=2 covering radii per pair at a rich vertex)
+  is derived FROM thin - and the leaf clause's covering data (D, C, hCov) is EXACTLY the negation
+  of `small` at the rich vertex a. Contradiction route: no-rainbow-5 => |D| >= 11351 (shadow_budget)
+  vs |D| <= 11322 (per-edge bound, unconditional). Residual kernel, sharpest form: the degree
+  bounds at rich vertices need NO-covering, while the clause asserts a covering EXISTS at a.
+  Also: LRC07's main shows H1-lower + envelope-upper reproduce budget 1 EXACTLY (45288-2036=43252)
+  - the budgets are the shadow of H1+H2; the real content is the saturated-Q local data.
+- COMPILE LESSONS (5 rounds r1-r5, banked): (1) module names are ALL-UNDERSCORE
+  (R_Erdos827_erdos_827_variants_n_five_le_R2_...); a dot after erdos_827 makes Lean look in a
+  subdirectory -> "object file does not exist". (2) paren-balance pattern: the clause's direct
+  filter (fun U => a in U & ...) has ONE fewer nesting level than the double filter
+  ((P3).filter (a in .)).filter (...) - recount the closing parens when converting (two r3/r2
+  errors were stray ')'). (3) statement-level filters containing an existential need
+  `open scoped Classical in` BEFORE the theorem (DecidablePred synthesis fails otherwise), plus
+  the per-declaration `open Finset EuclideanGeometry Erdos827 in` for the R2 notation.
+  (4) omega did NOT close the pointwise Nat goal (n - 12 <= n - 1); use
+  Nat.sub_le_sub_left (by decide : 1 <= 12) _. (5) trace the dependency closure BEFORE copying:
+  adj_upper_def uses pair_ordered_le (R1.H3.R3.lean:445) which uses edge_fiber - r2 died on the
+  missing pair_ordered_le.
+- LEAF STATE: proofs/...H4.R1.H3.lean = 1214 lines; proved helper blocks: t327 orthocentric
+  classification + H3_of_closure + t328 fan interlock; single tactic sorry (line 1212) = the
+  geometric closure.
+- NEXT QUEUE: (1) closure attack in orthocentric + fan-interlock form (Def' <= 20014 is now
+  kernel-available context); (2) else release with this state.

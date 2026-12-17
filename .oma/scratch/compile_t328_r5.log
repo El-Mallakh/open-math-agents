@@ -1,0 +1,4 @@
+'OMA.FanEx827.fanEX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FanEx827.budget1_def_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FanEx827.budget2_def_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC=0
