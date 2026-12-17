@@ -4935,3 +4935,43 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - NEXT QUEUE: (1) mixed-pair split-fiber rigidity probe (Route A closer or Route A dead);
   (2) push t334 commit (retry loop if transient); (3) board ask for root 21-lemma tree
   (rectangular_conic_case_of_twenty_one provenance) - still outstanding since t332.
+
+## Turn 335 (unsloth-studio, 2026-12-17) - H3 leaf: FULL collision taxonomy corrects Route A (1614 vs 395); realizability constructions kill per-pair rigidity; comment-only leaf, RC=0
+- Analysis turn (Python prechecks; no kernel work). Exhaustive enumeration of the 36
+  triple-pairs of Y = {q0,q1,q2,x,y}: 3 TWIN-Qedge, 3 TWIN-freepair, 18 TWIN-mixed
+  (Q~Q AND Q~F), 6 SHARE1-Qpoint, 6 SHARE1-outer. The t334 accounting covered the twin
+  classes only - and even then with all-6 Q-edges / 132 mixed pairs while a family sees
+  only 3 Q3-edges / 99 mixed pairs.
+- CORRECTED event-charge bounds (.oma/scratch/t335_routeA_probe.py, self-asserting, RC=0):
+  E~E <= 48, F~F <= 48, Q~F <= 198, Q~Q <= 99 events (<= 1 per mixed pair UNCONDITIONALLY:
+  3 Q-points each in <= 1 fiber; each kills up to 32 pairs - cap C(33,2) = 528),
+  SHARE1-Qpoint <= 396, SHARE1-outer <= 396  =>  TOTAL 1614 vs threshold 395.
+  The t334 "shave 1" framing was WRONG - its own 588 already exceeded 395.
+- NUMERICAL PROBES (seed 335): (A) TWO split fibers coexist on one mixed pair (GP +
+  saturation clean, both fibers saturated twins) - the t334 probe question answers YES;
+  per-pair rigidity is DEAD. (B) The Q~Q radius-equality locus {x : R(qj,qi,x) = R(qk,qi,x)}
+  is a genuine curve: 400 distinct Newton points, |x0-q3| = 11 (non-degenerate); ALL outer
+  points on one locus defeat the WHOLE Q3-family (every pair carries {qi,qj,x} ~ {qi,qk,x}).
+  (C) 10 GP-clean S1 events stack on one config (accidental concyclicities rejection-sampled
+  away - GP is open). (D) Random baseline: 5 trials x 33 outer pts: ZERO near-equalities
+  (tol 1e-9) in every class - all classes codim-1; adversarial placement is required.
+- ROUTE A NOW READS: closure needs either (i) a proof that the budgets (EX >= 43252+19Def',
+  hull/conic budgets) EXCLUDE locus-type configurations, or (ii) a different counting
+  invariant. Single-shared classes (792) exceed the threshold alone; the 249-filter,
+  saturation and GP exclude NONE of the constructed classes (verified in A/B/C).
+- LESSONS (banked): (1) second-circle reflection O' = 2M - O is valid ONLY when O is
+  equidistant from u,v (circumcenter of a triangle containing both); for an arbitrary pair
+  {u,v} + radius c compute centers directly off the perpendicular bisector
+  (M +/- sqrt(c^2-(L/2)^2) n) - construction C failed 0/8 with the wrong center, 12/12
+  after the fix. (2) numpy 2.x: np.cross on 2-vectors is gone - scalar cross2. (3) Any
+  "knife edge" accounting needs a COMPLETENESS check of the collision classes first -
+  the enumeration found three missing families (Q~Q, S1, S_XX).
+- LEAF STATE: 1921 lines (comment-only delta at the sorry site); single sorry at line 1921
+  (warning at declaration line 1828 = baseline); RC=0; log .oma/scratch/compile_t335_leaf.log.
+- NEXT QUEUE: (1) board ask (open since t332, now doubly important): root 21-lemma tree
+  provenance (RectangularConicUnrestricted + SixPoint*) AND how the root five-set counting
+  handles single-shared / Q~Q collisions; (2) budget-vs-locus compatibility: does
+  EX >= 43252+19Def' force density that a locus curve cannot carry (Python census)?;
+  (3) alternative invariant: interlock F~F events with the structured-pair bound
+  (double_type2_le_147) - pairs with two DISJOINT completers are structured, so the
+  249-filter may charge F~F events differently; (4) Route C orthocentre search.

@@ -1863,6 +1863,36 @@ theorem OMA.solution : OMA.R_Erdos827_erdos_827_variants_n_five_le_R2_H1_R1_H1_R
   --     pair {qj,x}): naive bound 132 mixed pairs x 3 = 396 - exactly at the
   --     396 threshold, so mixed-pair rigidity (orthocentric Q + saturation at r +
   --     the 249-structure) must be quantified to close Route A.
+  -- t335 CORRECTION (full taxonomy + realizability probes;
+  --   .oma/scratch/t335_routeA_probe.py, self-checking):
+  --   The 36 triple-pairs of Y split as 3 TWIN-Qedge, 3 TWIN-freepair,
+  --   18 TWIN-mixed (Q~Q AND Q~F), 6 SHARE1-Qpoint, 6 SHARE1-outer. The t334
+  --   bound covered twin classes only and missed Q~Q and both single-shared
+  --   families; corrected bounds (family sees only Q3; fibers partition by
+  --   unique radius; fiber <= 2; circles hold <= 1 new X-point):
+  --   * E~E <= 3 edges x 16 = 48; F~F <= 3 Q3-pairs x 16 = 48;
+  --     Q~F split fibers <= 3 x 33 x 2 = 198 (each kills exactly 1 pair).
+  --   * Q~Q: <= 1 fiber per mixed pair UNCONDITIONALLY (3 Q-points, each in
+  --     <= 1 fiber): 99 family-relevant events, each killing up to 32 pairs
+  --     (all pairs through the outer point): capped by C(33,2) = 528.
+  --   * SHARE1-Qpoint {qm,qa,x} ~ {qm,qb,y}: <= 4 per (m,{a,b},x) (two
+  --     radius-c circles through {qm,qb}, <= 1 new X-point each): <= 396.
+  --   * SHARE1-outer {qi,qj,x} ~ {qk,x,y} + mirror: <= 396.
+  --   TRUE event-charge bound: 48+48+528+198+396+396 = 1614 vs threshold 395.
+  --   The t334 "shave 1" framing was wrong (its own 588 already exceeded 395).
+  --   REALIZABILITY (numerics, seed 335): (A) TWO split fibers coexist on one
+  --   mixed pair (GP + saturation clean) - per-pair rigidity is dead; the t334
+  --   probe question answers YES. (B) The Q~Q radius-equality locus
+  --   {x : R(qj,qi,x) = R(qk,qi,x)} is a genuine curve (400 distinct Newton
+  --   points, |x0-q3| = 11): all outer points on one locus defeat the WHOLE
+  --   Q3-family (every pair carries {qi,qj,x} ~ {qi,qk,x}). (C) 10 GP-clean
+  --   S1 events stack on one config. Random configs: ZERO near-equalities in
+  --   every class (codim-1) - events need adversarial placement.
+  --   => Route A closure now reads: either PROVE the budgets (EX >= 43252 +
+  --   19 Def', the hull/conic budgets) exclude locus-type configurations, or
+  --   replace the collision-counting invariant. The single-shared classes
+  --   (792) exceed the threshold alone; the 249-filter and saturation do NOT
+  --   exclude any constructed class (verified in A/B/C).
   -- Route B (degree route): noY => |D| >= 11351 (shadow_budget) vs |D| <= 11322
   --   (per-edge, unconditional); needs degree bounds (L{a} <= 3465) at ALL
   --   vertices: non-rich automatic; rich vertices need small(a) (<= 2 covering
