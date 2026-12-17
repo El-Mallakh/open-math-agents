@@ -4786,3 +4786,37 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   (rich_vertex); OMA.solution = apply H3_of_closure + enriched closure context + ONE sorry.
 - NEXT QUEUE: the closure core itself (triangle+orthocentre search from the dense-radius
   structure, or the degree route using the 665 slack); or release with this state.
+
+## Turn 330 (2026-12-17 ~15:00Z) - H3 leaf: free396 KERNELLED (the 396 premise is AUTOMATIC) + orthocentric bridge theorems
+- NEW (.oma/scratch/t330_free396.lean, RC=0 ZERO warnings, std-3 axioms; spliced into the leaf -
+  leaf RC=0, single-sorry warning = baseline profile):
+  * OMA.Free396.free396 - verbatim credited copies of @DavidZag's private chain from
+    reductions/...R1.H3.R3.H1.R1.H2.R1.H3.R1.lean (two_distances_dz :94, three_insert_impossible_dz :142,
+    fan_degree_dz :210, outside_pairs_396 -> free396 :311). Statement: for ANY 37-point GP set X, ANY
+    4-subset K, ANY radius r: 396 <= |{P in (X-K)^2 : no w in K has {w} cup P on a circle of radius r}|.
+    Tight: C(33,2) = 528 - 4*33 = 396 (degree-<=2 link count per w). Only non-Mathlib dependency:
+    Mathlib's eq_of_dist_eq_of_dist_eq_of_finrank_eq_two (Geometry/Euclidean/Basic.lean) - importable.
+  * BRIDGE theorems added inside OMA.OrthoClass (Principia SevenPoints.lean verbatim certificate;
+    runs against the leaf's own Psi/qq/cross/dotd/eqRadSq_iff_psi, which are definitionally identical
+    to Principia Basic.lean):
+    - psi_of_orthocentric' : dotd u v c d = 0 -> dotd u c v d = 0 -> Psi u v c d = 0
+    - eqRadSq_of_orthocentric' : GP side conditions + CircumRadiusSq witnesses + orthocentricity
+      => r = s. This is the CONSTRUCTION-direction bridge: a triangle of X whose orthocentre lies
+      in X yields a monochromatic K4 at the common radius.
+  * OMA.solution context further enriched: hrich (dense radius exists, t329 applied to b1) and
+    hGauto (free396 applied to the closure's Q - the 396 premise is canonical for EVERY Q).
+- CONSEQUENCE MAP (analysis): with free396 kernelled, the closure's Q-block premises reduce to
+  (mono + sat) only; the under-noY reading "every mono-K4 in X is extendable" is now one
+  instantiation away for any candidate Q the construction route produces.
+- COMPILE LESSONS (banked): (1) when renaming copied lemmas, grep ALL call sites (fan_degree ->
+  fan_degree_dz; three_insert_impossible -> _dz) - r1/r2 died on missed call sites. (2) a `have`
+  with EXPLICIT filter annotations containing existentials needs Classical scope at the annotation
+  site - cheapest fix inside a tactic proof: DROP the annotation (`have h := thm args`; the type is
+  inferred from the term, already elaborated under its own scope). (3) `open Erdos827 in` needed for
+  OnCircleOfRadius in solution-body annotations (namespace scope).
+- LEAF STATE: 1528 lines; helper blocks: t327 (classification + H3_of_closure + bridge),
+  t328 (fanEX interlock), t329 (rich_vertex), t330 (free396); OMA.solution context carries hfan,
+  hD1, hD2, hor, hrich, hGauto + ONE sorry (the closure core).
+- NEXT QUEUE: closure core - construction route (find triangle+orthocentre from the dense-radius
+  structure, then bridge to mono-K4, then saturation check) or degree route with the 665 slack;
+  or release with this state.

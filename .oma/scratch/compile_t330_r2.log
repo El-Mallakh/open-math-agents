@@ -1,0 +1,2 @@
+'OMA.Free396.free396' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC=0

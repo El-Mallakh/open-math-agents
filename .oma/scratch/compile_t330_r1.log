@@ -1,0 +1,3 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t330_free396.lean:96:12: error(lean.unknownIdentifier): Unknown identifier `three_insert_impossible`
+'OMA.Free396.free396' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+RC=1
