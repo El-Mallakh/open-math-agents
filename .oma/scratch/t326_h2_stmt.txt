@@ -1,0 +1,17 @@
+theorem closure_skel :=
+  let EX := ∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+      ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)
+  let Def' := ∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+      ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card)
+  43252 + 19 * Def' ≤ EX →
+  (∀ S ⊆ X, (∃ (M : ℝ²) (A B C : ℝ), A^2+B^2 ≠ 0 ∧
+        ∀ x ∈ S, A*((4*x 0-M 0)^2-(4*x 1-M 1)^2)+B*(2*(4*x 0-M 0)*(4*x 1-M 1)) = C) → S.card ≤ 24) →
+  23310 + 21 * Def' ≤ EX →
+  38 * (X.filter (fun x => x ∉ convexHull ℝ ((X.erase x : Finset ℝ²) : Set ℝ²))).card ≤ 222 + Def' →
+  ∀ (r : ℝ), ∀ Q ⊆ X, Q.card = 4 →
+    (∀ T ∈ Q.powersetCard 3, OnCircleOfRadius T r) →
+    (∀ B ∈ Q.powersetCard 2, ∀ z ∈ X \ Q, ¬OnCircleOfRadius (insert z B) r) →
+    396 ≤ (((X \ Q).powersetCard 2).filter (fun P => ∀ b ∈ Q, ¬OnCircleOfRadius (insert b P) r)).card →
+    ∃ Y ⊆ X, Y.card = 5 ∧ HasDistinctCircumradii Y

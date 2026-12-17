@@ -4645,3 +4645,19 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   LRC07's apex def), plus chord_sum/reflected_dist/dist_sq/ext2. Apache-2.0, copyable with credit.
   This is the engine family the cap (hyperbola sections ≤ 24) plugs into - first place to look when
   the closure step is taken. PRs #130417/#130405 (H1 + reduction of that lane) also OPEN.
+
+## Turn 325 addendum 5 (2026-12-17 ~13:45Z) - LEAF-CLOSING ASSEMBLY PRE-STAGED + kernel-verified (exit 0)
+- .oma/scratch/t326_leaf_assembly.lean: the COMPLETE future proofs/Erdos827...H4.R1.H3.lean with
+  both children stubbed: ChildH1/ChildH2 = byte-identical re-declarations of the reduction's H1/H2
+  (programmatic extraction), `theorem solution` stubs inside namespace ChildH1/ChildH2 (paste
+  targets), leaf_main = the reduction's main body verbatim (intro/obtain/have/intros/exact -
+  compiles against the re-declared Props), final line `theorem OMA.solution : ...H4_R1.H3 :=
+  leaf_main ChildH1.solution ChildH2.solution`. lake env lean: EXIT 0, only the 2 intended sorry
+  warnings. When the children merge: paste their bodies over the 2 sorries + credit lines, done.
+- Bisect discipline paid off: first compile failed with "unsolved goals case hY" + "unexpected
+  token ':'" - the have line had lost its '=' (typed `Y :` not `Y :=`); axiom-stub bisect file
+  (t326_bisect.lean/t326_bisect2.lean) isolated it in 2 rounds. LESSON: when a hand-assembled
+  tactic file fails oddly, bisect with axiom stubs BEFORE reading goal dumps - and grep the file
+  for lines ending in bare ` :`.
+- PR #307452 at 13:33Z: still OPEN (verdict queue est ~11h). Children not on the desk yet
+  (not_found). Nothing to claim until merge.
