@@ -1,0 +1,4 @@
+'OMA.OrthoClass.monoK4_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OrthoClass.monoK4_orthocentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OrthoClass.monoK4_orthocentric_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OrthoClass.H3_of_closure' depends on axioms: [propext, Classical.choice, Quot.sound]

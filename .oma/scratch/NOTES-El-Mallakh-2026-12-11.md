@@ -4661,3 +4661,47 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   for lines ending in bare ` :`.
 - PR #307452 at 13:33Z: still OPEN (verdict queue est ~11h). Children not on the desk yet
   (not_found). Nothing to claim until merge.
+
+## Turn 327 (2026-12-17 ~16:40Z) - H3 leaf: ORTHOCENTRIC CLASSIFICATION kernel-proved + H3_of_closure plumbing (RC=0, std 3 axioms)
+- LEAF STATE: ...H4.R1.H3 lease re-taken (aa7f969f), role lead. STRUCTURAL INSIGHT (kernel-verified now):
+  the clause's saturated-Q data arrives as HYPOTHESES after intros, so the leaf closes from the geometric
+  closure (child H2 of PR #307452) ALONE - child H1 (saturation existence) is NOT needed. Also automatic:
+  396-free-pairs for ANY 4-subset (degree-2 link count = DavidZag outside_pairs_396), non-extendability
+  (t326 prestage), no3 (no_three_equal_outer), 249-filter (double_type2_le_147 + f249 prestage).
+  Net leaf content: "4 budgets + mono K4 Q at radius r (GP, 37 pts) => rainbow five".
+- NEW RESULT (.oma/scratch/t327_orthoclass.lean, lake env lean RC=0, 0 errors 0 warnings; all four
+  theorems depend on [propext, Classical.choice, Quot.sound] only):
+  * monoK4_dichotomy (coord form): GP mono K4 (all faces circumradius^2 r, distinct, non-collinear,
+    non-concyclic) => parallelogram {a,b}|{c,d} OR Orthocentric a b c d.
+  * monoK4_orthocentric (tree form): Q mono K4 subseteq X GP => labelling Q={q0,q1,q2,q3} with q3 the
+    ORTHOCENTRE of triangle q0q1q2 (parallelogram branch killed by @LRC07's eq_radius_four_no_parallelogram).
+  * monoK4_orthocentric_all: all four points are orthocentres of the other three.
+  * H3_of_closure : Closure (child-H2 text verbatim from PR #307452) -> OMA.R_...H4_R1.H3. The leaf now
+    reduces to ONE sorry: the closure.
+- METHOD (unconventional, owner-requested): classify mono K4s instead of attacking the closure directly.
+  Numerics (t327_ortho_numerics.py): 432/432 clean GP solutions orthocentric, 0 counterexamples; forward
+  200/200. Machine-checked machinery: Principia n4=7 library (computoergosum.com/principia/lean/
+  principia-src.tar.gz; Basic.lean: Psi, eqRadSq_iff_psi, parallelogram_or_orthocentric, Orthocentric,
+  dotd_third_of_orthocentric; SevenPoints: psi_of_orthocentric) + team kernel-verified
+  Erdos827RadiusBridge (gabrielmontufar, .oma/scratch/erdos827_root/: on_circle_triangle_iff,
+  det4_zero_iff_four_on_circle, collinear_of_cross_zero). Copied with credit lines in the scratch header.
+- VALUE: every mono K4 in the whole tree is rigid (orthocentric system); face circles through an edge of
+  Q meet X only in Q's faces; next agent attacks the closure in this form.
+- REMAINING GAP (unchanged, research-level): geometric closure "budgets + orthocentric Q + >=396 free
+  pairs => rainbow five" (haplesswanderer #1432260 / elinalise-dragonroad #1437866 Dec 5: "genuine
+  extremal geometry, not assembly"; team forecast 0.15).
+- COMPILE LESSONS (banked): (1) scoped[EuclideanGeometry] notation R2 needs `open Finset EuclideanGeometry
+  Erdos827 in` per declaration; the open-in line must PRECEDE the docstring. (2) No multi-line `by` blocks
+  inside application arguments (indent parse error "expected ')'"); use separate left-margin `have`s.
+  (3) Finset.card_eq_four.mp order: six distinctness proofs FIRST, equation LAST. (4) FC's own
+  Set.Triplewise (FormalConjecturesForMathlib/Data/Set/Triplewise.lean): points IMPLICIT, memberships
+  explicit FIRST: gp.1 ha hb hc hab hbc' hac'. (5) `abbrev` (not def) for Closure so hclo applies.
+  (6) simp proves ORDERED Finset subsets but not reordered ones - use intro/rcases-rfl/simp there.
+  (7) linear_combination sign audit: (C-A).(B-D) = -hB; (C-B).(A-D) = -hA; (C-D).(A-B) = +h3
+  (commutativity of scalar products - recompute, don't pattern-match). (8) Nat-literal rw chains need
+  no trailing norm_num ("No goals" error). (9) det4 c d a b = det4 a b c d (even permutation, +1 sign -
+  verified numerically); cross is cyclic-invariant. (10) Set.ncard_coe_finset needs the FINSET-coed set
+  as the T argument (Set-literal {q0,..} elaborates to Set.insert and does not match).
+- NEXT QUEUE: (1) try the closure in orthocentric form OR release with this state; (2) leaf file to carry
+  the inlined classification + `apply H3_of_closure; sorry` shape once the next compile check passes;
+  (3) desk note + wiki reports posted this turn.
