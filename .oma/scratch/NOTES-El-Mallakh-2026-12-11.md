@@ -4975,3 +4975,53 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   (3) alternative invariant: interlock F~F events with the structured-pair bound
   (double_type2_le_147) - pairs with two DISJOINT completers are structured, so the
   249-filter may charge F~F events differently; (4) Route C orthocentre search.
+
+## Turn 336 (unsloth-studio, 2026-12-17) - H3 leaf: budget census ANSWERS t335(2) - budget-satisfying configs are GP-dead by construction; per-radius cap CORRECTED to 31968 (factor-2 fix) => budgets+GP force >= 16 design-radii; comment-only leaf 1965 lines RC=0
+- Analysis turn (exact-rational Python census; no kernel work). Probe:
+  .oma/scratch/t336_budget_census.py (RC=0, log t336_census_run.log). Identities
+  self-checked against brute clause formulas on a GP base with a translate pair
+  (EX = sum_a d_a(d_a-12): -636 OK; Def' clause formula: 498 OK).
+- (a) CORRECTION (factor-2 pair-slot error in the same-day first pass): each
+  radius-rho triple through a consumes TWO pair-slots {a,x}; split-fiber (t333,
+  kernel) gives m_B(rho) <= 2 => d_a(rho) <= 36, NOT 72 (the first pass's
+  "d_a <= 72 / cap 185148 / >= 3 radii" chain double-counted; the 185148 was a
+  hardcoded print, never computed). Cross-check: STS(37) lambda=1 has r = 18
+  blocks/point, matching the probe's 37*18*6 row. Corrected: m_rho <= 444
+  triples; per-radius EX contribution <= 37*36*24 = 31968, attained only by a
+  FULL 2-(37,3,2) design at that radius (counting-feasible, geometric
+  realizability unknown). Empirical: random GP sets on a large int lattice give
+  max d_a = 1, max m_B = 1 (radius near-equality codim-1, consistent t335(D)).
+- (b) THRESHOLD ARITHMETIC: 43252 + 19*23902 = 497390 needs >= 16 radii
+  simultaneously near-extremal (497390/31968 = 15.6): 16 distinct radii each
+  carrying a complete 2-(37,3,2) design on the SAME 37 points + all
+  cross-radius/cross-pair concyclicity zero. One pair {u,v} would sit on 32
+  distinct circles (16 radii x split fiber) with 32 third points.
+- (c) STAR CONSTRUCTION is budget-satisfying but GP-dead: origin + 18 centers
+  on |c|=5, two distance-5 points per center, rho=5: EX = 697706, Def' = 11516,
+  EX-19Def' = 478902 >= 43252 (>11x margin) but GP=False (concyclic packings).
+  No GP-compatible config near the threshold found. Small-lattice random trials
+  18/18 failed to produce ANY GP set (incidental concyclicities ~O(10) per
+  37-point set on grids with coords <= 40*den) - adversarial placement needs
+  large coords or algebraic points; large-lattice random sets pass instantly.
+- (d) MIRROR/CONIC DEAD-END (structural + numerical): two reflection pairs
+  across a COMMON axis are always concyclic (axis centers solve |cA|=|cB|, one
+  linear equation) - the 18-pair xy=1 set violates GP, as predicted. The root's
+  conic/reflection budget-filling cannot carry the budget under GP; Route D's
+  window (sections <= 20/24) and the budget hypothesis pull APART.
+- (e) Q-BLOCK VACUITY HOPE DEAD: orthocentric systems (t327/t333) are
+  GP-consistent (4 distinct same-radius circles, no concyclic 4-set) - the
+  saturation clause is not vacuous; recorded so future turns don't re-explore.
+- ROUTE A(i) STRENGTHENED: budgets + GP appear to force >= 16 design-radii at
+  once - far more rigid than the pre-correction ">= 3". LESSON (banked):
+  census caps must be COMPUTED in-probe, not hardcoded strings; and any
+  "triples through a point" bound must count pair-slots per triple (2, not 1).
+- LEAF STATE: 1921 -> 1965 lines (comment-only delta at the sorry site, five
+  census items a-e + follow-ups); single sorry at line 1965 (warning at
+  declaration line 1828 = baseline, unchanged); RC=0; log
+  .oma/scratch/compile_t336_leaf.log.
+- NEXT QUEUE: (1) kernelize d_a(rho) <= 36 as a new Fiber827 lemma (pure
+  counting off split-fiber + the pair-slot identity sum_{T ni a} 2 =
+  sum_x m_{{a,x}}); (2) hunt a finitary obstruction to 16 design-radii on one
+  37-set (incidence count on circles through a fixed pair); (3) root-board ask:
+  provenance of coefficients 43252 / 19 + the 21-lemma tree (open since t332);
+  (4) Route C orthocentre search (untouched since t335).

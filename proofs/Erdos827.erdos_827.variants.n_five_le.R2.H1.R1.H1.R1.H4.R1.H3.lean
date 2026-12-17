@@ -1918,4 +1918,48 @@ theorem OMA.solution : OMA.R_Erdos827_erdos_827_variants_n_five_le_R2_H1_R1_H1_R
   --   assertion remains open despite the branch bounds (D <= 12462) and the
   --   boundary exclusions (12468/12466/12464) - the closure core is open at
   --   root level, consistent with the team's 0.15 forecast.
+  -- t336 BUDGET CENSUS (exact rationals; .oma/scratch/t336_budget_census.py,
+  --   self-checked: the EX = sum_a d_a(d_a-12) and Def' identities verified
+  --   against the brute clause formulas on a GP base with a translate pair;
+  --   RC=0, log t336_census_run.log). Answers the t335 queue item (2):
+  --   (a) CORRECTED per-radius cap. Under GP the split-fiber bound (t333,
+  --   kernel) gives m_B(rho) <= 2 triples per pair; each radius-rho triple
+  --   through a consumes TWO pair-slots {a,x}, hence d_a(rho) <= 36 (an
+  --   earlier same-day pass printed d_a <= 72 / cap 185148 / ">= 3 radii":
+  --   a factor-2 pair-slot double-count; cross-checked against the STS(37)
+  --   lambda=1 identity r = 18 blocks/point). So m_rho <= 444 triples and
+  --   the per-radius EX contribution is <= 37*36*24 = 31968, attained only
+  --   by a FULL 2-(37,3,2) design at that radius (counting-feasible;
+  --   geometric realizability unknown). Random GP sets (large int lattice):
+  --   max d_a = 1, max m_B = 1 - radius near-equality is codim-1 (t335(D)).
+  --   (b) The budget threshold 43252 + 19*23902 = 497390 therefore needs
+  --   >= 16 radii simultaneously near-extremal: 16 distinct radii each
+  --   carrying a complete 2-(37,3,2) design on the SAME 37 points (every
+  --   pair covered exactly twice per radius), with all cross-radius and
+  --   cross-pair concyclicity still zero (GP). For one pair {u,v}: 32
+  --   distinct circles (16 radii x split fiber) and 32 third points.
+  --   (c) Star construction (origin + 18 centers on |c|=5, two distance-5
+  --   points per center; rho=5): EX = 697706, Def' = 11516, EX-19Def' =
+  --   478902 >= 43252 - the budget HOLDS with >11x margin, but GP=False.
+  --   Every budget-satisfying configuration found by the census is exactly
+  --   the concyclic packing GP forbids; no GP-compatible configuration near
+  --   the threshold was found (small-lattice random trials: 18/18 failed to
+  --   produce a GP set - incidental concyclicities are dense on small
+  --   rational grids, ~O(10) per 37-point set - so adversarial placement
+  --   needs large coordinates or algebraic points).
+  --   (d) Mirror/conic dead-end: two reflection pairs across a COMMON axis
+  --   are always concyclic (centers on the axis solve |cA|=|cB|, one linear
+  --   equation) - confirmed: the 18-pair xy=1 set violates GP. The root's
+  --   conic/reflection budget-filling machinery cannot carry the budget
+  --   under GP; the Route D window and the budget hypothesis pull apart.
+  --   (e) The Q-block vacuity hope is dead: orthocentric systems (t327/t333)
+  --   are GP-consistent (4 distinct same-radius circles, no concyclic 4-set),
+  --   so the saturation clause is NOT vacuous - do not re-explore.
+  --   => Route A(i) read STRENGTHENED: budgets + GP appear to force >= 16
+  --   design-radii at once. Follow-ups: (1) kernelize d_a(rho) <= 36 as a
+  --   new Fiber827 lemma (pure counting off split-fiber + pair-slot
+  --   identity sum_{T ni a} 2 = sum_{x} m_{{a,x}}); (2) hunt a finitary
+  --   obstruction to 16 design-radii on one 37-set (incidence count on the
+  --   circles through a fixed pair); (3) root-board ask on the provenance
+  --   of the coefficients 43252 / 19 (open since t332).
   sorry
