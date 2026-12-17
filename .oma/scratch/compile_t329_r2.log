@@ -1,0 +1,24 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t329_rich.lean:74:37: error: Application type mismatch: The argument
+  hU3.left
+has type
+  U ⊆ X
+of sort `Prop` but is expected to have type
+  ?m.556
+of sort `Type ?u.240` in the application
+  @erase_subset_erase ?m.556 ?m.557 hU3.left
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t329_rich.lean:75:40: error: Type mismatch
+  hU3.right
+has type
+  #U = 3
+but is expected to have type
+  #U - 1 = 2
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t329_rich.lean:89:67: error: Application type mismatch: The argument
+  hB
+has type
+  B ∈ powersetCard 2 (X.erase a)
+but is expected to have type
+  ?m.741 ∈ filter ?m.738 (powersetCard ?m.732 ?m.734)
+in the application
+  mem_filter.mp hB
+'OMA.Rich827.rich_vertex' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+RC=1

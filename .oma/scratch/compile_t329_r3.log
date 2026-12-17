@@ -1,0 +1,4 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t329_rich.lean:91:40: error(lean.unknownIdentifier): Unknown identifier `not_mem_erase`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t329_rich.lean:98:14: error(lean.unknownIdentifier): Unknown identifier `card_insert_of_not_mem`
+'OMA.Rich827.rich_vertex' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+RC=1

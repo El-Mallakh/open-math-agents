@@ -4749,3 +4749,40 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   geometric closure.
 - NEXT QUEUE: (1) closure attack in orthocentric + fan-interlock form (Def' <= 20014 is now
   kernel-available context); (2) else release with this state.
+
+## Turn 329 (2026-12-17 ~14:10Z) - H3 leaf: RICH_VERTEX proved (budget => dense radius) + closure context enriched
+- NEW (.oma/scratch/t329_rich.lean, RC=0 ZERO warnings, std-3 axioms; spliced into the leaf -
+  leaf RC=0, single-sorry warning = baseline profile):
+  * OMA.Rich827.rich_vertex : (43252 + 19 Def' <= EX) => exists a in X, exists r, 13 <= (F_a r).card
+    where F_a r = {B in (X-a)^2 : {a} cup B on a circle of radius r}.
+    Proof: every class size <= 12 => every EX term vanishes (Nat truncation) => EX = 0 =>
+    contradicts b1. Class sizes compared through the radius colouring c (radius_coloring,
+    importable, no private exists_radius needed); U |-> U.erase a injects {U in X^3 : a in U}
+    into (X-a)^2 (card_le_card_of_injOn + track).
+  * OMA.solution ENRICHED: the closure sorry now sits in a context carrying the kernel-proved
+    hfan : EX + 18 Def' <= 803862 (t328), hD1 : Def' <= 20557, hD2 : Def' <= 20014 (omega from
+    b1/b2 + hfan), and hor : Q orthocentric (t327 monoK4_orthocentric applied to the closure's
+    Q data directly).
+- ANALYSIS (handoff bridge, also written into the leaf file): a mono K4 under GP is an
+  ORTHOCENTRIC SYSTEM = {triangle, its orthocentre}; all four face circumradii are then
+  AUTOMATICALLY equal (sine rule: angle BHC = 180 - A gives BC / sin(BHC) = 2R). So finding the
+  closure's Q = finding a triangle of X whose orthocentre lies in X; rich_vertex is the
+  kernel-proved entry point (budget => the dense radius where the search must start).
+- DEGREE-ROUTE SLACK (analysis, banked): the noY contradiction |D| >= 11351 vs |D| <= 11322
+  needs Sigma_a (L{a}).card <= 128870; the uniform bound gives 37 * 3465 = 128205 - slack 665
+  (total excess tolerance over the uniform per-vertex bound). Relevant if the Q data can bound
+  L{a} at rich vertices WITHOUT thin (the only missing degree input).
+- COMPILE LESSONS (5 rounds r1-r5, banked): (1) this Mathlib is camelCase: notMem_erase,
+  card_insert_of_notMem (snake_case = unknown identifier). (2) beta-redex traps: goals like
+  (fun U => U.erase a) U and hypotheses hEq : (fun U => U.erase a) U1 = ... do NOT match
+  syntactically for rw - ascribe (have h : U1.erase a = U2.erase a := hEq) or finish with
+  exact/congrArg (defeq checks). (3) erase_subset_erase mismatched its expected shape here -
+  prove erase-subsets elementwise: mem_erase.mpr <ne_of_mem_erase, h.1 (mem_of_mem_erase hx)>.
+  (4) no card_congr lemma - use congr 1 + filter_congr for card equalities of filters.
+  (5) filter_congr's intro B hB gives the UNFILTERED membership: mem_powersetCard.mp hB
+  directly (mem_filter.mp hB fails).
+- LEAF STATE: proofs/...H4.R1.H3.lean = 1328 lines; proved helper blocks: t327 (orthocentric
+  classification + H3_of_closure), t328 (fanEX interlock + budget corollaries), t329
+  (rich_vertex); OMA.solution = apply H3_of_closure + enriched closure context + ONE sorry.
+- NEXT QUEUE: the closure core itself (triangle+orthocentre search from the dense-radius
+  structure, or the degree route using the 665 slack); or release with this state.

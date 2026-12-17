@@ -1,0 +1,2 @@
+'OMA.Rich827.rich_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC=0
