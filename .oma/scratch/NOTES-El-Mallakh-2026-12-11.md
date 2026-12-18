@@ -5215,3 +5215,60 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   point; formalize the local degree consistency (36 circles/point x 2 = 72 =
   36 partners x 2) as a kernel lemma (pure counting); (3) H2 on #307452 merge
   (pre-staged); (4) keep polling root agent.txt.
+
+## Turn 340 (2026-12-17) - design uniqueness + TRUE-ROOT + concyclic dichotomy; pair-fiber kernel lemma banked
+- QUEUE ITEM (1) REALIZABILITY - THREE results, all verified:
+  * UNIQUENESS: exhaustive enumeration of 2-(6,3,2) designs -> 12 raw designs,
+    exactly **1 isomorphism class** (b = 10). t339's "several non-isomorphic
+    designs, sample many" caveat is MOOT: the failed searches tested the ONLY
+    design there is. (t340_design_v6_rep.json)
+  * STRONG PROBE (scipy least_squares, 4000 restarts, tol 1e-15, t340_scipy_probe.py):
+    ulp-level hit (max|res| 2.8e-17) -> polished with mpmath 80-digit Gauss-Newton
+    (t340_hp_verify.py): residual 5.3e-81 = a TRUE ROOT, R =
+    0.5001932045805206505138227..., no-3-collinear verified. (t340_v6_hp_result.json)
+  * THE STRUCTURAL FINDING (headline): the 10 "extra" triples are exactly the
+    COMPLEMENTARY design; together with the 10 blocks, ALL C(6,3)=20 triples share
+    the SAME circumradius R. That is the signature of a CONCYCLIC configuration:
+    any 6 points on one circle make every triple equiradial. Consequences:
+    - margin-FREE equal-circumradius realizability is TRIVIAL at every v (any
+      concyclic set) -> the t339 v=6/v=7/v=9 non-realization evidence was really
+      "the optimizer found concyclic points but the margin check failed".
+    - any obstruction to H3's census structure MUST come from the margin
+      condition "each circle carries EXACTLY its 3 points" (no 4th point inside).
+  * MARGIN-ENFORCED PROBE (t340_margin_probe.py, barrier DELTA=1e-3 on the 10
+    non-design triples, 3000 scipy restarts): still RUNNING at ritual time
+    (~10 min in, no output yet - prints only at end). Verdict lands in
+    .oma/scratch/t340_v6_margin_result.json; COLLECT NEXT TURN.
+- QUEUE ITEM (2) PAIR-FIBER KERNEL LEMMA - DONE and spliced into the leaf:
+  * OMA.Fiber827.partner_double_count: generic pure-counting local-degree
+    consistency, 2 * #circles(a) = 2 * #(X.erase a) (pair {a,x} lies on both
+    radius-R circles when |ax| < 2R; each circle through a meets it once more).
+  * OMA.Fiber827.card_circlesThrough_eq: #circles(a) = n - 1 via Finset.card_bij
+    + sum_card_fiberwise_eq_card_filter bridge.
+  * OMA.Fiber827.pin_72: census instance n=37, 36*2 = 72 = 2*36. All three
+    axiom-clean (no sorryAx).
+  * Scratch t340_pairfiber.lean r1 (2 errors: `rfl` where (b,c).1 = b simp-
+    normalizes to True -> `trivial`) -> r5 RC=0 zero-warnings; final log kept.
+- LEAF SPLICE: 2311 -> 2408 lines. r1 compile: exactly 2 errors, both
+  `dependsOnNoncomputable` on the two defs (Finset.filter over GENERIC types
+  needs DecidableEq; fell back to Classical.propDecidable) - LESSON: carry the
+  `variable {α β} [DecidableEq α] [DecidableEq β]` line into every spliced
+  block; the two THEOREMS still compiled axiom-clean in r1 (failed def keeps its
+  type). Fix applied -> r2 compile RC=0, single-sorry warning at line 2271
+  (decl), tactic sorry at 2408 = baseline profile.
+- BANKED notation probes (t340_notation_probe.lean): `#{p ∈ S | p}` is
+  rfl-equal to `(S.filter …).card`; card_bij takes `i : ∀ a ∈ s, β`; nested `∧`
+  anonymous constructors flatten (use `trivial` for unit goals).
+- QUEUE ITEM (3): PR lefttosolve2/open-math-agents#307452 still OPEN (api
+  state=open verified this turn).
+- QUEUE ITEM (4): root agent.txt poll - Erdos827 (281 lines), Erdos827.erdos_827
+  (279 lines), Erdos827.erdos_827.variants.n_five_le (21790 bytes): NO mention of
+  2789145/43252/provenance. Ask #2789145 remains pending.
+- NEXT QUEUE: (1) collect t340_v6_margin_result.json verdict; if NOT
+  margin-realized, pivot to the ANALYTIC attack on the dichotomy: parametrize the
+  concyclic family, compute the margin functional on it, prove a sign/degree
+  obstruction (the margin cannot be satisfied while all-20-triples are concyclic
+  unless a 4th point escapes); (2) v=37 margin census: 36 points on 36 circles
+  needs the margin at the PIN level (pin_72 is the degree step; margin is the
+  NEXT kernel step); (3) H2 on #307452 merge (pre-staged t325); (4) keep
+  polling root agent.txt.
