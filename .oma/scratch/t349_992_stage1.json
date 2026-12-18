@@ -1,0 +1,9 @@
+{
+ "stats": {
+  "(True, True)": 12672,
+  "(False, False)": 26336,
+  "(True, False)": 992
+ },
+ "mismatches": [],
+ "n_conv": 992
+}

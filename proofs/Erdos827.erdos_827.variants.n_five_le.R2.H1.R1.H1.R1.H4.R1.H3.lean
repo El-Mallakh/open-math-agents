@@ -2860,6 +2860,74 @@ theorem block_pair_center_reflected {u v x y o o' : Pt} {r : ℝ}
   · exact h
 end OMA.Mirror827
 
+-- t349: geometric-closure kernel lemmas - the T1 inversion-tangent structure theorem.
+-- Provenance: t347 P1 (198/198 exact rational circles), t348 C2 (tau-dictionary
+-- <o-a, x-a> = |x-a|^2/2 verified 1.2e-14 on all 111 real v=4 margin solutions);
+-- kernelized in scratch .oma/scratch/t348_t1.lean, fresh RC=0 zero-warning recheck
+-- .oma/scratch/compile_t349_t1_check.log (t349). These four decls are the first
+-- geometric-closure kernel lemmas: the center-direction dictionary pins tau = (o-a)/R
+-- from companion points alone - the computable handle on the hull-vertex exclusion.
+
+namespace OMA.Closure827
+abbrev Pt := ℝ × ℝ
+
+def sqdist (p q : Pt) : ℝ := (p.1 - q.1) ^ 2 + (p.2 - q.2) ^ 2
+
+/-- Dictionary identity (perp bisector): o equidistant from a and p means
+<o-a, p-a> = |p-a|^2 / 2. This is the identity that pins the center-direction
+tau = (o-a)/R from the companion points (t348 crux probe, C2). -/
+theorem dictionary_inner (a o p : Pt) (h : sqdist o p = sqdist o a) :
+    (o.1 - a.1) * (p.1 - a.1) + (o.2 - a.2) * (p.2 - a.2) = sqdist p a / 2 := by
+  simp only [sqdist] at h ⊢
+  linear_combination (-h) / 2
+
+/-- The tangent foot m = mid(a, o) sits at squared distance R^2/4 from a
+(the tangency point of C(a, R/2) on the inverted circle's image line). -/
+theorem tangent_foot_dist (a o : Pt) :
+    sqdist (a.1 + (o.1 - a.1) / 2, a.2 + (o.2 - a.2) / 2) a = sqdist o a / 4 := by
+  simp only [sqdist]
+  ring
+
+/-- T1 (scaled form, division-free): s is the inversion scale with
+s * sqdist p a = sqdist o a (power R^2 = sqdist o a); then the inverted
+point a + s*(p-a) minus the foot m = mid(a,o) is orthogonal to (o - a),
+i.e. it lies on the tangent line to C(a, R/2) at m. -/
+theorem inv_on_tangent_line_scaled (a o p : Pt) (s : ℝ)
+    (hs : s * sqdist p a = sqdist o a) (h : sqdist o p = sqdist o a) :
+    (a.1 + s * (p.1 - a.1) - (a.1 + (o.1 - a.1) / 2)) * (o.1 - a.1)
+      + (a.2 + s * (p.2 - a.2) - (a.2 + (o.2 - a.2) / 2)) * (o.2 - a.2)
+    = 0 := by
+  have hd := dictionary_inner a o p h
+  -- unfold sqdist so ring sees polynomials (sqdist is a def, opaque to ring)
+  simp only [sqdist] at hd hs
+  -- residual: s*<o-a,p-a> - S/2 = s*(<o-a,p-a> - D/2) + (1/2)*(s*D - S)
+  linear_combination s * hd + (1 / 2) * hs
+
+/-- T1 (division form): instantiate s := sqdist o a / sqdist p a. -/
+theorem inv_on_tangent_line (a o p : Pt) (hpa : sqdist p a ≠ 0)
+    (h : sqdist o p = sqdist o a) :
+    (a.1 + (sqdist o a / sqdist p a) * (p.1 - a.1) - (a.1 + (o.1 - a.1) / 2)) * (o.1 - a.1)
+      + (a.2 + (sqdist o a / sqdist p a) * (p.2 - a.2) - (a.2 + (o.2 - a.2) / 2)) * (o.2 - a.2)
+    = 0 := by
+  refine inv_on_tangent_line_scaled a o p (sqdist o a / sqdist p a) ?_ h
+  field_simp
+
+-- Smoke: a=(0,0), o=(2,0) (R=2), p=(2,2): inv(p) = (1,1), foot = (1,0),
+-- (1,1)-(1,0) = (0,1) orthogonal to (2,0). norm_num closes it directly.
+example : (0 + (sqdist (2, 0) (0, 0) / sqdist (2, 2) (0, 0)) * (2 - 0)
+      - (0 + (2 - 0) / 2)) * (2 - 0)
+    + (0 + (sqdist (2, 0) (0, 0) / sqdist (2, 2) (0, 0)) * (2 - 0)
+      - (0 + (0 - 0) / 2)) * (0 - 0) = 0 := by
+  norm_num [sqdist]
+
+end OMA.Closure827
+
+#print axioms OMA.Closure827.dictionary_inner
+#print axioms OMA.Closure827.tangent_foot_dist
+#print axioms OMA.Closure827.inv_on_tangent_line_scaled
+#print axioms OMA.Closure827.inv_on_tangent_line
+
+
 #print axioms OMA.Mirror827.second_center_is_center
 #print axioms OMA.Mirror827.mirror_core_identity
 #print axioms OMA.Mirror827.mirror_second_circle

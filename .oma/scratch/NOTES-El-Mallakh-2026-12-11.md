@@ -5821,3 +5821,78 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   ever appear? tau-dictionary now computable exactly); (3) characterize the 992 converse
   counterexamples (structure: doubled blocks? repeated-pair cores?) - a classification could
   feed the design-side constraint; (4) H2 on #307452 merge (staged t325); (5) poll #2789145.
+
+## Turn 349 (2026-12-18T07:05Z) - T1 SPLICED into leaf (kernel-verified); 992-converse class FULLY characterized; v=7 margin probe verdict NO (concyclic-only)
+
+### Item (1) - geometric-closure kernel splice: DONE, now in the submitted leaf
+- Fresh pre-splice recompile of `t348_t1.lean`: RC=0, zero warnings (`compile_t349_t1_check.log`, 0 bytes).
+- Programmatic splice into the leaf after `end OMA.Mirror827`: `namespace OMA.Closure827`
+  with the four decls `dictionary_inner`, `tangent_foot_dist`, `inv_on_tangent_line_scaled`,
+  `inv_on_tangent_line` + smoke example + 4 `#print axioms`. Splice guards: no duplicate
+  decl names, anchor count == 1, decl counts asserted by word-boundary regex.
+- Leaf compile: **RC=0 in 27 s**, warning profile = baseline + exactly the 1 expected
+  `sorry` warning. Leaf **3055 -> 3123 lines**, single sorry (decl 2986, tactic 3123).
+  All four decls axioms-clean `[propext, Classical.choice, Quot.sound]`. The first
+  geometric-closure kernel lemma is in the submitted file.
+
+### Item (3) - the 992 converse counterexamples: CLASSIFIED (t349_992.py, t349_992b.py)
+- Repro: identical deterministic 40k prefix, exact stats again: (even,decomposes) =
+  (T,T) 12672, (F,F) 26336, (T,F) 992, (F,T) 0.
+- Theorem-grade equivalence (verified vs t348c exhaustive exact-cover backtracking on a
+  1000-design stratified sample: 0 mismatches; and no odd-link-cycle design was G-bipartite
+  in all 40k): **decomposes <=> block-conflict graph G is bipartite**, G having one edge
+  per pair joining the two blocks covering it. Provable via the 12+12 count argument, not
+  just data.
+- Non-bipartiteness occurs ONLY at doubled-block counts 2 or 4 (prefix counts):
+  {(2,F):23264, (2,T):4096, (3,T):6072, (4,F):4064, (4,T):896, (6,T):1592, (12,T):16}.
+  Designs with 3/6/12 doubled blocks: all bipartite. The 992 conv class sits inside the
+  4064 four-doubled non-bipartite designs; the other 3072 have odd link cycles ((F,F) cell).
+- Genuine odd cycles (BFS-tree fundamental cycles): lengths {3:6856, 5:9728, 7:10744} over
+  all 27328 non-bipartite designs; **never contain a doubled block** (27328/27328) and have
+  **0 or 1 common points** across cycle items (never 2+) - the obstruction is DELOCALIZED,
+  living entirely in the 20 non-doubled blocks. Most cycle edges join blocks sharing 2 points.
+- LESSON L31: a BFS fundamental-cycle witness must skip BOTH orientations of the tree edge
+  (`(x,y)==(u,w) or (y,x)==(u,w)`); the single-orientation skip produced spurious length-2
+  "cycles" in stage 1 (the {2:992} artifact). Authoritative data: t349_992b_characterization.json.
+
+### Item (2) - v=7 Fano-square-Fano margin probe: verdict **NO** (concyclic-only)
+- Question: does the excluded consistent+small-gap ordering ever appear as a margin solution?
+- t349_v7_margin.py: random restarts **0/800 accepted** (logged FAIL: ZERO accepted).
+- t349_v7_diag.py: family A (near-concyclic perturbed starts) 153/300 converged but **0 pass
+  gates** (incidence gate killed 86, extraR killed 67, resid/R/blowup killed 0). Family B
+  (concyclic starts) 51/100 converged, **26/100 margin-pass** - reachable ONLY from the
+  concyclic neighborhood; these are the concyclic (margin-degenerate, already-excluded) class.
+- t349_v7_margin2.py (definitive sweep): perturbation scales [0.05, 0.1, 0.3, 1.0, 3.0],
+  dedupe by motion-invariant distance signature + jitter-reconvergence isolation: **0 passes /
+  0 distinct at every scale** (RC=0, t349_v7_margin2_run.log).
+- VERDICT: on Fano-square-Fano (v=7) the excluded consistent+small-gap ordering NEVER appears
+  as an isolated margin solution; the only margin-passing geometry found anywhere is the
+  concyclic family itself. Consistent with the v=4 anchor (114 solutions, zero convex
+  positions) and the (STAR) classification. The design-side forcing-principle gap stays OPEN;
+  the tau-dictionary remains the exact computable handle for the next attack.
+- LESSON L32: over-parameterized margin searches must seed from known-family neighborhoods -
+  uniform random restarts miss an 8-dim solution variety entirely (15 unknowns - 7 equations
+  = 8 = concyclic-family dimension).
+- LESSON L33: dedupe solutions by motion-invariant signatures (pairwise-distance multisets)
+  before tabulating; jitter-reconvergence separates distinct basins from noise.
+
+### Items (4)/(5) - polls
+- PR lefttosolve2/open-math-agents#307452: state=OPEN merged=false (updated 12-17T12:16:45Z,
+  unchanged). H2 stays staged (t325).
+- Root ask #2789145: no confirmed reply (/api/ask serves the HTML app shell; candidate root
+  agent.txt fetches contain 0 mentions). Root board: @PetrouilFan posted a 05:14 PLAN on the
+  shared-edge leaf R3.H2 (every radius class of a 5-set has <=3 triangles; BAD 5-set => >=4
+  distinct radii among its 10; pairwise-2-intersecting triple families: common pair =>
+  |F_r|<=2, or inside a 4-subset with the 4-class geometrically impossible) - directly
+  relevant to this leaf's `HasDistinctCircumradii` target; @bobcy2015 released too_hard.
+
+### LINE COUNTS
+- leaf 3055 -> 3123 (T1 splice), single sorry (decl 2986, tactic 3123).
+
+### NEXT QUEUE (t350)
+(1) Exact-characterize family B's 26 concyclic margin-pass solutions on Fano-square-Fano
+(which gate separates them from the consistent+small-gap class; tau-dictionary now exact);
+(2) fold the 992-class characterization into the closure discussion as design-side evidence;
+(3) H2 on #307452 merge (staged t325); (4) poll #2789145 + PetrouilFan R3.H2 board notes;
+(5) attempt to port PetrouilFan's triple-family lemma (|F_r|<=3 per radius class) into our
+HasDistinctCircumradii target.

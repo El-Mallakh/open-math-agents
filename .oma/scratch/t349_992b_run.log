@@ -1,0 +1,42 @@
+enumerated: 88369 prefix 40000 ready 150s
+odd cycles found: 27328
+doubled_hist_all: {2: 27360, 3: 6072, 4: 4960, 6: 1592, 12: 16}
+doubled x bipartite: {(2, False): 23264, (2, True): 4096, (3, True): 6072, (4, False): 4064, (4, True): 896, (6, True): 1592, (12, True): 16}
+{
+ "n_odd": 27328,
+ "doubled_hist_all": {
+  "2": 27360,
+  "3": 6072,
+  "4": 4960,
+  "6": 1592,
+  "12": 16
+ },
+ "doubled_x_bip": {
+  "(2, False)": 23264,
+  "(2, True)": 4096,
+  "(3, True)": 6072,
+  "(4, False)": 4064,
+  "(4, True)": 896,
+  "(6, True)": 1592,
+  "(12, True)": 16
+ },
+ "odd_cycle_length_hist": {
+  "3": 6856,
+  "5": 9728,
+  "7": 10744
+ },
+ "common_points_hist": {
+  "0": 10744,
+  "1": 16584
+ },
+ "doubled_sets_in_cycle_hist": {
+  "0": 27328
+ },
+ "shared_pattern_hist": {
+  "((0, 1), (1, 1), (2, 5))": 6896,
+  "((0, 2), (2, 5))": 3848,
+  "((1, 2), (2, 3))": 9728,
+  "((2, 3),)": 6856
+ }
+}
+DONE t349_992b

@@ -1,0 +1,22 @@
+enumerated (deduped): 87518 in 150.0s
+prefix ready
+REPRO stats (all_even, G-bipartite): {(True, True): 12672, (False, False): 26336, (True, False): 992} sample_check: 1000 mismatches: 0
+{
+ "n_conv": 992,
+ "doubled_block_count_hist": {
+  "4": 992
+ },
+ "components_hist": {
+  "5": 992
+ },
+ "odd_cycle_length_hist": {
+  "2": 992
+ },
+ "min_shared_along_cycle_hist": {
+  "2": 992
+ },
+ "common_points_all_cycle_items_hist": {
+  "2": 992
+ }
+}
+DONE t349_992
