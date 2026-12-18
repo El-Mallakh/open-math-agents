@@ -6817,3 +6817,59 @@ via /api/desk/next?problem=...; fresh note budget; note #1 on new lease, id
     no_442 fully proved - the last A2 axiom dies);
 (3) exact algebraic A1 certification; (4) H2 staged on #307452 merge; polls.
 Lease c9a72578 - note #6 on lease.
+
+## Turn 362 (2026-12-18) - orbit4 x spreadB coexistence: EXACT symbolic KILL via complete polynomial factorization (no Groebner needed)
+
+### Result
+`t362_groebner_cert.py` - green end-to-end, result in `t362_groebner_result.json`:
+1. Similarity-normalize: F1 circle = unit circle at origin (`x^2+y^2=2x`), rational
+   parameterization `C(t) = (2/(1+t^2), 2t/(1+t^2))`; orbit-4 shape becomes the PURE
+   polynomial system `p1=C(t1), p2=C(t2), w=C(t3), p3=p1-w, p4=p2-w` over Q.
+2. STEP 1: all four F1 common-radius identities verify to exactly 0.
+3. STEP 2/3: each F2 equation `E(T) = |ab|^2|bc|^2|ca|^2 - 4K^2` FACTORS COMPLETELY:
+   - `E014 = -256 t2 (t1-t2)(t1^2+1)(t2-t3)^2(t2^2+1)^2(t3^2+1)^2(t1 t3+1)` (cyclic
+     siblings analogous). The factorization IS the certificate - zero Gröbner bases.
+4. The kill: over R, `(t^2+1) > 0`, so a 4-branch joint case analysis
+   (`t2=0 \/ t1 t3 = -1` x `t1=0 \/ t2 t3 = -1`) forces `t1=t2 \/ t1=t3 \/ t2=t3`;
+   each verified to mean an exact point coincidence (`p1=p2`, `p3=p0`, `p4=p0`),
+   and the `t = oo` chart likewise forces coincidences. NO non-degenerate coexistence.
+   Every branch step asserted in code. => orbit4 x spreadB A2 kill PROVED exactly.
+5. Census reconciliation: t361 "concyclicity[0,1,2,3] 306/368" mode is now EXPLAINED -
+   branch `p3=p0` gives `concyc_margin({0,1,2,3}) = 0` exactly (verified numerically):
+   the margin code's skip-one-point circle passes through the duplicate. Algebra and
+   census fully consistent; exact algebra is authoritative.
+
+### LESSONS (banked)
+- L42: the t360/t361 census `r2sq` omits a factor 4 - harmless for ratios, FATAL for
+  absolute-radius normalization. Caught because STEP 1 (common-radius check) failed
+  first. Always re-derive squared distances from the parameterization, never inherit.
+- L43: never `expand` a factored form (destroys the certificate, minutes of CPU), and
+  never `expand` deg-24 5-var products - that was the old 25-min wall. Keep factored;
+  factor unexpanded `together` numerators.
+
+### sBsB progress (3 reps = the harder 210/270)
+- SpreadB polynomial system built: unit circle at origin, `p3=(p0+p1)+P(s3)`,
+  `p4=(p0+p2)+P(s4)`, cap + 3 cross-multiplied F2 ratio equations. 5 unknowns, 4
+  equations -> expected 1-dim real variety (census degeneracy hist shows modes are
+  concyclicity[0,1,3,4] dominant (82/88/80) and `p2=p4` for rep0 (~100), with
+  `p2=p4 <=> s0*s4 = -1` - same anti-podal factor shape as o4).
+- CAP factors: `-8 prod(s_i^2+1) * M(s0..s4)`, M dense irreducible (deg <=2/var);
+  full factorization cached in `t362_sbsb_rep0_capfactor.json`.
+- Ratio numerators cached UNEXPANDED in `t362_sbsb_rep0_ratios.py`. Direct `factor`
+  probe on ratio1: inconclusive (tool budget hit) - retry with the fiber strategy.
+
+### Files
+t362_groebner_cert.py / t362_groebner_result.json / t362_groebner_partial.json /
+t362_sbsb_rep0_capfactor.json / t362_sbsb_rep0_ratios.py / t362_cache_rep0.log.
+lean UNCHANGED (leaf 3502 lines, single sorry = OMA.solution decl 3049 / tactic 3186).
+
+### NEXT QUEUE (t363)
+(1) sBsB FIBER strategy: treat (s0,s1,s2) as parameters, solve cap+ratios in (s3,s4)
+    (2-var resultants are fast), project the degeneracy claim to 2 variables;
+    fallback: cover certificate `(prod D)^N in I` with D = product of concyclicity/
+    coincidence determinants (Groebner membership).
+(2) Lean kernelization of the finished o4xsB certificate: the four factorization
+    identities are `ring`-checkable, the case analysis is elementary; wire into the
+    A2 pipeline after the t358 parallelogram/circle structure lemma.
+(3) List->Finset splice -> case-reduced no_442 (last A2 axiom dies); (4) exact
+    algebraic A1 certification; (5) H2 staged on #307452 merge; polls.
