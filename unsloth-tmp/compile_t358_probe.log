@@ -1,0 +1,2 @@
+'OMA.T358.star_cycle_parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.T358.no_complete_on_parallelogram' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,175 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t358_a2_step2.lean:211:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  c2
+in the target expression
+  sqdist c1 v3 = R
+
+e v1 v2 v3 v4 : Pt
+R : ℝ
+he1 : e ≠ v1
+he2 : e ≠ v2
+he3 : e ≠ v3
+he4 : e ≠ v4
+gnc1 : NoConcyclic4 e v1 v2 v3
+gnc2 : NoConcyclic4 e v2 v3 v4
+gnc3 : NoConcyclic4 e v3 v4 v1
+gnc4 : NoConcyclic4 e v4 v1 v2
+c1 : Pt
+c1e : sqdist c1 e = R
+c11 : sqdist c1 v1 = R
+c12 : sqdist c1 v2 = R
+c2 : Pt
+c2e : sqdist c2 e = R
+c22 : sqdist c2 v2 = R
+c23 : sqdist c2 v3 = R
+c3 : Pt
+c3e : sqdist c3 e = R
+c33 : sqdist c3 v3 = R
+c34 : sqdist c3 v4 = R
+c4 : Pt
+c4e : sqdist c4 e = R
+c44 : sqdist c4 v4 = R
+c41 : sqdist c4 v1 = R
+h : c1 = c2
+⊢ sqdist c1 v3 = R
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t358_a2_step2.lean:219:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  c3
+in the target expression
+  sqdist c2 v4 = R
+
+e v1 v2 v3 v4 : Pt
+R : ℝ
+he1 : e ≠ v1
+he2 : e ≠ v2
+he3 : e ≠ v3
+he4 : e ≠ v4
+gnc1 : NoConcyclic4 e v1 v2 v3
+gnc2 : NoConcyclic4 e v2 v3 v4
+gnc3 : NoConcyclic4 e v3 v4 v1
+gnc4 : NoConcyclic4 e v4 v1 v2
+c1 : Pt
+c1e : sqdist c1 e = R
+c11 : sqdist c1 v1 = R
+c12 : sqdist c1 v2 = R
+c2 : Pt
+c2e : sqdist c2 e = R
+c22 : sqdist c2 v2 = R
+c23 : sqdist c2 v3 = R
+c3 : Pt
+c3e : sqdist c3 e = R
+c33 : sqdist c3 v3 = R
+c34 : sqdist c3 v4 = R
+c4 : Pt
+c4e : sqdist c4 e = R
+c44 : sqdist c4 v4 = R
+c41 : sqdist c4 v1 = R
+hne12 : c1 ≠ c2
+hm : c2 = (e.1 + v2.1 - c1.1, e.2 + v2.2 - c1.2)
+hm1 : c2.1 = e.1 + v2.1 - c1.1
+hm2 : c2.2 = e.2 + v2.2 - c1.2
+h : c2 = c3
+⊢ sqdist c2 v4 = R
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t358_a2_step2.lean:227:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  c4
+in the target expression
+  sqdist c3 v1 = R
+
+e v1 v2 v3 v4 : Pt
+R : ℝ
+he1 : e ≠ v1
+he2 : e ≠ v2
+he3 : e ≠ v3
+he4 : e ≠ v4
+gnc1 : NoConcyclic4 e v1 v2 v3
+gnc2 : NoConcyclic4 e v2 v3 v4
+gnc3 : NoConcyclic4 e v3 v4 v1
+gnc4 : NoConcyclic4 e v4 v1 v2
+c1 : Pt
+c1e : sqdist c1 e = R
+c11 : sqdist c1 v1 = R
+c12 : sqdist c1 v2 = R
+c2 : Pt
+c2e : sqdist c2 e = R
+c22 : sqdist c2 v2 = R
+c23 : sqdist c2 v3 = R
+c3 : Pt
+c3e : sqdist c3 e = R
+c33 : sqdist c3 v3 = R
+c34 : sqdist c3 v4 = R
+c4 : Pt
+c4e : sqdist c4 e = R
+c44 : sqdist c4 v4 = R
+c41 : sqdist c4 v1 = R
+hne12 : c1 ≠ c2
+hm : c2 = (e.1 + v2.1 - c1.1, e.2 + v2.2 - c1.2)
+hm1 : c2.1 = e.1 + v2.1 - c1.1
+hm2 : c2.2 = e.2 + v2.2 - c1.2
+hne23 : c2 ≠ c3
+hn : c3 = (e.1 + v3.1 - c2.1, e.2 + v3.2 - c2.2)
+hn1 : c3.1 = e.1 + v3.1 - c2.1
+hn2 : c3.2 = e.2 + v3.2 - c2.2
+h : c3 = c4
+⊢ sqdist c3 v1 = R
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t358_a2_step2.lean:272:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  o2
+in the target expression
+  sqdist o1 v4 = R
+
+v1 v2 v3 v4 : Pt
+R : ℝ
+hpar1 : v1.1 + v3.1 = v2.1 + v4.1
+hpar2 : v1.2 + v3.2 = v2.2 + v4.2
+hv12 : v1 ≠ v2
+hv13 : v1 ≠ v3
+hv14 : v1 ≠ v4
+gnc : NoConcyclic4 v1 v2 v3 v4
+o1 : Pt
+a1 : sqdist o1 v1 = R
+a2 : sqdist o1 v2 = R
+a3 : sqdist o1 v3 = R
+o2 : Pt
+b1 : sqdist o2 v1 = R
+b2 : sqdist o2 v2 = R
+b4 : sqdist o2 v4 = R
+o3 : Pt
+d1 : sqdist o3 v1 = R
+d3 : sqdist o3 v3 = R
+d4 : sqdist o3 v4 = R
+h : o1 = o2
+⊢ sqdist o1 v4 = R
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t358_a2_step2.lean:288:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  o1
+in the target expression
+  sqdist o3 v2 = R
+
+v1 v2 v3 v4 : Pt
+R : ℝ
+hpar1 : v1.1 + v3.1 = v2.1 + v4.1
+hpar2 : v1.2 + v3.2 = v2.2 + v4.2
+hv12 : v1 ≠ v2
+hv13 : v1 ≠ v3
+hv14 : v1 ≠ v4
+gnc : NoConcyclic4 v1 v2 v3 v4
+o1 : Pt
+a1 : sqdist o1 v1 = R
+a2 : sqdist o1 v2 = R
+a3 : sqdist o1 v3 = R
+o2 : Pt
+b1 : sqdist o2 v1 = R
+b2 : sqdist o2 v2 = R
+b4 : sqdist o2 v4 = R
+o3 : Pt
+d1 : sqdist o3 v1 = R
+d3 : sqdist o3 v3 = R
+d4 : sqdist o3 v4 = R
+hne12 : o1 ≠ o2
+hm : o2 = (v1.1 + v2.1 - o1.1, v1.2 + v2.2 - o1.2)
+hm1 : o2.1 = v1.1 + v2.1 - o1.1
+hm2 : o2.2 = v1.2 + v2.2 - o1.2
+hne23 : o2 ≠ o3
+hn : o3 = (v1.1 + v4.1 - o2.1, v1.2 + v4.2 - o2.2)
+hn1 : o3.1 = v1.1 + v4.1 - o2.1
+hn2 : o3.2 = v1.2 + v4.2 - o2.2
+h : o3 = o1
+⊢ sqdist o3 v2 = R
+'OMA.T358.star_cycle_parallelogram' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.T358.no_complete_on_parallelogram' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

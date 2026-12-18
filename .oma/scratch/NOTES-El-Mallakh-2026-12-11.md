@@ -6436,3 +6436,100 @@ A3 likewise: only the 60/30/20 3-orbits + the 4-class census remain.
 (3) spread-class (orbit 2/3) realizability - t350 mirror-maximality proof;
 (4) exact algebraic A1 certification (Groebner/interval on the radius-1 fiber);
 (5) H2 on #307452 merge (staged); polls. Lease c9a72578 - note #3 on this lease.
+
+## Turn 358 (2026-12-18T12:40Z) - A2 merge-argument STEP 2: parallelogram closing + no-complete-type-on-parallelogram KERNELIZED (r2 RC=0, std-3 axioms); orbit-4 MAP CORRECTION (standalone realizable - the kill is the F1xF2 interaction); the A2 F1=orbit-6 case is CLOSED
+
+### Item (1) - numerics (t358_starcycle_numerics.py -> t358_starcycle_result.json)
+- **(a) orbit-4 star-cycle is REALIZABLE STANDALONE** - MAP CORRECTION: {0,u,v,w}
+  concyclic on circle(c,r2) (|c| = r2), X = {0,u,v,u-w,v-w}, F2 =
+  {{0,u,v},{0,v,v-w},{0,u-w,v-w},{0,u,u-w}}: 2000/2000 trials - all 4 star
+  triples at circumradius EXACTLY r2 (centers chained by mirrors c, v-c, c-w,
+  u-c) and GP(X) holds (no 3 collinear, no 4 concyclic). So t357's residual
+  "(i) kill the orbit-4 star-cycle class" was WRONG as a standalone-class
+  statement: the class IS a valid GP-fiber. The kill is the INTERACTION:
+  0/2000 falsification hits (no 4-family at a common r1 != r2 among the other
+  6 triples) and 0/2000 complete-type 4-subsets (Theorem-2 control).
+- **(b) mirror-chain algebra verified**: chain-sampled star-cycle fibers
+  (c2 = v2-c1, c3 = v3-c2, c4 = v4-c3, closing-forced v1 = v2+v4-v3):
+  2000/2000 exact equal radii + parallelogram identity + GP-valid.
+- **(c) Theorem-2 boundary is sharp**: 3000 random parallelograms - the 4
+  triple circumradii are NEVER all equal (0 hits); explicit rectangle controls:
+  all-equal + concyclic. Equal radii <=> rectangle <=> concyclic, exactly what
+  no-4-concyclic excludes. (Point symmetry already forces R123 = R134,
+  R124 = R234 for any parallelogram - the scan confirms the residual split.)
+- Harness bug caught en route: circumradius() computed abc/|K2| = 2R (K2 = 2K);
+  fixed to abc/(2|K2|); checks (b)/(c) were distance-based and unaffected.
+
+### Item (2) - probe t358_a2_step2.lean (323 lines): BOTH THEOREMS r2 GREEN
+- **Theorem 1 `star_cycle_parallelogram`**: the e-star + 4-cycle fiber
+  {e,v1,v2},{e,v2,v3},{e,v3,v4},{e,v4,v1} at common R forces v1+v3 = v2+v4
+  (componentwise parallelogram). Proof: consecutive triples share {e,vi};
+  equal centers would concyclic-ify a face (excluded); center dichotomy +
+  no-4-concyclic force the point reflection at each of the 4 steps; the chain
+  composes to a translation by (v1-v2+v3-v4), so closing forces it to vanish.
+  Hypotheses: e != vi (the dichotomy's a != b) + 4 fibers + 4 face no-4-concyclic;
+  v-distinctness NOT needed (comes from card 5 in wiring).
+- **Theorem 2 `no_complete_on_parallelogram`**: complete type (3 v1-triples at
+  common R) on a parallelogram + no-4-concyclic {v1,v2,v3,v4} + v1 != v2,v3,v4
+  => False. The center-graph triangle o123-o124-o134-o123 (mirrors across
+  {v1,v2},{v1,v4},{v1,v3}) forces 2*o123 = v1+v2+v3-v4; the parallelogram
+  identity collapses it to o123 = v2 - a VERTEX of its own triple T123 - so
+  R = dist(v2,o123) = 0 = dist(v1,v2), contradiction.
+- Axiom profiles (compile_t358_probe_r2.log, RC=0, 194 B = the 2 #print axioms
+  lines only, zero warnings): both decls [propext, Classical.choice,
+  Quot.sound], zero sorryAx. Toolkit copied verbatim from t357 (self-contained).
+- ROUNDS: r1 RC=1 - ONE error class, 5 instances: **rw-direction in the
+  NoConcyclic4 witness assembly**: with h : c_i = c_j and goal sqdist c_i v = R,
+  the fix is `rw [h]` (c_i -> c_j, met by the OTHER triple's fact), NOT
+  `rw [<- h]` (searches for c_j, absent). All 5 fixed in r2; the toolkit's two
+  legitimate `rw [<- h]` (radius-identity chains) untouched - context-unique
+  edits required.
+- Compile command (for the record): `cd /c/fc/formal-conjectures && lake env
+  lean <scratch file>` - the FC project (toolchain 4.33.1, lakefile.TOML,
+  Mathlib under .lake/packages/mathlib). The bare `lean` in sandbox/bin is
+  4.37.1 WITHOUT Mathlib - "unknown module prefix 'Mathlib'" (r0 of this turn).
+
+### Item (3) - the A2 map after t358 (what is closed, what remains)
+- CLOSED: **F1 = orbit 6 (complete type)** - the full chain: complete on S1
+  => F2 = {e} u 4-cycle on S1 (t357 forced complement, exhaustively verified)
+  => S1 parallelogram (Theorem 1) => complete type on a parallelogram is
+  impossible (Theorem 2) => FALSE. Symmetrically closed: F1 = orbit 4 x F2 =
+  orbit 6, and F1 in {2,3} x F2 = orbit 6 (forced complement runs the other
+  way; same Theorem 1+2 kill).
+- CLOSED (t357): F1 in orbits 1/5 (pair-star, Lemma A); F2 in orbits 1/5.
+- REMAINING residuals, now precise:
+  (R1) spread classes (orbits 2/3) as fibers - t350 mirror-maximality
+       ("radius classes propagate ONLY through concyclic circles"): if a
+       spread 4-class is unrealizable under GP, all F1-in-{2,3} cases die;
+  (R2) F1 = orbit 4 x F2 in {2,3}: F1 = star at e + 4-cycle forces S1 =
+       X\e parallelogram (Theorem 1 applies to F1 itself); F2's 4 triples lie
+       in {2 diagonal e-triples} u {4 S1-internal triples}; the S1-complete
+       subcase dies by Theorem 2; the rest is a small explicit subcase census;
+  (R3) spread x spread (orbits 2/3 disjoint pairs) - subsumed by R1 if
+       spread classes are unrealizable.
+- A3 side unchanged (60/30/20 3-orbits + the 4-class census).
+
+### Items (4)/(5) - polls
+- PR lefttosolve2/open-math-agents#307452: OPEN, unmerged, updated
+  12-17T12:16:45Z (UNCHANGED - 5th consecutive poll). H2 stays staged (t325).
+- Root ask #2789145: silent (0 mentions in the fresh n_five_le agent.txt,
+  tmp_t358_root_agent.txt).
+
+### LINE COUNTS
+- probe t358_a2_step2.lean: 323 lines (r1 5-error -> r2 GREEN); logs
+  compile_t358_probe_r1.log (4639 B, 1 class x5) / compile_t358_probe_r2.log
+  (194 B, axioms only). Mirrors: unsloth-tmp/t358_a2_step2.lean +
+  unsloth-tmp/compile_t358_probe.log + t358_starcycle_numerics.py +
+  t358_starcycle_result.json.
+- leaf UNCHANGED (3502 lines, single sorry = OMA.solution decl 3049 / tactic
+  3186); skeleton t352_c_skeleton.lean unchanged (570, 3 named axioms) - the
+  t359 splice turns `no_442` into a case-reduced theorem + smaller residuals.
+
+### NEXT QUEUE (t359)
+(1) spread-class (orbit 2/3) realizability - the t350 mirror-maximality proof
+    (numerics first: search for spread fibers on GP 5-sets);
+(2) orbit-4 x spread mixed-case census (R2 above - small, explicit);
+(3) `fiber_pair_star_le_two` corollary + splice Theorems 1/2 into the (C)
+    skeleton as no-new-axiom partial results (case-reduced no_442);
+(4) exact algebraic A1 certification (Groebner/interval on the radius-1 fiber);
+(5) H2 on #307452 merge (staged); polls. Lease c9a72578 - note #4 on this lease.
