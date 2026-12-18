@@ -1,0 +1,42 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t341_degcap.lean:41:15: error: Tactic `rcases` failed: `a✝ : Quot.lift (fun l => x ∈ l) ⋯ (T.erase a).val` is not an inductive datatype
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t341_degcap.lean:57:39: error: Application type mismatch: The argument
+  hya
+has type
+  y ∈ U
+but is expected to have type
+  y ≠ a
+in the application
+  And.intro hya
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t341_degcap.lean:58:35: error: Application type mismatch: The argument
+  hS T hT hyT
+has type
+  y ∈ U
+but is expected to have type
+  y ≠ a
+in the application
+  And.intro (hS T hT hyT)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t341_degcap.lean:64:22: error: unsolved goals
+α : Type u_1
+inst✝ : DecidableEq α
+S : Finset (Finset α)
+U : Finset α
+a : α
+hS : ∀ T ∈ S, T ⊆ U
+hS3 : ∀ T ∈ S, #T = 3
+haS : ∀ T ∈ S, a ∈ T
+h1 : ∀ x ∈ U.erase a, #({T ∈ S | {a, x} ⊆ T}) = ∑ T ∈ S, if x ∈ T.erase a then 1 else 0
+hin : ∀ T ∈ S, (∑ x ∈ U.erase a, if x ∈ T.erase a then 1 else 0) = 2
+⊢ #S * 2 = ↑(#S) * 2
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t341_degcap.lean:90:34: error: unsolved goals
+α : Type u_1
+inst✝ : DecidableEq α
+S : Finset (Finset α)
+U : Finset α
+a : α
+hU : #U = 37
+ha : a ∈ U
+hS : ∀ T ∈ S, T ⊆ U
+hS3 : ∀ T ∈ S, #T = 3
+haS : ∀ T ∈ S, a ∈ T
+hbnd : ∀ x ∈ U.erase a, #({T ∈ S | {a, x} ⊆ T}) ≤ 2
+⊢ ↑(#(U.erase a)) * 2 = #(U.erase a) * 2

@@ -5272,3 +5272,50 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   needs the margin at the PIN level (pin_72 is the degree step; margin is the
   NEXT kernel step); (3) H2 on #307452 merge (pre-staged t325); (4) keep
   polling root agent.txt.
+
+## Turn 341 (2026-12-17) - geometry-free degree-cap core kernelized (pair-slot identity + deg_cap_36); leaf 2408 -> 2510, RC=0
+- QUEUE (t340 item 1, part): discovered `da_le` (d_a(rho) <= 36, geometric) was
+  ALREADY kernelized in an earlier turn (t337/t338 era; #print axioms list shows
+  two_mul_da/da_le/da_sum_le/EXRad_le/radii_ge_16). So t336 follow-up (1) was
+  half-done; the NEW contribution is the GEOMETRY-FREE generic core:
+  * OMA.Fiber827.pair_slot_double_count: 2*|S| = sum_{x in U-a} m_{{a,x}} for
+    ANY family S of 3-subsets of U containing a (each T consumes two pair-slots).
+    Pure incidence counting, no geometry - reusable for any 3-set family.
+  * OMA.Fiber827.deg_cap_36: generic universe cap (|U| = 37, per-pair <= 2
+    => |S| <= 36) via sum_le_sum + Nat.le_of_mul_le_mul_left.
+  * OMA.Fiber827.deg_cap_37_instance: census instance on Finset.range 37.
+  * Scratch t341_degcap.lean r1->r8 (r8 RC=0 ZERO warnings); spliced into the
+    leaf Fiber827 block after pin_72; leaf recompile r1: LEAF_RC=0, single
+    warning = baseline profile (normalized diff vs t340 log: only path-separator
+    formatting), the three new theorems print axiom-clean
+    [propext, Classical.choice, Quot.sound]. Leaf 2408 -> 2510 lines;
+    OMA.solution decl now line 2373, tactic sorry line 2510 (last line).
+- NEW LESSONS (all from r1-r8 error logs, compile_t341_r*.lean logs kept):
+  * L1: pinned Mathlib v4.33.1 PARSES `∑ x in s, f x` AS AN ERROR ("unexpected
+    token 'in'"); only `∑ x ∈ s, f x` works - and ∈ works GLOBALLY (the leaf has
+    94 ∑ with no BigOperators open). `open scoped BigOperators` is NOT the fix;
+    the `in` binder syntax is simply gone. (#check probe t341_notation_test.lean.)
+  * L2: `simp only [..., Finset.sum_comm]` LOOPS (maxRecDepth + "possibly
+    looping simp theorem") - use sum_comm as an explicit calc/exact step.
+  * L3: `rintro ⟨h1,h2⟩` / `rcases` FAIL on Finset membership hypotheses
+    (raw form is Quot.lift ... .val, "not an inductive") - intro the hypothesis
+    and project with Finset.mem_erase.mp / mem_filter.mp instead.
+  * L4: Finset.sum_boole needs explicit `(R := ℕ)` (AddCommMonoidWithOne stuck
+    on a metavariable otherwise); its RHS carries a Nat.cast - chain
+    `rw [Nat.cast_id]` (also after nsmul_eq_mul in sum_const steps).
+  * L5: Finset.pair_subset_iff DOES NOT EXIST - pair membership:
+    `have hb' : b = a ∨ b = x := by simpa using hb` then `cases` + `rw`.
+  * L6: calc steps with mixed = / ≤ chains are fine; a trailing tactic after a
+    closing calc = "no goals" error (dropped the omega).
+- MARGIN PROBE (t340, bg task): STILL RUNNING at ritual time (~25 min wall,
+  ~1490s CPU, prints only at end). Verdict lands in
+  .oma/scratch/t340_v6_margin_result.json - FIRST THING NEXT TURN.
+- POLL: PR lefttosolve2/open-math-agents#307452 state=open merged=false (api).
+  Root agent.txt x3 channels (Erdos827, Erdos827.erdos_827, variants.n_five_le):
+  ZERO mentions of 2789145/43252/provenance - ask still pending.
+- NEXT QUEUE: (1) COLLECT margin verdict; if NOT margin-realized -> the ANALYTIC
+  attack (parametrize the concyclic family, margin functional sign/degree
+  obstruction); if realized -> v6 uniqueness does NOT generalize, escalate the
+  census obstruction hunt to v=37 immediately; (2) pin-level margin kernel step
+  on top of pin_72 + deg_cap_36 (the t340 queue item 2 continuation);
+  (3) H2 on #307452 merge (pre-staged t325); (4) keep polling root agent.txt.

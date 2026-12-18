@@ -1,0 +1,1 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t341_degcap.lean:41:15: error: Tactic `rcases` failed: `a✝ : Quot.lift (fun l => x ∈ l) ⋯ (T.erase a).val` is not an inductive datatype
