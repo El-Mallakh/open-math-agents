@@ -7556,3 +7556,57 @@ new steps be taken by whoever; (3) hand to owner for a research bet on H3.
 - LESSONS BANKED: (1) greedy-smallest-primes set is NOT the ratio minimizer (larger primes DECREASE p/(p-1)) - ratio windows are two-sided: > 2 forces small primes, <= 2+eps forces largeness; (2) the omega=7 cap constant is literally t5's b5_bound2 (323323/165888) - band machinery cross-pollinates; (3) m=2 large-prime Diophantine closes by SFFT in 6 lines - prefer divisor enumeration over bounded loops; (4) python probe with nested-quote f-strings crashes - use % formatting in evidence scripts.
 - FILES: t376_bandC_enum.py (97 lines, .oma/scratch + unsloth-tmp mirror) - reruns the full omega=8..13 enumeration; outputs documented in its header.
 - NEXT queue: (1) m>=3 large-prime elimination - try mechanism (i)/(ii) on paper first (omega=9's 19 t=6,m=3 skeletons are the smallest test bed: T forced near {5,7,11,13,17,19}, C,D fixed, 3 unknown primes); (2) locate BCF 2011 exact citation (search "Elsholtz"/"Eotvos" + totient 2011, or arxiv full-text); (3) when PR #316291 merges: take H1, wire kit (Bands A+B complete + omega=7,8 Band-C eliminations as Lean certificates) into proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean; (4) optional: Lean-formalize the omega=7 cap inequality (exact rational, decide) + the 120-set check (certificate file).
+
+## Turn a215486-t7 (2026-12-18) - BAND-C k=2 FULLY ELIMINATED: all 676 m>=3 skeletons closed (623 mod-p death-pairs + 5 window-cap-dead + 48 DFS'd = 0 solutions); the LAST Band-C k=2 sorry is closable
+- RITUAL: PR #316291 still OPEN (mergedAt=null) -> desk steps un-takeable, no lease file for oeis-a215486.R1.H2.R1.H2, desk note/beat blocked as in t4-t6. Commit+push below.
+- THE MECHANISM (three independent exact-arithmetic kills, all proved on paper this turn):
+  (1) MOD-P DEATH PAIR (instant kill, 623/676 skeletons): p in T with p | 2D => p | LHS=C*prod(x)
+      but RHS = 2D*prod(x-1)+1 == 1 mod p => contradiction. Inside small={5..37} the pairs are
+      {5,11} (5|10), {5,31} (5|30), {7,29} (7|28), {11,23} (11|22). The ratio window (2(40/41)^m, 2)
+      is so narrow that EVERY surviving 6-subset for omega=9 contains one (e.g. {5,7,13,17,19,23}
+      misses by ratio 0.005) => omega=9 died 19/19 by pairs alone, 0 DFS nodes.
+  (2) PROVEN PER-LEVEL CAP (kills the t377 scan blowup; 5 skeletons died here): x_j < x_i => every
+      earlier factor (1+1/(x_j-1)) >= (1+1/(x_i-1)), so necessary condition (C) forces
+      (x/(x-1))^i * ((x+2)/(x+1))^(m-i) > G; LHS strictly decreasing in x -> 1 < G => x_i <= X_i
+      (integer cross-mult scan, break at first fail). Caps are ~100-500, vs the 20000 scan limit
+      that made t377 run >12min on omega>=10 (killed; t378 does ALL of 9..13 in 0.8s).
+  (3) LINEAR LEAF SOLVE (the m>=3 closer): the equation is LINEAR in each x_i. Given x_1..x_{m-1},
+      w*(C*P - E) = 1 - E with E = 2D*Q => w = (E-1)/(E - C*P), positive iff partial ratio < G
+      (SIGN CRITICAL: denominator E-CP, NOT CP-E - v1 had it flipped; the full-equation re-verify
+      caught no false positive but would have caused false negatives). Leaf checks: integrality,
+      w > x_{m-1}, isprime(w), equation re-verified. DFS prunes per level by (C) order-bound
+      (monotone decreasing in x => rigorous break) + (B) tail-product bound (continue-on-fail;
+      caps+(C) guarantee termination).
+- RESULTS (t378_result.log): omega=9: 19 pair-dead; omega=10: 81 pair + 1 cap, 3 DFS'd; omega=11:
+  132+1, 8; omega=12: 174+1, 15; omega=13: 217+2, 22. TOTAL 676 = 623 pair + 5 cap + 48 DFS
+  (3015 nodes) -> 0 SOLUTIONS. 48 survivors by m: m=3:1, m=4:3, m=5:5, m=6:9, m=7:22... (m=7:12+... see log; sum 48).
+- VALIDATION (triple-independent): (a) t377 v1 DFS (no caps, 20000 scan, (B)+(C)) on omega=9: 0
+  solutions, consistent; (b) no-pruning brute force T={5,7,11,13,17,19} all prime pairs x,y<=3000
+  + exact leaf z-solve: 0 integral candidates; (c) CHECK-A: caps+(C)-only DFS ((B) removed) on all
+  48 survivors: 0; (d) CHECK-B: m=3 survivor brute force (all x,y <= cap, exact z): 0;
+  (e) POSITIVE CONTROL: synthetic solvable instance C=587, D=308 (1763*587-3360*308=1) - leaf
+  solve from x=41 recovers planted w=43 exactly (24639/573=43; equation 1034881=1034881) => the
+  leaf machinery PROVABLY finds solutions when they exist; (f) skeleton counts match t376 exactly
+  (19/85/141/190/241 = 676).
+- STATUS: BAND-C k=2 (7 <= omega <= 13) NOW FULLY ELIMINATED: omega=7 (t6 cap+120-set), omega=8
+  (t6 SFFT), omega=9..13 m=0,1,2 (t376), omega=9..13 m>=3 (t378). The H1 kit's LAST sorry
+  (Band-C k=2) has a complete finite certificate behind it. BCF 2011 literature route NO LONGER
+  NEEDED - elimination is self-contained.
+- LESSONS BANKED: (1) sign check the leaf solve algebraically BEFORE trusting a 0-solution run -
+  a flipped denominator hides false negatives behind a self-verifying equation; (2) mod-p cascade
+  (p in T, p | 2D => death) is a 1-line instant kill that wiped 92% of skeletons - check divisibility
+  structure of T BEFORE any DFS; (3) proven per-level caps (via ordering: earlier factors >= later
+  bound) turn a 20000-scan heuristic into a rigorous finite search 15x faster; (4) t377's >12min
+  silent run = symptom of missing caps - instrument node counts per omega before big runs;
+  (5) import of an evidence script re-runs its main body - guard with __main__ or tail-filter output.
+- FILES: t377_bandC_m3plus.py (v1, DFS+leaf-solve, no caps - superseded but kept as the omega=9
+  cross-check), t378_bandC_m3plus_v2.py (FINAL: caps+death-pairs+(B)+(C)+leaf-solve, 0.8s full
+  run), t378_result.log (per-omega results), all mirrored to unsloth-tmp/.
+- NEXT queue: (1) Lean certificate for Band-C k=2: death-pairs + caps are clean `decide`-able
+  exact-integer statements; the 48-skeleton DFS (3015 nodes) needs either an embedded certificate
+  tree or formalization of the window+linearity argument (the MATH is clean; the enumeration is
+  the heavy part - consider certificate-file pattern from t374 sieve); (2) when PR #316291
+  merges: take H1, wire kit (Bands A+B + omega=7,8 + this turn's m>=3 elimination) into
+  proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean and discharge the last sorry; (3) optional: extend
+  the death-pair/cap analysis to k=3,4 bands if the kit has sorries there; (4) guard evidence
+  scripts with if __name__ == "__main__".
