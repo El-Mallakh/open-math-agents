@@ -6873,3 +6873,57 @@ lean UNCHANGED (leaf 3502 lines, single sorry = OMA.solution decl 3049 / tactic 
     A2 pipeline after the t358 parallelogram/circle structure lemma.
 (3) List->Finset splice -> case-reduced no_442 (last A2 axiom dies); (4) exact
     algebraic A1 certification; (5) H2 staged on #307452 merge; polls.
+
+## Turn 363 (2026-12-18) - sBsB rep0: COMPLETE parametric factor tree of all 3 F2 numerators (verified), degenerate kill architecture exposed
+
+### Result
+`t363_factorall3.py` -> `t363_structured_factors_rep0.json` (verified: `t363_tree_verify.json`,
+6 trials x 3 numerators, exact rational evaluation, ALL GREEN):
+Every F2 ratio numerator N_k factors parametrically as
+  N_k = g_k * (lead1 * cof1 + lead2 * cof2)   [inner SUM nodes recurse identically],
+with the FULLY EXPLICIT degenerate part g_k:
+- g_1 = g_3 shape: (s0-s1)^2 (s0-s2)^2 [resp. (s1-s2)^2] (s0^2+1)(s1^2+1)(s2^2+1)
+        (s3^2+1)(s4^2+1) (s1 s3+1)^2 [resp. (s0 s3+1)^2] (s2 s4+1)^2
+- g_2 (via inner blocks): 4 (s2 s4+1)^2 * [ (s2+s4)^2 + (s2 s4-1)^2 ] <- bracket is
+  POSITIVE DEFINITE over R (vanishes iff s2=-s4 AND s2s4=1, impossible over R);
+  plus (s0-s1)^2 (s0^2+1)(s1^2+1)(s2^2+1)(s1 s3+1)^2 (s2 s4+1)^2 (s3^2+1)(s4^2+1)
+- cofactors contain the cyclic determinant factors SQUARED (C3 = s0s1s2s3+s0s1-s0s2
+  +s0s3+s1s2-s1s3+s2s3+1 etc; N2-cof2 has L = s1s2s3-s1s2s4+s1s3s4+s1-s2s3s4-s2+s3-s4)
+  plus the two big B-polys (deg 2 in one var, parametric coeffs).
+=> The sBsB kill has EXACTLY the o4 architecture: real solutions of N_k=0 live on
+   degenerate locus U positive-definite-never-zero locus U residual system.
+   Discovery via generic 2-var specialization (t363_discover.py, Gauss lemma) found
+   the antipodal factor shapes FIRST; exact term-wise gcd confirmed parametrically.
+
+### Method (the wall-breaker)
+- L44: NEVER factor/expand a big sum directly (25-min wall = deg-24 expansion).
+  Instead: every 2-term Add gets the term-wise-gcd treatment; each term is a
+  structured Mul whose factor_list runs in 0.2-0.5s. The full 5-var parametric
+  factor tree costs < 1s total. Same trick will kernelize trivially (ring checks).
+- L45: factor_list can return the SAME irreducible factor twice (observed (s0^2+1)
+  x2 in one term) - multiplicity dicts must SUM, not overwrite (cost one debug cycle).
+- L46: tree reconstruction check MUST multiply the common factor g back in; a
+  comparator that silently drops g gave false greens (caught at the failing point).
+- L47: `| head` on a tee'd python pipeline = SIGPIPE kills the job mid-run; write
+  the log file, inspect after.
+
+### Files
+t363_discover.py/.log (generic specialization factor shapes), t363_factorall2.py/.log
+(first correct gcd, hit the sum-factor wall on N2 arg2), t363_factorall3.py/.log
+(final recursive tree builder), t363_structured_factors_rep0.json (THE artifact),
+t363_tree_verify.json (green), t363_divcheck.py/.log (superseded first attempt).
+lean UNCHANGED. Lease note: t362 ritual completed at start of this turn (note id 2828129,
+commit e7855339df7+NOTES; beat ok).
+
+### NEXT QUEUE (t364)
+(1) residual-system analysis: on the non-degenerate locus the coexistence system is
+    {M=0, R1=0, R2=0, R3=0} with R_k = lead1*cof1 + lead2*cof2 (small degrees now:
+    C's deg 1, B's deg 2 in one var). Fiber strategy: fix (s0,s1,s2) in the valid
+    domain, 2-var elimination in (s3,s4); or Gröbner dimension check of the residual
+    ideal (expect dim 0 complex solutions, all non-real or degenerate).
+(2) the positive-definite bracket of N2 gives a FREE real kill branch (s2 s4 + 1 = 0
+    forced) - integrate into the case analysis exactly as in the o4 proof.
+(3) then reps 1-2 (same builder, ~1s each), Lean kernelization of all three kills
+    (ring-checkable factor identities + elementary case analysis), List->Finset
+    splice -> case-reduced no_442 (last A2 axiom dies).
+(4) exact algebraic A1 certification; (5) H2 #307452 merge polling.
