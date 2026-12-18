@@ -5319,3 +5319,24 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   census obstruction hunt to v=37 immediately; (2) pin-level margin kernel step
   on top of pin_72 + deg_cap_36 (the t340 queue item 2 continuation);
   (3) H2 on #307452 merge (pre-staged t325); (4) keep polling root agent.txt.
+
+### Addendum (t341 ritual complete; t342 precheck, same session)
+- RITUAL: commit 6f62cc877b9 pushed; desk note POSTed (id 2805367); beat ok (role lead).
+- MARGIN PROBE (pid 748 / bg-cm99z624): STILL RUNNING ~47 min (3000 restarts, prints only
+  at end); verdict -> .oma/scratch/t340_v6_margin_result.json. PR #307452 open (last
+  update 12:16Z); root ask: 0 mentions in Erdos827 agent.txt - still unanswered.
+- T342 RIGIDITY PRECHECK (t342_jacobian_rank.py, numpy SVD, HP-verified true root as base
+  point; params p0=(0,0),p1=(1,0) fixed + 4 free pts + logR = 9):
+  * J_design (10x9) rank = 9 (svals 4.8e-1, 2.8e-1, 2.0e-3, 6.4e-4, then drop to ~1e-9);
+    J_all (20x9) rank = 9 (non-design rows add no new constraints: redundant at the root).
+  => the unique-design all-concyclic solution is an ISOLATED (rigid) point of the
+  design-constrained variety - the "parametrize the concyclic family" analytic attack is
+  EMPTY at v=6 (0-dimensional); margin fails at the isolated point (all 20 residuals
+  vanish, HP residual 5.3e-81, extra_concyclic=10).
+  => CONSEQUENCE: any v=6 margin obstruction is GLOBAL/count-based, not deformation-based.
+  Strengthens the census-rigidity route (v=37 ~6:1 eqs:dof) as the main line regardless
+  of the probe verdict; if the probe finds a margin solution it is a DISCONNECTED component
+  (global non-rigidity) and worth a component census next.
+- NEXT QUEUE (t342): (1) COLLECT probe verdict; (2) v=37 census obstruction kernel step
+  (pin-level margin: deg_cap_36 + pair-slot structure -> per-point margin budget) - now the
+  main line; (3) H2 on #307452 (pre-staged t325); (4) keep polling root ask.
