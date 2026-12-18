@@ -5088,3 +5088,58 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   (3) geometric-closure sorry = child H2 of #307452 post-merge; (4) root-board
     ask on coefficients 43252/19 + the 21-lemma tree provenance (open since
     t332).
+
+
+## Turn 338 (unsloth-studio, 2026-12-18) - H3 leaf: per-radius EX cap 31968 KERNELIZED (OMA.Fiber827.EXRad_le) + radii_ge_16 census consequence; pair-slot "refinement" proven VACUOUS (dead end); leaf 2161 -> 2229 lines, single-sorry RC=0 first-compile
+- PYTHON PRE-CHECK (.oma/scratch/t338_excap_check.py, ALL ASSERTS PASS): constants
+  re-pinned (cap 37*36*24 = 31968; thr 43252+19*23902 = 497390; 15*31968 = 479520
+  < thr <= 16*31968 = 511488); pointwise max of d*(d-12) on [0,36] = 864 at d=36;
+  convex-separable bang-bang sanity (random exploration never beats cap); extremal-
+  radius structure arithmetic (d_a=36 => every pair fiber EXACTLY 2; lambda=2
+  2-(37,3,2) design params b=444 r=36 integral, incidences 444*3 = 37*36).
+- DEAD END FOUND AND LOGGED (do not re-explore): the pair-slot SYMMETRY
+  refinement "sum_a d_a <= 2*C(37,2)" was thought to tighten m_rho <= 444 to
+  <= 420 - but C(37,2) = 666, so 2*666 = 1332 = 37*36 EXACTLY = the trivial
+  per-point bound's sum. VACUOUS; no tightening via pair symmetry exists.
+  (The 1260 was a C(37,2) arithmetic slip.) Recorded in check [4] + leaf comment.
+- KERNELIZED (t337 queue item 1): new decls in OMA.Fiber827 (leaf):
+  * dmul12_le : d <= 36 => d*(d-12) <= 864 (interval_cases d <;> norm_num, 37 cases).
+  * da_sum_le : sum_a d_a(rho) <= 1332 (sum_le_sum + da_le'; census m_rho <= 444 line).
+  * EXRad X rho := sum_a d_a*(d_a-12) (Nat TRUNCATING, termwise DOMINATES the
+    integer census contribution EX_rho which can be negative for d_a < 12).
+  * EXRad_le : EXRad X rho <= 31968 (pointwise 864 + sum_const; per-radius cap).
+  * cap_pin / thr_pin / cap_shortfall : census constant pins (norm_num).
+  * radii_ge_16 : sum over a Finset S of radii of EXRad >= 497390 => 16 <= S.card
+    (by_contra! + Nat.mul_le_mul_right + omega; the ">= 16 near-extremal radii"
+    census consequence, kernel form).
+  Scratch .oma/scratch/t338_excap.lean (109 lines): t316 axiom-stub pattern
+  (real `da` copy + exact-signature stub of da_le') -> r1 1 error -> r2 RC=0
+  ZERO warnings; stub in dependent profiles by design. Leaf splice uses the REAL
+  da_le': leaf RC=0 FIRST COMPILE; all 5 new decls [propext, Classical.choice,
+  Quot.sound] - NO sorryAx (leaf #print axioms block extended).
+- COMPILE ROUNDS: scratch r1 (907B) 1 error (dmul12_le argument order: numeral
+  first, bound second); r2 RC=0. Leaf r1 RC=0. Warning profile = baseline 1
+  (sorry warning, decl line 2024 -> 2092 after the +68-line splice); sorry tactic
+  at line 2229 = last line; logs compile_t338_excap_r1/r2.log + compile_t338_leaf.log.
+- LESSON lines:
+  * VERIFY COMBINATORIAL CONSTANTS IN-PROBE before claiming a refinement: the
+    "1260 pair-slot tightening" died on C(37,2) = 666 vs 630. Same family as the
+    t336 factor-2 lesson - counting caps must be COMPUTED, never hand-derived.
+  * Integer-vs-Nat direction: the census EX is integer-valued; the Nat form
+    d*(d-12) (truncated subtraction) DOMINATES it termwise, so Nat caps transfer
+    to the integer budget - state the domination direction in the def docstring.
+  * t316 stub pattern saved a ~350-line helper copy again; merged-leaf profile
+    is the resolution proof (no stub axioms leak).
+- REDUCTION STATUS: PR lefttosolve2/open-math-agents#307452 (H3 -> H3.R1) still
+  open; H2 plan stands (pre-staged t325). Root-board ask (#2789145, coefficients
+  43252/19 + 21-lemma tree provenance): checked root agent.txt this turn - NO
+  reply yet; still pending.
+- NEXT QUEUE: (1) finitary obstruction to 16 design-radii (live route): extremal
+  radius => lambda=2 2-(37,3,2) design realized by 444 equal-circumradius circles,
+  3 pts each, 36 circles/point, every pair on exactly 2 circles (check [5]);
+  probe small-v analogues (2-(v,3,2) designs as equal-radius families under GP)
+  and/or the algebraic-rigidity count (444 circumradius equations vs 74 dof);
+  (2) kernelize sum_a d_a = 3*m_rho (double count over triples) to complete the
+  census counting chain (then m_rho <= 444 is a corollary of da_sum_le);
+  (3) geometric-closure sorry = child H2 of #307452 post-merge;
+  (4) keep polling root board for the 43252/19 provenance reply.

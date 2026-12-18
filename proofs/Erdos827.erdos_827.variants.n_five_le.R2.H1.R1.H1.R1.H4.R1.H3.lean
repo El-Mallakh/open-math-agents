@@ -1870,6 +1870,70 @@ theorem da_le' {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²)) {a : 
     (hX : X.card = 37) (ρ : ℝ) : da X a ρ ≤ 36 :=
   da_le gp ha hX ρ
 
+-- t338: per-radius EX cap (kernelization of t336 census item [4]; scratch
+-- .oma/scratch/t338_excap.lean r2 RC=0 zero-warning, axioms clean; Python
+-- pre-check .oma/scratch/t338_excap_check.py, all asserts pass). EXRad is the
+-- Nat-DOMINATING form of the per-radius budget contribution sum_a d_a*(d_a-12)
+-- (integer-valued, possibly negative; truncated subtraction dominates it
+-- termwise), capped at 37*36*24 = 31968 per radius; radii_ge_16 is the census
+-- consequence "threshold 497390 forces >= 16 near-extremal radii". DEAD END
+-- logged (check [4]): the pair-slot SYMMETRY refinement sum_a d_a <= 2*C(37,2)
+-- = 1332 is VACUOUS (= the trivial per-point bound's sum); no tightening over
+-- m_rho <= 444 exists that way.
+
+/-- **Pointwise integer bound (the max of x(x-12) on [0,36] is 864 at x=36).**
+Nat-truncated subtraction: for d < 12 the product is 0. -/
+lemma dmul12_le (d : ℕ) (h : d ≤ 36) : d * (d - 12) ≤ 864 := by
+  interval_cases d <;> norm_num
+
+/-- **Sum bound (census line "sum_a d_a <= 1332", i.e. m_rho <= 444 triples).** -/
+theorem da_sum_le {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²))
+    (hX : X.card = 37) (ρ : ℝ) :
+    ∑ a ∈ X, da X a ρ ≤ 1332 := by
+  calc ∑ a ∈ X, da X a ρ
+      ≤ ∑ _a ∈ X, 36 := Finset.sum_le_sum (fun a ha => da_le' gp ha hX ρ)
+    _ = 1332 := by rw [sum_const, nsmul_eq_mul, Nat.cast_id, hX]; norm_num
+
+/-- Per-radius budget contribution, Nat-DOMINATING form: sum_a d_a*(d_a-12)^+
+(truncated subtraction; dominates the integer EX_rho = sum_a d_a*(d_a-12)). -/
+noncomputable def EXRad (X : Finset ℝ²) (ρ : ℝ) : ℕ :=
+  ∑ a ∈ X, da X a ρ * (da X a ρ - 12)
+
+/-- **Per-radius EX cap (census item [4], kernel form).** Each radius
+contributes at most 37*36*24 = 31968 to the excess budget. -/
+theorem EXRad_le {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²))
+    (hX : X.card = 37) (ρ : ℝ) : EXRad X ρ ≤ 31968 := by
+  have hpt : ∀ a ∈ X, da X a ρ * (da X a ρ - 12) ≤ 864 := by
+    intro a ha
+    exact dmul12_le (da X a ρ) (da_le' gp ha hX ρ)
+  calc EXRad X ρ = ∑ a ∈ X, da X a ρ * (da X a ρ - 12) := rfl
+    _ ≤ ∑ _a ∈ X, 864 := Finset.sum_le_sum hpt
+    _ = 31968 := by rw [sum_const, nsmul_eq_mul, Nat.cast_id, hX]; norm_num
+
+/-- Census constant pins (t336 budget census). -/
+lemma cap_pin : (37 : ℕ) * 36 * 24 = 31968 := by norm_num
+lemma thr_pin : (43252 : ℕ) + 19 * 23902 = 497390 := by norm_num
+lemma cap_shortfall : 15 * 31968 < 497390 := by norm_num
+
+/-- **The ">= 16 near-extremal radii" consequence (kernel form).** If a finite
+set S of radii carries total per-radius contribution >= 497390 (the budget
+threshold 43252 + 19*23902), then |S| >= 16: 15 radii cap at 15*31968 =
+479520 < 497390. -/
+theorem radii_ge_16 {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²))
+    (hX : X.card = 37) {S : Finset ℝ} (hS : 497390 ≤ ∑ ρ ∈ S, EXRad X ρ) :
+    16 ≤ S.card := by
+  by_contra! h
+  have h15 : S.card ≤ 15 := by omega
+  have hle : ∑ ρ ∈ S, EXRad X ρ ≤ ∑ _ρ ∈ S, (31968 : ℕ) :=
+    Finset.sum_le_sum (fun ρ _ => EXRad_le gp hX ρ)
+  have heq : ∑ _ρ ∈ S, (31968 : ℕ) = S.card * 31968 := by
+    rw [sum_const, nsmul_eq_mul, Nat.cast_id]
+  have h2 : S.card * 31968 ≤ 479520 := by
+    have h3 := Nat.mul_le_mul_right 31968 h15
+    norm_num at h3
+    exact h3
+  omega
+
 end OMA.Fiber827
 
 #print axioms OMA.Fiber827.pair_radius_fiber
@@ -1877,6 +1941,10 @@ end OMA.Fiber827
 #print axioms OMA.Fiber827.fiber_card_le
 #print axioms OMA.Fiber827.two_mul_da
 #print axioms OMA.Fiber827.da_le
+#print axioms OMA.Fiber827.dmul12_le
+#print axioms OMA.Fiber827.da_sum_le
+#print axioms OMA.Fiber827.EXRad_le
+#print axioms OMA.Fiber827.radii_ge_16
 
 -- t334: twin rigidity block (scratch: .oma/scratch/t334_rigidity.lean, r2 RC=0)
 namespace OMA.Rigidity827
