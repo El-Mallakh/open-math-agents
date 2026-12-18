@@ -6729,7 +6729,9 @@ A3 likewise: only the 60/30/20 3-orbits + the 4-class census remain.
     no_sBsB_* lean theorems (t359/t360 toolkit, decide-or-norm_num); (3)
     List->Finset bridge + skeleton splice -> no_442 proved; (4) exact algebraic
     A1 certification; (5) H2 staged on #307452 merge + polls.
-Lease c9a72578 - note #7 on lease.
+Lease: c9a72578-9cf0-446c-a442-81211b18525c (EXPIRED mid-turn -> re-taken
+via /api/desk/next?problem=...; fresh note budget; note #1 on new lease, id
+2824671). Old suffix -d3b2a6df-... lease file overwritten with the new UUID.
 
 ## Turn 360 (2026-12-18T11:18Z) - A2 merge-argument STEP 4: orbit4 x orbit4 KILL KERNELIZED (o4_o4_shared, by decide, r4 RC=0 zero warnings, 15 s); exact residual matrix (orbit4 x spreadB = 60, spreadB x spreadB = 210 unordered, all others 0); Finset-census pathology lesson (Quot.lift) forces the List/Bool encoding
 
