@@ -1,0 +1,15 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t338_excap.lean:73:20: error: Application type mismatch: The argument
+  da_le' gp ha hX ρ
+has type
+  da X a ρ ≤ 36
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  dmul12_le (da_le' gp ha hX ρ)
+'OMA.Excap827.dmul12_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Excap827.da_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound, OMA.Excap827.da_le']
+'OMA.Excap827.EXRad_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Excap827.radii_ge_16' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Excap827.cap_pin' depends on axioms: [propext]
+'OMA.Excap827.thr_pin' depends on axioms: [propext]
+'OMA.Excap827.cap_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t328_fanex.lean:28:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t328_fanex.lean:29:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t328_fanex.lean:30:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+RC=0

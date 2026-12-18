@@ -1,0 +1,6 @@
+'OMA.Mirror827.eq_zero_of_mul_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Mirror827.sqdist_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Mirror827.equal_radius_center_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Mirror827.block_pair_same_or_mirrored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Mirror827.block_pair_center_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Census827.on_circle_block_pair_center_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]

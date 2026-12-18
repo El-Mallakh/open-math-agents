@@ -1,0 +1,16 @@
+C1 equal-radius residual max (rel): 9.008478982623858e-16
+C2 dictionary identity residual max (rel): 8.064075965326958e-16
+C6 T1 incidence residual max (rel): 3.4406724118728355e-14
+point stats: {'interior': 20, 'hull': 60}
+tab (hull, allSmall, STAR): {(False, True, True): 20, (True, False, False): 60}
+C3/C4 hull-vertex violations (allSmall or STAR at a hull vertex): 0
+C5 allSmall!=STAR cells: 0
+max-gap/pi at hull vertices: min 1.016 med 1.330 max 1.819
+max-gap/pi at interior points: min 0.715 med 0.837 max 0.984
+far-arc carrier pair (position in thru-order): {(0, 1): 14, (0, 2): 26, (1, 2): 20}
+tangent side-sign patterns (sorted) over all (point,circle): {(-1, 1): 120, (-1, -1): 60, (1, 1): 60}
+A2 convex-biased search running...
+A2 stats: {'nonconvex': 102, 'margin_fail': 294}
+A2 convex-position margin solutions: 0
+FAILS: []
+ALL_CHECKS_PASS

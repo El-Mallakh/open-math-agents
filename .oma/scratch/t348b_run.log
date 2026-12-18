@@ -1,0 +1,9 @@
+accepted: 111
+tab (hull, allSmall, STAR): {(True, False, np.False_): 333, (False, True, np.True_): 111}
+eq rad res: 6.38667784351616e-15 dict res: 1.1974536118544543e-14 t1 res: 9.057103682390109e-13
+maxgap/pi hull: min 1.0043 max 1.8705 (n=333)
+maxgap/pi interior: min 0.6816 max 0.9957 (n=111)
+C3/C4 violations: 0  C5 disagreements: 0
+SEPARATION: interior maxgap/pi <= 0.9957  <  hull mingap/pi >= 1.0043 (boundary pi)
+FAILS: []
+ALL_CHECKS_PASS

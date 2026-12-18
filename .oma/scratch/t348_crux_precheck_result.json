@@ -1,0 +1,21 @@
+{
+ "stats": {
+  "interior": 20,
+  "hull": 60
+ },
+ "tab": {
+  "(False, True, True)": 20,
+  "(True, False, False)": 60
+ },
+ "res": {
+  "eqrad": 9.008478982623858e-16,
+  "dict": 8.064075965326958e-16,
+  "t1": 3.4406724118728355e-14
+ },
+ "a2_stats": {
+  "nonconvex": 102,
+  "margin_fail": 294
+ },
+ "a2_convex": 0,
+ "fails": []
+}

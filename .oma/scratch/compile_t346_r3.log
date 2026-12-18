@@ -1,0 +1,35 @@
+'OMA.Mirror827.eq_zero_of_mul_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Mirror827.sqdist_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Mirror827.equal_radius_center_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Mirror827.block_pair_same_or_mirrored' depends on axioms: [propext, Classical.choice, Quot.sound]
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t346_census.lean:380:58: error(lean.unknownIdentifier): Unknown identifier `hu.symm`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t346_census.lean:379:70: error: unsolved goals
+u v x y o o' : Pt
+r : ℝ
+hou : sqdist o u = r
+hov : sqdist o v = r
+hox : sqdist o x = r
+hou' : sqdist o' u = r
+hov' : sqdist o' v = r
+hoy' : sqdist o' y = r
+huv : u ≠ v
+hdet : OrthoClass.det4 u v x y ≠ 0
+h : o' = o
+hoy : sqdist o y = r
+⊢ sqdist o u * OrthoClass.cross v x y - sqdist o v * OrthoClass.cross u x y + sqdist o x * OrthoClass.cross u v y -
+      sqdist o y * OrthoClass.cross u v x =
+    (sqdist o u - sqdist o y) * OrthoClass.cross u v x
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t346_census.lean:384:13: error(lean.unknownIdentifier): Unknown identifier `hu`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t346_census.lean:413:68: error: Application type mismatch: The argument
+  o
+has type
+  Pt
+but is expected to have type
+  Plane
+in the application
+  coords o
+'OMA.Mirror827.block_pair_center_reflected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Census827.on_circle_block_pair_center_reflected' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

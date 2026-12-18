@@ -1,0 +1,59 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t327_orthoclass.lean:537:45: error: unexpected identifier; expected ')', ',' or ':'
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t327_orthoclass.lean:537:31: error: unsolved goals
+X : Finset ℝ²
+gp : InGeneralPosition ↑X
+r : ℝ
+q₀ q₁ q₂ q₃ : ℝ²
+n01 : q₀ ≠ q₁
+n02 : q₀ ≠ q₂
+n03 : q₀ ≠ q₃
+n12 : q₁ ≠ q₂
+n13 : q₁ ≠ q₃
+n23 : q₂ ≠ q₃
+hQX : {q₀, q₁, q₂, q₃} ⊆ X
+hQ4 : #{q₀, q₁, q₂, q₃} = 4
+hQr : ∀ T ∈ powersetCard 3 {q₀, q₁, q₂, q₃}, OnCircleOfRadius T r
+card3 : ∀ (a b c : ℝ²), a ≠ b → a ≠ c → b ≠ c → #{a, b, c} = 3
+card4 : #{q₀, q₁, q₂, q₃} = 4
+hT012 : {q₀, q₁, q₂} ∈ powersetCard 3 {q₀, q₁, q₂, q₃}
+o : ℝ²
+ho : ∀ p ∈ {q₀, q₁, q₂}, dist p o = r
+hr0 : 0 ≤ r
+face : ∀ (a b c : ℝ²), a ≠ b → b ≠ c → a ≠ c → {a, b, c} ⊆ {q₀, q₁, q₂, q₃} → OnCircleOfRadius {a, b, c} r
+p : ℝ²
+hp : p ∈ {q₀, q₁, q₂}
+⊢ p ∈ {q₀, q₁, q₂, q₃}
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t327_orthoclass.lean:515:75: error: unsolved goals
+X : Finset ℝ²
+gp : InGeneralPosition ↑X
+r : ℝ
+q₀ q₁ q₂ q₃ : ℝ²
+n01 : q₀ ≠ q₁
+n02 : q₀ ≠ q₂
+n03 : q₀ ≠ q₃
+n12 : q₁ ≠ q₂
+n13 : q₁ ≠ q₃
+n23 : q₂ ≠ q₃
+hQX : {q₀, q₁, q₂, q₃} ⊆ X
+hQ4 : #{q₀, q₁, q₂, q₃} = 4
+hQr : ∀ T ∈ powersetCard 3 {q₀, q₁, q₂, q₃}, OnCircleOfRadius T r
+card3 : ∀ (a b c : ℝ²), a ≠ b → a ≠ c → b ≠ c → #{a, b, c} = 3
+card4 : #{q₀, q₁, q₂, q₃} = 4
+hT012 : {q₀, q₁, q₂} ∈ powersetCard 3 {q₀, q₁, q₂, q₃}
+o : ℝ²
+ho : ∀ p ∈ {q₀, q₁, q₂}, dist p o = r
+hr0 : 0 ≤ r
+face : ∀ (a b c : ℝ²), a ≠ b → b ≠ c → a ≠ c → {a, b, c} ⊆ {q₀, q₁, q₂, q₃} → OnCircleOfRadius {a, b, c} r
+f012 : OnCircleOfRadius {q₀, q₁, q₂} r
+⊢ ∃ q₀_1 q₁_1 q₂_1 q₃_1,
+    {q₀, q₁, q₂, q₃} = {q₀_1, q₁_1, q₂_1, q₃_1} ∧
+      (q₀_1.ofLp 0 - q₃_1.ofLp 0) * (q₁_1.ofLp 0 - q₂_1.ofLp 0) +
+            (q₀_1.ofLp 1 - q₃_1.ofLp 1) * (q₁_1.ofLp 1 - q₂_1.ofLp 1) =
+          0 ∧
+        (q₀_1.ofLp 0 - q₂_1.ofLp 0) * (q₁_1.ofLp 0 - q₃_1.ofLp 0) +
+            (q₀_1.ofLp 1 - q₂_1.ofLp 1) * (q₁_1.ofLp 1 - q₃_1.ofLp 1) =
+          0
+'OMA.OrthoClass.monoK4_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OrthoClass.monoK4_orthocentric' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.OrthoClass.monoK4_orthocentric_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.OrthoClass.H3_of_closure' depends on axioms: [propext, Classical.choice, Quot.sound]

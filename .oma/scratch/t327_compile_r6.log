@@ -1,0 +1,19 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t327_orthoclass.lean:594:4: error: Application type mismatch: The argument
+  n01
+has type
+  q₀ ≠ q₁
+but is expected to have type
+  coords q₀ ≠ coords q₁
+in the application
+  monoK4_dichotomy (coords q₀) (coords q₁) (coords q₂) (coords q₃) n01
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t327_orthoclass.lean:598:25: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coords]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OMA.OrthoClass.monoK4_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OrthoClass.monoK4_orthocentric' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.OrthoClass.monoK4_orthocentric_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.OrthoClass.H3_of_closure' depends on axioms: [propext, Classical.choice, Quot.sound]

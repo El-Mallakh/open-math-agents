@@ -1,0 +1,9 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t348_t1.lean:51:2: error: ring failed, ring expressions not equal
+a o p : Pt
+hpa : sqdist p a ≠ 0
+h : sqdist o p = sqdist o a
+hd : (o.1 - a.1) * (p.1 - a.1) + (o.2 - a.2) * (p.2 - a.2) = sqdist p a / 2
+⊢ a.1 * o.1 + a.1 ^ 2 * (-1 / 2) + sqdist o a * sqdist p a * (sqdist p a)⁻¹ * (1 / 2) + o.1 ^ 2 * (-1 / 2) + a.2 * o.2 +
+        a.2 ^ 2 * (-1 / 2) +
+      o.2 ^ 2 * (-1 / 2) =
+    0

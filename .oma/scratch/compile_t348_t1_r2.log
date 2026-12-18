@@ -1,0 +1,12 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t348_t1.lean:58:22: error: unexpected identifier; expected ':='
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t348_t1.lean:52:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (o.1 - a.1) * (p.1 - a.1) + (o.2 - a.2) * (p.2 - a.2)
+in the target expression
+  sqdist o a * ((p.1 - a.1) * (o.1 - a.1) + (p.2 - a.2) * (o.2 - a.2)) - sqdist p a / 2 * sqdist o a = 0
+
+a o p : Pt
+hpa : sqdist p a ≠ 0
+h : sqdist o p = sqdist o a
+hd : (o.1 - a.1) * (p.1 - a.1) + (o.2 - a.2) * (p.2 - a.2) = sqdist p a / 2
+⊢ sqdist o a * ((p.1 - a.1) * (o.1 - a.1) + (p.2 - a.2) * (o.2 - a.2)) - sqdist p a / 2 * sqdist o a = 0
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t348_t1.lean:58:6: error(lean.unknownIdentifier): Unknown identifier `field_simp`

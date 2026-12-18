@@ -1,0 +1,4 @@
+'OMA.Rigidity827.triple_completion_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Rigidity827.face_triple_no_common_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Rigidity827.twin_fiber_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Rigidity827.structured_radii_ne' depends on axioms: [propext, Classical.choice, Quot.sound]

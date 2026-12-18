@@ -1,0 +1,9 @@
+enumerated designs (deduped): 178342 in 300.1s
+analyzed: 40000 of 40000
+(all_even, decomposes) -> {(True, True): 12672, (False, False): 26336, (True, False): 992}
+example: {'2': 12, '6': 6, '3': 4} all_even: False decomposes: False
+example: {'2': 12, '6': 6, '3': 4} all_even: False decomposes: False
+example: {'2': 12, '4': 3, '6': 6} all_even: True decomposes: False
+example: {'2': 12, '4': 3, '6': 6} all_even: True decomposes: False
+example: {'2': 12, '4': 3, '6': 6} all_even: True decomposes: False
+DONE COUNTEREXAMPLE_TO_DIR ODD_BLOCKS_IRREDUCIBLE

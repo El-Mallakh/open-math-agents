@@ -1,0 +1,94 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t333_fiber.lean:39:26: warning: This simp argument is unused:
+  mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_singleton] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t333_fiber.lean:130:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {u, v}
+in the target expression
+  u ∈ Q
+
+X : Finset ℝ²
+gp : InGeneralPosition ↑X
+Q : Finset ℝ²
+hQX : Q ⊆ X
+hQ4 : #Q = 4
+ρ : ℝ
+B : Finset ℝ²
+hB : B ∈ powersetCard 2 Q
+hBQ : B ⊆ Q
+hBc : #B = 2
+u v : ℝ²
+huv : u ≠ v
+hBuv : B = {u, v}
+⊢ u ∈ Q
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t333_fiber.lean:131:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {u, v}
+in the target expression
+  v ∈ Q
+
+X : Finset ℝ²
+gp : InGeneralPosition ↑X
+Q : Finset ℝ²
+hQX : Q ⊆ X
+hQ4 : #Q = 4
+ρ : ℝ
+B : Finset ℝ²
+hB : B ∈ powersetCard 2 Q
+hBQ : B ⊆ Q
+hBc : #B = 2
+u v : ℝ²
+huv : u ≠ v
+hBuv : B = {u, v}
+huQ : u ∈ Q
+⊢ v ∈ Q
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t333_fiber.lean:140:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {u, v}
+in the target expression
+  OnCircleOfRadius (insert x B) ρ
+
+X : Finset ℝ²
+gp : InGeneralPosition ↑X
+Q : Finset ℝ²
+hQX : Q ⊆ X
+hQ4 : #Q = 4
+ρ : ℝ
+B : Finset ℝ²
+hB : B ∈ powersetCard 2 Q
+hBQ : B ⊆ Q
+hBc : #B = 2
+u v : ℝ²
+huv : u ≠ v
+hBuv : B = {u, v}
+huQ : u ∈ Q
+hvQ : v ∈ Q
+huX : u ∈ X
+hvX : v ∈ X
+hle : #({x ∈ (X.erase u).erase v | OnCircleOfRadius {x, u, v} ρ}) ≤ 2
+x : ℝ²
+hx : x ∈ {x ∈ X \ Q | OnCircleOfRadius (insert x B) ρ}
+hx1 : x ∈ X \ Q
+hx2 : OnCircleOfRadius (insert x B) ρ
+hxX : x ∈ X
+hxQ : x ∉ Q
+⊢ x ∈ {x ∈ (X.erase u).erase v | OnCircleOfRadius {x, u, v} ρ}
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t333_fiber.lean:154:31: error: Application type mismatch: The argument
+  hB
+has type
+  B ∈ powersetCard 2 Q
+of sort `Prop` but is expected to have type
+  Finset ℝ²
+of sort `Type` in the application
+  Exists.intro hB
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t333_fiber.lean:154:57: error: Application type mismatch: The argument
+  hO
+has type
+  OnCircleOfRadius (insert x B) ρ
+but is expected to have type
+  ?m.361 x
+in the application
+  ⟨hxXQ, hO⟩
+'OMA.Fiber827.pair_radius_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Fiber827.poisoned_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

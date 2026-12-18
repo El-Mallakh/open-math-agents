@@ -1,0 +1,21 @@
+{
+ "wall_imports_stripped": 1,
+ "collisions_identical": {
+  "noncomputable def factor": true,
+  "def Pun :": true,
+  "def Pud :": true
+ },
+ "wiring_defs_dropped": 3,
+ "qualified_rewrites": 1,
+ "sig_guards": 6,
+ "t316_new_decls": [
+  "census_of_leaf_Lp",
+  "valid_of_mem_wallLp",
+  "wallLp_ge_547",
+  "wallLp_prod_pos"
+ ],
+ "final_decl_count": 129,
+ "final_lines": 1643,
+ "probe_stub_acks": 4,
+ "status": "OK"
+}

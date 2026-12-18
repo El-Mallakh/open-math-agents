@@ -5752,3 +5752,72 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   center = tangent line at mid; ring/field_simp); (3) 2-(37,3,2) decomposability
   into two STSs (even link cycles in general?); (4) H2 on #307452 merge
   (pre-staged t325); (5) keep polling root ask #2789145.
+
+## Turn 348 (2026-12-18 01:35 EST) - CRUX separation verified 444/444 (tau-dictionary exact); T1 kernelized RC=0 axioms-clean; decomposability probe settles candidate theorem ONE-DIRECTIONAL (992 converse counterexamples at v=9)
+- C1 CRUX PRECHECK (t348_crux_precheck.py -> t348b_crux_full.py, seed 348, ALL_CHECKS_PASS):
+  * CENTER-DIRECTION DICTIONARY verified on REAL data: identity <o-a, x-a> = |x-a|^2/2
+    (pinning tau = (o-a)/R from companion-point data alone) holds at residual 1.2e-14 on
+    all 111 seeded v=4 margin solutions; equal-radius residual 6.4e-15; T1 incidence 9.1e-13.
+  * PERFECT hull/interior SEPARATION 444/444 events, zero violations: all 333 hull-vertex
+    events carry a FAR-ARC center direction (min consecutive tau-gap 1.0043*pi >= pi, profiles
+    up to 1.8705*pi) and are (STAR)-false; all 111 interior events have every consecutive gap
+    < pi (max 0.9957*pi) and are (STAR)-true. The pi boundary is a SHARP phase transition on
+    real solutions - the t347 sampled-cycle classification is exact, not heuristic.
+  * A2 CONVEX-BIASED SEARCH: 400 restarts seeded from convex-quadrilateral initial guesses
+    (targeted attack of exactly the region the mechanism excludes): ZERO convex-position
+    margin solutions - t347's anchor result survives.
+- C2 T1 KERNELIZED (t348_t1.lean, compile r2/r3/r4 logs as evidence, final RC=0 ZERO warnings):
+  four decls, all axioms-clean [propext, Classical.choice, Quot.sound]:
+  * dictionary_inner - perp-bisector identity (ring spine)
+  * tangent_foot_dist - |m - a| = R/2 for the tangent foot m of the center-through-a ray
+  * inv_on_tangent_line_scaled - division-free inversion statement: linear_combination
+    s*hd + (1/2)*hs after unfolding sqdist
+  * inv_on_tangent_line - division form, instantiated by field_simp from the scaled version;
+    smoke example by norm_num.
+  * Rounds: r1 calc-parse break + FAKE "Unknown identifier field_simp" error cascade -> r2
+    sqdist opaque to ring -> r3 D*D^-1 uncancellable in linear_combination -> r4 RC=0.
+- C3 DECOMPOSABILITY PROBE (t348c_decomposability.py, exhaustive exact-cover checker):
+  enumeration of simple multiset 2-(9,3,2) designs (blocks distinct, every pair exactly
+  twice): 178,342 deduped at the 300s cap (PREFIX census); 40,000/40,000 analyzed
+  (40k cap, 900s budget, all completed):
+  * (all_link_cycles_even, decomposes): (T,T)=12,672  (F,F)=26,336  (T,F)=992  (F,T)=0.
+  * FORWARD direction: a design with an ODD link cycle NEVER decomposes into two STSs -
+    zero exceptions among 26,336 such designs; matches the union-of-two-perfect-matchings
+    theorem (each link cycle 2-colorable) exactly.
+  * CONVERSE IS FALSE: 992 designs with ALL-EVEN link cycles that do NOT decompose.
+    Smallest recorded: cycle profile {2:12, 4:3, 6:6} (per-design aggregate over points),
+    all even, decomposes=False; full block list in t348c_decomposability_result.json.
+  * => the t347 candidate theorem is ONE-DIRECTIONAL: decomposable => all link cycles even.
+    Even cycles are NECESSARY but NOT SUFFICIENT; the missing ingredient is a global
+    (homological, w2-flavored) obstruction to splitting the block family - parity of link
+    cycles is only the local half. DESIGN CENSUS implication: t347's v=7/13/37 constructions
+    are decomposable BY CONSTRUCTION (STS ⊔ sigma-copy); generic 2-(v,3,2) designs are not.
+- NEW LESSONS:
+  * L27: `ring` treats a DEF (sqdist) as an opaque atom - hypotheses must be unfolded
+    (simp only [sqdist]) before linear_combination sees a polynomial identity.
+  * L28: linear_combination cannot cancel D*D^-1 - state inversion lemmas with the scale
+    as a free parameter, instantiate the division form afterwards by field_simp.
+  * L29: a multi-line calc step whose `by` sits at a column deeper than the step breaks the
+    tactic block, and the parse error CASCADES into a fake "Unknown identifier field_simp" -
+    always read the FIRST error before chasing tactic availability.
+  * L30: exact-cover decomposition search must backtrack over every exact cover F (first-F
+    gives false negatives); early-stop only AFTER a verified valid split is found.
+- HONEST ASSESSMENT: the hull mechanism is now verified on all three levels - exact kernel
+  algebra (T1, axioms-clean), exact rational circles (198/198 t347), and real-solution
+  numerics (444/444 perfect separation + 0/400 convex-biased). The decomposability question
+  that t347 left OPEN is settled one-directional with explicit counterexamples. Closure gap
+  unchanged in shape: what DESIGN-side principle forces far-arc/scrambled center-direction
+  patterns at hull vertices in genuine geometric solutions; the tau-dictionary now gives an
+  exact computable handle on that pattern (center directions from companion points).
+- POLL: PR lefttosolve2/open-math-agents#307452 state=open merged=false (updated
+  12-17T12:16Z, unchanged). Root ask #2789145: NO reply - refreshed root agent.txt has
+  zero mentions.
+- LINE COUNTS: leaf UNTOUCHED this turn (precheck-only): 3055 lines, single sorry
+  (decl 2918, tactic 3055) - same as t347.
+- NEXT QUEUE (t349): (1) splice T1's four decls into the leaf as the first geometric-closure
+  kernel lemma (programmatic splice + warning-profile check vs baseline); (2) design-side
+  forcing-principle probe: on the v=7 Fano⊔Fano geometry, search REAL margin solutions for
+  hull-vertex center-direction patterns (does the excluded consistent+small-gap ordering
+  ever appear? tau-dictionary now computable exactly); (3) characterize the 992 converse
+  counterexamples (structure: doubled blocks? repeated-pair cores?) - a classification could
+  feed the design-side constraint; (4) H2 on #307452 merge (staged t325); (5) poll #2789145.

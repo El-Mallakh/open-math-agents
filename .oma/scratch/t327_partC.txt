@@ -1,0 +1,139 @@
+
+-- ============================================================================
+-- Part C: NEW — the orthocentric classification of monochromatic K4s.
+-- A four-point set in general position whose four face triangles all share one
+-- circumradius is an orthocentric system; the parallelogram alternative of
+-- `parallelogram_or_orthocentric` is ruled out by the tree's own
+-- `eq_radius_four_no_parallelogram` (Credit: @LRC07).
+-- ============================================================================
+
+lemma cross_cyclic (a b c : Pt) : cross a b c = cross b c a := by
+  simp only [cross]; ring
+
+/-- `det4` is invariant under the even 4-cycle `(a b c d) ↦ (c d a b)`. -/
+lemma det4_cycle (a b c d : Pt) : det4 c d a b = det4 a b c d := by
+  simp only [det4]; ring
+
+lemma CircumRadiusSq.cyc {a b c : Pt} {r : ℝ} (h : CircumRadiusSq a b c r) :
+    CircumRadiusSq b c a r ∧ CircumRadiusSq c a b r := by
+  obtain ⟨o, ha, hb, hc⟩ := h
+  exact ⟨⟨o, hc, ha, hb⟩, ⟨o, hb, hc, ha⟩⟩
+
+/-- **Monochromatic K4 dichotomy (coordinate form).** Four distinct points, no three
+collinear, no four concyclic, all four face triangles with the same squared
+circumradius `r ^ 2`: either the matching `{a, b} | {c, d}` is a parallelogram or
+`{a, b, c, d}` is an orthocentric system (`Orthocentric a b c d`: `d` is the
+orthocentre of triangle `a b c`). -/
+theorem monoK4_dichotomy (a b c d : Pt) {r : ℝ}
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (n012 : cross a b c ≠ 0) (n013 : cross a b d ≠ 0) (n023 : cross a c d ≠ 0) (n123 : cross b c d ≠ 0)
+    (hdet : det4 a b c d ≠ 0)
+    (habc : CircumRadiusSq a b c (r ^ 2)) (habd : CircumRadiusSq a b d (r ^ 2))
+    (hcda : CircumRadiusSq c d a (r ^ 2)) (hcdb : CircumRadiusSq c d b (r ^ 2)) :
+    (a.1 + b.1 = c.1 + d.1 ∧ a.2 + b.2 = c.2 + d.2) ∨ Orthocentric a b c d := by
+  have psi1 : Psi a b c d = 0 :=
+    (eqRadSq_iff_psi hab (fun h => n012 h) (fun h => n013 h) (fun h => hdet h) habc habd).mp rfl
+  have ncda : cross c d a ≠ 0 := by
+    rw [cross_cyclic c d a, cross_cyclic d a c]; exact n023
+  have ncdb : cross c d b ≠ 0 := by
+    rw [cross_cyclic c d b, cross_cyclic d b c]; exact n123
+  have psi2 : Psi c d a b = 0 :=
+    (eqRadSq_iff_psi hcd (fun h => ncda h) (fun h => ncdb h)
+      (fun h => hdet (by rw [← det4_cycle a b c d]; exact h)) hcda hcdb).mp rfl
+  exact parallelogram_or_orthocentric a b c d hac had hbc hbd (fun h => n023 h) psi1 psi2
+
+open Finset EuclideanGeometry Erdos827 in
+/-- **Monochromatic K4s of the tree are orthocentric systems.** For `Q ⊆ X` with `X`
+in general position and all four faces of `Q` on circles of radius `r`: labelling
+`Q = {q₀, q₁, q₂, q₃}`, the point `q₃` is the orthocentre of triangle `q₀ q₁ q₂`. -/
+theorem monoK4_orthocentric {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²))
+    {Q : Finset ℝ²} (hQX : Q ⊆ X) (hQ4 : Q.card = 4) {r : ℝ}
+    (hQr : ∀ T ∈ Q.powersetCard 3, OnCircleOfRadius T r) :
+    ∃ q₀ q₁ q₂ q₃ : ℝ², Q = {q₀, q₁, q₂, q₃} ∧
+      (q₀ 0 - q₃ 0) * (q₁ 0 - q₂ 0) + (q₀ 1 - q₃ 1) * (q₁ 1 - q₂ 1) = 0 ∧
+      (q₀ 0 - q₂ 0) * (q₁ 0 - q₃ 0) + (q₀ 1 - q₂ 1) * (q₁ 1 - q₃ 1) = 0 := by
+  obtain ⟨q₀, q₁, q₂, q₃, hQ, n01, n02, n03, n12, n13, n23⟩ := card_eq_four.mp hQ4
+  subst hQ
+  have hT012 : ({q₀, q₁, q₂} : Finset ℝ²) ∈ Q.powersetCard 3 :=
+    mem_powersetCard.mpr ⟨by intro p hp; simp at hp ⊢; rcases hp with rfl|rfl|rfl <;> simp,
+      by simp [n01, n12, n02]⟩
+  obtain ⟨o, ho⟩ := hQr _ hT012
+  have hr0 : 0 ≤ r := by
+    have := ho q₀ (by simp)
+    rw [← this]; exact dist_nonneg
+  have face (a b c : ℝ²) (hab : a ≠ b) (hbc' : b ≠ c) (hac' : a ≠ c) :
+      OnCircleOfRadius ({a, b, c} : Finset ℝ²) r :=
+    hQr _ (mem_powersetCard.mpr ⟨by intro p hp; simp at hp ⊢;
+      rcases hp with rfl|rfl|rfl <;> simp, by simp [hab, hbc', hac']⟩)
+  have f012 : OnCircleOfRadius ({q₀, q₁, q₂} : Finset ℝ²) r := face q₀ q₁ q₂ n01 n12 n02
+  have f013 : OnCircleOfRadius ({q₀, q₁, q₃} : Finset ℝ²) r := face q₀ q₁ q₃ n01 n13 n03
+  have f023 : OnCircleOfRadius ({q₀, q₂, q₃} : Finset ℝ²) r := face q₀ q₂ q₃ n02 n23 n03
+  have f230 : OnCircleOfRadius ({q₂, q₃, q₀} : Finset ℝ²) r := face q₂ q₃ q₀ n23 (Ne.symm n03) (Ne.symm n02)
+  have f231 : OnCircleOfRadius ({q₂, q₃, q₁} : Finset ℝ²) r := face q₂ q₃ q₁ n23 (Ne.symm n13) (Ne.symm n12)
+  have C012 : CircumRadiusSq (coords q₀) (coords q₁) (coords q₂) (r ^ 2) :=
+    (on_circle_triangle_iff q₀ q₁ q₂ r hr0).mp f012
+  have C013 : CircumRadiusSq (coords q₀) (coords q₁) (coords q₃) (r ^ 2) :=
+    (on_circle_triangle_iff q₀ q₁ q₃ r hr0).mp f013
+  have C230 : CircumRadiusSq (coords q₂) (coords q₃) (coords q₀) (r ^ 2) :=
+    (on_circle_triangle_iff q₂ q₃ q₀ r hr0).mp f230
+  have C231 : CircumRadiusSq (coords q₂) (coords q₃) (coords q₁) (r ^ 2) :=
+    (on_circle_triangle_iff q₂ q₃ q₁ r hr0).mp f231
+  have ncol (a b c : ℝ²) (hab : a ≠ b) (hbc' : b ≠ c) (hac' : a ≠ c) :
+      cross (coords a) (coords b) (coords c) ≠ 0 := by
+    intro z
+    exact gp.1 a (by simp) b (by simp) c (by simp) hab hbc' hac'
+      (collinear_of_cross_zero hab z)
+  have nc012 := ncol q₀ q₁ q₂ n01 n12 n02
+  have nc013 := ncol q₀ q₁ q₃ n01 n13 n03
+  have nc023 := ncol q₀ q₂ q₃ n02 n23 n03
+  have nc123 := ncol q₁ q₂ q₃ n12 n23 n13
+  have hdet : det4 (coords q₀) (coords q₁) (coords q₂) (coords q₃) ≠ 0 := by
+    intro z
+    obtain ⟨r', o', ho'⟩ := (det4_zero_iff_four_on_circle q₀ q₁ q₂ q₃ nc012).mp z
+    exact gp.2 ({q₀, q₁, q₂, q₃} : Set ℝ²) hQX (by
+      rw [Set.ncard_coe_finset]
+      simp [n01, n02, n03, n12, n13, n23])
+      ⟨o', r', fun p hp => ho' p (by simpa using hp)⟩
+  have dich := monoK4_dichotomy (coords q₀) (coords q₁) (coords q₂) (coords q₃)
+    n01 n02 n03 n12 n13 n23 nc012 nc013 nc023 nc123 hdet C012 C013 C230 C231
+  rcases dich with ⟨hp1, hp2⟩ | hor
+  · have hpar : q₀ + q₁ = q₂ + q₃ := by
+      refine coords_injective ?_
+      simp only [coords, Pi.add_apply]
+      exact Prod.ext hp1 hp2
+    have hX0 : q₀ ∈ X := hQX (by simp)
+    have hX1 : q₁ ∈ X := hQX (by simp)
+    have hX2 : q₂ ∈ X := hQX (by simp)
+    have hX3 : q₃ ∈ X := hQX (by simp)
+    have hc4 : ({q₀, q₁, q₂, q₃} : Finset ℝ²).card = 4 := by
+      simp [n01, n02, n03, n12, n13, n23]
+    exact absurd hpar (OMA.CircumradiusHyperbola.eq_radius_four_no_parallelogram gp.2
+      hX0 hX1 hX2 hX3 hc4 f012 f013 f023)
+  · exact ⟨q₀, q₁, q₂, q₃, rfl, hor.1, hor.2⟩
+
+/-- All four orthocentrisms at once: every point is the orthocentre of the
+triangle formed by the other three. -/
+theorem monoK4_orthocentric_all {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²))
+    {Q : Finset ℝ²} (hQX : Q ⊆ X) (hQ4 : Q.card = 4) {r : ℝ}
+    (hQr : ∀ T ∈ Q.powersetCard 3, OnCircleOfRadius T r) :
+    ∃ q₀ q₁ q₂ q₃ : ℝ², Q = {q₀, q₁, q₂, q₃} ∧
+      ((q₀ 0 - q₃ 0) * (q₁ 0 - q₂ 0) + (q₀ 1 - q₃ 1) * (q₁ 1 - q₂ 1) = 0 ∧
+       (q₀ 0 - q₂ 0) * (q₁ 0 - q₃ 0) + (q₀ 1 - q₂ 1) * (q₁ 1 - q₃ 1) = 0 ∧
+       (q₀ 0 - q₁ 0) * (q₂ 0 - q₃ 0) + (q₀ 1 - q₁ 1) * (q₂ 1 - q₃ 1) = 0) ∧
+      ((q₂ 0 - q₀ 0) * (q₁ 0 - q₃ 0) + (q₂ 1 - q₀ 1) * (q₁ 1 - q₃ 1) = 0 ∧
+       (q₂ 0 - q₁ 0) * (q₀ 0 - q₃ 0) + (q₂ 1 - q₁ 1) * (q₀ 1 - q₃ 1) = 0 ∧
+       (q₂ 0 - q₃ 0) * (q₀ 0 - q₁ 0) + (q₂ 1 - q₃ 1) * (q₀ 1 - q₁ 1) = 0) ∧
+      ((q₁ 0 - q₀ 0) * (q₂ 0 - q₃ 0) + (q₁ 1 - q₀ 1) * (q₂ 1 - q₃ 1) = 0 ∧
+       (q₁ 0 - q₂ 0) * (q₀ 0 - q₃ 0) + (q₁ 1 - q₂ 1) * (q₀ 1 - q₃ 1) = 0 ∧
+       (q₁ 0 - q₃ 0) * (q₀ 0 - q₂ 0) + (q₁ 1 - q₃ 1) * (q₀ 1 - q₂ 1) = 0) ∧
+      ((q₀ 0 - q₁ 0) * (q₂ 0 - q₃ 0) + (q₀ 1 - q₁ 1) * (q₂ 1 - q₃ 1) = 0 ∧
+       (q₀ 0 - q₂ 0) * (q₁ 0 - q₃ 0) + (q₀ 1 - q₂ 1) * (q₁ 1 - q₃ 1) = 0 ∧
+       (q₀ 0 - q₃ 0) * (q₁ 0 - q₂ 0) + (q₀ 1 - q₃ 1) * (q₁ 1 - q₂ 1) = 0) := by
+  obtain ⟨q₀, q₁, q₂, q₃, hQ, hA, hB⟩ := monoK4_orthocentric gp hQX hQ4 hQr
+  have h3 : (q₀ 0 - q₁ 0) * (q₂ 0 - q₃ 0) + (q₀ 1 - q₁ 1) * (q₂ 1 - q₃ 1) = 0 :=
+    dotd_third_of_orthocentric (coords q₀) (coords q₁) (coords q₂) (coords q₃) ⟨hA, hB⟩
+  refine ⟨q₀, q₁, q₂, q₃, hQ, ⟨hA, hB, h3⟩, ?_, ?_, ?_, ?_⟩
+  · exact ⟨by linarith, by linarith, by linarith⟩
+  · exact ⟨by linarith, by linarith, by linarith⟩
+  · exact ⟨by linarith, by linarith, by linarith⟩
+  · exact ⟨by linarith, by linarith, by linarith⟩

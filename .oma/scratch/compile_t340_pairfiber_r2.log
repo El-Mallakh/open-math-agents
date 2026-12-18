@@ -1,0 +1,68 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:27:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.erase_iff_of_mem`:
+  [DecidableEq β]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq β] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:28:33: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:59:17: error: Application type mismatch: The argument
+  hp
+has type
+  p ∈ Inc
+but is expected to have type
+  p ∈ Inc ∧ p.1 ≠ a
+in the application
+  And.intro hp
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:59:16: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:60:41: error: Application type mismatch: The argument
+  hp
+has type
+  p ∈ Inc ∧ p.1 ≠ a
+but is expected to have type
+  p ∈ Inc
+in the application
+  And.intro hp
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:60:67: error(lean.unknownIdentifier): Unknown identifier `hne`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:60:79: error: Application type mismatch: The argument
+  hp
+has type
+  p ∈ Inc ∧ p.1 ≠ a
+but is expected to have type
+  p ∈ Inc
+in the application
+  hInc p hp
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:60:85: error(lean.unknownIdentifier): Unknown identifier `hc'`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:73:50: error: Type mismatch
+  p.2
+has type
+  β
+but is expected to have type
+  p ∈ ?m.514 → ?m.513
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:76:44: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  hp
+has type
+  Quot.lift (fun l => (x, y) ∈ l) ⋯ {p ∈ S2 | p.1 = b}.val
+which is not a one-constructor inductive type.
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:77:70: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  hp
+has type
+  Quot.lift (fun l => (x, y) ∈ l) ⋯ {p ∈ S2 | p.1 = b}.val
+which is not a one-constructor inductive type.
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:84:44: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  hp1
+has type
+  Quot.lift (fun l => (x, y) ∈ l) ⋯ {p ∈ S2 | p.1 = b}.val
+which is not a one-constructor inductive type.
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t340_pairfiber.lean:85:44: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  hp2
+has type
+  Quot.lift (fun l => (u, v) ∈ l) ⋯ {p ∈ S2 | p.1 = b}.val
+which is not a one-constructor inductive type.
+'partner_double_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'card_circlesThrough_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'pin_72' depends on axioms: [propext]
