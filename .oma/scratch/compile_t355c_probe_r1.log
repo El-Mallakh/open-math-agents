@@ -1,0 +1,165 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:50:48: error: Application type mismatch: The argument
+  hnc
+has type
+  ¬Collinear ℝ ↑{a, b, d}
+but is expected to have type
+  ¬Collinear ℝ {a, b, d}
+in the application
+  affineIndependent_iff_not_collinear_set.mpr hnc
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:51:10: error(lean.unknownIdentifier): Unknown identifier `Simplex`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:56:59: error: unsolved goals
+case «0»
+r r' : ℝ
+a b d : Plane
+ha : a ≠ b
+hb : a ≠ d
+hd : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : sorry := sorry
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+⊢ sorry () = a ∨ sorry () = b ∨ sorry () = d
+
+case «1»
+r r' : ℝ
+a b d : Plane
+ha : a ≠ b
+hb : a ≠ d
+hd : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : sorry := sorry
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+⊢ sorry () = a ∨ sorry () = b ∨ sorry () = d
+
+case «2»
+r r' : ℝ
+a b d : Plane
+ha : a ≠ b
+hb : a ≠ d
+hd : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : sorry := sorry
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+⊢ sorry () = a ∨ sorry () = b ∨ sorry () = d
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:61:59: error: unsolved goals
+case «0»
+r r' : ℝ
+a b d : Plane
+ha : a ≠ b
+hb : a ≠ d
+hd : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : sorry := sorry
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+hcS : ∀ (i : Fin 3), dist sorry c = r
+⊢ sorry () = a ∨ sorry () = b ∨ sorry () = d
+
+case «1»
+r r' : ℝ
+a b d : Plane
+ha : a ≠ b
+hb : a ≠ d
+hd : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : sorry := sorry
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+hcS : ∀ (i : Fin 3), dist sorry c = r
+⊢ sorry () = a ∨ sorry () = b ∨ sorry () = d
+
+case «2»
+r r' : ℝ
+a b d : Plane
+ha : a ≠ b
+hb : a ≠ d
+hd : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : sorry := sorry
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+hcS : ∀ (i : Fin 3), dist sorry c = r
+⊢ sorry () = a ∨ sorry () = b ∨ sorry () = d
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:47:14: error: unsolved goals
+r r' : ℝ
+a b d : Plane
+ha : a ≠ b
+hb : a ≠ d
+hd : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : sorry := sorry
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+hcS : ∀ (i : Fin 3), dist sorry c = r
+hc'S : ∀ (i : Fin 3), dist sorry c' = r'
+⊢ r = r'
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:57:28: warning: This simp argument is unused:
+  s
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:62:28: warning: This simp argument is unused:
+  s
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:157:48: error: Application type mismatch: The argument
+  hnc
+has type
+  ¬Collinear ℝ ↑{a, b, d}
+but is expected to have type
+  ¬Collinear ℝ {a, b, d}
+in the application
+  affineIndependent_iff_not_collinear_set.mpr hnc
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:158:10: error(lean.unknownIdentifier): Unknown identifier `Simplex`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:176:13: error: Application type mismatch: The argument
+  c
+has type
+  Plane
+of sort `Type` but is expected to have type
+  (fun r => ∃ c, ∀ p ∈ T, dist p c = r) r
+of sort `Prop` in the application
+  And.intro c
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:176:9: error: Invalid `⟨...⟩` notation: The expected type
+  ∀ (y : ℝ), (fun r => ∃ c, ∀ p ∈ T, dist p c = r) y → y = r
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:177:8: error: No goals to be solved
+'circumradius_unique' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'exists_onCircleOfRadius' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'existsUnique_onCircleOfRadius' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

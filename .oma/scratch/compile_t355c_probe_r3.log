@@ -1,0 +1,18 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:99:7: error: Type mismatch
+  this
+has type
+  a ∈ {a, b, d}
+of sort `Prop` but is expected to have type
+  Type ?u.475
+of sort `Type (?u.475 + 1)`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:206:38: error: Application type mismatch: The argument
+  hc
+has type
+  ∀ p ∈ T, dist p c = r
+but is expected to have type
+  ∃ c, ∀ p ∈ T, dist p c = ?m.59
+in the application
+  circumradius_unique T hT hnc hc
+'circumradius_unique' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'exists_onCircleOfRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'existsUnique_onCircleOfRadius' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

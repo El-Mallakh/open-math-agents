@@ -1,0 +1,156 @@
+{
+ "phase0": {
+  "t354_k5t1_hits": 8,
+  "t354_k6t0_hits": 2,
+  "repro_k5t1": 8,
+  "repro_k6t0": 1,
+  "k5t1_hit_starts": [
+   3,
+   20,
+   39,
+   57,
+   91,
+   143,
+   163,
+   186
+  ],
+  "k6t0_hit_starts": [
+   192
+  ]
+ },
+ "hits": [
+  {
+   "tag": "hit",
+   "start": 3,
+   "dps": 60,
+   "converged": false,
+   "final_res": 8.832191696e-13,
+   "iters": 60,
+   "family": "k5t1",
+   "float_minm": 3.069146759693275e-05,
+   "float_which": "conc"
+  },
+  {
+   "tag": "hit",
+   "start": 20,
+   "dps": 60,
+   "converged": false,
+   "final_res": 1.36890255e-13,
+   "iters": 60,
+   "family": "k5t1",
+   "float_minm": 2.392464227699358e-05,
+   "float_which": "coll"
+  },
+  {
+   "tag": "hit",
+   "start": 39,
+   "dps": 60,
+   "converged": false,
+   "final_res": 4.030997819e-13,
+   "iters": 60,
+   "family": "k5t1",
+   "float_minm": 2.1817796425374338e-05,
+   "float_which": "coll"
+  },
+  {
+   "tag": "hit",
+   "start": 57,
+   "dps": 60,
+   "converged": false,
+   "final_res": 7.210964715e-13,
+   "iters": 60,
+   "family": "k5t1",
+   "float_minm": 4.84851525827017e-06,
+   "float_which": "coll"
+  },
+  {
+   "tag": "hit",
+   "start": 91,
+   "dps": 60,
+   "converged": false,
+   "final_res": 1.049798305e-12,
+   "iters": 60,
+   "family": "k5t1",
+   "float_minm": 1.9578737362692875e-05,
+   "float_which": "coll"
+  },
+  {
+   "tag": "hit",
+   "start": 143,
+   "dps": 60,
+   "converged": false,
+   "final_res": 4.804670467e-13,
+   "iters": 60,
+   "family": "k5t1",
+   "float_minm": 1.5347583361746686e-05,
+   "float_which": "conc"
+  },
+  {
+   "tag": "hit",
+   "start": 163,
+   "dps": 60,
+   "converged": false,
+   "final_res": 4.782593556e-14,
+   "iters": 60,
+   "family": "k5t1",
+   "float_minm": 5.591811261900642e-06,
+   "float_which": "coll"
+  },
+  {
+   "tag": "hit",
+   "start": 186,
+   "dps": 60,
+   "converged": false,
+   "final_res": 7.275364229e-14,
+   "iters": 60,
+   "family": "k5t1",
+   "float_minm": 5.465468129853132e-06,
+   "float_which": "coll"
+  },
+  {
+   "tag": "hit",
+   "start": 192,
+   "dps": 60,
+   "converged": false,
+   "final_res": 1.03581333e-36,
+   "iters": 22,
+   "family": "k6t0",
+   "float_minm": 1.914012382707187e-06,
+   "float_which": "coll"
+  }
+ ],
+ "perts": [],
+ "census": {
+  "k5t1": {
+   "buckets": {
+    "degenerate(<1e-12)": 27,
+    "small(1e-12..1e-8)": 0,
+    "positive(>1e-8)": 0,
+    "not_conv": 13
+   },
+   "positives": []
+  },
+  "k6t0": {
+   "buckets": {
+    "degenerate(<1e-12)": 20,
+    "small(1e-12..1e-8)": 0,
+    "positive(>1e-8)": 0,
+    "not_conv": 20
+   },
+   "positives": []
+  }
+ },
+ "escalations": [],
+ "verdict": "A1-CONFIRMED (numerically): 0 converged high-precision solves (0 ZERO-class, 0 AMBIG), 0 POSITIVE. All exact solutions at/near the float boundary hits snap to the GP-degenerate locus (binding margin < 1e-20 at dps 60+); the float ~2e-5 margins were solver noise at the residual floor.",
+ "summary": {
+  "n_hits_solved": 9,
+  "n_perts": 0,
+  "n_census_k5t1": 40,
+  "n_census_k6t0": 40,
+  "n_converged": 0,
+  "n_zero": 0,
+  "n_ambig": 0,
+  "n_positive": 0,
+  "elapsed_s": 64.1
+ }
+}

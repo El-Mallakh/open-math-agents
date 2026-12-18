@@ -1,0 +1,155 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:78:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?x -ᵥ ?y‖
+in the target expression
+  dist (s.points 0) s.circumcenter = s.circumradius
+
+r r' : ℝ
+a b d : Plane
+_hab : a ≠ b
+_hac : a ≠ d
+_hbc : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hncS : ¬Collinear ℝ {a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : Affine.Simplex ℝ Plane 2 := { points := ![a, b, d], independent := hai }
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+hcS : ∀ (i : Fin 3), dist (s.points i) c = r
+hc'S : ∀ (i : Fin 3), dist (s.points i) c' = r'
+o : Plane := s.circumcenter
+w : Plane := c -ᵥ o
+hcwo : c = o +ᵥ w
+ea : ‖a -ᵥ c‖ ^ 2 = r ^ 2
+eb : ‖b -ᵥ c‖ ^ 2 = r ^ 2
+ed : ‖d -ᵥ c‖ ^ 2 = r ^ 2
+this : dist (s.points 0) s.circumcenter = s.circumradius
+⊢ ‖a -ᵥ o‖ ^ 2 = s.circumradius ^ 2
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:82:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?x -ᵥ ?y‖
+in the target expression
+  dist (s.points 1) s.circumcenter = s.circumradius
+
+r r' : ℝ
+a b d : Plane
+_hab : a ≠ b
+_hac : a ≠ d
+_hbc : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hncS : ¬Collinear ℝ {a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : Affine.Simplex ℝ Plane 2 := { points := ![a, b, d], independent := hai }
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+hcS : ∀ (i : Fin 3), dist (s.points i) c = r
+hc'S : ∀ (i : Fin 3), dist (s.points i) c' = r'
+o : Plane := s.circumcenter
+w : Plane := c -ᵥ o
+hcwo : c = o +ᵥ w
+ea : ‖a -ᵥ c‖ ^ 2 = r ^ 2
+eb : ‖b -ᵥ c‖ ^ 2 = r ^ 2
+ed : ‖d -ᵥ c‖ ^ 2 = r ^ 2
+eaR : ‖a -ᵥ o‖ ^ 2 = s.circumradius ^ 2
+this : dist (s.points 1) s.circumcenter = s.circumradius
+⊢ ‖b -ᵥ o‖ ^ 2 = s.circumradius ^ 2
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:86:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?x -ᵥ ?y‖
+in the target expression
+  dist (s.points 2) s.circumcenter = s.circumradius
+
+r r' : ℝ
+a b d : Plane
+_hab : a ≠ b
+_hac : a ≠ d
+_hbc : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hncS : ¬Collinear ℝ {a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : Affine.Simplex ℝ Plane 2 := { points := ![a, b, d], independent := hai }
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+hcS : ∀ (i : Fin 3), dist (s.points i) c = r
+hc'S : ∀ (i : Fin 3), dist (s.points i) c' = r'
+o : Plane := s.circumcenter
+w : Plane := c -ᵥ o
+hcwo : c = o +ᵥ w
+ea : ‖a -ᵥ c‖ ^ 2 = r ^ 2
+eb : ‖b -ᵥ c‖ ^ 2 = r ^ 2
+ed : ‖d -ᵥ c‖ ^ 2 = r ^ 2
+eaR : ‖a -ᵥ o‖ ^ 2 = s.circumradius ^ 2
+ebR : ‖b -ᵥ o‖ ^ 2 = s.circumradius ^ 2
+this : dist (s.points 2) s.circumcenter = s.circumradius
+⊢ ‖d -ᵥ o‖ ^ 2 = s.circumradius ^ 2
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:88:44: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:89:44: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:90:44: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:107:44: error: Type mismatch
+  this
+has type
+  a ∈ {a, b, d}
+of sort `Prop` but is expected to have type
+  Type ?u.459
+of sort `Type (?u.459 + 1)`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:141:10: error(lean.unknownIdentifier): Unknown identifier `mem_orthogonal`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:148:48: error: Application type mismatch: The argument
+  hc'S
+has type
+  ∀ (i : Fin 3), dist (s.points i) c' = r'
+but is expected to have type
+  ∀ (i : Fin (2 + 1)), dist (s.points i) c = ?m.2250
+in the application
+  Affine.Simplex.eq_circumradius_of_dist_eq s hspan hc'S
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:47:14: error: unsolved goals
+r r' : ℝ
+a b d : Plane
+_hab : a ≠ b
+_hac : a ≠ d
+_hbc : b ≠ d
+hT : #{a, b, d} = 3
+hnc : ¬Collinear ℝ ↑{a, b, d}
+hncS : ¬Collinear ℝ {a, b, d}
+hai : AffineIndependent ℝ ![a, b, d]
+s : Affine.Simplex ℝ Plane 2 := { points := ![a, b, d], independent := hai }
+c : Plane
+hc : ∀ p ∈ {a, b, d}, dist p c = r
+c' : Plane
+hc' : ∀ p ∈ {a, b, d}, dist p c' = r'
+hcS : ∀ (i : Fin 3), dist (s.points i) c = r
+hc'S : ∀ (i : Fin 3), dist (s.points i) c' = r'
+hspan : c ∈ affineSpan ℝ (Set.range s.points)
+h1 : r = s.circumradius
+⊢ r = r'
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:178:13: error: Application type mismatch: The argument
+  c
+has type
+  Plane
+of sort `Type` but is expected to have type
+  (fun r => ∃ c, ∀ p ∈ T, dist p c = r) r
+of sort `Prop` in the application
+  And.intro c
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:178:9: error: Invalid `⟨...⟩` notation: The expected type
+  ∀ (y : ℝ), (fun r => ∃ c, ∀ p ∈ T, dist p c = r) y → y = r
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t355c_probe_circuniq.lean:179:8: error: No goals to be solved
+'circumradius_unique' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'exists_onCircleOfRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'existsUnique_onCircleOfRadius' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

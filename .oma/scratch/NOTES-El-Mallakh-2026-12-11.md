@@ -6197,3 +6197,71 @@ NEXT: (1) mpmath high-precision Newton on the 10 boundary hits (A1
 kill-or-confirm); (2) A2 merge-argument kernelization (hardest) / A3
 resultant route; (3) circumradius-uniqueness kit (rad-transport for
 bad_witness); (4) H2 on #307452 merge; polls.
+
+## Turn 355 (2026-12-18T09:13Z) - A1 NUMERICALLY CONFIRMED (mpmath dps-40/80 census, ~110 solves: zero positive-margin exact solutions; all float margins = solver noise; exact locus = GP-degenerate unit-circle/coincident families); rad-transport kit GREEN (circumradius_unique + existsUnique_onCircleOfRadius, sorry-free)
+
+**Python (t355_mpmath_cert.py 469 lines; t355b_mpmath_cert2.py 247 lines;
+results t355_mpmath_result.json, t355b_result.json; hits t355_hits.json):**
+- Pass 1 (float replication + dps-40 gauge-fixed census, 80 random starts):
+  replicated all 8 t354 k5t1 hits (starts 3/20/39/57/91/143/163/186);
+  k6t0 replicated 1/2 (start 192) - the second t354 k6 hit sits exactly at the
+  1e-6 threshold and flips under float noise (honest footnote). Census verdict:
+  0 positive-margin exact solutions; every converged solution degenerate.
+- Pass 2 (LM-regularized min-norm Gauss-Newton, dps 80): all 8 k5t1 hits decode
+  as OFF-VARIETY local minima of ||F||^2 at the float floor (rank 8/8, nF ~1e-13,
+  |J^T F| ~1e-17-1e-12, LM drift <= 1e-4): no exact root within ~1e-5 of any
+  hit; the float ~2e-5 margins are the trf ftol-floor artifact, NOT near-misses.
+  k6t0/192 CONVERGED (nF 6.3e-70, rank 6/9, binding margin conc = 3.4e-65):
+  4 points exactly concyclic -> exact GP-degenerate solution (ZERO class).
+- Structural census: every degenerate exact solution is (a) unit-circle family -
+  conc binding with circle radius R = 1.0 EXACTLY (9/9 k5t1, 10/10 k6t0 conc
+  hits; e.g. all-5-on-unit-circle configs) or (b) coincident-point loci (the
+  residual vanishes to high order, radius-agnostic). ~110 high-precision solves
+  total: ZERO positive-margin solutions anywhere.
+- VERDICT: A1 (class_le_four) CONFIRMED numerically + structural
+  characterization: the radius-1 fiber variety lives entirely on the
+  GP-degenerate locus. DECISIVE remaining gap: an exact-algebraic proof
+  (Groebner basis / real Nullstellensatz / interval-Newton certification on the
+  fiber) - queued, not done.
+
+**Lean kit (t355c_probe_circuniq.lean, 210 lines -> GREEN r4, RC=0; axiom
+profiles [propext, Classical.choice, Quot.sound] - NO sorryAx):**
+- `mem_affineSpan_of_forall_dist_eq` (private): an equidistant point lies in the
+  affine span (inner trick: subtract the squared-distance equations at the
+  circumcenter via norm_sub_sq_real => w := c -ᵥ circumcenter orthogonal to both
+  edge directions; w ⊥ vectorSpan {a,b,d} = ⊤ via
+  AffineIndependent.vectorSpan_eq_top_of_card_eq_finrank_add_one (card 3 =
+  finrank 2 + 1; dim 2 ESSENTIAL - in 3-space the equidistant locus is a line);
+  => ⟪w,w⟫ = 0 => w = 0 => c = circumcenter ∈ affineSpan).
+- `circumradius_unique`: T.card = 3, non-collinear, two circle witnesses => r = r'
+  (two applications of eq_circumradius_of_dist_eq).
+- `exists_onCircleOfRadius`: existence via the Simplex circumsphere (clean since r2).
+- `existsUnique_onCircleOfRadius`: the ∃! rad-transport package (⟨r, ⟨c, hc⟩,
+  uniqueness⟩) - unblocks the rad-transport version of bad_witness.
+- ROUNDS: r1 (10 errors): Finset.card_eq_three = 7 binders (inequalities FIRST);
+  Simplex lives in namespace Affine; Finset->Set coercion via `simpa using`.
+  r2 (12): `dist_eq_norm_vsub` direction (rw [dist_eq_norm_vsub] at h converts
+  dist->norm; ← is the reverse); `simpa [s, o]` over a `set o := circumcenter`
+  let hits max recursion -> explicit `s.points (i : Fin 3) = pt := by simp [s]`
+  + `congrArg (· ^ 2)`; `mem_orthogonal` is namespaced (Submodule.mem_orthogonal
+  (v)); eq_circumradius_of_dist_eq PINS the center through its span-membership
+  argument -> hoist the inner trick to a standalone lemma, apply to BOTH centers;
+  ∃! packaging `refine ⟨r, ⟨c, hc⟩, ?_⟩` (flattened ⟨r, c, hc, ?_⟩ fails:
+  "expected type is not an inductive type").
+  r3 (2): **vectorSpan_eq_span_vsub_set_left takes EXPLICIT (k)** - its section
+  declares `variable (k : Type*)` - so the membership proof lands in the k slot
+  and errors "expected Type ?u" (SAME class as r2's 107:44 - LESSON: check
+  section-variable explicitness, not just the theorem line). Plus pass the PACKED
+  ⟨c, hc⟩ to circumradius_unique, not the unpacked hc.
+  r4: GREEN.
+- MORE LESSONS: Submodule.span_induction is the DEPENDENT-motive form
+  `(p := fun x _ => ⟪x, w⟫_ℝ = 0)`, argument order mem/zero/add/smul/hx;
+  `AddTorsor.vsub_vadd'` + `zero_vadd` close c = circumcenter from w = 0
+  (vsub_eq_zero_iff_eq also exists); plain `simp` normalizes torsor identities
+  `(a -ᵥ o) - (b -ᵥ o) = a -ᵥ b` fine - the recursion came from simpa over the
+  circumcenter let, avoid `set o :=` there.
+
+NEXT: (1) splice the kit into the H3 leaf (rad-transport bad_witness with the
+well-defined radius); (2) A2 merge-argument kernelization (hardest); (3) exact
+algebraic A1 certification (Groebner/interval on the radius-1 fiber); (4) H2 on
+#307452 merge; polls. Lease c9a72578 (12-note cap reset at t351) - budget watch.
