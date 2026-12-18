@@ -5406,3 +5406,19 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - NEXT QUEUE (t343): (1) COLLECT probe verdict (first thing); (2) the mirror-
   geometry step (i) above as the next kernel scratch; (3) H2 on #307452 merge
   (pre-staged t325); (4) keep polling root ask.
+
+### Addendum (t342 ritual complete; push-rule correction)
+- RITUAL: commit f098933e874 PUSHED; desk note id 2807409; beat ok (role lead).
+- PUSH-LESSON CORRECTION (supersedes the t309 "transient, first retry" note):
+  `remote: fatal error in commit_refs_rules` is SIZE/CONTENT dependent, not
+  merely transient - the `git add -f -A` sweep of 372 legacy files / 119,470
+  insertions (principia mirror dumps, old wall/wiring scratch never committed
+  in prior turns) was rejected 4x over ~3 min. FIX: `git reset --soft HEAD~1`,
+  re-stage ONLY the turn's core paths (leaf + NOTES + t343 scratch/precheck/
+  logs + desk note = 11 files), push -> went through on the 2nd attempt after
+  a plain `Internal Server Error` (that one IS transient, 20s retry).
+  RULE: keep per-commit .oma force-adds FOCUSED (~15 files, <1k lines, the
+  proven-good profile of 6f62cc877b9); sweep legacy mirrors in separate
+  bounded chunks or leave local. The 372-file sweep remains uncommitted
+  locally (staged-then-unstaged; files intact on disk).
+- Probe (pid 748 / bg-cm99z624): still running ~1h20m at ritual time.
