@@ -2426,6 +2426,7 @@ namespace OMA.Rigidity827
 open Finset EuclideanGeometry Erdos827
 open scoped Classical
 
+-- t352: per-circle triple uniqueness kernelled in-leaf (no_two_distinct_triples_on_circle).
 -- t334: twin rigidity. Every Route A collision is a FIBER-SATURATING twin event:
 -- two points completing one pair at one radius exhaust the (<= 2) fiber of that
 -- pair at that radius (pair_radius_fiber). Consequences kernelled here:
@@ -2553,11 +2554,50 @@ theorem structured_radii_ne {X : Finset ℝ²} (gp : InGeneralPosition (X : Set 
   exact triple_completion_exclusion gp hx hy hxy hu0X hu1X hv0X
     hu0x hu0y hu1x hu1y hv0x hv0y hu01 hu0v0 hu1v0 c1 ⟨h0, h1, h2⟩
 
+/-- Two distinct triples never share a 3-point intersection (t352 probe machinery,
+validated in t352_splice_probe.lean). -/
+private theorem card_inter_le_two_of_ne {P : Type} [DecidableEq P] (T1 T2 : Finset P)
+    (h1 : T1.card = 3) (h2 : T2.card = 3) (hne : T1 ≠ T2) : (T1 ∩ T2).card ≤ 2 := by
+  by_contra hc
+  have hc3 : 3 ≤ (T1 ∩ T2).card := by omega
+  have e1 : T1 ∩ T2 = T1 := eq_of_subset_of_card_le inter_subset_left (by omega)
+  have e2 : T1 ∩ T2 = T2 := eq_of_subset_of_card_le inter_subset_right (by omega)
+  exact hne (e1.symm.trans e2)
+
+/-- **Per-circle triple uniqueness (t350 kernel fact, t351 probe PROVED, spliced
+in-leaf t352).** Under general position two distinct 3-subsets of `X` never share
+a circumcircle: the union of two distinct triples has >= 4 points, all on that
+circle, contradicting `no_four_on_circle` (Fiber827). This is the design-side
+kernel fact behind the corrected class <= 4 radius theory (t350/t351). -/
+theorem no_two_distinct_triples_on_circle {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²))
+    (c : ℝ²) (r : ℝ) (T1 T2 : Finset ℝ²)
+    (hT1 : T1 ⊆ X) (hT2 : T2 ⊆ X) (h1 : T1.card = 3) (h2 : T2.card = 3)
+    (hs1 : ∀ p ∈ T1, dist p c = r) (hs2 : ∀ p ∈ T2, dist p c = r)
+    (hne : T1 ≠ T2) : False := by
+  have hunion : (T1 ∪ T2).card + (T1 ∩ T2).card = T1.card + T2.card :=
+    card_union_add_card_inter T1 T2
+  have hle2 : (T1 ∩ T2).card ≤ 2 := card_inter_le_two_of_ne T1 T2 h1 h2 hne
+  have h4 : 4 ≤ (T1 ∪ T2).card := by omega
+  obtain ⟨U, hUsub, hUcard⟩ := Finset.exists_subset_card_eq h4
+  obtain ⟨w, x, y, z, hwx, hwy, hwz, hxy, hxz, hyz, rfl⟩ := Finset.card_eq_four.mp hUcard
+  have memX (p : ℝ²) (hp : p ∈ ({w, x, y, z} : Finset ℝ²)) : p ∈ X := by
+    rcases mem_union.mp (hUsub hp) with h | h
+    · exact hT1 h
+    · exact hT2 h
+  have memd (p : ℝ²) (hp : p ∈ ({w, x, y, z} : Finset ℝ²)) : dist p c = r := by
+    rcases mem_union.mp (hUsub hp) with h | h
+    · exact hs1 p h
+    · exact hs2 p h
+  exact OMA.Fiber827.no_four_on_circle X gp (memX w (by simp)) (memX x (by simp))
+    (memX y (by simp)) (memX z (by simp)) hwx hwy hwz hxy hxz hyz c r
+    (fun p hp => memd p hp)
+
 end OMA.Rigidity827
 
 #print axioms OMA.Rigidity827.triple_completion_exclusion
 #print axioms OMA.Rigidity827.face_triple_no_common_radius
 #print axioms OMA.Rigidity827.twin_fiber_pinned
+#print axioms OMA.Rigidity827.no_two_distinct_triples_on_circle
 #print axioms OMA.Rigidity827.structured_radii_ne
 #print axioms OMA.Fiber827.pair_forced_two
 #print axioms OMA.Fiber827.design_lambda_two

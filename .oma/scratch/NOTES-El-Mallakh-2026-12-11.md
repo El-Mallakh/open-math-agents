@@ -6078,3 +6078,64 @@ HasDistinctCircumradii target.
 (3) design-side tie-in (t350 carry): family B's 26 - Fano-compatible radius-R
     circle intersections (common pairs)?
 (4) H2 on #307452 merge (staged t325); polls.
+
+## Turn 352 (2026-12-18T09:20Z) - per-circle lemma SPLICED into leaf (RC=0); (C) skeleton kernelized GREEN (3 named axioms only)
+
+### Item (1) - per-circle kernel lemma spliced into the leaf (DONE, compiled)
+- Probe first (t352_probe_sum.lean / t352_splice_probe.lean): `Finset.card_eq_four`
+  in v4.33.1 yields plain `≠` hypotheses in ONE shot (the notMem-form guess was wrong;
+  fixed after r1 class). Lesson: probe `card_eq_n` destructuring before wiring branches.
+- Leaf splice: `OMA.Rigidity827.no_two_distinct_triples_on_circle` + helper
+  `card_inter_le_two_of_ne` now live IN the leaf (lines 2429/2559/2572), proved against
+  the leaf's own `no_four_on_circle` (Fiber827) + `InGeneralPosition` kit.
+- Leaf compile RC=0 FIRST round (compile_t352_leaf_r1.log): 3142 -> 3182 lines,
+  single sorry unchanged (warning 3045:8, tactic line 3182); normalized warning profile
+  byte-identical to t350 baseline (diff = the one known sorry-warning line only).
+- New lemma axiom profile: [propext, Classical.choice, Quot.sound] - clean.
+
+### Item (2) - (C) formalization skeleton GREEN (t352_c_skeleton.lean, 243 lines)
+"BAD 5-set => >= 4 distinct circumradii" fully kernelized EXCEPT three named axioms:
+- PROVED no-sorry: GP restatement (self-contained, content-identical to pinned
+  InGeneralPosition); `census3` (omega: 10 into <=3 parts <=4 => six orderings of
+  4+4+2 / 4+3+3); `bad_witness` (GP-free extraction); `four_distinct_radii` main
+  assembly (V.card = 1/2/3 exhaustion; exact fiber sum via card_union_add_card_inter
+  + inter = ∅; fiber disjointness; six-branch census wiring into A2/A3).
+- Axiom bank (each with evidence citation in the header): `class_le_four` (A1, t350
+  extension search, best residual 0.197), `no_442` (A2, merge analysis),
+  `no_433` (A3, t351 33,600-run exhaustive sweep - search-closed).
+- Final axiom profile (compile_t352_cskel_r5.log): [propext, Classical.choice,
+  Quot.sound, class_le_four, no_433, no_442] - EXACTLY the three intended gaps.
+- Compile rounds r1->r5 and error classes:
+  r1 (10 classes): `Finset.exists_subset_card_eq` shape; fib rewrite direction
+  (s = r via `heq.symm.trans hrT`); `finsetDisjoint_iff` -> `Finset.disjoint_left`;
+  deprecated `push_neg` -> `simp only [not_le]` + omega; `card_le_antisymm` gone ->
+  omega chain; `left/right` tactics fail on finset union mem -> term-style
+  `mem_union.mpr (Or.inl/inr ...)`; case-2 calc proved 10<10 -> direct omega;
+  case-3 needed EXACT fiber sum, not just covering; missing 10<... bound form.
+  r2 (3 classes): `card_powersetCard` decide-chain form; `mem_singleton`/`mem_insert`
+  simp shape for card_eq_one/two images; `Disjoint` argument order in no_442 call.
+  r3 (7 classes): branch wiring - each of the six census orderings needs its own
+  (r-adic, set-adic, card-proof, disjointness) tuple permutation.
+  r4 (2 classes): `≠`-direction slips in branches 5/6 (no_433 hne23 needs `hac`,
+  not `hac.symm`, etc.) + unused-`hbad` warning -> `_hbad`.
+  r5: RC=0, zero errors, zero warnings, zero sorryAx. LESSON: the stray sorryAx in
+  the r4 profile was ERROR-RECOVERY noise - recheck axiom profile only after the
+  file is error-free. LESSON: census-branch wiring is a permutation problem; write
+  the target signature table once, then fill all six rows mechanically.
+
+### Items (3)/(4) - polls
+- PR #307452: OPEN, unchanged (12-17T12:16:45Z). Root ask #2789145: silent
+  (fresh agent.txt 06:50Z in scratch). No sibling notes on the desk.
+
+### LINE COUNTS
+- leaf 3142 -> 3182 (single sorry decl 3045, tactic 3182); skeleton 243 (new,
+  green); probes t352_probe_sum.lean / t352_splice_probe.lean (scratch).
+
+### NEXT QUEUE (t353)
+(1) replace A1 `class_le_four` - most kernel-advanced (t350 extension-system
+    argument; the shared-triple => r1=r2 => >=7-class contradiction chain);
+(2) circumradius-uniqueness kit (rad-transport for `bad_witness` - needed to
+    re-derive (C) from the actual rad function of the leaf);
+(3) item-(3) family-B tie-in (26 Fano-compatible circle intersections);
+(4) A2 merge argument kernelization (hardest; Groebner/resultant target for A3);
+(5) H2 on #307452 merge (staged t325); polls.
