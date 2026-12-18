@@ -6012,3 +6012,69 @@ HasDistinctCircumradii target.
 (5) design-side: do family B's 26 mirror-circle configurations have Fano-compatible
     radius-R circle intersections (common pairs)? Tie item (1)'s mechanism to the
     design theory.
+
+## Turn 351 (2026-12-18T08:40Z) - (C) repair: exhaustive partition-template sweep -> ZERO GP-valid counterexamples; 4+3+3 is the ONLY channel under class<=4 and it is closed; per-circle kernel lemma LEAN-PROVED (RC=0, no sorry)
+
+### Item (1) - (C) "BAD => >= 4 distinct radii": refutation channels closed (t351_c_repair.py)
+- **Part 0 (exact combinatorics)**: partitions of 10 triples into <= 3 radius
+  classes with sizes <= 4 = {[4,4,2], [4,3,3]} ONLY. [4,4,*] is self-killing: any
+  two 4-subsets of a 5-set share exactly 3 points; the shared triple lies in both
+  equal-radius classes => r1 = r2 => merged class size 4+4-1 = 7 (t350 size>=5
+  GP search: null, best nontrivial residual 0.197). => **the only genuine
+  refutation channel for (C) under class <= 4 is 4+3+3**.
+- **Part A (mirror-anchored 4+3+3)**: 6 exact mirror roots (r in {1.05,1.2,1.5,
+  2.5,3,4}) x all 10 splits of the 6 e-pairs into 3+3; unknowns (e_x, e_y, dt);
+  250 LS starts per split: **min residual 2.3e-5** -> no mirror-based 4+3+3 exists.
+- **Part B (free 5-point safety net)**: ALL 14 partition templates of 10 into <= 3
+  parts (sizes up to 10), gauge-fixed parameterization (p0=(0,0), |p1|=1, theta free
+  = full 7-dim moduli), 6 random triple-partitions x 400 starts per template
+  (33,600 LS runs, 43 min, RC=0): **ZERO GP-valid accepts anywhere**. Every
+  sub-1e-16 solution found is GP-DEGENERATE: characterized directly - the best
+  (4,3,3)/(4,4,2) solutions have **n_distinct = 1** (all 10 circumradii equal),
+  near-collinear points with circumcenters ~9e9 apart (equal huge radii), i.e. the
+  equality constraints force the degenerate equal-radius family (regular-pentagon/
+  collinear types), and GP (concyclicity AND collinearity margins) kills exactly
+  those. High-multiplicity templates ((10,), (9,1), ...) converge to the same
+  equal-radius degenerate family by subsumption.
+- **Verdict**: (C) SURVIVES - search-verified across the complete template space;
+  OPEN as a theorem but both structural channels (4+4+2 merge argument, 4+3+3
+  search) are closed. New proof direction suggested by the data: "fewer than 4
+  distinct radii => all-10-equal or degenerate => GP violation" - the constraint
+  systems' ONLY machine-precision solutions are the degenerate equal-radius family.
+- LESSON L38: in partition-template sweeps a 1e-16 residual does NOT mean a
+  structured solution exists - the all-equal-radius/degenerate family saturates
+  EVERY template by subsumption; always characterize the best solutions' degeneracy
+  (n_distinct, GP margins, center distances) before reading the residual.
+
+### Item (2) - Lean kernel probe: PER-CIRCLE LEMMA PROVED (t351_kernel_probe.lean)
+- 81-line scratch probe, **RC=0, zero-byte log, NO sorry, NO warnings**:
+  - `circleOf`, `GP4` (no circle contains 4 points of X) defs;
+  - `card_union_ge_four` (two distinct 3-element finsets union >= 4) - PROVED;
+  - `no_two_distinct_triples_on_circle` - the t350 per-circle kernel fact,
+    generalized to any `[Dist P]` type - **PROVED** (spine: union subset of the
+    circle filter + card_le_card + GP4 bound + omega).
+- r1 errors (both one-shot fixes): (i) `e1.trans e2.symm` direction - needed
+  `e1.symm.trans e2` for T1 = T2 from both = T1 inter T2; (ii) missing `[Dist P]`
+  instance for the generalized `dist`. Logs: compile_t351_probe.log (r1),
+  compile_t351_probe_r2.log (r2, empty).
+- class <= 4 skeleton recorded in-file as planned spine (needs the leaf's
+  circumradius kit; steps: two 4-subsets share a triple => r1=r2 => >= 7 class;
+  extension-system analysis).
+
+### Items (3)/(4) - polls
+- PR lefttosolve2/open-math-agents#307452: OPEN, unmerged, updated 12-17T12:16:45Z
+  (unchanged). H2 stays staged (t325).
+- Root ask #2789145: no reply (fresh agent.txt 06:50Z; n_five_le page lists sibling
+  R1.H3 statement only). Parent R1.H4 board: quiet.
+
+### LINE COUNTS
+- leaf unchanged this turn (3142, single sorry decl 3005); probe = new 81-line scratch.
+
+### NEXT QUEUE (t352)
+(1) splice the proved per-circle kernel lemma into the leaf (design-side comment +
+    probe attachment, comment-only unless the circle kit absorbs it);
+(2) attempt (C) proof formalization: "all-10-equal or degenerate" route from the
+    t351 data (least_squares solution-family census as evidence);
+(3) design-side tie-in (t350 carry): family B's 26 - Fano-compatible radius-R
+    circle intersections (common pairs)?
+(4) H2 on #307452 merge (staged t325); polls.
