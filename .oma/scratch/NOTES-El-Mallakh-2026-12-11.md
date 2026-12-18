@@ -6647,3 +6647,88 @@ A3 likewise: only the 60/30/20 3-orbits + the 4-class census remain.
 (3) exact algebraic A1 certification (Groebner/interval on the radius-1
     fiber);
 (4) H2 on #307452 merge (staged); polls. Lease c9a72578 - note #5 on lease.
+
+## Turn 360 (2026-12-18T11:18Z) - A2 merge-argument STEP 4: orbit4 x orbit4 KILL KERNELIZED (o4_o4_shared, by decide, r4 RC=0 zero warnings, 15 s); exact residual matrix (orbit4 x spreadB = 60, spreadB x spreadB = 210 unordered, all others 0); Finset-census pathology lesson (Quot.lift) forces the List/Bool encoding
+
+### The kernel artifact: t360_list_census.lean (140 lines, 18 decls, ALL by `decide`)
+- Encoding: Tri = List (Fin 5), Fam = List Tri, triple equality via triBEq
+  (triVal = map Fin.val + list ==); `shares A B` = nested any; own `allPairs`
+  (List.allPairs does NOT exist in this pin); famOK / hasStar predicates;
+  orbit4List (15 families) + spreadBList (60 families) hard-coded from
+  t360_good_list.json (75 families = census good_count).
+- THEOREMS (spine: all `by decide`, kernel Bool evaluation):
+  - o4_ok / sb_ok: all 75 families well-formed (4 distinct Fin-5 triples each);
+  - o4_star: all 15 orbit4 families have star structure;
+  - **o4_o4_shared**: (allPairs orbit4List orbit4List).all (fun p => shares
+    p.1 p.2) = true - all 225 ordered pairs of orbit4-type share a triple,
+    so orbit4 x orbit4 disjointness is combinatorially IMPOSSIBLE (no radii,
+    no GP, no geometry at all). Pigeonhole reason (for the abstract-X splice):
+    two distinct stars s1 != s2 with 4-cycle pair graphs => the degree-2
+    neighborhoods N(s2), N(s1) both live in the 3-set X \ {s1,s2} => they
+    meet at some w => shared triple {s1,s2,w};
+  - cnt_o4o4 = 0 / cnt_o4sb = 60 / cnt_sbsb = 420 (ordered; = 210 unordered):
+    the disjoint-partner census that MEASURES the two remaining geometric
+    residual classes.
+- Compile rounds: r1 (29043 B: application-type-mismatch cluster at 67-68,
+  first draft's decidability-instance args) -> r2 (1555 B: List.allPairs
+  invalidField + type mismatches) -> r3 (2816 B: List.bind invalidField +
+  4x "Tactic `decide` failed" on open bounded-quantifier props) -> **r4
+  RC=0, 0-byte log, 15.4 s wall** (lake env lean from C:\fc\formal-conjectures).
+
+### Python census (exact, S5-exhaustive)
+- t360_census2.py -> t360_census2_result.json: good_count = 75 (orbit4 15 +
+  spreadB 60). Unordered disjoint-partner matrix: orbit4xorbit4 0 (KILL),
+  orbit4xspreadB 60, spreadBxspreadB 210, complete x {complete,spreadA,spreadB}
+  = 0/0/0, completexorbit4 15, spreadA rows 60/120/240 (spreadA already dead
+  via t359 no_spread_A_fiber - no new work needed on those rows).
+- t360_orbit_homog.py: corrected the first run's mis-split (empty-set rows
+  made two "kills" vacuous). Verified signatures: orbit4 = (maxpair 2, m2 4,
+  star) x 15; spreadA = (maxpair 2, m2 4, no star) x 60 (= t359's killed
+  spread-A); spreadB = (maxpair 2, m2 3) x 60. Orbit homogeneity checked
+  BEFORE trusting any zero.
+
+### LESSON lines (new)
+- L41: Finset + decide is PATHOLOGICAL for set censuses - Finset ops go
+  through Quot.lift and the kernel would not reduce a 15x15 intersection
+  census in >18 min (measured; killed twice; logs compile_t360_kill_r6/r7:
+  `DecidablePred isGood` synth failure + "(deterministic) timeout at whnf"
+  maxHeartbeats 200000 + kernel unknown-constant for the failed def's deps).
+  List/Bool re-encoding (structural recursion, Fin.val equality) compiles the
+  SAME census in 15 s. Rule: decide-censuses = List + Bool; Finset only for
+  the post-hoc splice bridge.
+- List.bind / List.allPairs do NOT exist in the Mathlib v4.33.1 pin: use
+  List.flatMap / own allPairs def (r2/r3 invalidField class).
+- Bounded quantifiers for decide: use `(s.all fun x => ...)` Bool form or
+  `forall x in s, ...` written closed - bounded Finset exists/forall
+  Decidable instances did NOT feed decide (r3 "Tactic decide failed" x4);
+  decide needs closed props; set_option maxRecDepth/maxHeartbeats for size.
+
+### A2 state after t360
+- DEAD: pairstar side (Lemma A, t357); F1 = complete (t357/t358); spread-A on
+  either side (t359 no_spread_A_fiber); **orbit4 x orbit4 (t360 o4_o4_shared)**.
+- ALIVE, exactly TWO geometric coexistence kills: (a) orbit4 x spreadB (60
+  unordered disjoint-partner classes), (b) spreadB x spreadB (210). The
+  partner census proves these CANNOT die combinatorially - they need the
+  radius conditions on the exhaustive parametric varieties (t359 chain
+  analyses). complete x orbit4 = 15 classes: complete side already dead
+  (t357/t358) - no new work.
+
+### LINE COUNTS
+- t360_list_census.lean: 140 lines / 18 decls / r4 RC=0 zero warnings;
+  logs compile_t360_census_r1..r4.log (r4 = 0 B).
+- t360_good_kill.lean (Finset draft, 169 lines): kept for the record, never
+  compiled green (superseded; r8 killed at 20 min).
+- probes: t360_probe_fin5.lean / t360_probe_inter.lean + probe logs r1-r3.
+- Mirrors: unsloth-tmp/ t360_* (25 files: lean/py/json/logs).
+- leaf UNCHANGED (3502 lines, single sorry = OMA.solution decl 3049 / tactic
+  3186); skeleton t352_c_skeleton.lean unchanged (570, 3 named axioms).
+
+### NEXT QUEUE (t361)
+(1) the two geometric coexistence kills (orbit4xspreadB, spreadBxspreadB):
+    targeted margin census first (radius conditions on the t359 parametric
+    varieties, exact Fractions), then kernelize the winning inequality;
+(2) List->Finset bridge (or direct pigeonhole proof of o4_o4_shared) +
+    splice into the (C) skeleton -> case-reduced no_442 (with (1) done,
+    no_442 fully proved - the last A2 axiom dies);
+(3) exact algebraic A1 certification; (4) H2 staged on #307452 merge; polls.
+Lease c9a72578 - note #6 on lease.

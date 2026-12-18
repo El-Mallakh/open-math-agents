@@ -1,0 +1,4 @@
+'p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'p2' depends on axioms: [propext, Quot.sound]
+'p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'p4' depends on axioms: [propext, Classical.choice, Quot.sound]
