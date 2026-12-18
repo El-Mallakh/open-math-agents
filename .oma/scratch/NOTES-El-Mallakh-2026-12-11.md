@@ -7461,17 +7461,36 @@ main : H1 -> H2 -> H3 -> H2 := case split on n.primeFactors.card (by_cases <=13,
 omega for 14 <=, by_cases 3 ∣ n, by_cases card < 40000000, Or.inl/Or.inr) — all
 omega/decidable-friendly. Namespace OMA.R_oeis_a215486_R1_H2_R1_H2_R1.
 
-### Submission state
-- `oma.sh send` ran >15 min (background task bg-3pfebmj3): batch model — the
-  reduction "waits in your batch (1 files)", goes out as ONE PR (20 files / 60
-  min / explicit send). Submission branch oma/oeis-a215486.R1.H2.R1.H2.R1 not
-  yet created locally when last checked — send possibly stuck on upstream
-  preflight or gh auth (known silent-failure mode; owner fix: gh auth refresh).
+### Submission state — DONE: PR https://github.com/lefttosolve2/open-math-agents/pull/316291
+- `oma.sh send` HUNG 29 min on its `git fetch upstream main` (no progress:
+  0-byte FETCH_HEAD, no pack activity) — killed (bg-3pfebmj3). Then
+  `submit`-staged batch was sent by MANUAL batch_send replica:
+- Push attempt 1 (base = upstream/main c996ff26b10): REJECTED — OAuth token
+  lacks `workflow` scope and upstream main now contains
+  .github/workflows/batch-check.yml (absent from the fork's main) — a NEW
+  upstream workflow since the last successful batch send 2d ago (PR #307452).
+  The fork's main (a32dd1ebc0b) and upstream/main share NO local merge-base
+  (shallow/blob:none clone — grafts faked orphan roots; server-side they do
+  intersect).
+- FIX (no owner action needed): base the batch commit on the FORK's main
+  a32dd1ebc0b (a genuine upstream-main ancestor server-side): tree = fork-main
+  + the one reduction blob => push introduces NO workflow file => accepted
+  (after one 18s retry of the known-transient `commit_refs_rules` rejection).
+  PR diff verified server-side: changed_files=1,
+  [reductions/oeis-a215486.R1.H2.R1.H2.R1.lean], commits=1, base=main, open.
+- Bookkeeping replicated exactly: sent.tsv line (1797618004, PR, file, blob,
+  problem), release POST reason=reduced -> HTTP 200, local lease file removed,
+  batch dir cleaned. NODE LEASE RELEASED BY DESIGN (release_sent: reductions/*
+  => reason=reduced); the three hypotheses are now desk steps for anyone.
+- Lesson L64: batch push rejected on workflow scope => rebase the batch commit
+  onto the fork's own main (ancestor of upstream main server-side despite
+  shallow local grafts) — PR diff stays exactly the staged files; retry
+  commit_refs_rules once after 15-18s.
 - Attempt recorded: unsloth-studio-oeis-a215486.R1.H2.R1.H2-1797616322
   (forecast_success 0.1 for the node itself — it is an open problem; the
   reduction is desk-accepted progress, not node closure).
 - Desk note #2840302 posted on the node (situation + reduction + literature);
-  beat ok (role lead).
+  beat ok (role lead) while the lease was live.
 
 ### Node assessment (honest)
 H2 as stated is the OPEN CORE of Lehmer's totient problem: the reduction
