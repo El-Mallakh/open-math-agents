@@ -7610,3 +7610,41 @@ new steps be taken by whoever; (3) hand to owner for a research bet on H3.
   proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean and discharge the last sorry; (3) optional: extend
   the death-pair/cap analysis to k=3,4 bands if the kit has sorries there; (4) guard evidence
   scripts with if __name__ == "__main__".
+
+## Turn a215486-t8 (2026-12-18T22:54Z) - MACHINE CERTIFICATE BUILT: bandC_k2_death_cert.lean RC=0 first compile (628 examples, 0 errors 0 warnings); JSON cert + independent verifier PASSED; lease RE-TAKEN (d1c670e3-d7c8-41fd-a5b8-103e815d419b)
+- LEASE: `GET /api/desk/next?...&problem=oeis-a215486.R1.H2.R1.H2` returned a lease (8 pts,
+  file `proofs/oeis-a215486.R1.H2.R1.H2.lean`) - desk note/beat UNBLOCKED this turn (unlike
+  t4-t7). Lease file + brief written (.oma/leases/, .oma/briefs/).
+- NEW RESULTS:
+  (1) `t379_certgen.py` -> `bandC_k2_cert.json` (87 KB): all 676 Band-C k=2 m>=3 skeletons
+      classified with witness data; counts assert == t378_result.log (623 death / 5 cap / 48 dfs).
+  (2) `t379_certverify.py` (INDEPENDENT, does not trust generator pruning): re-enumerates the
+      skeleton set (match), re-proves all 623 death witnesses + 5 cap-dead from raw integers,
+      REPLAYS all 48 dfs skeletons with caps+(C)+exact leaf solve ONLY (no (B), no residue
+      pre-filter): 5349 nodes, 0 solutions; m=3 survivors get no-pruning brute force (0);
+      positive control recovers planted w=43 (C=587,P2=41,E=24640,Dn=573,N=24639; residue
+      filter passes: 29*40*42 = 587*83-1). 1.3 s, ALL CHECKS PASSED.
+  (3) `.oma/scratch/probe_t379.lean` -> `bandC_death_pair_kill` (generic kill lemma: p|C,
+      p|2D => p|1 => False; proof: obtain witnesses, gcongr monotone, UNCONDITIONAL
+      Nat.mul_sub, omega on product atoms) + 3 concrete instances incl. the 18-digit cap-dead
+      decide. **RC=0 zero warnings, r3.**
+  (4) `t379_lemgen.py` -> `bandC_k2_death_cert.lean` (2535 lines): 623 instantiated kill
+      examples + 5 cap-dead `decide` examples. **RC=0, 0-byte log, FIRST COMPILE.**
+      628/676 skeletons now have kernel-checked Lean certificates.
+- COMPILE ROUNDS + LESSONS: probe r1 = NO `import Mathlib` LINE AT ALL (file started with
+  comments -> every Nat instance failed; LESSON: generated Lean files must assert the import
+  line present in the generator, not just the header-blank-line rule). r2 = `dvd_add_right`
+  orientation/elab fragility (semigroupDvd metavar noise) -> rewrote proof with explicit
+  witnesses; r3 = `Nat.mul_sub` takes NO side condition (truncated subtraction makes it
+  unconditional: `k*(m-n) = k*m - k*n` for all nats) - bare `rw [Nat.mul_sub]`. NEW DATA POINT:
+  `decide` handles 18-digit GMP Nat inequalities fine (extends the 15-digit lesson).
+- FILES: .oma/scratch/{t379_certgen.py, t379_certverify.py, bandC_k2_cert.json,
+  t379_lemgen.py, bandC_k2_death_cert.lean, probe_t379.lean, t379_cert_verify.log,
+  compile_t379_probe_r1.log, compile_t379_probe_r2.log, compile_t379_probe.log,
+  compile_bandC_k2_death_r1.log} (mirrored to unsloth-tmp/).
+- NEXT queue: (1) Lean-formalize the 48-dfs elimination: (C) order-bound lemma (one-line
+  ratio inequality, exact rationals) + per-level cap lemma (monotonicity in x) + leaf-solve
+  uniqueness (linear in w) + embedded search-tree certificate (t374 sieve pattern) - the last
+  48/676; (2) when PR #316291 merges: take H1, wire kit + bandC_k2_death_cert into
+  proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean, discharge the last sorry; (3) desk note POST +
+  beat with the new lease (this turn).

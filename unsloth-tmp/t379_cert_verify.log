@@ -1,0 +1,4 @@
+POSITIVE CONTROL OK: leaf solve recovers w=43, equation exact, residue filter passes
+SKELETON SET MATCH: 676 skeletons re-enumerated independently
+VERIFY: death_pair=623 cap_dead=5 dfs=48 (nodes=5349) m3_brute_solutions=0 TOTAL_SOLUTIONS=0
+ALL CHECKS PASSED in 1.3s -- BAND-C k=2 (m>=3) CERTIFICATE VERIFIED
