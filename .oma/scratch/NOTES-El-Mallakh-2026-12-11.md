@@ -5576,3 +5576,91 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   equal-radius 2-(37,3,2) design obstruction (t344 queue item 2, still open);
   (3) keep polling PR #307452 + root ask #2789145; (4) census-side pair-deficit
   forcing under margins if the wrapper stalls.
+
+## Turn 346 (2026-12-18 05:39 UTC) - CENSUS WRAPPER kernelized: GP kills the
+## same-circle branch; pair-center reflection is now a theorem in BOTH worlds.
+
+- WORK (t345 queue item 1 - DONE):
+  * OMA.Mirror827.block_pair_center_reflected: two blocks {u,v,x}, {u,v,y}
+    at one common radius r (sqdist o . = r, sqdist o' . = r), u != v, and
+    det4 u v x y != 0 (general position - no 4 concyclic): o' = secondCenter
+    u v o. Spine: equal_radius_center_dichotomy (t345); the same-center
+    branch would put y on o's circle, and the det4_as_power-pattern identity
+    det4 u v x y = (sqdist o u - sqdist o y) * cross u v x (calc: expansion
+    by ring; substitution s_v := s_u, s_x := s_u; cross-cocycle bracket
+    cross(v,x,y) - cross(u,x,y) + cross(u,v,y) - cross(u,v,x) == 0, verified
+    400/400 exact) forces det4 = 0 - contradiction. Minimal hypotheses: no
+    x != y needed (the contradiction branch needs only det4 != 0).
+  * OMA.Census827.on_circle_block_pair_center_reflected (Plane-level bridge):
+    OnCircleOfRadius {u,v,x} r + OnCircleOfRadius {u,v,y} r + 0 <= r +
+    det4 (coords u) (coords v) (coords x) (coords y) != 0 yields Pt centers
+    o, o' with dist-witnesses for both circles and
+    o' = secondCenter (coords u) (coords v) (o). Orchestration: the copied
+    on_circle_triangle_iff (radius-squared convention r -> r^2) +
+    dist_eq_of_sqdist; NEVER inspects OnCircleOfRadius internals.
+  * Application glue documented in the docstring (not kernelized): from
+    B ∈ X.powersetCard 2 extract B = {p,q} (Finset.card_eq_two); insert z B
+    is then syntactically the literal {z,p,q}; 0 <= r from any witness
+    (dist_nonneg, triple nonempty). Census consequence: every Def'-counted
+    event (two distinct triples sharing a pair at one radius, GP) is a
+    MIRRORED-CENTER event - the two circumcenters are point reflections
+    across the pair midpoint; the co-circular branch is GP-forbidden.
+- PRECHECK: t346_census_precheck.py exact Fractions 4749/4749 PASS
+  (P1 det4 expansion 300; P2 substitution identity 300; P3 4-concyclic
+  rational configs -> det4 = 0 exactly 200; P4 reflection-linked configs
+  satisfy every hypothesis incl. det4 != 0 generic, involution sanity 400;
+  P5 NECESSITY of hdet: same-circle configs (det4 = 0, o' = o != secondCenter)
+  satisfy all other hypotheses while the conclusion FAILS - the GP condition
+  is essential, 100+ hits). Plus standalone cross-cocycle bracket 400/400.
+  r1 43 fails were config degeneracies (equal circle params = equal points;
+  y landing on an intersection point) - guards added, not math errors.
+- COMPILE: scratch t346_census.lean (OrthoClass shim: faithful copies of
+  Pt/sqdist/cross/det4/CircumRadiusSq/Plane/coords/planePoint/coords_* /
+  sqdist_coords/on_circle_triangle_iff + Erdos827.OnCircleOfRadius STUB -
+  B only uses its TYPE) + full t345 Mirror827 + A + B.
+  r1: A appended AFTER `end OMA.Mirror827` (splice index bug - idx computed
+  on the full file, applied to the sliced body; cascading sqdist-unknown
+  + parse errors) + B statement bug `coords o'` (o' : Pt, coords : Plane -> Pt).
+  r2: A in-namespace; calc tactic indentation bug (tactics shallower than the
+  calc-step column -> parsed as junk, "Unknown identifier unfold") + B
+  `coords o` again.
+  r3: hypothesis name typo `hu` vs `hou` + one more B leftover.
+  r4: RC=0 ZERO warnings; both new decls axioms-clean [propext, Classical.
+  choice, Quot.sound]. Logs compile_t346_r{1,2,3,4}.log.
+  LEAF spliced programmatically (t346_splice.py, guards: no dup decls):
+  A before `end OMA.Mirror827`; print A after the t345 print block; B +
+  print B before `open Erdos827 in`. Leaf 2975 -> 3055 lines; RC=0 FIRST
+  compile (26 s). Warning-profile normalized diff vs t345 baseline: EXACTLY
+  +2 clean axiom lines (plus cosmetic path-separator spelling of the same
+  single sorry line). OMA.solution decl 2918, single sorry tactic 3055.
+- NEW LESSONS:
+  * L21: splice indices must be computed on the SAME string being sliced
+    (t345.rindex on the full file vs body-slice -> theorem landed outside
+    the namespace; the tell-tale is "sqdist is unknown" INSIDE a namespace).
+  * L22: calc-step `by` tactic blocks must indent DEEPER than the step's
+    first token column (canonical `calc` + 2-space step indent + 2-space
+    tactic indent, the det4_as_power pattern). Shallower tactics parse as
+    top-level junk ("Unknown identifier `unfold`", "invalid calc step").
+  * L23: cross-namespace Pt mixing (Mirror827.def-Pt args to OrthoClass.
+    abbrev-Pt decls) elaborates fine by delta - first real use, verified.
+    But coords (Plane -> Pt) applied to a CENTER variable is a type error
+    in the OTHER direction: state center relations at Pt level.
+- STRUCTURAL SIGNIFICANCE: the census/Def' geometry now has its kernel
+  theorem in both worlds: under GP, two distinct blocks through a common
+  pair at one common radius have circumcenters related by the midpoint
+  point-reflection secondCenter - no same-circle co-circularity possible.
+  Combined with pair_forced_two (fiber <= 2) and twin_fiber_pinned, every
+  radius-sharing pair event in a tight configuration is a mirrored-center
+  event, usable wherever the census quantities EX/Def' are analyzed. The
+  remaining gap is unchanged: the geometric closure core (budget-vs-GP
+  exclusion of >= 16 design radii), now with a sharper kernel tool for the
+  census-side analysis.
+- POLL: PR lefttosolve2/open-math-agents#307452 state=open merged=false
+  (updated 12-17T12:16Z, unchanged). Root ask #2789145: 0 mentions in root
+  agent.txt (21790 bytes, regenerated 2026-12-18T04:01Z) and leaf agent.txt
+  (6869 bytes). Root tree line 250 still lists R1.H3 open.
+- NEXT QUEUE (t347): (1) angular/convex-hull budget precheck (Python exact
+  rationals) for the equal-radius 2-(37,3,2) design obstruction (t344 item 2,
+  STILL open - not started this turn); (2) census-side pair-deficit forcing:
+  use block_pair_center_reflected to bound Def' events per pair under margins;
+  (3) keep polling PR #307452 + root ask #2789145.

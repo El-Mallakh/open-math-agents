@@ -2823,6 +2823,41 @@ theorem block_pair_same_or_mirrored {u v x y o o' : Pt} {r : ℝ}
   · exact Or.inl (h ▸ hoy')
   · exact Or.inr ⟨mirror_second_circle (sqdist_ne_zero huv) hou hvo hox,
       h ▸ hoy'⟩
+
+/-- **Census wrapper (general-position form).** Two blocks `{u, v, x}` and
+`{u, v, y}` of one common radius `r` (`u != v`) with `det4 u v x y != 0`
+(general position: no four concyclic): the two centers are point reflections
+across the pair midpoint, `o' = secondCenter u v o`. The same-circle branch
+of `block_pair_same_or_mirrored` is impossible: it would put `y` on `o`'s
+circle, forcing `det4 u v x y = (sqdist o u - sqdist o y) * cross u v x = 0`
+via the `det4_as_power` ring identity (cross-cocycle bracket). -/
+theorem block_pair_center_reflected {u v x y o o' : Pt} {r : ℝ}
+    (hou : sqdist o u = r) (hov : sqdist o v = r) (hox : sqdist o x = r)
+    (hou' : sqdist o' u = r) (hov' : sqdist o' v = r) (hoy' : sqdist o' y = r)
+    (huv : u ≠ v) (hdet : OMA.OrthoClass.det4 u v x y ≠ 0) :
+    o' = secondCenter u v o := by
+  rcases equal_radius_center_dichotomy hou hov hou' hov' huv with h | h
+  · exfalso
+    apply hdet
+    have hoy : sqdist o y = r := h ▸ hoy'
+    have key : OMA.OrthoClass.det4 u v x y
+        = (sqdist o u - sqdist o y) * OMA.OrthoClass.cross u v x := by
+      calc
+        OMA.OrthoClass.det4 u v x y
+            = sqdist o u * OMA.OrthoClass.cross v x y
+              - sqdist o v * OMA.OrthoClass.cross u x y
+              + sqdist o x * OMA.OrthoClass.cross u v y
+              - sqdist o y * OMA.OrthoClass.cross u v x := by
+          unfold OMA.OrthoClass.det4 sqdist OMA.OrthoClass.cross
+          ring
+        _ = (sqdist o u - sqdist o y) * OMA.OrthoClass.cross u v x := by
+          rw [show sqdist o v = sqdist o u from hov.trans hou.symm,
+            show sqdist o x = sqdist o u from hox.trans hou.symm]
+          unfold OMA.OrthoClass.cross
+          ring
+    rw [key, hou, hoy]
+    ring
+  · exact h
 end OMA.Mirror827
 
 #print axioms OMA.Mirror827.second_center_is_center
@@ -2832,7 +2867,52 @@ end OMA.Mirror827
 #print axioms OMA.Mirror827.sqdist_ne_zero
 #print axioms OMA.Mirror827.equal_radius_center_dichotomy
 #print axioms OMA.Mirror827.block_pair_same_or_mirrored
+#print axioms OMA.Mirror827.block_pair_center_reflected
 
+
+
+
+-- ============================================================================
+-- t346: Census wrapper B - the Plane-level (Erdos827-world) bridge.
+-- ============================================================================
+
+open OMA.OrthoClass in
+/-- **Census bridge (Erdos827 world).** Two triples `{u, v, x}`, `{u, v, y}`
+on circles of one radius `r >= 0`, with `det4 (coords u) (coords v) (coords x)
+(coords y) != 0`: there are centers `o, o' : Pt` witnessing both circles
+(dist form) with `coords o' = secondCenter (coords u) (coords v) (coords o)`.
+Application glue (not kernelized): from `B ∈ X.powersetCard 2` extract
+`B = {p, q}` (`Finset.card_eq_two`); `insert z B` is then syntactically the
+literal `{z, p, q}`; `0 <= r` follows from any `OnCircleOfRadius` witness
+(`dist_nonneg`, the triple is nonempty). -/
+theorem OMA.Census827.on_circle_block_pair_center_reflected {u v x y : Plane} {r : ℝ}
+    (hr : 0 ≤ r)
+    (hvx : Erdos827.OnCircleOfRadius {u, v, x} r)
+    (hvy : Erdos827.OnCircleOfRadius {u, v, y} r)
+    (huv : u ≠ v)
+    (hdet : det4 (coords u) (coords v) (coords x) (coords y) ≠ 0) :
+    ∃ o o' : Pt,
+      (∀ p ∈ ({u, v, x} : Finset Plane), dist p (planePoint o) = r) ∧
+      (∀ p ∈ ({u, v, y} : Finset Plane), dist p (planePoint o') = r) ∧
+      o' = OMA.Mirror827.secondCenter (coords u) (coords v) (o) := by
+  obtain ⟨o, hou, hov, hox⟩ := (on_circle_triangle_iff u v x r hr).mp hvx
+  obtain ⟨o', hou', hov', hoy'⟩ := (on_circle_triangle_iff u v y r hr).mp hvy
+  have hne : coords u ≠ coords v := fun h => huv (coords_injective h)
+  have href := OMA.Mirror827.block_pair_center_reflected hou hov hox hou' hov' hoy' hne hdet
+  refine ⟨o, o', ?_, ?_, href⟩
+  · intro p hp
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+    rcases hp with rfl | rfl | rfl
+    · exact dist_eq_of_sqdist hr hou
+    · exact dist_eq_of_sqdist hr hov
+    · exact dist_eq_of_sqdist hr hox
+  · intro p hp
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+    rcases hp with rfl | rfl | rfl
+    · exact dist_eq_of_sqdist hr hou'
+    · exact dist_eq_of_sqdist hr hov'
+    · exact dist_eq_of_sqdist hr hoy'
+#print axioms OMA.Census827.on_circle_block_pair_center_reflected
 
 open Erdos827 in
 theorem OMA.solution : OMA.R_Erdos827_erdos_827_variants_n_five_le_R2_H1_R1_H1_R1_H4_R1.H3 := by
