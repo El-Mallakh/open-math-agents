@@ -1,0 +1,6 @@
+'OMA.LehmerRatio.ratio_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LehmerRatio.b3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LehmerRatio.b5_bound3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LehmerRatio.b5_bound2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LehmerRatio.base3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LehmerRatio.base5' depends on axioms: [propext, Classical.choice, Quot.sound]

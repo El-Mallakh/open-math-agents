@@ -1,0 +1,29 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t375_ratio.lean:124:31: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  m ≥ 0
+  l ≥ 0
+  k ≥ 0
+  j ≥ 0
+  j - m ≥ 0
+  h ≥ 0
+  g ≥ 0
+  g - h ≥ 1
+  0 ≤ f ≤ 13
+  f - j ≥ 1
+  0 ≤ d ≤ 13
+  d - f ≥ 0
+where
+ d := ↑K
+ f := ↑S.card
+ g := ↑(B.f ↑i)
+ h := ↑(e i)
+ j := ↑↑i
+ k := ↑((fun k => e (Fin.castLE ⋯ k)) b)
+ l := ↑(e (Fin.castLE ⋯ b))
+ m := ↑?m.175
+'OMA.LehmerRatio.ratio_lt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.LehmerRatio.b3_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LehmerRatio.b5_bound3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LehmerRatio.b5_bound2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LehmerRatio.base3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.LehmerRatio.base5' depends on axioms: [propext, Classical.choice, Quot.sound]
