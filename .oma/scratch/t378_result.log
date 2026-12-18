@@ -1,0 +1,7 @@
+omega=9: skeletons=19 (death-pair=19 cap-dead=0) nodes=0 solutions=0  (0.0s)
+omega=10: skeletons=85 (death-pair=81 cap-dead=1) nodes=10 solutions=0  (0.0s)
+omega=11: skeletons=141 (death-pair=132 cap-dead=1) nodes=90 solutions=0  (0.0s)
+omega=12: skeletons=190 (death-pair=174 cap-dead=1) nodes=514 solutions=0  (0.1s)
+omega=13: skeletons=241 (death-pair=217 cap-dead=2) nodes=2401 solutions=0  (0.6s)
+TOTAL: skeletons=676 death-pair=623 cap-dead=5 nodes=3015 solutions=0  (0.8s)
+DONE
