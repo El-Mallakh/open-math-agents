@@ -1,0 +1,20 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:147:10: error(lean.unknownIdentifier): Unknown identifier `pow_eq_zero`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:160:34: error(lean.unknownIdentifier): Unknown identifier `pow_eq_zero`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:161:21: error(lean.unknownIdentifier): Unknown identifier `pow_eq_zero`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:186:36: error(lean.unknownIdentifier): Unknown identifier `pow_eq_zero`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:187:23: error(lean.unknownIdentifier): Unknown identifier `pow_eq_zero`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:222:4: error: Type mismatch
+  Or.symm hlm
+has type
+  (o.1 - o'.1) ^ 2 + (o.2 - o'.2) ^ 2 = 0 ∨ (o.1 + o'.1 - u.1 - v.1) ^ 2 + (o.2 + o'.2 - u.2 - v.2) ^ 2 = 0
+but is expected to have type
+  ((o.1 + o'.1 - u.1 - v.1) ^ 2 + (o.2 + o'.2 - u.2 - v.2) ^ 2) * ((o.1 - o'.1) ^ 2 + (o.2 - o'.2) ^ 2) = 0
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:229:54: error(lean.unknownIdentifier): Unknown identifier `pow_eq_zero`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:230:54: error(lean.unknownIdentifier): Unknown identifier `pow_eq_zero`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:237:36: error(lean.unknownIdentifier): Unknown identifier `pow_eq_zero`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:238:23: error(lean.unknownIdentifier): Unknown identifier `pow_eq_zero`
+'OMA.Mirror827.eq_zero_of_mul_dir' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Mirror827.sqdist_ne_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Mirror827.equal_radius_center_dichotomy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Mirror827.block_pair_same_or_mirrored' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+RC=1

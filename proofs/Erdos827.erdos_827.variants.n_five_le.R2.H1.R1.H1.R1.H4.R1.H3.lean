@@ -2699,11 +2699,139 @@ theorem mirror_second_circle {a b o c : Pt} {r : ℝ}
     rw [hmul, hV]
   exact mul_left_cancel₀ (pow_ne_zero 2 hab0) hsq
 
+
+/-- x^2 = 0 => x = 0, via pow_two + mul_eq_zero (`pow_eq_zero` is NOT in
+scope in this Mathlib pin - unknown identifier). -/
+private theorem sq_zero {x : ℝ} (hx : x ^ 2 = 0) : x = 0 :=
+  (mul_eq_zero.mp (by rw [← pow_two]; exact hx)).elim id id
+
+/-- A vector whose coordinate-wise products with a nonzero direction both
+vanish is zero (Lagrange: c^2*|d|^2 = (c*d1)^2 + (c*d2)^2). -/
+theorem eq_zero_of_mul_dir {c d1 d2 : ℝ} (hd : d1 ^ 2 + d2 ^ 2 ≠ 0)
+    (h1 : c * d1 = 0) (h2 : c * d2 = 0) : c = 0 := by
+  have hz : c ^ 2 * (d1 ^ 2 + d2 ^ 2) = 0 := by
+    have hid : c ^ 2 * (d1 ^ 2 + d2 ^ 2) = (c * d1) ^ 2 + (c * d2) ^ 2 := by ring
+    rw [hid, h1, h2]
+    ring
+  rcases mul_eq_zero.mp hz with h | h
+  · exact sq_zero h
+  · exact absurd h hd
+
+/-- sqdist separates distinct points. -/
+theorem sqdist_ne_zero {p q : Pt} (h : p ≠ q) : sqdist p q ≠ 0 := by
+  intro hz
+  apply h
+  have hd : sqdist p q = (p.1 - q.1) ^ 2 + (p.2 - q.2) ^ 2 := rfl
+  rw [hd] at hz
+  have hx : (p.1 - q.1) ^ 2 = 0 := by
+    linarith [sq_nonneg (p.1 - q.1), sq_nonneg (p.2 - q.2)]
+  have hy : (p.2 - q.2) ^ 2 = 0 := by
+    linarith [sq_nonneg (p.1 - q.1), sq_nonneg (p.2 - q.2)]
+  exact Prod.ext (sub_eq_zero.mp (sq_zero hx)) (sub_eq_zero.mp (sq_zero hy))
+
+/-- **Equal-radius center dichotomy.** Two points o, o' both equidistant
+(sqdist = r) from u and v with u != v: either o' = o or o' is the midpoint
+point-reflection secondCenter u v o. The perpendicular bisector meets the
+radius constraint in exactly two mirror points. -/
+theorem equal_radius_center_dichotomy {u v o o' : Pt} {r : ℝ}
+    (huo : sqdist o u = r) (hvo : sqdist o v = r)
+    (huo' : sqdist o' u = r) (hvo' : sqdist o' v = r) (huv : u ≠ v) :
+    o' = o ∨ o' = secondCenter u v o := by
+  simp only [sqdist] at huo hvo huo' hvo'
+  -- equidistance linearized: 2((o-u).d) = dd with d = v-u, dd = |d|^2
+  have h1 : 2 * ((o.1 - u.1) * (v.1 - u.1) + (o.2 - u.2) * (v.2 - u.2))
+      = (v.1 - u.1) ^ 2 + (v.2 - u.2) ^ 2 := by
+    linear_combination huo - hvo
+  have h2 : 2 * ((o'.1 - u.1) * (v.1 - u.1) + (o'.2 - u.2) * (v.2 - u.2))
+      = (v.1 - u.1) ^ 2 + (v.2 - u.2) ^ 2 := by
+    linear_combination huo' - hvo'
+  have hdd0 : (v.1 - u.1) ^ 2 + (v.2 - u.2) ^ 2 ≠ 0 := by
+    intro hz
+    apply huv
+    have hx : (v.1 - u.1) ^ 2 = 0 := by
+      linarith [sq_nonneg (v.1 - u.1), sq_nonneg (v.2 - u.2)]
+    have hy : (v.2 - u.2) ^ 2 = 0 := by
+      linarith [sq_nonneg (v.1 - u.1), sq_nonneg (v.2 - u.2)]
+    exact Prod.ext (sub_eq_zero.mp (sq_zero hx)).symm
+      (sub_eq_zero.mp (sq_zero hy)).symm
+  have hw2 : 2 * ((o.1 - o'.1) * (v.1 - u.1) + (o.2 - o'.2) * (v.2 - u.2)) = 0 := by
+    linear_combination h1 - h2
+  have he2 : 2 * ((o.1 + o'.1 - u.1 - v.1) * (v.1 - u.1)
+      + (o.2 + o'.2 - u.2 - v.2) * (v.2 - u.2)) = 0 := by
+    linear_combination h1 + h2
+  have hed : (o.1 + o'.1 - u.1 - v.1) * (v.1 - u.1)
+      + (o.2 + o'.2 - u.2 - v.2) * (v.2 - u.2) = 0 := by linarith
+  have hwd : (o.1 - o'.1) * (v.1 - u.1) + (o.2 - o'.2) * (v.2 - u.2) = 0 := by
+    linarith
+  have hd2 : 2 * ((o.1 + o'.1 - u.1 - v.1) * (o.1 - o'.1)
+      + (o.2 + o'.2 - u.2 - v.2) * (o.2 - o'.2)) = 0 := by
+    linear_combination 2 * huo - 2 * huo' - h1 + h2
+  have hd : (o.1 + o'.1 - u.1 - v.1) * (o.1 - o'.1)
+      + (o.2 + o'.2 - u.2 - v.2) * (o.2 - o'.2) = 0 := by linarith
+  have hc1 : ((o.1 + o'.1 - u.1 - v.1) * (o.2 - o'.2)
+      - (o.2 + o'.2 - u.2 - v.2) * (o.1 - o'.1)) * (v.1 - u.1) = 0 := by
+    linear_combination (o.2 - o'.2) * hed - (o.2 + o'.2 - u.2 - v.2) * hwd
+  have hc2 : ((o.1 + o'.1 - u.1 - v.1) * (o.2 - o'.2)
+      - (o.2 + o'.2 - u.2 - v.2) * (o.1 - o'.1)) * (v.2 - u.2) = 0 := by
+    linear_combination (o.1 + o'.1 - u.1 - v.1) * hwd - (o.1 - o'.1) * hed
+  have hcr : (o.1 + o'.1 - u.1 - v.1) * (o.2 - o'.2)
+      - (o.2 + o'.2 - u.2 - v.2) * (o.1 - o'.1) = 0 :=
+    eq_zero_of_mul_dir hdd0 hc1 hc2
+  have hlag : ((o.1 + o'.1 - u.1 - v.1) * (o.1 - o'.1)
+      + (o.2 + o'.2 - u.2 - v.2) * (o.2 - o'.2)) ^ 2
+      + ((o.1 + o'.1 - u.1 - v.1) * (o.2 - o'.2)
+      - (o.2 + o'.2 - u.2 - v.2) * (o.1 - o'.1)) ^ 2
+      = ((o.1 + o'.1 - u.1 - v.1) ^ 2 + (o.2 + o'.2 - u.2 - v.2) ^ 2)
+      * ((o.1 - o'.1) ^ 2 + (o.2 - o'.2) ^ 2) := by ring
+  rw [hd, hcr] at hlag
+  -- NB: `norm_num at h` on a non-numeral equation simp-mangles it (the simp
+  -- lemma mul_eq_zero fires, turning 0 = A*B into a disjunction) - use an
+  -- explicit ring-proved rewrite instead (t345 r1 lesson).
+  have h0 : (0:ℝ) ^ 2 + 0 ^ 2 = 0 := by ring
+  rw [h0] at hlag
+  have hzz : ((o.1 + o'.1 - u.1 - v.1) ^ 2 + (o.2 + o'.2 - u.2 - v.2) ^ 2)
+      * ((o.1 - o'.1) ^ 2 + (o.2 - o'.2) ^ 2) = 0 := hlag.symm
+  rcases mul_eq_zero.mp hzz with hA | hB
+  · have he1 : (o.1 + o'.1 - u.1 - v.1) ^ 2 = 0 := by
+      linarith [sq_nonneg (o.1 + o'.1 - u.1 - v.1), sq_nonneg (o.2 + o'.2 - u.2 - v.2)]
+    have he2' : (o.2 + o'.2 - u.2 - v.2) ^ 2 = 0 := by
+      linarith [sq_nonneg (o.1 + o'.1 - u.1 - v.1), sq_nonneg (o.2 + o'.2 - u.2 - v.2)]
+    right
+    have h1' : o'.1 = u.1 + v.1 - o.1 := by linarith [sq_zero he1]
+    have h2' : o'.2 = u.2 + v.2 - o.2 := by linarith [sq_zero he2']
+    exact Prod.ext h1' h2'
+  · have hw1 : (o.1 - o'.1) ^ 2 = 0 := by
+      linarith [sq_nonneg (o.1 - o'.1), sq_nonneg (o.2 - o'.2)]
+    have hw2' : (o.2 - o'.2) ^ 2 = 0 := by
+      linarith [sq_nonneg (o.1 - o'.1), sq_nonneg (o.2 - o'.2)]
+    left
+    exact Prod.ext (sub_eq_zero.mp (sq_zero hw1)).symm
+      (sub_eq_zero.mp (sq_zero hw2')).symm
+
+/-- **Census bridge (block-level reflection pairing).** Two blocks {u, v, x}
+and {u, v, y} of one common radius r (u != v): either the two blocks share
+one circle (y lies on x's circle centered o), or they are reflection-linked
+across the pair line - y AND the mirror of x about line uv both lie on the
+reflected circle centered secondCenter u v o. -/
+theorem block_pair_same_or_mirrored {u v x y o o' : Pt} {r : ℝ}
+    (hou : sqdist o u = r) (hvo : sqdist o v = r) (hox : sqdist o x = r)
+    (hou' : sqdist o' u = r) (hvo' : sqdist o' v = r) (hoy' : sqdist o' y = r)
+    (huv : u ≠ v) :
+    sqdist o y = r ∨ (sqdist (secondCenter u v o) (mirrorPt u v x) = r ∧
+      sqdist (secondCenter u v o) y = r) := by
+  rcases equal_radius_center_dichotomy hou hvo hou' hvo' huv with h | h
+  · exact Or.inl (h ▸ hoy')
+  · exact Or.inr ⟨mirror_second_circle (sqdist_ne_zero huv) hou hvo hox,
+      h ▸ hoy'⟩
 end OMA.Mirror827
 
 #print axioms OMA.Mirror827.second_center_is_center
 #print axioms OMA.Mirror827.mirror_core_identity
 #print axioms OMA.Mirror827.mirror_second_circle
+#print axioms OMA.Mirror827.eq_zero_of_mul_dir
+#print axioms OMA.Mirror827.sqdist_ne_zero
+#print axioms OMA.Mirror827.equal_radius_center_dichotomy
+#print axioms OMA.Mirror827.block_pair_same_or_mirrored
 
 
 open Erdos827 in

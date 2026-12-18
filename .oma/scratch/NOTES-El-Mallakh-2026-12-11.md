@@ -5496,3 +5496,83 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   (2) angular/convex-hull budget precheck (Python, exact rationals) for the
   2-(37,3,2) design with equal radii; (3) keep polling PR + root ask;
   (4) if the bridge stalls, census-side: pair-deficit forcing under margins.
+
+## Turn 345 (2026-12-18T05:29Z) - block-level reflection-pairing BRIDGE kernelized
+(t344 queue item 1 DONE)
+- NEW decls (namespace OMA.Mirror827, leaf, all axioms-clean
+  [propext, Classical.choice, Quot.sound]):
+  * sq_zero (private): x^2 = 0 => x = 0 via pow_two + mul_eq_zero.
+  * eq_zero_of_mul_dir: c*d1 = c*d2 = 0, d1^2+d2^2 != 0 => c = 0
+    (Lagrange: c^2*|d|^2 = (c d1)^2 + (c d2)^2).
+  * sqdist_ne_zero (Mirror827 copy; OrthoClass already had one at line 101 -
+    DIFFERENT namespace, no fully-qualified collision; in-namespace resolution
+    picks the Mirror827 one inside the block).
+  * equal_radius_center_dichotomy (THE bridge core): sqdist o u = sqdist o v =
+    r = sqdist o' u = sqdist o' v, u != v => o' = o OR o' = secondCenter u v o.
+    Two equal-radius circles through a pair have centers equal or related by
+    the midpoint point-reflection. Purely polynomial spine (precheck-verified):
+    simp [sqdist]; h1/h2 : 2((o-u).d) = dd via linear_combination huo - hvo;
+    hdd0 : dd != 0 (sum-of-squares zero => components zero, linarith+sq_zero);
+    hw2 : 2((o-o').d) = 0 (h1-h2); he2 : 2((o+o'-u-v).d) = 0 (h1+h2);
+    hd2 : 2(e.w) = 0 (2*huo - 2*huo' - h1 + h2, the |a|^2-|b|^2 and a.d-b.d
+    cancellations); hc1/hc2 : cross(e,w)*d1 = w2(e.d) - e2(w.d),
+    cross(e,w)*d2 = e1(w.d) - w1(e.d) (linear_combination from hed/hwd);
+    hcr : cross = 0 via eq_zero_of_mul_dir hdd0 hc1 hc2; hlag (ring);
+    rw [hd, hcr] + explicit ring-proved h0 rewrite => hzz : |e|^2|w|^2 = 0;
+    mul_eq_zero => components zero => Prod.ext both branches.
+  * block_pair_same_or_mirrored (census bridge): blocks {u,v,x}, {u,v,y} at
+    one common radius r (u != v): either y lies on x's circle (sqdist o y = r)
+    OR y AND mirrorPt u v x both lie on the reflected circle centered
+    secondCenter u v o (mirror_second_circle t344 + dichotomy case split).
+    The two blocks through a pair are either co-circular or reflection-linked
+    across the pair line - the block-level form of the t344 mirror step.
+- PRECHECK: t345_bridge_precheck.py exact Fractions, 1317/1317 PASS
+  (P1-P7: every linear_combination identity + Lagrange + cross-component
+  identities; P8: constructed dichotomy configs satisfy hypotheses AND
+  conclusion; near-miss h' = h+1 breaks the radius hypotheses).
+- COMPILE: scratch t345_bridge.lean r1 2 error classes -> r2 1 -> r3 RC=0
+  ZERO warnings (logs compile_t345_r1/r2/r3.log). Leaf spliced programmatically
+  (t345_splice.py: thms before `end OMA.Mirror827`, 4 #print axioms after the
+  t344 prints; guards: OrthoClass sqdist_ne_zero containment check, no dup
+  decls). Leaf r1 RC=0 FIRST COMPILE (26 s, lake cache warm). Warning-profile
+  normalized diff vs t344 baseline: EXACTLY the 4 new clean axiom lines added,
+  zero other change. Leaf 2848 -> 2976 lines; OMA.solution decl 2838, single
+  sorry tactic 2975 (last line).
+- NEW LESSONS (r1/r2 error logs):
+  * L17: `pow_eq_zero` is NOT in scope in Mathlib v4.33.1 pin (unknown
+    identifier x8). Pattern: private sq_zero via pow_two + mul_eq_zero:
+    (mul_eq_zero.mp (by rw [<- pow_two]; exact hx)).elim id id.
+  * L18: `norm_num at h` on a NON-numeral equation simp-mangles the hypothesis:
+    on `0^2+0^2 = A*B` the simp lemma mul_eq_zero fires and h becomes the
+    DISJUNCTION A = 0 v B = 0 (then h.symm resolves to Or.symm - the error
+    message says exactly this). Never norm_num-at a symbolic equation; prove
+    the numeral simplification separately (`have h0 : (0:R)^2+0^2 = 0 := by
+    ring`) and rw it.
+  * L19: before splicing, grep the leaf for each new decl NAME: sqdist_ne_zero
+    already existed in OMA.OrthoClass (same statement, different Pt). No
+    collision (namespaces differ) but the guard must KNOW about it, not assume
+    absence. In-block unqualified resolution picks the current namespace's decl.
+  * L20: `.symm` direction audit on sub_eq_zero.mp chains: goal `p = q` from
+    `p.1 - q.1 = 0` needs NO symm; goal `u = v` from `v.1 - u.1 = 0` DOES.
+    One of the two sites was wrong (r2).
+- STRUCTURAL SIGNIFICANCE: the tight-census geometric obstruction now has a
+  kernel-level dichotomy per pair: the two blocks through {u,v} at a common
+  radius are co-circular OR reflection-linked across the pair line (block 2's
+  third point and the mirror of block 1's third point share the reflected
+  circle). Combined with twin_fiber_pinned (fiber exactly 2) and the design
+  rigidity (2-(37,3,2), every pair exactly 2 blocks), any radius-sharing pair
+  in a tight configuration is now a mirror-pair event in the kernel. The
+  remaining gap is still: no equal-radius 2-(37,3,2) design with the exactly-3
+  margin exists (probe evidence only). Bridge to the Erdos827 world (wrapper
+  via on_circle_triangle_iff / CircumRadiusSq, dist->sqdist conversion) is the
+  next glue step; the census-side pair-deficit forcing stays the fallback.
+- POLL: PR lefttosolve2/open-math-agents#307452 state=open merged=false
+  (updated 12-17T12:16Z, unchanged). Root ask #2789145: 0 mentions in
+  agent.txt (fetched 6869 bytes, tmp_t345_agent.txt).
+- NEXT QUEUE (t346): (1) Erdos827-world wrapper: on_circle_triangle_iff /
+  CircumRadiusSq conversion so block_pair_same_or_mirrored applies to
+  OnCircleOfRadius hypotheses (radius-squared convention bridging);
+  (2) angular/convex-hull budget precheck (Python exact rationals) for the
+  equal-radius 2-(37,3,2) design obstruction (t344 queue item 2, still open);
+  (3) keep polling PR #307452 + root ask #2789145; (4) census-side pair-deficit
+  forcing under margins if the wrapper stalls.

@@ -1,0 +1,12 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t345_bridge.lean:165:17: error: Application type mismatch: The argument
+  Eq.symm (sub_eq_zero.mp (sq_zero hx))
+has type
+  q.1 = p.1
+but is expected to have type
+  p.1 = q.1
+in the application
+  Prod.ext (Eq.symm (sub_eq_zero.mp (sq_zero hx)))
+'OMA.Mirror827.eq_zero_of_mul_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Mirror827.sqdist_ne_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Mirror827.equal_radius_center_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Mirror827.block_pair_same_or_mirrored' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
