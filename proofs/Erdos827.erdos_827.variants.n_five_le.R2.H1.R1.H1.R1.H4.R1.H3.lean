@@ -2570,6 +2570,142 @@ end OMA.Rigidity827
 
 
 
+-- ============================================================================
+-- t344: MIRROR-GEOMETRY STEP (t343 queue item (i)) - namespace OMA.Mirror827.
+-- The two radius-r circles through a pair {a, b} have centers symmetric about
+-- the line ab (o and a + b - o); the reflection of any point c of the first
+-- circle about the line ab lies on the OTHER circle. Kernelized via the
+-- denominator-cleared algebraic core mirror_core_identity (precheck
+-- t344_mirror_precheck.py: 200/200 exact-integer trials PASS; scratch
+-- t344_mirrorgemo.lean r1 4 err classes -> r2 RC=0 zero warnings).
+-- ============================================================================
+
+namespace OMA.Mirror827
+
+def Pt := ℝ × ℝ
+
+def sqdist (p q : Pt) : ℝ := (p.1 - q.1) ^ 2 + (p.2 - q.2) ^ 2
+
+/-- The other center through {a, b}: point reflection of o through the
+midpoint of ab (= reflection about the line ab for centers on the
+perpendicular bisector). -/
+def secondCenter (a b o : Pt) : Pt := (a.1 + b.1 - o.1, a.2 + b.2 - o.2)
+
+def denomAB (a b : Pt) : ℝ := (b.1 - a.1) ^ 2 + (b.2 - a.2) ^ 2
+
+def reflNum1 (a b c : Pt) : ℝ :=
+  2 * ((c.1 - a.1) * (b.1 - a.1) + (c.2 - a.2) * (b.2 - a.2)) * (b.1 - a.1)
+    - denomAB a b * (c.1 - a.1)
+
+def reflNum2 (a b c : Pt) : ℝ :=
+  2 * ((c.1 - a.1) * (b.1 - a.1) + (c.2 - a.2) * (b.2 - a.2)) * (b.2 - a.2)
+    - denomAB a b * (c.2 - a.2)
+
+/-- Reflection of c about the line through a and b. -/
+noncomputable def mirrorPt (a b c : Pt) : Pt :=
+  (a.1 + reflNum1 a b c / denomAB a b, a.2 + reflNum2 a b c / denomAB a b)
+
+def gvec (u d ca : Pt) : Pt := (u.1 - d.1 - ca.1, u.2 - d.2 - ca.2)
+
+def Vvec (dd k : ℝ) (g d : Pt) : Pt :=
+  (dd * g.1 + 2 * k * d.1, dd * g.2 + 2 * k * d.2)
+
+theorem second_center_is_center (a b o : Pt) :
+    sqdist (secondCenter a b o) a = sqdist o b ∧
+    sqdist (secondCenter a b o) b = sqdist o a := by
+  constructor <;> simp only [secondCenter, sqdist] <;> ring
+
+/-- Algebraic core of the mirror step: denominator-cleared identity. -/
+theorem mirror_core_identity (d u ca : Pt) (dd k : ℝ)
+    (hdd : dd = d.1 ^ 2 + d.2 ^ 2)
+    (h1 : 2 * (u.1 * d.1 + u.2 * d.2) = dd)
+    (h2 : 2 * (ca.1 * u.1 + ca.2 * u.2) = ca.1 ^ 2 + ca.2 ^ 2)
+    (hk : k = ca.1 * d.1 + ca.2 * d.2) :
+    (Vvec dd k (gvec u d ca) d).1 ^ 2 + (Vvec dd k (gvec u d ca) d).2 ^ 2
+      = dd ^ 2 * (u.1 ^ 2 + u.2 ^ 2) := by
+  have hg : (u.1 - d.1 - ca.1) ^ 2 + (u.2 - d.2 - ca.2) ^ 2
+      = u.1 ^ 2 + u.2 ^ 2 + 2 * k
+      := by
+    linear_combination -h1 - h2 - hdd - 2 * hk
+  have hgd : 2 * ((u.1 - d.1 - ca.1) * d.1 + (u.2 - d.2 - ca.2) * d.2)
+      = -dd - 2 * k := by
+    linear_combination h1 + 2 * hdd + 2 * hk
+  simp only [Vvec, gvec]
+  linear_combination dd ^ 2 * hg + 2 * k * dd * hgd - 4 * k ^ 2 * hdd
+
+/-- The mirror step: c on the radius-r circle centered o through {a, b}
+(a != b) => its reflection about the line ab lies on the OTHER radius-r
+circle through {a, b}, centered a + b - o. -/
+theorem mirror_second_circle {a b o c : Pt} {r : ℝ}
+    (hab : sqdist a b ≠ 0)
+    (ha : sqdist o a = r) (hb : sqdist o b = r) (hc : sqdist o c = r) :
+    sqdist (secondCenter a b o) (mirrorPt a b c) = r := by
+  have hab0 := hab
+  simp only [sqdist] at ha hb hc hab
+  have hab' : (b.1 - a.1) ^ 2 + (b.2 - a.2) ^ 2 ≠ 0 := by
+    have hne : (a.1 - b.1) ^ 2 + (a.2 - b.2) ^ 2 ≠ 0 := by
+      have hdef : sqdist a b = (a.1 - b.1) ^ 2 + (a.2 - b.2) ^ 2 := rfl
+      rw [← hdef]; exact hab0
+    intro h
+    apply hne
+    linear_combination h
+  have hdd : sqdist a b = (b.1 - a.1) ^ 2 + (b.2 - a.2) ^ 2 := by
+    simp only [sqdist]; ring
+  have h1 : 2 * ((o.1 - a.1) * (b.1 - a.1) + (o.2 - a.2) * (b.2 - a.2))
+      = sqdist a b := by
+    simp only [sqdist] at ha hb ⊢
+    linear_combination ha - hb
+  have h2 : 2 * ((c.1 - a.1) * (o.1 - a.1) + (c.2 - a.2) * (o.2 - a.2))
+      = (c.1 - a.1) ^ 2 + (c.2 - a.2) ^ 2 := by
+    linear_combination ha - hc
+  have key := mirror_core_identity
+    (d := ((b.1 - a.1, b.2 - a.2) : Pt))
+    (u := ((o.1 - a.1, o.2 - a.2) : Pt))
+    (ca := ((c.1 - a.1, c.2 - a.2) : Pt))
+    (dd := sqdist a b)
+    (k := (c.1 - a.1) * (b.1 - a.1) + (c.2 - a.2) * (b.2 - a.2))
+    hdd h1 h2 rfl
+  have hV1 : (Vvec (sqdist a b)
+        ((c.1 - a.1) * (b.1 - a.1) + (c.2 - a.2) * (b.2 - a.2))
+        (gvec ((o.1 - a.1, o.2 - a.2) : Pt) ((b.1 - a.1, b.2 - a.2) : Pt)
+          ((c.1 - a.1, c.2 - a.2) : Pt))
+        ((b.1 - a.1, b.2 - a.2) : Pt)).1
+      = sqdist a b * ((mirrorPt a b c).1 - (secondCenter a b o).1) := by
+    simp only [Vvec, gvec, mirrorPt, reflNum1, reflNum2, secondCenter,
+      denomAB, sqdist]
+    field_simp [hab']
+    ring
+  have hV2 : (Vvec (sqdist a b)
+        ((c.1 - a.1) * (b.1 - a.1) + (c.2 - a.2) * (b.2 - a.2))
+        (gvec ((o.1 - a.1, o.2 - a.2) : Pt) ((b.1 - a.1, b.2 - a.2) : Pt)
+          ((c.1 - a.1, c.2 - a.2) : Pt))
+        ((b.1 - a.1, b.2 - a.2) : Pt)).2
+      = sqdist a b * ((mirrorPt a b c).2 - (secondCenter a b o).2) := by
+    simp only [Vvec, gvec, mirrorPt, reflNum1, reflNum2, secondCenter,
+      denomAB, sqdist]
+    field_simp [hab']
+    ring
+  have hV : (sqdist a b * ((mirrorPt a b c).1 - (secondCenter a b o).1)) ^ 2
+      + (sqdist a b * ((mirrorPt a b c).2 - (secondCenter a b o).2)) ^ 2
+      = (sqdist a b) ^ 2 * r := by
+    rw [← hV1, ← hV2, key]
+    rw [ha]
+  have hsq : (sqdist a b) ^ 2 * sqdist (secondCenter a b o) (mirrorPt a b c)
+      = (sqdist a b) ^ 2 * r := by
+    have hmul : (sqdist a b) ^ 2 * sqdist (secondCenter a b o) (mirrorPt a b c)
+        = (sqdist a b * ((mirrorPt a b c).1 - (secondCenter a b o).1)) ^ 2
+          + (sqdist a b * ((mirrorPt a b c).2 - (secondCenter a b o).2)) ^ 2 := by
+      simp only [sqdist]; ring
+    rw [hmul, hV]
+  exact mul_left_cancel₀ (pow_ne_zero 2 hab0) hsq
+
+end OMA.Mirror827
+
+#print axioms OMA.Mirror827.second_center_is_center
+#print axioms OMA.Mirror827.mirror_core_identity
+#print axioms OMA.Mirror827.mirror_second_circle
+
+
 open Erdos827 in
 theorem OMA.solution : OMA.R_Erdos827_erdos_827_variants_n_five_le_R2_H1_R1_H1_R1_H4_R1.H3 := by
   -- t331: DIRECT route - the full clause is the better target than the t327

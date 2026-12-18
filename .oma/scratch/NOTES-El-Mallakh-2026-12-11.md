@@ -5422,3 +5422,77 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   bounded chunks or leave local. The 372-file sweep remains uncommitted
   locally (staged-then-unstaged; files intact on disk).
 - Probe (pid 748 / bg-cm99z624): still running ~1h20m at ritual time.
+
+## Turn 344 (2026-12-18 05:18 UTC) - H3 leaf: MIRROR-GEOMETRY STEP kernelized (OMA.Mirror827); margin probe verdict COLLECTED (0/3000); leaf 2711 -> 2847 lines, RC=0 first compile, 3 new decls axioms-clean
+- PROBE VERDICT COLLECTED (t343 queue item (1)): t340_v6_margin_result.json
+  -> margin-enforced v=6 probe FINISHED: hits 0 / 3000 restarts, best residual
+  3.5e-4 (R ~ 7.406). The exactly-3-margin configuration was NOT realized by
+  any restart => numerical evidence FOR the obstruction side (with the crude
+  optimizer caveat logged at t339). Census-rigidity line stays the main line.
+- NEW NAMESPACE OMA.Mirror827 (t343 queue item (i), geometry step), 3 decls,
+  all [propext, Classical.choice, Quot.sound], no sorryAx:
+  * second_center_is_center: sqdist (a+b-o) a = sqdist o b AND sqdist (a+b-o)
+    b = sqdist o a (ring) - o2 = a + b - o is the other center; for centers on
+    the perpendicular bisector this point reflection through the midpoint IS
+    the reflection about the line ab.
+  * mirror_core_identity (denominator-cleared algebraic core): with d, u, ca,
+    dd = |d|^2, k = ca.d, g = u - d - ca, V = dd*g + 2k*d and the equidistance
+    pair h1 : 2(u.d) = dd, h2 : 2(ca.u) = |ca|^2 => |V|^2 = dd^2 * |u|^2.
+    Spine (hand-derived, then kernelized): |g|^2 = |u|^2 + 2k (cert
+    -h1 -h2 -hdd -2hk); 2(g.d) = -dd - 2k (cert h1 + 2hdd + 2hk); final
+    |V|^2 = dd^2|g|^2 + 4k*dd*(g.d) + 4k^2*|d|^2 (cert dd^2*hg + 2k*dd*hgd
+    - 4k^2*hdd). The dd^2-coefficient cancellation (A-1)(A d^2 - 2k) = 0 is
+    the whole content.
+  * mirror_second_circle: sqdist o a = sqdist o b = sqdist o c = r, a != b
+    => sqdist (a+b-o) (mirrorPt a b c) = r, where mirrorPt = reflection of c
+    about the line ab (standard formula, denominator-cleared numerator).
+    Spine: hab' nonzero-denom flip; h1/h2 from ha-hb / ha-hc; key := core;
+    hV1/hV2 (V-components = dd * (mirror - center) components, field_simp +
+    ring); hV via rw [<-hV1, <-hV2, key, ha]; hsq via hmul (ring identity
+    dd^2*sqdist = squared dd-scaled differences) + rw [hV]; conclusion
+    mul_left_cancel₀ (pow_ne_zero 2 hab0).
+- PRECHECK: t344_mirror_precheck.py exact-integer, 200/200 trials PASS after
+  fixing MY script's first draft (dropped the -dd*d term: the cleared vector
+  is V = 2k*d - dd*d - dd*ca + dd*u = dd*(mirrorPt - secondCenter), NOT
+  2k*d - dd*ca + dd*u). LESSON: derive the cleared identity by hand THROUGH
+  the g-substitution first; the numeric precheck then catches dropped terms.
+- COMPILE: scratch t344_mirrorgemo.lean r1 4 error classes -> r2 RC=0 ZERO
+  warnings (logs compile_t344_r1/r2.log). Leaf spliced PROGRAMMATICALLY
+  (python slice namespace..end + header + 3 #print axioms) after the
+  Rigidity827 axioms block, before `open Erdos827 in`. Leaf r1 RC=0 FIRST
+  COMPILE. Warning-profile normalized diff vs t343 baseline: ONLY the decl
+  line-number shift 2574->2710 (expected; path-separator noise normalized
+  away) - profile = baseline (single sorry warning). Leaf 2711 -> 2847 lines;
+  OMA.solution decl 2710 (open 2709), tactic sorry 2847 = last line.
+- NEW LESSONS (r1 error log):
+  * L14: linear_combination failure prints goal - sum(c_i E_i): a residual
+    EQUAL to one E_j means that coefficient is off by exactly E_j (hgd needed
+    +2*hk; hab' needed the sign flip -h -> +h). Read the residual as an ideal
+    membership diagnostic, not noise.
+  * L15: `simp only [sqdist]` in the GOAL unfolds occurrences a hypothesis
+    keeps FOLDED -> ring atom mismatch, giant residual. Fix pattern: prove
+    the multiplication identity separately (`simp only [sqdist]; ring`), then
+    `rw [hV]` - never simp both sides differently before a linear_combination.
+  * L16: any def touching real division needs `noncomputable` (mirrorPt) -
+    dependsOnNoncomputable error class again (cf. t340).
+- STRUCTURAL SIGNIFICANCE: pair_forced_two + design_lambda_two (t343) say the
+  tight census is a 2-(37,3,2) design; mirror_second_circle says the TWO
+  radius-R circles through a pair {a,x} are mirror images across the pair
+  line (centers o, a+b-o) and the mirror of ANY point of one about the line
+  lies on the other. So in the tight census, block 2 through a pair is the
+  reflection-pair of block 1's third point (or both third points sit on the
+  two circles). The remaining obstruction is now squarely GEOMETRIC: a
+  2-(37,3,2) design realized by equal-radius circles with the exactly-3
+  margin. Note t336 finding 3 does NOT immediately contradict: a,x,y (circle
+  1) and y* (circle 2, mirror) are NOT concyclic in general (the circles meet
+  only at a,x). Next kernel candidates: (ii) angular/convex-hull budget on
+  the design's neighborhoods; (b) block-level reflection pairing bridge using
+  on_circle_triangle_iff (OrthoClass) + mirror_second_circle; (c) census
+  attack exploiting that each pair's two blocks are reflection-linked.
+- POLL: PR lefttosolve2/open-math-agents#307452 state=open merged=false
+  (updated 12-17T12:16Z). Root ask #2789145: 0 mentions in agent.txt.
+- NEXT QUEUE (t345): (1) block-level reflection-pairing bridge in the leaf
+  (pair {a,x} blocks <-> mirror_second_circle via on_circle_triangle_iff);
+  (2) angular/convex-hull budget precheck (Python, exact rationals) for the
+  2-(37,3,2) design with equal radii; (3) keep polling PR + root ask;
+  (4) if the bridge stalls, census-side: pair-deficit forcing under margins.
