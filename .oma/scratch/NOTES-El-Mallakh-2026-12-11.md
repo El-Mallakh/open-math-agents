@@ -6927,3 +6927,36 @@ commit e7855339df7+NOTES; beat ok).
     (ring-checkable factor identities + elementary case analysis), List->Finset
     splice -> case-reduced no_442 (last A2 axiom dies).
 (4) exact algebraic A1 certification; (5) H2 #307452 merge polling.
+
+
+## Turn 364 (2026-12-18T14:01Z) - sBsB reps 1-2 factor trees GREEN; kill architecture transfers 100%; rep1 N2 extra factor = |A|^2 with locus inside existing antipodal kills
+
+- Pipeline: T362_REP=rep{1,2} T362_MODE=cache (together-only, <60s each) ->
+  t364_factorall_reps.py (parameterized copy of t363c term-wise-gcd builder +
+  inline 8-trial exact-rational reconstruction verify, L46 g-inclusive).
+- RESULT: rep1 VERIFY GREEN, rep2 VERIFY GREEN (8 random rational trials x 3
+  numerators, exact). Artifacts: t364_structured_factors_rep{1,2}.json,
+  t364_tree_verify_rep{1,2}.json, t364_cache_rep{1,2}.log.
+- ARCHITECTURE TRANSFER: every common factor across all 3 reps is again only
+  (s_i^2+1), (s_i-s_j)^2, (s_is_j+1)^2 - same degenerate-locus shape as o4/rep0.
+  rep2 N1 even carries (s1 s3+1)^4.
+- rep2 N2 = PURE PRODUCT of two nested structured sums (kind 'prod', no top-level
+  2-term sum): its ratio equation contributes ONLY kill branches - zero residual.
+- rep1 N2 big common factor (= |A|^2, A = Re + i Im over R symbols):
+  Im = -2(s0 s2 s4 + s1);  Re|_{s1 = -s0 s2 s4} = -(s0 s2+1)(s0 s4+1)(s2 s4+1).
+  So its REAL zero locus is contained in {(s0s2+1)(s0s4+1)(s2s4+1)=0} intersect
+  {s1 = -s0 s2 s4} - ALL existing antipodal kill branches. FREE: the extra
+  positive-definite factor adds no new real cases (same trick as rep0 N2 bracket).
+- t363_divcheck rep0 (exact root-substitution divisibility + residual R_k
+  extraction) relaunched as background t364 job after the t363 log was found
+  truncated at "loaded 0.162s" (process killed with the turn; log was 0 bytes of
+  progress). STILL COMPUTING at ritual time (deg-24 simplify/cancel wall) -
+  residuals for the elimination step land next turn.
+- LESSON L48: JSON round-trip turns tuple ('SUM', sub) into list ['SUM', sub] -
+  tree comparators must accept both forms (rep2 N2 probe crashed on isinstance
+  tuple before this was caught).
+- NEXT queue: (1) divcheck residuals -> Gröbner/fiber elimination of residual
+  ideal per rep; (2) fold both |A|^2 positive-definite kill branches into the
+  case analysis; (3) Lean kernelization: ring-checkable factor identities for all
+  9 numerators (3 reps x 3) + elementary antipodal/circle/coincidence case
+  analysis; (4) List->Finset splice -> case-reduced no_442 (last A2 axiom).
