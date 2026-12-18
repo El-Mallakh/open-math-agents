@@ -1,0 +1,3 @@
+'OMA.A2Step827.eq_smul_perp_of_inner_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.A2Step827.center_eq_or_eq_add_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.A2Step827.no_pair_star' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -6346,3 +6346,93 @@ algebraic A1 certification (Groebner/interval on the radius-1 fiber);
 hasDistinctCircumradii_iff_radiusInj toward a four_distinct_radii-style
 argument inside OMA.solution); (4) H2 on #307452 merge; polls. Lease c9a72578
 (12-note cap reset at t351) - note #2 on this lease (t355 = id 2817034).
+
+
+## Turn 357 (2026-12-18T09:50Z) - A2 merge-argument STEP 1: pair-star exclusion LEAN-PROVED (no_pair_star, Lemma A); EXACT 6-orbit classification of 4-families; A2 reduced to a precise residual
+
+### Item (1) - exact combinatorial classification (brute force, S5-canonicalized, this turn)
+- **4-families of 3-subsets of a 5-set**: 210 families, EXACTLY 6 S5-orbits, sizes
+  60/60/60/15/10/5. Pair-star (some pair in 3 members = full star {abx,aby,abz})
+  occurs in EXACTLY 2 orbits (sizes 60+10); the unique span-4 orbit is the COMPLETE
+  type (all 4 triples of a 4-subset - the t350 mirror construction, the only
+  demonstrably REALIZABLE size-4 class per t350 mirror-maximality).
+- **A2 forced-complement, exhaustively verified**: F1 = complete type on S1, F2
+  disjoint 4-family: F2's 4 triples are among the 6 e-triples {e} u pairs(S1);
+  avoiding pair-stars through e forces max point-degree <= 2 on the chosen 4 pairs
+  of S1; four edges on four vertices with max degree 2 = exactly a 4-CYCLE - the 3
+  surviving candidates are exactly the 4-cycles (F2 = orbit-4 type, star at e).
+- **3-families** (A3 side): 4 orbits (sizes 60/30/20/10); the size-10 orbit
+  {012,013,014} IS the full pair-star - killed by Lemma A too. The 60/30/20
+  orbits are the A3 residual after the same mirror-chain analysis.
+
+### Item (2) - probe t357_a2_step1.lean (207 lines): Lemma A KERNELIZED, r2 RC=0
+- **`no_pair_star` (Lemma A)**: three triples through a common pair {a,b} never
+  share a common squared radius under no-4-concyclic. Proof: the radius-R circles
+  through {a,b} have at most TWO centers (`center_eq_or_eq_add_sub`: o1 = o2 or
+  o2 = a+b-o1, the point reflection across the midpoint); three centers force two
+  to coincide, putting two third-points on one circle = a concyclic quadruple.
+  Needs only the three specific no-4-concyclic instances; NO collinearity
+  hypothesis, NO distinctness hypotheses (they follow from triple-card in wiring).
+- **`center_eq_or_eq_add_sub`** - the light dichotomy: perp-bisector linearization
+  (linear_combination (ho1.1-ho1.2)/2) + perpendicular parametrization
+  (o = mid + t*(-d2,d1) via `eq_smul_perp_of_inner_zero`) + the R^2-identity
+  |d|^2/4 + t^2|d|^2 = R pins t up to sign (t1^2 = t2^2 by cancellation of
+  |d|^2 != 0; t1 = +/-t2 by factoring (t1-t2)(t1+t2) = 0). NO square roots, and
+  NONE of the leaf's Vvec/gvec/mirrorPt machinery - a standalone 60-line
+  replacement for the equal-radius center dichotomy's content.
+- Axiom profiles (compile_t357_probe_r2.log, RC=0, zero warnings - the 289-byte
+  log is ONLY the 3 #print axioms lines): all three decls + private sq_zero are
+  [propext, Classical.choice, Quot.sound], zero sorryAx.
+- ROUNDS: r1 RC=1 (4 error classes, all fixed in r2):
+  (E1) NESTED-HAVE `at`-MODIFICATION IS BLOCK-LOCAL: `simp only [sqdist] at ho1`
+  inside a `have hlin1 := by` block does NOT persist to the outer context - the
+  later `have h := ho1.1; rw [hp1] at h` saw the FOLDED sqdist ("Did not find an
+  occurrence of the pattern o1.1"). FIX: unfold at the proof's TOP level before
+  nested extractions. (The hlin1 linear_combination itself still closed at r1 -
+  linear_combination's normalization unfolds the def; only the explicit rw saw
+  the fold.)
+  (E2) `pow_eq_zero` UNKNOWN in this pin -> private `sq_zero` (pow_two +
+  mul_eq_zero, the leaf-proven pattern) re-declared locally.
+  (E3) trans-direction: both radius identities are R = E_i; the chain is
+  `hR1.symm.trans hR2 : E1 = E2`, not `hR1.trans hR2.symm`.
+  (E4) `sq_eq_sq_iff` UNKNOWN in this pin -> manual factoring
+  `(t1-t2)*(t1+t2) = 0` via linear_combination ht + mul_eq_zero + linarith.
+  (Discipline, untested-as-necessary): every ring step carrying /2 or /4 uses
+  `field_simp; ring` (the leaf's established pattern for division identities).
+
+### Significance - the A2 (`no_442`) residual is now EXACT
+Lemma A is the first geometric kill in the merge argument. A2 now decomposes as:
+(i) KILL orbit-4 star-cycle classes (F2 = {e} u 4-cycle on S1 at common r2):
+consecutive triples share pairs {e,p} - the mirror-center chain o -> M_ep(o) ->
+... must CLOSE consistently around the 4-cycle; the closing condition is the
+remaining geometric content (Python numerics first, then kernelize with
+center_eq_or_eq_add_sub iterated);
+(ii) SETTLE spread classes (orbits 2/3, max pair-mult 2, span 5): realizability
+= the t350 mirror-maximality question ("radius classes propagate ONLY through
+concyclic circles");
+(iii) then A2 is the 3-line combinatorial kill: two 4-subsets of a 5-set share 3
+points; the shared triple lies in both classes => non-disjoint.
+A3 likewise: only the 60/30/20 3-orbits + the 4-class census remain.
+
+### Items (3)/(4) - polls
+- PR lefttosolve2/open-math-agents#307452: OPEN, unmerged, updated 12-17T12:16:45Z
+  (UNCHANGED - 4th consecutive poll). H2 stays staged (t325).
+- Root ask #2789145: silent (0 mentions in the fresh n_five_le agent.txt).
+
+### LINE COUNTS
+- probe t357_a2_step1.lean: 202 (r1) -> 207 lines (r2 GREEN); logs
+  compile_t357_probe_r1.log (3915 B, 4 classes) / compile_t357_probe_r2.log
+  (289 B, axioms only). Mirror: unsloth-tmp/t357_a2_step1.lean +
+  unsloth-tmp/compile_t357_probe.log.
+- leaf UNCHANGED (3502 lines, single sorry = OMA.solution decl 3049 / tactic
+  3186); skeleton t352_c_skeleton.lean unchanged (570, 3 named axioms).
+
+### NEXT QUEUE (t358)
+(1) orbit-4 star-cycle kill - the precise A2 residual (4-mirror closing; numerics
+    first, then kernelize the center-chain);
+(2) fiber-level corollary `fiber_pair_star_le_two` (Lemma A + Finset extraction of
+    3 distinct members from a card->=3 filter) and splice into the (C) skeleton as
+    a no-new-axiom theorem;
+(3) spread-class (orbit 2/3) realizability - t350 mirror-maximality proof;
+(4) exact algebraic A1 certification (Groebner/interval on the radius-1 fiber);
+(5) H2 on #307452 merge (staged); polls. Lease c9a72578 - note #3 on this lease.
