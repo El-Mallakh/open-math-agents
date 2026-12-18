@@ -5664,3 +5664,91 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   STILL open - not started this turn); (2) census-side pair-deficit forcing:
   use block_pair_center_reflected to bound Def' events per pair under margins;
   (3) keep polling PR #307452 + root ask #2789145.
+
+## Turn 347 (2026-12-18 05:52 UTC) - ANGULAR/CONVEX-HULL BUDGET PRECHECK DONE
+## (t344 item 2 / t346 queue 1): inversion-tangent structure theorem verified
+## exactly; (STAR) classification: consistent order <=> all-gaps<pi; v=4 margin
+## anchor: 0/114 convex-position solutions - hull mechanism CONFIRMED. No kernel
+## change this turn (precheck-only turn; leaf untouched at 3055 lines).
+
+- WORK (t346 queue item 1 - PRECHECK, script .oma/scratch/t347_angular_precheck.py,
+  run log t347_precheck_run.log, result t347_angular_precheck_result.json, ALL_CHECKS_PASS):
+  * STRUCTURE THEOREM modeled (at any point a of a margin-enforced equal-radius
+    design, radius R, GP => no 4 concyclic, every pair on exactly 2 circles =>
+    |ax| < 2R strictly, so inverted points are strictly outside C(a,R/2)):
+    (T1) inversion at a with power R^2 maps every radius-R circle Gamma (center o,
+         a on Gamma) to the LINE tangent to C(a, R/2) at mid(a,o);
+    (T2) inversion preserves ray direction from a (hull half-plane H invariant);
+    (T3) the link of a (pairs {x,y} sharing a circle through a) becomes a 2-regular
+         TANGENCY GRAPH = disjoint cycles; each cycle is a closed tangent polygon:
+         vertices = poles (intersections) of consecutive tangent lines.
+    (BUDGET) GORDAN DICHOTOMY: "poles fit in some half-plane through a" <=> NOT
+    (STAR), where (STAR) := a in int conv(poles). So a convex-hull vertex a with
+    ANY (STAR)-true link cycle yields a in int conv(vertices) subset H with
+    a in dH - CONTRADICTION. The whole hull budget reduces to: classify (STAR) on
+    tangent cycles + design-side control of the cycle order/gap profiles.
+  * P1 EXACT: T1+T2 verified 198/198 random rational circles/points (Fractions):
+    image collinearity, foot-of-perpendicular = mid(a,o), |mid - a| = R/2,
+    perpendicularity, ray preservation (cross = 0, dot > 0) - all exact.
+  * P2 EXACT (STAR) census (96 rational unit-circle tangents; k = 3..6; 250 valid
+    cycles per (k, order-type); exact pole solves + Caratheodory/supporting-line
+    interior test in Fractions):
+    - CONSISTENT (angularly sorted) cycles: (STAR)=True <=> ALL consecutive angular
+      gaps < pi, ZERO exceptions (True rows: 52/112/173/211 for k=3..6, all with
+      allSmall=True; every False row has allSmall=False). Theorem candidate:
+      consistent + small-gap = convexly circumscribed polygon => center interior.
+    - SCRAMBLED cycles: 413/1000 (STAR)=True (mixed profiles) - (STAR) is NOT
+      order-only; the exact classification of scrambled (STAR)-true cases stays open.
+    - CONSEQUENCE AT A HULL VERTEX: every link cycle at a must be (STAR)-FALSE,
+      i.e. scrambled OR having a gap >= pi ("far-arc" traversal at some shared
+      vertex: the two consecutive tangents at a vertex x* are x*'s two tangency
+      points, separated by the near arc 2*arccos((R/2)/|x*-a|) in (0,pi) or its
+      far-arc complement > pi).
+  * P3 DESIGN CENSUS: 2-(v,3,2) designs CONSTRUCTED explicitly and verified simple
+    + lambda-exact: v=7 (Fano ⊔ permuted Fano), v=13 (cyclic STS(13) ⊔ sigma-copy,
+    base blocks by exact difference-cover backtracking), v=37 (cyclic STS(37),
+    6 base blocks found by backtracking, ⊔ sigma-copy after 165 permutations).
+    Link census at every point: 2-regular ✓; ALL cycle lengths EVEN (v=7: {6:7};
+    v=13: {4,6,8,12}; v=37: even lengths 4..36, one 36-cycle at 10 points) -
+    consistent with link = union of two perfect matchings (one per STS copy).
+    OPEN: whether EVERY simple 2-(37,3,2) decomposes into two STSs (odd link
+    cycles in general?) - matters because k=3 consistent small-gap cycles are
+    (STAR)-true and hence hull-forbidden.
+  * P4 v=4 MARGIN ANCHOR (scipy least_squares, 400 restarts, tol 1e-15, margin =
+    4th point strictly off every block circle): 114 margin solutions accepted;
+    CONVEX-POSITION SOLUTIONS = 0 - theory prediction CONFIRMED (the hull-vertex
+    argument is exactly what excludes convex position; every margin solution is
+    triangle+interior). T1 verified on EVERY real solution: tangent point =
+    mid(a,o) at distance R/2, inverted co-points on the tangent line - t1_ok
+    114/114.
+- NEW LESSONS:
+  * L24: cyclic STS base-block search must require len(+-difference set) == 6 per
+    base block: a block with a repeated inner difference (e.g. {0,1,2}) covers
+    only 4 directed differences and its orbit DOUBLE-covers pair classes ->
+    "lambda violated" on development (r1 failure class, both v=13 and v=37).
+  * L25: disjointness checks on permuted block families must compare frozensets:
+    sigma-images are unsorted tuples, raw tuple intersection misses set-equal
+    blocks -> spurious "disjoint" sigma (v=37 r2 failure).
+  * L26: Gordan's dichotomy turns the hull budget into ONE classification:
+    half-plane-compatibility of vertices <=> NOT center-interior; the precheck
+    cost is a single exact interior test per tangent cycle.
+- HONEST ASSESSMENT: the hull mechanism is now sharp LOCALLY (hull vertex => only
+  far-arc/scrambled cycles survive) and CONFIRMED at the v=4 anchor. The closure
+  gap is unchanged but SHARPENED: the design-side constraint that forces (or
+  exploits) far-arc/scrambled traversal at hull vertices. Untested candidate:
+  tangent direction tau_i = CENTER direction (o_i - a); an ordering principle
+  relating center-cyclic-order around a, point angular order, and cycle traversal
+  order is the natural next probe. Note the budget hypothesis in H3 itself
+  (38*h <= 222 + Def') gives h <= 5 + Def'/38 as a separate handle.
+- POLL: PR lefttosolve2/open-math-agents#307452 state=open merged=false (updated
+  12-17T12:16Z, unchanged). Root ask #2789145: NO reply - the single "43252" hit
+  in the leaf agent.txt (6869 bytes) is the budget constant in the problem
+  statement itself (line 37), not a provenance response.
+- NEXT QUEUE (t348): (1) THE CRUX: ordering/gap constraints at hull vertices -
+  formalize the tau = center-direction dictionary and test (Python exact) whether
+  the design axioms force some cycle at a hull vertex to be consistent+small-gap
+  (=> contradiction => closure) - final closure candidate; (2) kernelize T1 as a
+  scratch probe (pure coordinate algebra: inversion image of a circle through the
+  center = tangent line at mid; ring/field_simp); (3) 2-(37,3,2) decomposability
+  into two STSs (even link cycles in general?); (4) H2 on #307452 merge
+  (pre-staged t325); (5) keep polling root ask #2789145.

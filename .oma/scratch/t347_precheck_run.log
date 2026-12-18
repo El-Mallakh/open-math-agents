@@ -1,0 +1,67 @@
+P0: rational unit-circle tangents: 96
+P1: inversion-tangent lemma verified on 198 random rational circles (exact)
+P2 table (k, otype, STAR, allGaps<pi) -> count:
+    ('TRIED', 3, 'consistent') 258
+    ('TRIED', 3, 'scrambled') 259
+    ('TRIED', 4, 'consistent') 259
+    ('TRIED', 4, 'scrambled') 258
+    ('TRIED', 5, 'consistent') 251
+    ('TRIED', 5, 'scrambled') 268
+    ('TRIED', 6, 'consistent') 253
+    ('TRIED', 6, 'scrambled') 267
+    ('VALID', 3, 'consistent') 250
+    ('VALID', 3, 'scrambled') 250
+    ('VALID', 4, 'consistent') 250
+    ('VALID', 4, 'scrambled') 250
+    ('VALID', 5, 'consistent') 250
+    ('VALID', 5, 'scrambled') 250
+    ('VALID', 6, 'consistent') 250
+    ('VALID', 6, 'scrambled') 250
+    (3, 'consistent', False, False) 198
+    (3, 'consistent', True, True) 52
+    (3, 'scrambled', False, False) 189
+    (3, 'scrambled', True, False) 36
+    (3, 'scrambled', True, True) 25
+    (4, 'consistent', False, False) 138
+    (4, 'consistent', True, True) 112
+    (4, 'scrambled', False, False) 162
+    (4, 'scrambled', True, False) 61
+    (4, 'scrambled', True, True) 27
+    (5, 'consistent', False, False) 77
+    (5, 'consistent', True, True) 173
+    (5, 'scrambled', False, False) 136
+    (5, 'scrambled', True, False) 106
+    (5, 'scrambled', True, True) 8
+    (6, 'consistent', False, False) 39
+    (6, 'consistent', True, True) 211
+    (6, 'scrambled', False, False) 100
+    (6, 'scrambled', True, False) 145
+    (6, 'scrambled', True, True) 5
+P2 summary: consistent-order cycles with (STAR)=False: 0
+P2 summary: scrambled-order cycles with (STAR)=True: 413 / 1000
+P3 v=7: design OK; link cycle lengths: {6: 7}
+P3 v=13: design OK; link cycle lengths: {12: 10, 4: 2, 8: 2, 6: 2}
+P3 v=37: attempting cyclic STS(37) base-block search...
+P3 v=37: STS(37) verified: True ok
+P3 v=37: disjoint 2-(37,3,2) found after 165 permutations: True
+P3 v=37: link cycle lengths: {8: 3, 28: 1, 4: 13, 24: 2, 36: 10, 26: 4, 10: 5, 32: 6, 16: 3, 20: 4, 22: 2, 30: 4, 6: 9, 14: 4, 12: 3, 18: 2}
+P4: running v=4 scipy margin search (400 restarts)...
+P4 stats: {'margin_fail': 281, 'nonconvex': 114}
+   accepted: {'restart': 2, 'R': np.float64(1.4085271089439582), 'convex_position': False, 't1_ok': True}
+   accepted: {'restart': 12, 'R': np.float64(0.9878093535123728), 'convex_position': False, 't1_ok': True}
+   accepted: {'restart': 16, 'R': np.float64(0.4929680256863016), 'convex_position': False, 't1_ok': True}
+   accepted: {'restart': 21, 'R': np.float64(0.8740574478533245), 'convex_position': False, 't1_ok': True}
+   accepted: {'restart': 22, 'R': np.float64(0.7858748986636465), 'convex_position': False, 't1_ok': True}
+   accepted: {'restart': 23, 'R': np.float64(2.036401016707004), 'convex_position': False, 't1_ok': True}
+   accepted: {'restart': 25, 'R': np.float64(0.615412137224454), 'convex_position': False, 't1_ok': True}
+   accepted: {'restart': 27, 'R': np.float64(1.451591370375556), 'convex_position': False, 't1_ok': True}
+   accepted: {'restart': 33, 'R': np.float64(1.9399230197874906), 'convex_position': False, 't1_ok': True}
+   accepted: {'restart': 35, 'R': np.float64(1.0857390671864582), 'convex_position': False, 't1_ok': True}
+P4 verdict: convex-position margin solutions: 0 of 114 accepted
+P4 verdict: consistent with theory - all margin v=4 solutions are
+            triangle+interior (non-convex); hull vertices are the obstruction site.
+
+======================================================================
+t347 PRECHECK: ALL_CHECKS_PASS
+elapsed: 9.1 s
+result json written
