@@ -6533,3 +6533,117 @@ A3 likewise: only the 60/30/20 3-orbits + the 4-class census remain.
     skeleton as no-new-axiom partial results (case-reduced no_442);
 (4) exact algebraic A1 certification (Groebner/interval on the radius-1 fiber);
 (5) H2 on #307452 merge (staged); polls. Lease c9a72578 - note #4 on this lease.
+
+## Turn 359 (2026-12-18T10:25Z) - A2 merge-argument STEP 3: SPREAD-A kill KERNELIZED (no_spread_A_fiber, r2 RC=0, std-3 axioms); EXACT 6-orbit center-chain analysis (Fractions); spread-B REALIZABLE (3000/3000 GP-valid, unique-fiber census 0/300 A2 hits); the A2 residual collapses to three coexistence censuses
+
+### Item (1) - exact orbit enumeration + center-chain analysis (t359_orbit_chain.py -> t359_chain_result.json)
+- 210 4-families, EXACTLY 6 S5-orbits (sizes 60/60/60/15/10/5) re-derived with
+  explicit reps; classification by invariants: pairstar x2 (60+10), spread x2
+  (60+60), orbit4 = point-star + 4-cycle (size 15 - the t357/t358 "orbit-4
+  type" IS this size-15 orbit), complete (5).
+- **Center-chain linear analysis** (the method): under GP every two members
+  sharing a pair {a,b} force the reflection c_j = a+b-c_i (equal centers
+  concyclic-ify the 4-point union - t357 dichotomy). Exact Fractions
+  nullspace + forced-functional tests per orbit rep:
+  - pairstar-60: star centers forced equal AND p2=p3 forced (Lemma A
+    territory, consistent).
+  - pairstar-10: star centers forced equal -> all 5 points concyclic (= Lemma A).
+  - orbit4-15: forces p1+p4 = p2+p3 - Theorem 1's parallelogram identity,
+    INDEPENDENTLY re-derived (strong consistency check on both).
+  - complete-5: consistent (realizable - t350 mirror construction).
+  - **spread-A {012,013,023,124}: forces p3 = p0+p1+p2-2*c0 (the {p0,p3} edge
+    of {013}/{023}) and c3 = p1+p2-c0; then |c3-p3| = |c0-p0| = R while
+    |c3-p1| = |c0-p2| = R and |c3-p2| = |c0-p1| = R automatically:
+    {p1,p2,p3,p4} ALL lie on circle(c3,R) - FORCED CONCYCLICITY.**
+  - spread-B {012,013,024,134}: a TREE of reflections - fully consistent.
+- LESSON L38: generated linear-system rows had an off-by-one (y-component
+  written at cy(i)+1 = the NEXT variable's x): every orbit appeared "killed"
+  and the output was garbage-but-plausible. Defense that caught it: unit-test
+  the nullspace on a known system + a positive-control orbit (orbit4 must
+  reproduce Theorem 1's parallelogram, not die).
+- LESSON L39: my hand-derived "spread type-2 kill" (c012 = m02 -> collapse)
+  had a p1-cancellation slip; the EXACT analysis disagreed and was right
+  (the real spread-A kill is the concyclicity identity, not a center
+  collapse). Any hand chain must be cross-checked by exact linear algebra
+  BEFORE kernelizing.
+
+### Item (2) - numerics (t359_spread_numerics.py -> t359_spread_result.json; t359_spreadA_diag.py)
+- Exact PARAMETRIC families derived from the chain analysis (every radius
+  membership holds by construction - no solver needed):
+  spread-B: p0,p1,p2 free, p3 on circle(c1,R), p4 in circle(c2) cap circle(c3);
+  spread-A: p0,p1,p2 free, p3 FORCED (= p0+p1+p2-2*c0), p4 on circle(c3,R).
+- **spread-B: 3000/3000 fibers exact AND 3000/3000 GP-valid - the spread
+  class is REALIZABLE.** 300-witness FULL census (all C(10,4)=210 quadruples):
+  the fiber is the UNIQUE 4-family; profile (4,1,1,1,1,1,1) on all 300;
+  **0 A2-falsification hits /300**; min GP margins across witnesses
+  (coll 4.7e-4, concyc 9.4e-5, dmin 3.0e-3) - decisively non-degenerate.
+- orbit4 control (t358 construction): 2000/2000 GP-valid; 300-witness census:
+  unique 4-family; 0 A2 hits /300; profile (4,2,2,1,1) x300.
+- **spread-A: 3000/3000 fibers exact but 0/3000 GP-valid**; diagnosis:
+  {p1,p2,p3,p4} concyclic in EVERY config (margin 0.0; 399/400 < 1e-12;
+  0 collinear / 0 distance failures) - the forced identity of item (1);
+  parameterization-free least_squares (600 starts): 92 converged to the
+  radius system, 0 GP-valid - no missed branch.
+- Harness bug caught en route: concyc_margin took the MIN deviation over the
+  4 points - the 3 fitting points lie ON the circle (dev ~1e-16) so every
+  quad "failed" GP (0/N including the orbit4 control that t358 proved
+  GP-valid). Fix: MAX deviation over the 4 choices of fourth point. The
+  positive control is what exposed it. LESSON L40: a margin-check rewrite
+  must re-run a known-green control BEFORE trusting any zero-hit result.
+
+### Item (3) - kernel: t359_spread_kill.lean (248 lines), r2 RC=0
+- **`no_spread_A_fiber`** (OMA.T359): the fiber {p0p1p2,p0p1p3,p0p2p3,p1p2p4}
+  at common R + NoConcyclic4 instances {p0p1p2p3},{p0p1p2p4},{p1p2p3p4} +
+  4 distinctness guards (p0!=p1,p0!=p2,p0!=p3,p1!=p2) => False. 4-step
+  center chain + forced concyclicity of {p1,p2,p3,p4} on circle(c3,R).
+  Only 4 distinctness hypotheses needed - the final contradiction is a bare
+  circle-existence (NoConcyclic4 needs no distinctness). Toolkit verbatim
+  t357/t358 copy (programmatic slice, re-namespaced OMA.T359 - no
+  hand-transcription).
+- Axiom profile (compile_t359_probe_r2.log, 88 B = the #print axioms line):
+  [propext, Classical.choice, Quot.sound], zero sorryAx, zero warnings.
+- ROUNDS: r1 RC=1 - ONE error class x7 instances: **3-conjunct And-chain
+  indexing** (hT1 : A/(B/C): components are .1, .2.1, .2.2 - I wrote .3 and
+  bare .2 in 7 places). LESSON: for an n-conjunct chain the k-th component
+  is .2...(k-1)x then .1 - audit EVERY projection by grep before compiling
+  (post-fix audit: 10/10 correct, r1->r2 clean).
+
+### Item (4) - the A2 map after t359
+- CLOSED: F1/F2 in pairstar (Lemma A); F1 = complete (t357 forced complement
+  + Theorem 1 + Theorem 2); symmetric F2 = complete (roles swap);
+  **F1 OR F2 = spread-A (new theorem: ANY spread-A 4-family inside a GP
+  5-set is impossible - kills both sides of no_442 at once)**.
+- REMAINING open, now precise: only COEXISTENCE of two realizable-type
+  fibers: (a) orbit4 x orbit4, (b) orbit4 x spread-B, (c) spread-B x
+  spread-B. Empirics: unique-fiber censuses 0/300 witnesses each type
+  (+3000/3000 spread-B and 2000/2000 orbit4 GP-valid samplers). The
+  universal statement = algebraic non-vanishing of the second fiber's
+  common-radius conditions on the exhaustive first-fiber parametric
+  varieties (the chain analyses make the families exhaustive under GP).
+- A3 side unchanged (60/30/20 3-orbits + 4-class census).
+
+### Items (5)/(6) - polls
+- PR lefttosolve2/open-math-agents#307452: OPEN, unmerged, updated
+  12-17T12:16:45Z (UNCHANGED - 6th consecutive poll). H2 stays staged (t325).
+- Root ask #2789145: silent (0 mentions; fresh agent.txt 6869 B,
+  tmp_t359_root_agent.txt).
+
+### LINE COUNTS
+- probe t359_spread_kill.lean: 248 lines (r1 7 errors -> r2 GREEN); logs
+  compile_t359_probe_r1.log (3112 B, 1 class x7) / compile_t359_probe_r2.log
+  (88 B, axioms only). Mirrors: unsloth-tmp/t359_spread_kill.lean +
+  compile_t359_probe_r1/r2.log + t359_orbit_chain.py + t359_chain_result.json
+  + t359_spread_numerics.py + t359_spread_result.json + t359_spreadA_diag.py.
+- leaf UNCHANGED (3502 lines, single sorry = OMA.solution decl 3049 / tactic
+  3186); skeleton t352_c_skeleton.lean unchanged (570, 3 named axioms).
+
+### NEXT QUEUE (t360)
+(1) the three coexistence kills (orbit4xorbit4, orbit4xspreadB,
+    spreadBxspreadB): algebraic non-vanishing on the exhaustive parametric
+    families (resultant/interval numerics first, then kernelize);
+(2) `fiber_pair_star_le_two` corollary + splice Theorems 1/2 +
+    no_spread_A_fiber into the (C) skeleton -> case-reduced no_442 (with
+    (1) done, no_442 fully proved - the last A2 axiom dies);
+(3) exact algebraic A1 certification (Groebner/interval on the radius-1
+    fiber);
+(4) H2 on #307452 merge (staged); polls. Lease c9a72578 - note #5 on lease.
