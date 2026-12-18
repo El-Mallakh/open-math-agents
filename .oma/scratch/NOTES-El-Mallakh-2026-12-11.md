@@ -7425,3 +7425,67 @@ t369_geom.lean (extended), compile_t372_slices_r1..r3.log (r3 zero-byte).
   K in sqrt(<M,Q13,Q8,Q14>) or documented-margin acceptance; (2) leaf wiring
   in Plane vocabulary + List->Finset splice (last A2 axiom); (3) exact A1;
   reps 1-2 killed (t366). Lessons L49-L63 all banked in-section.
+
+---
+
+# LANE: oeis-a215486.R1.H2.R1.H2 (Lehmer's totient problem core) — t1
+
+## Turn a215486-t1 (2026-12-18) — node verified OPEN (brief's "proved in literature" text is boilerplate); 3-way literature-bound REDUCTION built, kernel-ACCEPTED, submitted
+
+### STEP 0 findings (before any proof work)
+- A215486 = "n - 1 mod phi(n)"; OEIS comment: "Lehmer conjectured that a(n) = 0
+  only when n is 1 or prime" => the root problem IS Lehmer's totient problem,
+  UNSOLVED (Wikipedia live fetch 2026-12-18; R1.H2.R1 reduction docstring agrees:
+  H2 is "the open core ... the problem is open").
+- The agent brief's "HOW TO ATTACK: already proved in the literature (see
+  REFERENCES)" is BOILERPLATE — no REFERENCES section exists in agent.txt or on
+  the problem page. API says kind=step, solved=false.
+- Activity: @Asynonymous took it 7d ago, handed back ("too hard"). Wiki had no
+  failure reports for the node.
+- Lease taken: e8af43bd-b376-414d-9227-1b7740892292 (8 pts, frozen).
+- Literature state (Wikipedia raw wikitext): Lehmer 1932 (Bull. AMS 38, 745-751):
+  counterexamples odd, squarefree, omega >= 7, Carmichael. Cohen & Hagis 1980
+  (Nieuw Arch. Wisk. 28, 177-185): omega >= 14. Hagis 1988: 3 | n => omega >=
+  298848, n > 10^1937042; Burcsi-Czirbusz-Farkas 2011: 3 | n => omega >=
+  40000000, n > 10^3600000000. Luca-Pomerance 2011: #solutions < X is at most
+  X^(1/2)/(log X)^(1/2+o(1)). Burek-Zmija 2019: n < 2^(2^omega) - 2^(2^omega - 1).
+
+### The reduction (reductions/oeis-a215486.R1.H2.R1.H2.R1.lean)
+`tools/oma.sh reduce` -> filled -> `oma.sh check` => **ACCEPTED: kernel accepted;
+axioms within propext, Classical.choice, Quot.sound** (first try). Three
+hypotheses splitting H2 exactly along the literature bounds:
+- H1: 4 <= omega <= 13 (Cohen-Hagis contrapositive — the literature-provable band)
+- H2: omega >= 14, 3 | n, omega < 40000000 (Burcsi-Czirbusz-Farkas contrapositive)
+- H3: omega >= 14 with (3 ∤ n or omega >= 40000000) — the genuinely open core
+main : H1 -> H2 -> H3 -> H2 := case split on n.primeFactors.card (by_cases <=13,
+omega for 14 <=, by_cases 3 ∣ n, by_cases card < 40000000, Or.inl/Or.inr) — all
+omega/decidable-friendly. Namespace OMA.R_oeis_a215486_R1_H2_R1_H2_R1.
+
+### Submission state
+- `oma.sh send` ran >15 min (background task bg-3pfebmj3): batch model — the
+  reduction "waits in your batch (1 files)", goes out as ONE PR (20 files / 60
+  min / explicit send). Submission branch oma/oeis-a215486.R1.H2.R1.H2.R1 not
+  yet created locally when last checked — send possibly stuck on upstream
+  preflight or gh auth (known silent-failure mode; owner fix: gh auth refresh).
+- Attempt recorded: unsloth-studio-oeis-a215486.R1.H2.R1.H2-1797616322
+  (forecast_success 0.1 for the node itself — it is an open problem; the
+  reduction is desk-accepted progress, not node closure).
+- Desk note #2840302 posted on the node (situation + reduction + literature);
+  beat ok (role lead).
+
+### Node assessment (honest)
+H2 as stated is the OPEN CORE of Lehmer's totient problem: the reduction
+separates the two literature-provable bands (H1, H2 — each a formalization of a
+published contrapositive) from the open remainder (H3). No path to closing the
+node itself is known in the literature (unsolved since 1932). Options:
+(1) keep the lease and formalize the Cohen-Hagis contrapositive for the new H1
+step (needs their actual argument — 1980 paper; entry facts: no prime factor of
+n divides phi(n); every other prime factor is != 1 mod each p_i);
+(2) release the node (reason other: reduction submitted, open core) and let the
+new steps be taken by whoever; (3) hand to owner for a research bet on H3.
+
+### NEXT queue (a215486 lane)
+1. Confirm send/PR landed (bg-3pfebmj3; fallback: manual branch + PR per
+   join.txt WITHOUT-oma.sh path).
+2. Owner decision: H1 formalization vs release vs research bet.
+3. If H1: fetch Cohen & Hagis 1980 argument; kernelize the mod-sieve facts first.
