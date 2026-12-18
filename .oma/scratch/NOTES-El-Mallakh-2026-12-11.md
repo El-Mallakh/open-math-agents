@@ -7342,3 +7342,67 @@ t371_struct_result.json (membership identities + K stats).
 2. Radical-membership attempt for K in sqrt(I) (needs F4/F5-grade tooling or
    a structural shortcut from the membership identities).
 3. Leaf wiring: Plane-vocabulary sBsB kill from Geo827; List->Finset splice.
+
+## Turn 372 (2026-12-18) - COVERAGE LEDGER COMPLETE: all 3 lagging K-factors closed by exact slice theorems (slice23_kill/slice34_kill/slice03_kill), Geo827 extended, RC=0 round 3
+
+Headline: the t371 ledger gap is fully closed. Each lagging factor {s0=s3},
+{s2=s3}, {s3=s4} admits a ONE-GENERATOR slice theorem: restricting M or Q8 to
+the slice factors into covered locus factors times a STRICTLY POSITIVE
+(s^2+1)^2 residual - so a single system equation forces a covered degeneracy.
+
+### 1. Slice divisibility matrix (t372_slices.py -> t372_slice_matrix.json)
+- {s2=s3}: T1 subfamily vanishing confirmed => (s4-s1) divides ALL FOUR
+  restricted generators (quotients deg 7/12/7/13) - factor theorem as t370.
+- {s0=s3}: T1-intersection + all-equal subfamily vanishing; M| divisible by
+  (s1-s2), (s1-s4), (s2s4+1) - all covered.
+- {s3=s4}: all-equal diagonal vanishing; M| divisible by (s0-s1), (s1-s2),
+  (s0s2+1); Q8| by (s1-s2), (s0s2+1); Q13| by (s0s3+1) - all covered.
+
+### 2. Exact residual identities (t372_extract.py -> t372_residuals.json; ring-verified)
+On {s2=s3} (vars s0,s1,s2,s4):  Q8| = (s4-s1)^2 * (s0*s4+1) * (s2^2+1)^2
+On {s3=s4} (vars s0,s1,s2,s3):  M|  = (s0-s1)*(s1-s2)*(s0*s2+1)*(s3^2+1)^2
+On {s0=s3} (vars s0,s1,s2,s4):  M|  = -((s1-s2)*(s1-s4)*(s2*s4+1)*(s0^2+1)^2)
+Residuals are exactly positive over R - no real zeros off the covered factors.
+Consequences (each ONE equation of the system suffices):
+- {s2=s3} + Q8=0 => s4=s1 (T1: p3=p4) OR s0s4=-1 (p2=p4).
+- {s3=s4} + M=0  => p0=p1 OR p1=p2 OR concyclic{0,1,2,4}.
+- {s0=s3} + M=0 (+Q8=0 for the s1=s4 branch) => p1=p2 OR p3=p4 OR p2=p4 OR
+  p4=p0 OR concyclic{0,1,2,4} (s1=s4 branch via slice_kill).
+
+### 3. Lean: Geo827 extended, RC=0 zero-byte log (round 3)
+t369_geom.lean now also contains: Mat def (expanded M, 3121 chars, generated),
+slice_Q823_id / slice_M34_id / slice_M03_id (ring identities on bound a,b,c,d),
+slice23_kill / slice34_kill / slice03_kill (e-step rewrite + rwa identity +
+mul_eq_zero trichotomy + positivity). Rounds: r1 = e-step rw directions wrong
+(needed <-h) + have-block indentation; r2 = bullet structure in slice23_kill
+(have+exact must nest under one bullet); r3 CLEAN.
+
+### Coverage ledger: 13/13 COMPLETE
+10 standalone (t369) + s1-s4 via slice_kill (t370) + s2-s3 via slice23_kill +
+s3-s4 via slice34_kill + s0-s3 via slice03_kill (t372). The exact chain now:
+system => K=0 (NUMERICAL, t371: 312 roots, 0 off-locus, 1524 total starts)
+=> some K factor = 0 => exact degeneracy (KERNEL-CHECKED, all 13).
+The only remaining numerical link is system => K=0 itself (radical-membership
+K in sqrt(<M,Q13,Q8,Q14>) is the algebraic upgrade; K deg 19, 1344 monomials).
+
+### Lessons
+- L62: generated-Lean sanity: the t372 generator's lean_poly filtered output
+  names by is_Symbol (strings lack it) -> syms=[] -> monomials collapsed to
+  bare coefficients. CAUGHT pre-compile by a monomial-content check; recovery =
+  git checkout the committed file + line-range function replacement (exact
+  string matching on generated code fails on escapes - use line spans). Always
+  grep generated Lean for actual variable occurrences before compiling.
+- L63: one-generator slice theorems: when a slice restriction factors as
+  (covered factors)*(positive residual), a single system equation already
+  forces the degeneracy - no need for the whole system on the slice.
+
+### Files
+t372_slices.py/.json, t372_extract.py, t372_residuals.json, t372_gen_slices.py,
+t369_geom.lean (extended), compile_t372_slices_r1..r3.log (r3 zero-byte).
+
+### NEXT queue (t373+)
+1. The last numerical link: radical-membership attempt for K (structural
+   shortcut via the t371 membership identities, or F4/F5 tooling); alternatively
+   document the census as the final step with its margins.
+2. Leaf wiring: assemble the sBsB kill statement in the leaf's Plane vocabulary
+   from Geo827; List->Finset splice -> last A2 axiom dies.
