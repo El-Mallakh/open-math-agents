@@ -7162,3 +7162,70 @@ t368_dict.lean, compile_t368_dict_r1..r4.log (r4 = clean RC=0).
    concyclicity determinants in the radical of {M,Q13,Q8,Q14}) - only needed for
    the complex/fully-algebraic claim; real claim already has exact locus proofs.
 3. List->Finset splice -> last A2 axiom dies; exact algebraic A1 certification.
+
+## Turn 369 (2026-12-18) - geometric dictionary ASSEMBLED in Lean: t369_geom.lean RC=0 (10-case master kill disjunction); kernel catches false lemma - s1=s4 is an algebraic kill but NOT a geometric degeneracy alone
+
+Headline: the A2-pipeline bridge is done on the locus => degeneracy side: a
+self-contained Mathlib file (namespace OMA.Geo827, RC=0 zero-byte log, round 6)
+with the s -> point construction, the unit-circle machinery, and ALL proven
+bridge lemmas + the master disjunction kill_locus_degenerate (10 cases).
+
+### What t369_geom.lean contains (all proved, import Mathlib only)
+- Infrastructure: noncomputable def P (unit circle), p0..p4 (s : Fin 5 -> R),
+  concyclic4 (existential circle predicate), P_fst/P_snd @[simp], unit_circle_id
+  ((P t) on unit circle, field_simp+ring).
+- Re-derived inline (compiled copies of t368 r4): master_sum, P_add_zero_of;
+  new P_add_vec_zero (coordinate vanishes => vector sum zero, via ext+simpa).
+- Exact vector identities (simp only + abel): p3-p1 = p0+P(s3), p3-p0 = p1+P(s3),
+  p4-p0 = p2+P(s4), p4-p2 = p0+P(s4).
+- Coincidence bridges: s0s3+1=0 => p3=p1; s1s3+1=0 => p3=p0; s2s4+1=0 => p4=p0;
+  s0s4+1=0 => p2=p4 (all via P_add_vec_zero + vector identities + sub_eq_zero).
+- Concyclicity bridges: s0s2+1=0 => concyclic4 {p0,p1,p2,p4}; s0s1+1=0 =>
+  concyclic4 {p0,p1,p2,p3} (c=0 => offset point lands on unit circle; unit_circle_id
+  for all four).
+- True diagonal coincidences: s0=s1 => p0=p1; s0=s2 => p0=p2; s1=s2 => p1=p2.
+- T1 conjunction: (s1=s4 AND s2=s3) => p3=p4 (abel tautology: both equal
+  p0+p1+p2).
+- MASTER: kill_locus_degenerate - 10-case disjunction (6 antipodal families +
+  3 true diagonal pairs + T1 conjunctive) => 10-way degeneracy disjunction.
+
+### MATH FINDING (kernel-caught): census kill factors != geometric kills
+coincide_14/23/34 (s1=s4 => p1=p4, s2=s3 => p2=p3, s3=s4 => p3=p4) are FALSE -
+the kernel refused them (unsolved goals p0+p2=0 / P(s0)+P(s1)=0 / P(s1)=P(s2)).
+p3/p4 are OFFSET points: s1=s4 alone gives only p4-p3 = p2-P(s3); s2=s3 alone
+nothing; s3=s4 alone gives p3-p4 = p1-p2. The true diagonal kills are exactly
+{s0=s1, s0=s2, s1=s2}. The census's s1-s4 roots were ALL T1 (p3=p4 via the
+conjunction). NEW GAP (t370 item 1): {s1=s4} alone intersected with
+{M,Q13,Q8,Q14} must be shown to force T1 or another degeneracy - slice
+elimination in s4:=s1 (fiber strategy on (s0,s1,s2,s3)).
+
+### Compile rounds r1-r6 error classes
+- r1: noncomputable x6 (Real division); P_add_vec_zero ext/simpa pattern (simp
+  normalizes past e1/e2 form); orphaned sub_self x3 (rw closes 0=0 via rfl);
+  coincide_p2_p4 orientation (identity is p4-p2, goal p2=p4 => .symm).
+- r2: FALSE LEMMAS coincide_14/23/34 (math bug, see finding above); Or.inr
+  depth off-by-one in master cases; stray parens.
+- r3-r5: paren-count bugs (one extra close per bullet; last disjunct needs NO
+  Or.inl wrapper - Or.inr x9 applied directly; one missing Or.inr).
+- r6: CLEAN RC=0 zero-byte log.
+
+### Lessons
+- L57: the kernel catches false MATH that census labels suggest: an algebraic
+  kill factor of N_k (s1-s4 in nodeB) need not be a geometric degeneracy of the
+  point configuration - only the T1 conjunction is. Always re-derive the geometry
+  per family, never inherit kill status.
+- L58: Or.inr depth discipline: disjunct k of n needs (k-1) Or.inr; the LAST
+  disjunct gets no Or.inl. Paren/depth counting by eye fails - the verifier that
+  splits on bullets is fragile (proofs use bullets too); let the compiler verify.
+- L59: defs over R with division need `noncomputable def` (Real.instDivInvMonoid).
+
+### Files
+t369_geom.lean (RC=0), compile_t369_geom_r1..r6.log.
+
+### NEXT queue (t370+)
+1. GAP closure: {s1=s4} + system => T1 or degeneracy (slice elimination s4:=s1,
+   2-var resultants in (s2,s3) or Gröbner of the restricted ideal).
+2. Algebraic cover certificate (product of degeneracy determinants in the radical
+   of {M,Q13,Q8,Q14}) - the system=>locus step is still numerical (t367 census).
+3. Leaf wiring: state the spreadB x spreadB kill in the leaf's Plane vocabulary;
+   List->Finset splice -> last A2 axiom dies.
