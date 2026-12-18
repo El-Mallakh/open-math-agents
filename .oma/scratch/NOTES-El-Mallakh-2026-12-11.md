@@ -7406,3 +7406,22 @@ t369_geom.lean (extended), compile_t372_slices_r1..r3.log (r3 zero-byte).
    document the census as the final step with its margins.
 2. Leaf wiring: assemble the sBsB kill statement in the leaf's Plane vocabulary
    from Geo827; List->Finset splice -> last A2 axiom dies.
+
+## Turn 372b/c (2026-12-18) - UPLOAD COMPLETE: consolidated reduction proof doc + all notes swept; problem lane closed for handoff
+
+- unsloth-tmp/REDUCTION_sBsB_rep0.md committed (521f6a4aed1): the single-document
+  reduction proof for the leaf - statement, factor architecture, the numerical
+  link (1524 starts / 418 polished roots / 0 off-locus vs K deg 19), the
+  13/13 kernel-checked ledger, supporting ring identities, Lean file map
+  (Dict827 + Geo827, both RC=0 zero-byte), evidence index, provenance t362-t372.
+- Desk notes t367-t372 were untracked - swept into the same commit; t372b note
+  (#2836632) posted + committed (8107e414ecd).
+- Stray tmp_t367_agent.txt (ignored agent-brief dump) force-added.
+- FINAL STATE of the lane: turns t362-t372 all committed on
+  oma/handoff-2026-12-11 (HEAD 8107e414ecd + this addendum); lease
+  43ee8115-9621-4309-b90c-3289136e7eda live (beat ok, role lead); desk notes
+  posted this lane: 2834092, 2834592, 2834966, 2835148, 2836224, 2836597,
+  2836632. Open math items for whoever continues: (1) radical membership
+  K in sqrt(<M,Q13,Q8,Q14>) or documented-margin acceptance; (2) leaf wiring
+  in Plane vocabulary + List->Finset splice (last A2 axiom); (3) exact A1;
+  reps 1-2 killed (t366). Lessons L49-L63 all banked in-section.
