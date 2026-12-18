@@ -7288,3 +7288,57 @@ compile_t370_slice_r2.log, compile_t370_slice_final.log (all zero-byte except r1
 2. Leaf wiring: Plane-vocabulary statement of the sBsB kill from Geo827 lemmas;
    List->Finset splice -> last A2 axiom dies.
 3. Exact algebraic A1 certification.
+
+## Turn 371 (2026-12-18) - CERTIFICATION-SCALE sweep: 1200 starts, 312 polished roots, OFF-LOCUS = 0 vs the 13-factor locus product K; explicit T1 membership identities exact; K (deg 19) recorded as cover-certificate target
+
+### 1. Large-scale sweep (t371_census2.py/.log/.json; 26 min)
+- STARTS=1200, CONV=988, POLISHED=312 (mpmath dps 60 Newton, residual <1e-25).
+- Locus product K = (s0-s1)(s0-s2)(s1-s2)(s1-s4)(s0-s3)(s2-s3)(s3-s4)
+  (s0s3+1)(s1s3+1)(s2s4+1)(s0s4+1)(s0s2+1)(s0s1+1) - the 13 census locus
+  factors; **OFF-LOCUS = 0**: every polished root has |K| < 1e-20.
+- 21 distinct locus patterns, all unions of K factors; dominant: s0s4+1+s2-s3
+  (63), full-diagonal-type (42+3+1), s1-s2+s3-s4 (29), s0s4+1 (26),
+  s1-s4+s2-s3 = T1 (26), EMPTY (94 = origin clusters: coords ~1e-18..1e-26,
+  K ~ 1e-234 there - the origin lies on EVERY diagonal locus exactly).
+- Interpretation: V_R(system) subset V(K) numerically certified at scale;
+  K is the explicit target polynomial for the future radical-membership
+  cover certificate (K in sqrt(<M,Q13,Q8,Q14>)); K deg 19, 1344 monomials
+  (t371_struct.py -> t371_struct_result.json).
+
+### 2. Exact structural facts (t371_struct.py, all identities exact)
+- T1 membership, constructive: each generator g in {M,Q13,Q8,Q14} satisfies
+  g = (s4-s1)*B_g + (s3-s2)*V_g with B_g = g div_{s4} (s4-s1) (deg 7/12/7/13)
+  and V_g = the t370 slice quotient (deg 7/12/7/13). => I subset ideal(T1),
+  i.e. the whole T1 family lies inside the coexistence variety.
+- Same membership shape holds for the diagonal and T7 vanishing (t367
+  familyscan) - the system is "degenerate by design" on every census family.
+
+### 3. Coverage ledger (Geo827 lemmas vs K factors)
+COVERED standalone (10): s0-s1, s0-s2, s1-s2 (coincide_01/02/12);
+  s0s3+1, s1s3+1, s2s4+1, s0s4+1 (coincide_p3_p1/p3_p0/p4_p0/p2_p4);
+  s0s2+1, s0s1+1 (concyclic_0124/0123).
+COVERED conditionally: s1-s4 via slice_kill (Q8=0 holds for every system root).
+NOT yet standalone-lemma'd (3): s0-s3, s2-s3, s3-s4. Evidence they are
+origin-cluster-or-combined in practice: every sweep occurrence is combined
+with a covered factor (s2-s3 only appears with s0s4+1 or s1-s4/T1; s3-s4 only
+with s1-s2) or at the origin (t368 verified the sole {s0-s3} root was the
+origin: coords ~1e-26, coincide(0,2) dmin 3.9e-25). The exact standalone
+slice claims - V_R(system) n {s0=s3} etc. subset covered loci - are t372
+items (note {s0=s3} alone gives p3=2p0+p1, NOT a direct degeneracy - t368).
+
+### LESSON
+- L61: locus-product coverage needs a per-factor lemma ledger: the sweep can
+  certify "system => K=0" numerically while the EXACT degeneracy chain still
+  needs each K factor mapped to a kernel-checked geometric lemma; 3 of 13
+  factors lagged (origin-cluster-only). Track the ledger explicitly.
+
+### Files
+t371_census2.py/.log/.json (1200-start sweep), t371_struct.py/.json +
+t371_struct_result.json (membership identities + K stats).
+
+### NEXT queue (t372+)
+1. Close the 3-factor ledger gap: slice-analyze {s0=s3}, {s2=s3}, {s3=s4}
+   against the system (restricted factorizations à la t370); extend Geo827.
+2. Radical-membership attempt for K in sqrt(I) (needs F4/F5-grade tooling or
+   a structural shortcut from the membership identities).
+3. Leaf wiring: Plane-vocabulary sBsB kill from Geo827; List->Finset splice.
