@@ -6960,3 +6960,53 @@ commit e7855339df7+NOTES; beat ok).
   case analysis; (3) Lean kernelization: ring-checkable factor identities for all
   9 numerators (3 reps x 3) + elementary antipodal/circle/coincidence case
   analysis; (4) List->Finset splice -> case-reduced no_442 (last A2 axiom).
+
+## Turn 366 (2026-12-18T16:40Z) - SOS+slice kill identities G,H PROVEN (exact); rep1 AND rep2 coexistence FULLY KILLED; divcheck wall dead (fast path = seconds); rep0 frontier isolated to one sign-changing deg-8 branch
+
+- NOTE ON STATE: the previous context-summary claimed a "turn 365" (commit 53c17348,
+  "t362 closed, N1 residual = empty") that was NEVER PERSISTED - no such commit exists,
+  no t365 artifacts on disk, NOTES ended at t364. Treat that summary as unverified;
+  this turn redid the work for real. LESSON L49: a turn summary with no commit/POST
+  behind it is not a turn - always finish the ritual before reporting.
+- FAST PATH CONFIRMED (kills the t363/t364 divcheck wall): residual brackets come free
+  from the JSON trees - expand(L1*C1 + L2*C2) + factor = 0.2s per numerator (vs 17min+
+  simplify/cancel grind on deg-24). Artifacts: t366_residual_brackets.json.
+- NEW THEOREM-GRADE IDENTITIES (all symbolic-zero=True AND 8-trial exact-rational):
+  G = Re_G^2 + Im_G^2, Re_G = s0s1s2s4+s0s1-s0s2-s0s4+s1s2+s1s4-s2s4-1,
+                        Im_G = 2(s0s2s4+s1);
+      on V(Im_G): s1=-s0s2s4 => Re_G = -(s0s2+1)(s0s4+1)(s2s4+1).
+  H = Re_H^2 + Im_H^2, Re_H = s0s1s2s3-s0s1+s0s2-s0s3+s1s2-s1s3+s2s3-1,
+                        Im_H = 2(s0s1s3+s2);
+      on V(Im_H): s2=-s0s1s3 => Re_H = -(s0s1+1)(s0s3+1)(s1s3+1).
+  CONSEQUENCE: V_R(G), V_R(H) subset of CIRCLE kill loci (both free kills, ring-checkable
+  in Lean: G=0 => Re=Im=0 over R => slice => circle product = 0). G occurs in 7 numerators,
+  H in 7 numerators (full occ map in t366_kill_ledger.json).
+- KILL VERDICTS (t366_kill_pipeline.py, runs green end-to-end):
+  * rep1: V_R(N2) subset of kill locus. N2 common = {G, s2^2+1, s1-s2, s0s4+1, s1^2+1,
+    s0^2+1, s2s4+1, s0-s1, s4^2+1} (G killed, rest kills); N2 bracket =
+    (s0s2+1)(s1s4+1)(s0-s2)(s1-s4) PURE KILLS. => rep1 coexistence FORCES degeneracy. DONE.
+  * rep2: V_R(N2) subset of kill locus. subnode1 bracket = 4 antipodals + H (killed);
+    subnode2 = all kills (common s0s3+1,s1s3+1,s1-s2,s0-s2 + antipodals; bracket
+    s0s1+1,s2s3+1,s0-s1,s2-s3). => rep2 coexistence FORCES degeneracy. DONE.
+  * rep0: OPEN. N2 subnode1 fully killed; subnode2 bracket carries an irreducible
+    sign-changing deg-8 (330k-sample scan: min -2.99e12, 151940 negatives - NOT SOS,
+    not a G/H permutation). N1/N3 brackets carry deg-13/deg-14 irreducible residuals
+    (+ (s1-s2) kill factors). Next step: simultaneous V(N1)&V(N2)&V(N3) elimination on
+    the sign-changing branch (the residual alone is 4-dim; kills must be forced by the
+    other two fibers).
+- SOS ansatz discovery method (banked, L50): for an irreducible deg-8 sign-semidefinite
+  candidate, brute-force Im = k(s_a s_b s_c + e s_d) / k(s_a s_b + e s_c s_d), k in {1,2},
+  test H - Im^2 for perfect-square => found both G and H families in seconds. The earlier
+  "P-G3 = -4(s1-s2)(s0s3+1)Q" decomposition was a red herring (difference supported on
+  kill branches only).
+- LESSON L51: sp.save doesn't exist; numpy-lambdify of a 5-var poly needs f = lambda x:
+  f5(*x) for scipy minimize. Nelder-Mead min -1.8e-9 at s1=s2=-36.25 on the H-family
+  candidate = float noise vs ~1e15 values (the min sat ON the coincidence kill branch).
+- Artifacts: t366_kill_pipeline.py (green), t366_residual_brackets.json,
+  t366_kill_ledger.json, H_expr.py.
+- NEXT queue: (1) rep0 simultaneous elimination: on V(R8_signchanging) intersect with
+  N1=0 and N3=0 - try Groebner basis of {N1, N3, R8} restricted... or numerically probe
+  whether the triple intersection has points off the kill locus (if empty => case split
+  complete); (2) Lean kernelization of G/H SOS+slice kills (4 ring identities + case
+  analysis - one reusable lemma, no per-rep re-proof); (3) List->Finset splice -> the
+  last A2 axiom dies.
