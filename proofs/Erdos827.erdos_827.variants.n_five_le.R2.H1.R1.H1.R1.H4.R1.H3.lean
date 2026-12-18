@@ -2206,6 +2206,199 @@ theorem deg_cap_37_instance (S : Finset (Finset ℕ)) (a : ℕ)
     S.card ≤ 36 :=
   deg_cap_36 S (Finset.range 37) a (by simp) ha hS hS3 haS hbnd
 
+
+-- t343: TIGHT-CENSUS => PAIR-LEVEL DESIGN RIGIDITY (scratch
+-- .oma/scratch/t343_pairrig.lean, r3 RC=0 ZERO warnings; pure counting,
+-- geometry-free; precheck t343_rigidity_precheck.py ALL_ASSERTS_PASS).
+-- Zero-slack forcing: d_a = 36 + pair-cap <= 2 => every pair {a,x} lies in
+-- exactly 2 members; the tight census block system is exactly a
+-- 2-(37,3,2) design; two members through a pair meet in exactly that pair;
+-- d_a = 36 everywhere forces |S| = 444.
+/-- **(1) Tightness forcing.** If every member of S contains `a`, S is a family
+of 3-subsets of the 37-set U with d_a = 36 and every pair {a,x} has multiplicity
+at most 2, then EVERY pair {a,x} has multiplicity exactly 2 (the slot sum is
+72 = 36 terms each <= 2; any deficit drops the sum below 72). -/
+theorem pair_forced_two (S : Finset (Finset α)) (U : Finset α) (a : α)
+    (hU : U.card = 37) (ha : a ∈ U)
+    (hS : ∀ T ∈ S, T ⊆ U)
+    (hS3 : ∀ T ∈ S, T.card = 3)
+    (haS : ∀ T ∈ S, a ∈ T)
+    (hdeg : S.card = 36)
+    (hbnd : ∀ x ∈ U.erase a,
+      (S.filter (fun T => ({a, x} : Finset α) ⊆ T)).card ≤ 2) :
+    ∀ x ∈ U.erase a, (S.filter (fun T => ({a, x} : Finset α) ⊆ T)).card = 2 := by
+  have h1 := pair_slot_double_count S U a hS hS3 haS
+  have hsum : ∑ x ∈ U.erase a,
+      (S.filter (fun T => ({a, x} : Finset α) ⊆ T)).card = 72 := by
+    rw [hdeg] at h1
+    omega
+  have h72 : ∑ _y ∈ U.erase a, 2 = 72 := by
+    rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id,
+      Finset.card_erase_of_mem ha, hU]
+    norm_num
+  intro x hx
+  have hle := hbnd x hx
+  rcases Nat.lt_or_ge (S.filter (fun T => ({a, x} : Finset α) ⊆ T)).card 2 with h | h
+  · exfalso
+    have hlt : ∑ y ∈ U.erase a,
+        (S.filter (fun T => ({a, y} : Finset α) ⊆ T)).card
+        < ∑ _y ∈ U.erase a, 2 :=
+      Finset.sum_lt_sum (fun y hy => hbnd y hy) ⟨x, hx, h⟩
+    omega
+  · omega
+
+/-- **(2) Global design rigidity.** Under the tight census hypotheses, EVERY
+2-subset p of U lies in exactly 2 members of S: the block system is exactly a
+2-(37,3,2) design (lambda = 2 per pair, forced, with zero geometric slack). -/
+theorem design_lambda_two (S : Finset (Finset α)) (U : Finset α)
+    (hU : U.card = 37)
+    (hS : ∀ T ∈ S, T ⊆ U)
+    (hS3 : ∀ T ∈ S, T.card = 3)
+    (hdeg : ∀ a ∈ U, (S.filter (fun T => a ∈ T)).card = 36)
+    (hbnd : ∀ a ∈ U, ∀ x ∈ U.erase a,
+      (S.filter (fun T => ({a, x} : Finset α) ⊆ T)).card ≤ 2) :
+    ∀ p ∈ U.powersetCard 2, (S.filter (fun T => (p : Finset α) ⊆ T)).card = 2 := by
+  intro p hp
+  have hpU : p ⊆ U := (Finset.mem_powersetCard.mp hp).1
+  have hpc : p.card = 2 := (Finset.mem_powersetCard.mp hp).2
+  obtain ⟨a, x, hax, rfl⟩ := Finset.card_eq_two.mp hpc
+  have haU : a ∈ U := hpU (Finset.mem_insert_self a {x})
+  have hxU : x ∈ U := hpU (Finset.mem_insert_of_mem (Finset.mem_singleton_self x))
+  have hne : x ∈ U.erase a := Finset.mem_erase.mpr ⟨Ne.symm hax, hxU⟩
+  have hfe_gen : ∀ z : α,
+      (S.filter (fun T => a ∈ T)).filter (fun T => ({a, z} : Finset α) ⊆ T)
+        = S.filter (fun T => ({a, z} : Finset α) ⊆ T) := by
+    intro z
+    rw [Finset.filter_filter]
+    apply Finset.filter_congr; intro T _
+    constructor
+    · intro h; exact h.2
+    · intro h; exact ⟨h (Finset.mem_insert_self a {z}), h⟩
+  have key := pair_forced_two (S.filter (fun T => a ∈ T)) U a hU haU
+    (fun T hT => hS T (Finset.mem_filter.mp hT).1)
+    (fun T hT => hS3 T (Finset.mem_filter.mp hT).1)
+    (fun T hT => (Finset.mem_filter.mp hT).2)
+    (hdeg a haU)
+    (fun y hy => by rw [hfe_gen y]; exact hbnd a haU y hy)
+  rw [← hfe_gen x]
+  exact key x hne
+
+/-- **(3) Linearity.** Two distinct members of S that both contain the pair
+{a,x} (a ≠ x) meet in EXACTLY {a,x}: a shared third point would force equality
+of the two 3-sets. -/
+theorem blocks_meet_in_pair (S : Finset (Finset α)) (a x : α) (hax : a ≠ x)
+    (T₁ T₂ : Finset α)
+    (hS3 : ∀ T ∈ S, T.card = 3)
+    (hT1 : T₁ ∈ S) (hT2 : T₂ ∈ S)
+    (hax1 : ({a, x} : Finset α) ⊆ T₁) (hax2 : ({a, x} : Finset α) ⊆ T₂)
+    (hne : T₁ ≠ T₂) : T₁ ∩ T₂ = {a, x} := by
+  apply Finset.Subset.antisymm
+  · intro y hy
+    have hy1 : y ∈ T₁ := (Finset.mem_inter.mp hy).1
+    have hy2 : y ∈ T₂ := (Finset.mem_inter.mp hy).2
+    by_cases ha : y = a
+    · rw [ha]; exact Finset.mem_insert_self a {x}
+    · by_cases hx : y = x
+      · rw [hx]; exact Finset.mem_insert_of_mem (Finset.mem_singleton_self x)
+      · exfalso
+        have hsub1 : ({a, x, y} : Finset α) ⊆ T₁ := by
+          intro b hb
+          have hb' : b = a ∨ b = x ∨ b = y := by simpa using hb
+          rcases hb' with hba | hbx | hby
+          · rw [hba]; exact hax1 (Finset.mem_insert_self a {x})
+          · rw [hbx]; exact hax1 (Finset.mem_insert_of_mem (Finset.mem_singleton_self x))
+          · rw [hby]; exact hy1
+        have hsub2 : ({a, x, y} : Finset α) ⊆ T₂ := by
+          intro b hb
+          have hb' : b = a ∨ b = x ∨ b = y := by simpa using hb
+          rcases hb' with hba | hbx | hby
+          · rw [hba]; exact hax2 (Finset.mem_insert_self a {x})
+          · rw [hbx]; exact hax2 (Finset.mem_insert_of_mem (Finset.mem_singleton_self x))
+          · rw [hby]; exact hy2
+        have hcard : ({a, x, y} : Finset α).card = 3 := by
+          rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
+            Finset.card_singleton]
+          · intro hmem
+            have : x = y := by simpa using hmem
+            exact hx this.symm
+          · intro hmem
+            have : a = x ∨ a = y := by simpa using hmem
+            rcases this with h | h
+            · exact hax h
+            · exact ha h.symm
+        have h1 : ({a, x, y} : Finset α) = T₁ :=
+          Finset.eq_of_subset_of_card_le hsub1 (by rw [hS3 T₁ hT1, hcard])
+        have h2 : ({a, x, y} : Finset α) = T₂ :=
+          Finset.eq_of_subset_of_card_le hsub2 (by rw [hS3 T₂ hT2, hcard])
+        exact hne (h1.symm.trans h2)
+  · intro y hy
+    exact Finset.mem_inter.mpr ⟨hax1 hy, hax2 hy⟩
+
+/-- **(4a) Generic incidence swap** (the t339 identity, universe-generic):
+sum_a #{T in S : a in T} = 3 * |S| for any family of 3-subsets of U. -/
+theorem sum_card_fibers_eq_three_mul (S : Finset (Finset α)) (U : Finset α)
+    (hS : ∀ T ∈ S, T ⊆ U) (hS3 : ∀ T ∈ S, T.card = 3) :
+    ∑ a ∈ U, (S.filter (fun T => a ∈ T)).card = 3 * S.card := by
+  calc ∑ a ∈ U, (S.filter (fun T => a ∈ T)).card
+      = ∑ a ∈ U, ∑ T ∈ S, (if a ∈ T then 1 else 0) := by
+          refine Finset.sum_congr rfl (fun a _ => ?_)
+          exact (Finset.sum_boole (R := ℕ) (fun T => a ∈ T) S).symm
+    _ = ∑ T ∈ S, ∑ a ∈ U, (if a ∈ T then 1 else 0) := Finset.sum_comm
+    _ = ∑ T ∈ S, T.card := by
+        refine Finset.sum_congr rfl (fun T hT => ?_)
+        have hb := (Finset.sum_boole (R := ℕ) (fun a => a ∈ T) U).symm
+        rw [Nat.cast_id] at hb
+        rw [← hb]
+        have hfe : U.filter (fun a => a ∈ T) = T := by
+          apply Finset.ext; intro z
+          constructor
+          · intro h; exact (Finset.mem_filter.mp h).2
+          · intro h; exact Finset.mem_filter.mpr ⟨hS T hT h, h⟩
+        rw [hfe]
+    _ = ∑ _T ∈ S, 3 := by
+        refine Finset.sum_congr rfl (fun T hT => hS3 T hT)
+    _ = 3 * S.card := by
+        rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id, Nat.mul_comm]
+
+/-- **(4b) Design consistency pin.** d_a = 36 at every one of the 37 points
+forces |S| = 444 exactly (3*444 = 1332 = 37*36; the 2-(37,3,2) block count). -/
+theorem card_eq_444 (S : Finset (Finset α)) (U : Finset α)
+    (hU : U.card = 37)
+    (hS : ∀ T ∈ S, T ⊆ U) (hS3 : ∀ T ∈ S, T.card = 3)
+    (hdeg : ∀ a ∈ U, (S.filter (fun T => a ∈ T)).card = 36) :
+    S.card = 444 := by
+  have h1 : ∑ a ∈ U, (S.filter (fun T => a ∈ T)).card = 3 * S.card :=
+    sum_card_fibers_eq_three_mul S U hS hS3
+  have h2 : ∑ a ∈ U, (S.filter (fun T => a ∈ T)).card = 37 * 36 := by
+    rw [Finset.sum_congr rfl (fun a ha => hdeg a ha)]
+    rw [Finset.sum_const, nsmul_eq_mul, Nat.cast_id, hU]
+  omega
+
+/-- census arithmetic pin: 37*36 = 3*444 and 2*C(37,2) = 1332. -/
+lemma design_arith_pin : 37 * 36 = 3 * 444 ∧ 2 * Nat.choose 37 2 = 1332 := by
+  constructor
+  · norm_num
+  · norm_num [Nat.choose]
+
+/-- census instance of design_lambda_two on the standard 37-point universe. -/
+theorem design_lambda_two_37 (S : Finset (Finset ℕ))
+    (hS : ∀ T ∈ S, T ⊆ Finset.range 37)
+    (hS3 : ∀ T ∈ S, T.card = 3)
+    (hdeg : ∀ a ∈ Finset.range 37, (S.filter (fun T => a ∈ T)).card = 36)
+    (hbnd : ∀ a ∈ Finset.range 37, ∀ x ∈ (Finset.range 37).erase a,
+      (S.filter (fun T => ({a, x} : Finset ℕ) ⊆ T)).card ≤ 2) :
+    ∀ p ∈ (Finset.range 37).powersetCard 2,
+      (S.filter (fun T => (p : Finset ℕ) ⊆ T)).card = 2 :=
+  design_lambda_two S (Finset.range 37) (by simp) hS hS3 hdeg hbnd
+
+/-- census instance of card_eq_444. -/
+theorem card_eq_444_37 (S : Finset (Finset ℕ))
+    (hS : ∀ T ∈ S, T ⊆ Finset.range 37)
+    (hS3 : ∀ T ∈ S, T.card = 3)
+    (hdeg : ∀ a ∈ Finset.range 37, (S.filter (fun T => a ∈ T)).card = 36) :
+    S.card = 444 :=
+  card_eq_444 S (Finset.range 37) (by simp) hS hS3 hdeg
+
 end OMA.Fiber827
 
 #print axioms OMA.Fiber827.pair_radius_fiber
@@ -2366,6 +2559,14 @@ end OMA.Rigidity827
 #print axioms OMA.Rigidity827.face_triple_no_common_radius
 #print axioms OMA.Rigidity827.twin_fiber_pinned
 #print axioms OMA.Rigidity827.structured_radii_ne
+#print axioms OMA.Fiber827.pair_forced_two
+#print axioms OMA.Fiber827.design_lambda_two
+#print axioms OMA.Fiber827.blocks_meet_in_pair
+#print axioms OMA.Fiber827.sum_card_fibers_eq_three_mul
+#print axioms OMA.Fiber827.card_eq_444
+#print axioms OMA.Fiber827.design_arith_pin
+#print axioms OMA.Fiber827.design_lambda_two_37
+#print axioms OMA.Fiber827.card_eq_444_37
 
 
 

@@ -5340,3 +5340,69 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
 - NEXT QUEUE (t342): (1) COLLECT probe verdict; (2) v=37 census obstruction kernel step
   (pin-level margin: deg_cap_36 + pair-slot structure -> per-point margin budget) - now the
   main line; (3) H2 on #307452 (pre-staged t325); (4) keep polling root ask.
+
+## Turn 342 (2026-12-18 04:47 UTC) - TIGHT-CENSUS => PAIR-LEVEL DESIGN RIGIDITY kernelized (t343): leaf 2510 -> 2712 lines, RC=0 first compile, 8 new decls axioms-clean
+- QUEUE (t341 item 2, "pin-level margin budget" step) DONE at the counting level:
+  the tight census has ZERO slack, and zero slack forces the full 2-(37,3,2)
+  design structure. NEW DECLS in OMA.Fiber827 (all pure counting, geometry-free):
+  * pair_forced_two: d_a = 36 (fiber card) + pair-cap <= 2 => EVERY pair {a,x}
+    lies in exactly 2 members. Spine: pair_slot_double_count (72 = sum of 36
+    terms) + Finset.sum_lt_sum strict deficit contradiction + omega.
+  * design_lambda_two: EVERY 2-subset p of U lies in exactly 2 members
+    (fiber filter rewrite hfe_gen : (S.filter (a in .)).filter ({a,z} subset .)
+    = S.filter ({a,z} subset .) via filter_filter + filter_congr; specialize
+    key x hne). The tight census block system IS a 2-(37,3,2) design.
+  * blocks_meet_in_pair (linearity): two distinct members through pair {a,x}
+    (a != x) meet in EXACTLY {a,x}; spine: shared third point z => {a,x,z}
+    subset-of both 3-sets => eq_of_subset_of_card_le => equality, contra.
+  * sum_card_fibers_eq_three_mul: universe-generic incidence swap
+    sum_a |fiber a| = 3*|S| (the t339 identity, generic version; sum_boole
+    (R:=ℕ) + Nat.cast_id + sum_comm as calc step).
+  * card_eq_444: d_a = 36 at all 37 points => |S| = 444 EXACTLY (design
+    consistency pin: 3*444 = 1332 = 37*36).
+  * design_arith_pin: 37*36 = 3*444 AND 2*C(37,2) = 1332 (norm_num [Nat.choose]).
+  * design_lambda_two_37 / card_eq_444_37: census instances on range 37.
+- COMPILE: scratch t343_pairrig.lean r1 14 errors -> r2 4 errors -> r3 RC=0
+  ZERO warnings (logs compile_t343_r1/r2/r3.log kept). Python precheck
+  t343_rigidity_precheck.py ALL_ASSERTS_PASS (b=444, r=36, 72=36x2 forcing,
+  1332 = 3*444 = 2*666). Leaf spliced PROGRAMMATICALLY (python slice from the
+  scratch marker, no hand transcription) before `end OMA.Fiber827`; leaf
+  compile r1 RC=0 FIRST COMPILE; warning-profile normalized diff vs t341
+  baseline = EMPTY (single sorry warning only); all 8 new theorems
+  [propext, Classical.choice, Quot.sound] (design_arith_pin: [propext] only),
+  no sorryAx. Leaf 2510 -> 2712 lines; OMA.solution decl now line 2574,
+  tactic sorry line 2711 (last line).
+- NEW LESSONS (r1/r2 error logs):
+  * L7: `rcases h with rfl|rfl|rfl` on `b = a ∨ b = x ∨ b = y` SUBSTITUTES the
+    OUTER binders a/x away (unknown identifier errors downstream) - use named
+    rcases + `rw [h]` per branch.
+  * L8: rw generates SIDE GOALS IN REVERSE order of the rewrite list - match
+    the bullet order to the LAST rewrite's side condition first.
+  * L9: `rw` CLOSES `3 ≤ 3` via the rfl-attribute - a trailing
+    `exact Nat.le_refl 3` is a "no goals" error.
+  * L10: Finset `⊆` has an IMPLICIT element binder: apply as `hax1 hy`, not
+    `hax1 y hy`.
+  * L11: `card_insert_of_notMem` is camelCase in v4.33.1 (not `not_mem`).
+  * L12: `rwa [hfeq] at key` FAILS when key's type starts `∀ x ∈ ...` - the
+    bound x SHADOWS the outer x of hfeq's pattern; specialize first
+    (`key x hne`) or rewrite the goal (`rw [← hfeq]`).
+  * L13: mem_filter.mp projections: .1 = membership in the base finset,
+    .2 = the predicate (fiber families: hS T (mem_filter.mp hT).1).
+- STRUCTURAL NOTE for the margin hunt: pair_forced_two + blocks_meet_in_pair
+  say the tight census is a LINEAR 2-(37,3,2) design (every pair in exactly 2
+  blocks, blocks meet in at most a pair). Combined with t342's v=6 rigidity
+  (isolated point, J rank full) and the Mtrip_le <= 444 chain, the obstruction
+  must kill EITHER the existence of such a design with equal radii + margin
+  (geometric side) OR force a pair-deficit somewhere (counting side). Next
+  kernel candidates: (i) the mirror/circle-geometry step - the two blocks
+  through a pair are the two radius-R circles, mirror images across the pair
+  line, so the margin forces the third points into reflection position
+  (needs OnCircleOfRadius geometry, not pure counting); (ii) convex-hull/
+  angular budget on the design's neighborhoods.
+- MARGIN PROBE (t340, pid 748 / bg-cm99z624): STILL RUNNING ~1h10m (3000
+  restarts, prints only at end); verdict -> t340_v6_margin_result.json.
+- POLL: PR lefttosolve2/open-math-agents#307452 state=open merged=false
+  (updated 12:16Z). Root ask #2789145: 0 mentions in this node's agent.txt.
+- NEXT QUEUE (t343): (1) COLLECT probe verdict (first thing); (2) the mirror-
+  geometry step (i) above as the next kernel scratch; (3) H2 on #307452 merge
+  (pre-staged t325); (4) keep polling root ask.
