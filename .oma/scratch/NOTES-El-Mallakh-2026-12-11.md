@@ -6139,3 +6139,61 @@ HasDistinctCircumradii target.
 (3) item-(3) family-B tie-in (26 Fano-compatible circle intersections);
 (4) A2 merge argument kernelization (hardest; Groebner/resultant target for A3);
 (5) H2 on #307452 merge (staged t325); polls.
+
+## Turn 354 (2026-12-18) - Skeleton r2 GREEN: A1 kernel layer fully kernelized; k5/k6 "threat" check = boundary artifacts (A1 evidence strengthened)
+
+**Lean (t352_c_skeleton.lean 552 -> 570 lines; compile_t354_skel_r2.log RC=0, zero warnings, 16s warm):**
+All r1 error classes fixed (audit -> leaf-verbatim):
+(i) 215:5 DecidablePred at statement-level filter: fix = `open scoped Classical`
+    (leaf t333_fiber.lean:21 - the port had dropped this; the statement is the
+    leaf's verbatim form, so no restatement was needed). LESSON: statement-level
+    `filter` with a Prop-valued predicate needs the scoped Classical instance
+    BEFORE the statement; the `classical` tactic only covers the proof body.
+(ii) case-3: insert `(Ne.symm hzv)` (v != z) before `(Ne.symm hzy)` - verbatim
+    leaf case-3; the r1 error message itself revealed the expected shape
+    ("expected z != v" in the 4th position).
+(iii) strict-implicit subset: `hBsub y h` / `hBsub u (by simp)` over-apply -
+    use `hBsub h` (a inferred from the membership proof) or
+    `hBsub (show u in {u,v} by simp)`.
+(iv) `mem_erase.mpr` pair order: `(<x != v>, <inner erase proof>)` - was reversed.
+(v) eT hoisted beside hxS; `rw [eT]` before `mem_image_of_mem _ hxS`.
+(vi) SUM NOTATION: this pin parses `sum x in s` only with the membership glyph
+    (`in` ASCII form dead: "unexpected token 'in'", probes t353_sum_probe +
+    t354_sum_probe2; `open scoped BigOperators` does NOT help). Green-leaf
+    spelling: the glyph form over `Q.powersetCard 2`; constant sums via the
+    leaf pattern `rw [sum_const, smul_eq_mul]` (sum_const_nat exists with
+    `(h1 : forall x in s, f x = m)`; `Finset.sum_congr rfl` confirmed mathlib:1105).
+    LESSON: grep the GREEN leaf for notation spelling before writing any sum.
+(vii) mem_union dropped from eT's simp list (r1 330:33 unused-arg warning).
+
+r2 axiom profiles (#print axioms): pair_radius_fiber, fiber_pair_multiplicity,
+fiber_card_le_six, no_four_on_circle, no_two_distinct_triples_on_circle,
+bad_witness, census3, oldGP_false: [propext, Classical.choice, Quot.sound] PURE.
+four_distinct_radii, c_bad_shape: [..., class_le_four, no_433, no_442] as designed.
+MILESTONE: the fiber <= 6 bound (fiber_card_le_six: double counting via card_sigma
++ swap card_bij', 3*|F| <= 20) is now kernel; A1 (6 -> 4) is the only geometric
+gap left in the layer.
+
+**Python (t354_verify_k5.py; 5 runs over 2 script bugs - tolerance < eps,
+list-index, P0 shape/ravel; final data t354_verify_k5_result.json):**
+t353 study recap: k4 control robust (margin 0.31, 39/200 gpvalid); k5_type1 had
+8/200 gpvalid hits (best 3.1e-05) = potential A1 threat; k7 null control empty
+(21 pair-slots > 20 - matches the kernel bound).
+t354 verification (600 runs at k=5/6; margin distribution + refine + perturb):
+- ZERO converged solutions above margin 1e-4 at k=5/6 (k5t1: 172 < 1e-9,
+  20 in [1e-9,1e-6), 8 in [1e-6,1e-4); k6t0: 163/35/2; k5t0: 174/26/0).
+- All 10 hits bind on GP-degenerate loci: coll 8, conc 2; the sep-binding
+  near-misses are near-coalescent pairs (start-3: sep 6.2e-05 on points (0,1)).
+- Top-3 hits per type: re-refinement drift 0.0, residual ~1e-13 (float noise
+  floor), margins stable ~2-4e-05 under 1e-6 Gaussian perturbation - LOCAL FLOAT
+  STABILITY only, not exact solvability; k6 start-16 pert drops the margin to
+  6.1e-07 < threshold (noise-floor behavior).
+VERDICT: no evidence of a robust GP-valid 5/6-triple family; the k=5/6 radius
+variety touches the GP boundary but stays outside it. A1 (class_le_four) stands,
+evidence strengthened. DECISIVE REMAINING TEST: mpmath 60-digit gauge-fixed
+Newton from the 10 hits + exact certification (queued).
+
+NEXT: (1) mpmath high-precision Newton on the 10 boundary hits (A1
+kill-or-confirm); (2) A2 merge-argument kernelization (hardest) / A3
+resultant route; (3) circumradius-uniqueness kit (rad-transport for
+bad_witness); (4) H2 on #307452 merge; polls.
