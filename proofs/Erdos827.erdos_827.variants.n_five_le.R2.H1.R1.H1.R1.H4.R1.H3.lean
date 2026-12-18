@@ -2868,6 +2868,25 @@ end OMA.Mirror827
 -- geometric-closure kernel lemmas: the center-direction dictionary pins tau = (o-a)/R
 -- from companion points alone - the computable handle on the hull-vertex exclusion.
 
+-- t350: design-side evidence folded into the closure discussion (992-converse
+-- characterization, t349_992b; evidence .oma/scratch/t349_992b_characterization.json,
+-- NOTES turn 349 item (3)). On the 7-point Fano-square-Fano design the exact
+-- 40k-prefix census splits into (even,decomposes) 12672, (odd,odd) 26336 and
+-- exactly 992 (even,non-decomposes) counterexamples to the naive converse. Theorem-grade
+-- equivalence (validated against exhaustive exact-cover backtracking on a 1000-design
+-- stratified sample, 0 mismatches):
+--   decomposes  <=>  the block-conflict graph G (one edge per point-pair joined by
+--   two blocks) is bipartite;
+-- non-bipartiteness occurs only at doubled-block counts 2 or 4; genuine odd link
+-- cycles (BFS fundamental cycles, lengths 3/5/7) NEVER contain a doubled block and
+-- share at most 1 point across cycle items - the obstruction is DELocalIZED, living
+-- entirely in the 20 non-doubled blocks. Design-side reading for the closure program:
+-- every LOCAL (per-block, per-point) invariant is blind to the obstruction, so any
+-- forcing argument must be global - consistent with the v7 margin-probe verdict
+-- (t349: the excluded consistent+small-gap ordering never appears as an isolated
+-- margin solution; the margin variety is concyclic-only) and with the tau-dictionary
+-- being the only exact computable handle found so far.
+
 namespace OMA.Closure827
 abbrev Pt := ℝ × ℝ
 

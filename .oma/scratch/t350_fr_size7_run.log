@@ -1,0 +1,5 @@
+r = 1.2 root_t = 3.141592653589793
+4-set radii: [1.2, 1.2, 1.2000000000000004, 1.2000000000000002]
+trivial (e==d or e==c) skipped: 76 | concyclic-family (e on K1/K2) rejected: 230
+best NONTRIVIAL 3-constraint residual: 0.19691831982776486 at e = [ 2.00076529 -0.01043759]
+no nontrivial size>=5 class found (min residual 1.969e-01, 76 trivial skips)

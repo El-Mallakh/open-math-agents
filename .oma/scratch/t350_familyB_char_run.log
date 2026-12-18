@@ -1,0 +1,28 @@
+family B replay: converged 51 incidence-pass 26
+distinct 26
+0 inc_margin=2.39e-02 extra_min=2.22e-16 extra_within=3 spread=7.62e+00 fullpass=False span=1 iso=True
+1 inc_margin=3.60e-02 extra_min=-1.00e+00 extra_within=3 spread=1.94e+01 fullpass=False span=1 iso=True
+2 inc_margin=1.66e-02 extra_min=2.22e-16 extra_within=3 spread=4.50e+01 fullpass=False span=1 iso=True
+3 inc_margin=6.75e-02 extra_min=1.11e-16 extra_within=3 spread=2.18e+02 fullpass=False span=0 iso=True
+4 inc_margin=1.20e-03 extra_min=4.44e-16 extra_within=6 spread=1.47e+01 fullpass=False span=0 iso=True
+5 inc_margin=3.83e-02 extra_min=-1.00e+00 extra_within=3 spread=1.54e+01 fullpass=False span=1 iso=True
+6 inc_margin=9.30e-02 extra_min=-1.00e+00 extra_within=3 spread=1.06e+01 fullpass=False span=1 iso=True
+7 inc_margin=1.34e-03 extra_min=2.22e-16 extra_within=3 spread=7.08e+01 fullpass=False span=1 iso=True
+8 inc_margin=1.85e-01 extra_min=2.22e-16 extra_within=3 spread=2.00e+01 fullpass=False span=1 iso=True
+9 inc_margin=2.21e-01 extra_min=-1.00e+00 extra_within=3 spread=4.24e+01 fullpass=False span=1 iso=True
+10 inc_margin=3.19e-02 extra_min=-1.00e+00 extra_within=3 spread=3.43e+00 fullpass=False span=0 iso=True
+11 inc_margin=3.81e-02 extra_min=-1.00e+00 extra_within=3 spread=3.01e+01 fullpass=False span=1 iso=True
+12 inc_margin=4.18e-02 extra_min=2.22e-16 extra_within=4 spread=3.97e+00 fullpass=False span=1 iso=True
+13 inc_margin=2.72e-02 extra_min=-1.00e+00 extra_within=3 spread=4.70e+00 fullpass=False span=0 iso=True
+14 inc_margin=2.57e-02 extra_min=-1.00e+00 extra_within=3 spread=4.23e+01 fullpass=False span=0 iso=True
+15 inc_margin=4.88e-02 extra_min=2.22e-16 extra_within=3 spread=8.40e+00 fullpass=False span=0 iso=True
+16 inc_margin=3.20e-02 extra_min=-1.00e+00 extra_within=3 spread=7.12e+00 fullpass=False span=0 iso=True
+17 inc_margin=1.37e-02 extra_min=2.22e-16 extra_within=3 spread=7.13e+00 fullpass=False span=1 iso=True
+18 inc_margin=1.39e-02 extra_min=4.44e-16 extra_within=3 spread=1.06e+00 fullpass=False span=0 iso=True
+19 inc_margin=6.18e-03 extra_min=1.11e-16 extra_within=3 spread=1.35e+00 fullpass=False span=1 iso=True
+20 inc_margin=5.28e-02 extra_min=2.22e-16 extra_within=3 spread=2.46e+02 fullpass=False span=2 iso=True
+21 inc_margin=4.57e-02 extra_min=1.11e-16 extra_within=3 spread=1.21e+02 fullpass=False span=0 iso=True
+22 inc_margin=8.46e-03 extra_min=-1.00e+00 extra_within=3 spread=7.42e+00 fullpass=False span=0 iso=True
+23 inc_margin=4.56e-02 extra_min=-1.00e+00 extra_within=3 spread=2.27e+00 fullpass=False span=0 iso=True
+24 inc_margin=2.49e-02 extra_min=-1.00e+00 extra_within=3 spread=2.98e+01 fullpass=False span=1 iso=True
+25 inc_margin=9.69e-03 extra_min=-1.00e+00 extra_within=3 spread=1.52e+00 fullpass=False span=1 iso=True
