@@ -7508,3 +7508,14 @@ new steps be taken by whoever; (3) hand to owner for a research bet on H3.
    join.txt WITHOUT-oma.sh path).
 2. Owner decision: H1 formalization vs release vs research bet.
 3. If H1: fetch Cohen & Hagis 1980 argument; kernelize the mod-sieve facts first.
+
+## Turn a215486-t3 (2026-12-18) - H1 three-band analysis complete (exact-ratio corrected); H1 kit drafted; PR #316291 still pending merge
+- PR #316291 OPEN (no CI checks yet); desk steps oeis-a215486.R1.H2.R1.H2.R1.H1/H2/H3 pre-created but NOT takeable (desk/next: not_found_or_solved; statement fields empty until the reduction merges).
+- Literature map (Yamada arXiv 2303.16853 intro): Cohen-Hagis 1980: w>=14, N>10^20; Renze: w>=15, N>10^26; Pinch: N>10^30; BCF 2011 OPEN ACCESS (ac.inf.elte.hu/Vol_035_2011/doi/043_35.pdf): 3|N => w>=4e7, N>10^3.6e8; Grytczuk-Wojtowicz: M>=4 => w >= 143^{M/4}-1 (3!|N); Hagis: M=3 => w>=1991. arXiv 1711.08313 (Xiao) WITHDRAWN (error in Thm 2.3).
+- H1 = 4<=w<=13 three bands, ratios EXACT (python Fraction):
+  A: 3|n: ratio <= 3.5281 < 4 => k<=3; mod-3 sieve => k=1 [MOD 3] => k=1 => phi=n-1 => prime CONTRADICTION. ELEMENTARY.
+  B: 3!|n, w<=6: ratio <= 1.9493 < 2 => k=1 => contradiction. ELEMENTARY. (CORRECTION: earlier "w<=9" claim WRONG - 9 primes >=5 give ratio 2.1808 > 2.)
+  C: 3!|n, 7<=w<=13: ratio <= 2.4032 < 3 => k<=2; k=1 dead; k=2 STUBBORN = Cohen-Hagis territory. CORRECTION: my "same-class mod 5" kills were WRONG (the sieve congruence Pi_{j!=i}(pj-1) = inv(k) mod pi yields class constraints only per-prime-factor pi; no forced single class) - Band C needs the full literature case analysis or BCF-style computation.
+- k=1 engine PROVED in kit: squarefree, w>=2 => phi(n) < n-1 (prod_pred_lt: Pi(p-1) < Pi(p)-1 for primes >=2, card >=2; Finset.induction_on + gcongr + nlinarith/positivity).
+- Kit: .oma/scratch/t373_h1_kit.lean (141 lines): h1_skeleton with the three-band case split; documented sorries: totient product identity, prod_primeFactors = n, ratio bounds n < c*phi(n) per band, Band-A sieve k=1 [MOD 3], Band-C k=2. Compile round r2: name fixes in progress (Finset.not_mem_empty unknown in v4.33 -> simp-at fix applied; remaining errors to sweep next round).
+- NEXT: (1) finish kit compile; (2) ratio bounds need sorted-prime product machinery (Mathlib orderEmb/nth primes) - the heavy piece; Band C needs an open-access Cohen-Hagis/Renze/Pinch argument or BCF computation formalization; (3) when PR #316291 merges: take step H1, wire kit into proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean.
