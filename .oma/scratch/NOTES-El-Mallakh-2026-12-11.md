@@ -6265,3 +6265,84 @@ NEXT: (1) splice the kit into the H3 leaf (rad-transport bad_witness with the
 well-defined radius); (2) A2 merge-argument kernelization (hardest); (3) exact
 algebraic A1 certification (Groebner/interval on the radius-1 fiber); (4) H2 on
 #307452 merge; polls. Lease c9a72578 (12-note cap reset at t351) - budget watch.
+
+
+## Turn 356 (2026-12-18T09:36Z) - RAD-TRANSPORT KIT SPLICED INTO H3 LEAF (r2 RC=0): circumradiusOf + bad_witness_rad_gp in-leaf; 3182 -> 3502 lines, single sorry = geometric closure only
+
+**Probe (t356_radtransport.lean, 306 lines, r1 RC=0 FIRST compile, 14s, zero warnings):**
+t355c kit body BYTE-VERBATIM (generator-extracted from unsloth-tmp/circuniq_kit_t355.lean,
+minus its import) + the new core. 10 decls, all [propext, Classical.choice, Quot.sound]
+NO sorryAx (#print axioms in compile_t356_probe_r1.log):
+* `circumradiusOf T hT hnc` := Classical.choose (exists_onCircleOfRadius ...) - the
+  canonical circumradius of a 3-element non-collinear planar subset. DESIGN CHOICE:
+  Classical.choose on the kit's EXISTENCE theorem, sidestepping the ExistsUnique.choose
+  API shape question entirely (pin check: ExistsUnique.lean only references h.choose via
+  choose_eq_iff; no risk taken).
+* `circumradiusOf_spec` = Classical.choose_spec (term-mode, beta-defeq).
+* `onCircleOfRadius_iff_eq_circumradiusOf`: the BRIDGE - OnCircleOfRadius T r <->
+  r = circumradiusOf T ... (fwd: circumradius_unique against the spec; bwd: rw [h]).
+* `bad_witness` (t352 skeleton verbatim, GP-free extraction).
+* `bad_witness_rad` - THE QUEUE ITEM: ¬HasDistinctCircumradii + triple
+  non-collinearity => ∃ distinct T,U with EQUAL canonical circumradius
+  (obtain from bad_witness; both bridge .mp's; e1.symm.trans e2).
+* `bad_witness_rad_of_eq` (converse: equal canonical radii => NOT distinct;
+  rw [← heq] at the spec, then hdisj applied).
+* `hasDistinctCircumradii_iff_radiusInj` - FULL PACKAGE: under triple
+  non-collinearity, HasDistinctCircumradii X is EXACTLY injectivity of
+  circumradiusOf on X.powersetCard 3 (mem_powersetCard.mp/.1/.2; proof-irrelevance
+  defeq bridges the mpr-side re-derivation in the converse).
+
+**Leaf splice (OMA.RadTransport827, 315-line splice; generator-asserted merge):**
+* Merge audit (t316 discipline, all asserts passed): 14 splice decl names vs
+  leaf decl names DISJOINT; kit `abbrev Plane` DROPPED (leaf reuses
+  OMA.OrthoClass.Plane via `open OMA.OrthoClass`); probe-local
+  OnCircleOfRadius/HasDistinctCircumradii defs DROPPED (bare names resolve to
+  the pinned Erdos827 defs - see r1 lesson); kit body byte-verbatim; file ends
+  `  sorry` (unique anchor) - splice appended after it.
+* Leaf-only additions: `triple_noncollinear_of_gp` (InGeneralPosition ->
+  triple non-collinearity: card_eq_three obtain + subst + Set.Triplewise
+  application with the a!=b/b!=d/a!=d guard order + simpa for the coe_insert
+  normalization) and `bad_witness_rad_gp` (leaf-facing: gp + ¬Erdos827.HasDistinctCircumradii
+  => the equal-canonical-radius pair; hnc supplied by triple_noncollinear_of_gp).
+* Header docstring updated (t356 note); leaf 3182 -> 3502 lines; single sorry
+  remains exactly the geometric closure (OMA.solution, now line 3186).
+
+**ROUNDS:**
+* probe r1: RC=0 green first try (the kit's r1-r4 lessons + the audit paid off).
+* leaf r1: RC=1 - ONE error class + one linter:
+  (E1) NAMESPACE-SCOPED OPENS: every leaf `open Finset EuclideanGeometry Erdos827`
+  (lines 1249/1372/1539) sits INSIDE a namespace (Rich827/Free396/Fiber827) and
+  DIES at its `end` - so bare OnCircleOfRadius/HasDistinctCircumradii were UNKNOWN
+  at EOF -> autoImplicit bound them as type vars -> cascading introN/rcases/
+  Decidable/goal noise (the t314 "downstream noise" class again; the tell was the
+  goal print `HasDistinctCircumradii : x✝¹`). LESSON: `open` inside
+  `namespace ... end` is namespace-scoped; only TOP-LEVEL opens persist to EOF
+  (the t316 open-bleed lesson applies to top-level opens only). FIX: splice's own
+  top-level open line gains `Erdos827`.
+  (E2) unusedVariables linter on `fun T hTX hT => ...` in bad_witness_rad_gp
+  (T inferred from hTX) -> renamed `_T`.
+  The r1 sorryAx warnings at bad_witness_rad_gp were the t316 (2) recovery
+  artifact class (failed tactic block upstream), gone in r2.
+* leaf r2: RC=0, 27s. Warning profile = BASELINE EXACTLY: single
+  `declaration uses sorry` (OMA.solution, 3049:8 after the +4-line header edit).
+  49 #print axioms outputs, all std-3 (two Fiber827 pins [propext]);
+  RadTransport827 profiles (circumradius_unique/exists_/existsUnique_/
+  triple_noncollinear_of_gp/bad_witness_rad_gp) all clean - bad_witness_rad_gp's
+  clean profile transitively certifies the whole chain (circumradiusOf, bridge,
+  bad_witness, bad_witness_rad(_of_eq), iff) sorry-free in-leaf.
+
+**SIGNIFICANCE:** the (C) skeleton's rad-transport blocker (t352 r1 note (i):
+"bad_witness needs the GP-free geometric form - rad-transport needs circumradius
+UNIQUENESS, a t353 kit item") is now resolved IN THE LEAF: OMA.solution's
+geometric closure has, in-namespace, the well-defined radius FUNCTION, the
+OnCircleOfRadius<->circumradiusOf bridge, the bad-witness transport pair, and
+the injectivity iff - the (C) skeleton's four_distinct_radii/c_bad_shape can
+later be instantiated at the genuine radius map. The remaining single sorry is
+unchanged: the geometric closure itself.
+
+NEXT: (1) A2 merge-argument kernelization (hardest remaining); (2) exact
+algebraic A1 certification (Groebner/interval on the radius-1 fiber);
+(3) closure-side consumption of the new leaf tools (bad_witness_rad_gp +
+hasDistinctCircumradii_iff_radiusInj toward a four_distinct_radii-style
+argument inside OMA.solution); (4) H2 on #307452 merge; polls. Lease c9a72578
+(12-note cap reset at t351) - note #2 on this lease (t355 = id 2817034).
