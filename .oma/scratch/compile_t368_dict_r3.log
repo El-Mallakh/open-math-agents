@@ -1,0 +1,28 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t368_dict.lean:96:70: error: linarith failed to find a contradiction
+case h1
+a b : ℝ
+hx : (1 - a ^ 2) / (1 + a ^ 2) + (1 - b ^ 2) / (1 + b ^ 2) = 0
+hy : 2 * a / (1 + a ^ 2) + 2 * b / (1 + b ^ 2) = 0
+hd1 : 0 < 1 + a ^ 2
+hd2 : 0 < 1 + b ^ 2
+hden : (1 + a ^ 2) * (1 + b ^ 2) ≠ 0
+hX : (1 - a ^ 2) * (1 + b ^ 2) + (1 - b ^ 2) * (1 + a ^ 2) = 0
+hY : 2 * a * (1 + b ^ 2) + 2 * b * (1 + a ^ 2) = 0
+key : 1 + a * b = 0 ∨ (1 - a * b) ^ 2 + (a + b) ^ 2 = 0
+a✝ : 4 * (1 + a * b) ^ 2 * ((1 - a * b) ^ 2 + (a + b) ^ 2) < 0
+⊢ False
+failed
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t368_dict.lean:131:68: error: linarith failed to find a contradiction
+case h1
+a b : ℝ
+hx : (1 - a ^ 2) / (1 + a ^ 2) = (1 - b ^ 2) / (1 + b ^ 2)
+hy : 2 * a / (1 + a ^ 2) = 2 * b / (1 + b ^ 2)
+hden : (1 + a ^ 2) * (1 + b ^ 2) ≠ 0
+hXd : 2 * (b ^ 2 - a ^ 2) = 0
+hYd : 2 * (a - b) * (1 - a * b) = 0
+e1 : (1 - a ^ 2) * (1 + b ^ 2) - (1 - b ^ 2) * (1 + a ^ 2) = 2 * (b ^ 2 - a ^ 2)
+e2 : 2 * a * (1 + b ^ 2) - 2 * b * (1 + a ^ 2) = 2 * (a - b) * (1 - a * b)
+key : a - b = 0 ∨ (a + b) ^ 2 + (1 - a * b) ^ 2 = 0
+a✝ : 4 * (a - b) ^ 2 * ((a + b) ^ 2 + (1 - a * b) ^ 2) < 0
+⊢ False
+failed

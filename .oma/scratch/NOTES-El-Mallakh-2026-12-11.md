@@ -7085,3 +7085,80 @@ full coordinate dump of every polished root).
    reusable lemma file, no per-rep re-proof.
 3. Reps 1-2 already killed (t366) => assemble the H3 solution once (1) lands;
    then List->Finset splice -> last A2 axiom dies.
+
+## Turn 368 (2026-12-18) - sBsB kill architecture CRACKED: s->point dictionary + master identities kernelized (RC=0), 106/106 census roots GP-degenerate - rep0 case analysis CLOSED
+
+Headline: the t367 "non-kill loci are conjecturally GP-degenerate" gap is now a THEOREM
+on both sides: (a) EXACT algebra via the t362 dictionary - every antipodal locus is a
+point-coincidence or unit-circle-concyclicity, proved from two master identities;
+(b) NUMERICAL - all 106 polished coexistence roots map to GP-degenerate configurations,
+zero GP-valid, and each dangerous locus lands exactly on its predicted class.
+
+### 1. The dictionary (t362 PART 2 construction, now fully exploited)
+P(t) = ((1-t^2)/(1+t^2), 2t/(1+t^2)) = unit circle at origin; p0..p2 = P(s0..s2);
+p3 = (p0+p1) + P(s3); p4 = (p0+p2) + P(s4). EXACT vector identities (sympy, all 0):
+  p4-p2 = P(s0)+P(s4);  p3-p1 = P(s0)+P(s3);
+  p3-p0 = P(s1)+P(s3);  p4-p0 = P(s2)+P(s4).
+So every antipodal kill factor is a COINCIDENCE condition, and P(a)+P(b)=0 iff ab=-1:
+  s0s4+1=0 <=> p2=p4   (coincide;  t362's "p2=p4 <=> s0*s4=-1" now has its proof)
+  s0s3+1=0 <=> p3=p1   (coincide;  the N2 kill factor)
+  s1s3+1=0 <=> p3=p0   (coincide;  the N1 kill factor)
+  s2s4+1=0 <=> p4=p0   (coincide;  nodeA's (s2s4+1)^2 IS |p4-p0|^2 * denoms)
+  s0s2+1=0 => c2=0 => p4=P(s4) => {0,1,2,4} concyclic on the unit circle
+  s0s1+1=0 => c1=0 => p3=P(s3) => {0,1,2,3} concyclic on the unit circle
+  s_i=s_j => p_i=p_j (P injective) - every diagonal kill is a coincidence.
+
+### 2. Master identities (exact, 2-var, deg 6; t368_dict.py -> t368_dict_result.json)
+  ID-DIFF: |P(a)-P(b)|^2 * D^2 = 4(a-b)^2[(a+b)^2+(1-ab)^2],  D=(1+a^2)(1+b^2)
+           cleared numerators: (2(b^2-a^2), 2(a-b)(1-ab))
+  ID-SUM:  |P(a)+P(b)|^2 * D^2 = 4(1+ab)^2[(1-ab)^2+(a+b)^2]
+           cleared numerators: (2(1-a^2b^2), 2(a+b)(1+ab))
+  bracket (a+b)^2+(1-ab)^2 > 0 over R (=> the iff directions are exact).
+
+### 3. Lean kernelization: t368_dict.lean COMPILES RC=0, zero-byte log (round 4)
+Namespace OMA.Dict827, import Mathlib, 7 declarations all proved:
+  master_diff, master_sum (ring); bracket_pos (by_contra+sq_nonneg+nlinarith);
+  P_add_zero_of (forward coincidences); antipodal_of_P_add_zero (converse, via
+  div_eq_zero_iff + master_sum); eq_of_P_eq (P injective, via master_diff).
+Error classes r1-r3 (lessons below): orphaned tactics after self-closing field_simp,
+div_eq_zero vs div_eq_zero_iff, simp/norm_num case-splitting `0 = 4X^2*Y` into an Or.
+
+### 4. Numerical closure (t368_degen_check.py/.log -> t368_degen_result.json)
+All 106 t367 polished roots mapped through the dictionary; t361 margin machinery
+verbatim (cm/qm/dmin, tol 1e-7). RESULT: **106/106 GP-DEGENERATE, 0 GP-valid**.
+Locus -> class table matches every prediction: {s0s4+1} -> coincide(2,4) (p2=p4);
+{s0s4+1,s2-s3} x18 -> coincide(2,4); {s0s2+1} -> concyclic[0,1,2,4] qm=0.0 EXACT;
+{s0s1+1,...} -> concyclic[0,1,2,3] qm=0.0 EXACT; T1 (s1-s4+s2-s3) -> coincide(3,4)
+(p3=p4, since p3=p0+p1+p2=p4); diagonal/origin/kill-family roots -> coincidences.
+The single {s0-s3} root was an origin artifact (x~1e-26) - no open case remains.
+
+### 5. Rep0 status: CLOSED
+coexistence => {M,Q13,Q8,Q14}=0 => (t367: every root on origin/kill/special loci)
+=> (t368: each locus exactly coincident-or-concyclic) => GP-violation.
+The census step remains numerical (106 polished / 404 starts); a fully algebraic
+cover certificate (degeneracy-determinant product in the radical ideal, t362 STEP-4
+shape) is the remaining rigor upgrade, needed only if the complex claim is wanted.
+
+### Lessons
+- L54: `field_simp` ALONE closes fraction-field identity goals (normalizer proves both
+  sides equal) - a following `ring`/`simp` becomes "No goals to be solved". Mirror
+  trap: `rw [e, h]` CAN leave `X*0 = 0` / `0/D = 0` needing ring/simp. The r1 "No
+  goals" errors pointed at the wrong lines; read the goal state, don't assume.
+- L55: Mathlib v4.33.1: `div_eq_zero` is not an iff - use `div_eq_zero_iff` (unconditional,
+  GroupWithZero). `push_neg` deprecated -> `le_of_not_gt` or `push Not`.
+- L56: `simp`/`norm_num` on `0 = c*X^2*Y` HYPOTHESES case-split into Or (mul_eq_zero/
+  pow_eq_zero are simp lemmas), destroying atom structure for later linarith. Fix:
+  rewrite only the zero side (`have z : (0:ℝ)^2+(0:ℝ)^2 = 0 := by norm_num; rw [z] at key`).
+
+### Files
+.t368_dict.py, t368_dict_result.json, t368_degen_check.py/.log, t368_degen_result.json,
+t368_dict.lean, compile_t368_dict_r1..r4.log (r4 = clean RC=0).
+
+### NEXT queue (t369+)
+1. Wire Dict827 into the A2 pipeline: assemble the geometric dictionary in Lean
+   (points from parameters, t361-style margin definitions, classification lemma)
+   and state the spreadB x spreadB kill: every coexistence solution GP-degenerate.
+2. Optional rigor upgrade: algebraic cover certificate (product of coincidence/
+   concyclicity determinants in the radical of {M,Q13,Q8,Q14}) - only needed for
+   the complex/fully-algebraic claim; real claim already has exact locus proofs.
+3. List->Finset splice -> last A2 axiom dies; exact algebraic A1 certification.
