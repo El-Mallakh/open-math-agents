@@ -1,0 +1,61 @@
+hit00 resid=7.85e-33 KILLS_ZERO=[] near=['s0*s1+1', 's0*s2+1', 's0*s4+1', 's1-s2', 's1-s4'] err=
+     x*=['-0.966091783', '1.0350983390', '1.0350983390', '2.2082097898', '1.0350983390']
+hit01 resid=1.979e-37 KILLS_ZERO=['s2*s4a'] near=['s0-s1', 's0-s2', 's0-s3', 's0-s4', 's1-s2', 's1-s3', 's1-s4', 's2-s3', 's2-s3a', 's3-s4'] err=
+     x*=['-3.355107144', '-1.032597301', '-9.031055957', '-8.178899072', '-1.117812990']
+hit02 resid=None KILLS_ZERO=None near=None err=lu_solve fail
+     x*=['-2.716305705', '168312.62742', '504937.88226', '504937.88226', '168312.62742']
+hit03 resid=5.271e-82 KILLS_ZERO=['s1-s4', 's2-s3', 's2-s3a'] near=[] err=
+     x*=['0.3818931801', '0.1310976588', '0.1595971499', '0.1595971499', '0.1310976588']
+hit04 resid=7.442e-25 KILLS_ZERO=[] near=['s0*s2+1', 's0*s3+1', 's1-s4', 's2-s3', 's2-s3a'] err=
+     x*=['0.8164965886', '0.4082482904', '-1.224744859', '-1.224744875', '0.4082482904']
+hit05 resid=3.858e-79 KILLS_ZERO=['s0-s1'] near=[] err=
+     x*=['-1.062883624', '-1.062883624', '-1.465723672', '0.9482277364', '-0.775729091']
+hit06 resid=0.0 KILLS_ZERO=['s1-s4', 's2-s3', 's2-s3a'] near=[] err=
+     x*=['0.0373279878', '-0.024529820', '0.0394610157', '0.0394610157', '-0.024529820']
+hit07 resid=5.375e-10 KILLS_ZERO=[] near=['s0*s2+1', 's1-s4'] err=
+     x*=['-0.017086414', '-0.031325092', '58.526030088', '58.582984801', '-0.031325092']
+hit08 resid=8.064e-36 KILLS_ZERO=[] near=['s0*s1+1', 's0*s2+1', 's0*s4+1', 's1-s2', 's1-s4'] err=
+     x*=['-1.000000000', '0.9999999999', '0.9999999999', '1.9999999999', '0.9999999999']
+hit09 resid=None KILLS_ZERO=None near=None err=lu_solve fail
+     x*=['-0.000004333', '-0.000043333', '-0.000065000', '-0.000065000', '-0.000043333']
+hit10 resid=3.929e-36 KILLS_ZERO=['s2*s4a'] near=['s0-s1', 's0-s2', 's0-s3', 's0-s4', 's1-s2', 's1-s3', 's1-s4', 's2-s3', 's2-s3a', 's3-s4'] err=
+     x*=['6.3852272308', '1.0846222194', '-8.739642653', '1.1458752621', '-6.999268542']
+hit11 resid=None KILLS_ZERO=None near=None err=lu_solve fail
+     x*=['-31.36847416', '30.472232044', '-11.65114754', '-11.65114754', '30.472232044']
+hit12 resid=5.271e-82 KILLS_ZERO=['s1-s4', 's2-s3', 's2-s3a'] near=[] err=
+     x*=['-0.038299583', '0.0337937505', '-0.026284028', '-0.026284028', '0.0337937505']
+hit13 resid=1.972e-77 KILLS_ZERO=['s2*s3+1'] near=[] err=
+     x*=['0.9939632557', '0.6157291359', '3.6234600777', '-0.275979306', '-3.950566791']
+hit14 resid=None KILLS_ZERO=None near=None err=lu_solve fail
+     x*=['0.0011746385', '-0.001174638', '0.0023492771', '0.0023492771', '-0.001174638']
+hit15 resid=4.628e-5 KILLS_ZERO=['s2-s3', 's2-s3a'] near=['s0*s4+1'] err=
+     x*=['-1.610436851', '1.7915068845', '2.5093892017', '2.5093892017', '0.6209494837']
+hit16 resid=7.093e-18 KILLS_ZERO=[] near=['s0*s1+1', 's0*s2+1', 's0*s4+1', 's1-s2', 's1-s4'] err=
+     x*=['0.4714041757', '-2.121321306', '-2.121321158', '-0.942809624', '-2.121321839']
+hit17 resid=4.982e-36 KILLS_ZERO=['s2*s4a'] near=['s0-s1', 's0-s2', 's0-s3', 's0-s4', 's1-s2', 's1-s3', 's1-s4', 's2-s3', 's2-s3a', 's3-s4'] err=
+     x*=['6.3779585270', '-1.647891370', '5.3401738530', '-1.155815919', '-4.386737118']
+hit18 resid=1.665e-35 KILLS_ZERO=['s2*s4a'] near=['s0-s1', 's0-s2', 's0-s3', 's0-s4', 's1-s2', 's1-s3', 's1-s4', 's2-s3', 's2-s3a', 's3-s4'] err=
+     x*=['-2.526233530', '-7.352093220', '-4.137649465', '-6.882102249', '-1.080153246']
+hit19 resid=4.896e-7 KILLS_ZERO=[] near=['s0*s4+1', 's1-s2'] err=
+     x*=['-0.068396132', '9.4849531182', '9.4849524937', '-9.655944699', '14.620709627']
+Traceback (most recent call last):
+  File "C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t367_refine2.py", line 68, in <module>
+    json.dump(out,open('t367_refine2_results.json','w'),indent=1)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\George\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "C:\Users\George\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 433, in _iterencode
+    yield from _iterencode_list(o, _current_indent_level)
+  File "C:\Users\George\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 328, in _iterencode_list
+    yield from chunks
+  File "C:\Users\George\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 409, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\George\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 328, in _iterencode_list
+    yield from chunks
+  File "C:\Users\George\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 442, in _iterencode
+    o = _default(o)
+  File "C:\Users\George\AppData\Local\Programs\Python\Python313\Lib\json\encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type mpf is not JSON serializable

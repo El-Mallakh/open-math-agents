@@ -1,0 +1,12 @@
+M deg: 8
+M FACTORED:
+   1 x s0**2*s1**2*s2**2*s3*s4 - s0**2*s1**2*s2**2*s4**2 - s0**2*s1**2*s2*s3**2*s4 + s0**2*s1**2*s2*s3*s4**
+M on T1 {s1=s4,s2=s3}: IDENTICALLY ZERO
+M on diagonal: IDENTICALLY ZERO
+M on T7 {s0s1=-1,s1=s2=s4}: IDENTICALLY ZERO
+M on   {s2=s3}: not zero (sample check)
+M on   {s1=s4}: not zero (sample check)
+M on   {s0=s1}: not zero (sample check)
+M on   {s0s4=-1}: not zero (sample check)
+M on   {s2s3=-1}: not zero (sample check)
+M on   {s2=s3, s0s4=-1}: IDENTICALLY ZERO

@@ -1,0 +1,17 @@
+T1 {s1=s4, s2=s3}:  {'Q13': 'IDENTICALLY ZERO', 'Q8': 'IDENTICALLY ZERO', 'Q14': 'IDENTICALLY ZERO'}
+T1b {s2=s3}:  {'Q13': 'not zero', 'Q8': 'not zero', 'Q14': 'not zero'}
+T1c {s1=s4}:  {'Q13': 'not zero', 'Q8': 'not zero', 'Q14': 'not zero'}
+T3 {s1=s2=s4}:  {'Q13': 'not zero', 'Q8': 'IDENTICALLY ZERO', 'Q14': 'not zero'}
+T4 {s0=s1}:  {'Q13': 'not zero', 'Q8': 'not zero', 'Q14': 'not zero'}
+T7 {s0s1=-1, s1=s2=s4}:  {'Q13': 'IDENTICALLY ZERO', 'Q8': 'IDENTICALLY ZERO', 'Q14': 'IDENTICALLY ZERO'}
+T8 diagonal:  {'Q13': 'IDENTICALLY ZERO', 'Q8': 'IDENTICALLY ZERO', 'Q14': 'IDENTICALLY ZERO'}
+
+Q13 on {s2s3=-1}: num deg in s2: 5  identically zero: None
+Q8 on {s2s3=-1}: num deg in s2: 4  identically zero: None
+Q14 on {s2s3=-1}: num deg in s2: 6  identically zero: None
+P13 zero? None P8 zero? None P14 zero? None
+Traceback (most recent call last):
+  File "C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t367_components.py", line 38, in <module>
+    print('gcd(P13,P8) =',sp.factor(g138) if not g138.is_one else 1)
+                                                 ^^^^^^^^^^^
+AttributeError: 'Add' object has no attribute 'is_one'. Did you mean: 'is_odd'?

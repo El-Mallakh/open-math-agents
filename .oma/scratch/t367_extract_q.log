@@ -1,0 +1,10 @@
+Q13 deg 13 mult 1
+Q8  deg 8 mult 1
+Q14 deg 14 mult 1
+Q13 per-var degs: {'s0': 4, 's1': 3, 's2': 3, 's3': 2, 's4': 2} irreducible: True
+Q8 per-var degs: {'s0': 1, 's1': 2, 's2': 3, 's3': 1, 's4': 3} irreducible: True
+Q14 per-var degs: {'s0': 4, 's1': 4, 's2': 4, 's3': 2, 's4': 2} irreducible: True
+gcd(Q13,Q8): 1
+gcd(Q13,Q14): 1
+gcd(Q8,Q14): 1
+saved t367_qs.pkl / t367_qs_srepr.json

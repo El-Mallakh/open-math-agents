@@ -1,0 +1,22 @@
+Q13 slice deg total: 13
+Q8 slice deg total: 9
+Q14 slice deg total: 14
+gcd(P13,P8): s2**2 + 1
+gcd(P13,P8,P14): s2**2 + 1
+GCD138_FACTORED: (1, [(s2**2 + 1, 1)])
+Q13 slice factorization: [('-1', 1), ('s2**2 + 1', 1), ('s0**4*s1**3*s2**2*s4**2 - 2*s0**4*s1**3*s2*s4 + s0**4*s1**3 + 2*s0**4*', 1)]
+Q8 slice factorization: [('-1', 1), ('s2**2 + 1', 1), ('s0*s1**2*s2**2*s4**2 + s0*s1**2*s2*s4**3 + s0*s1**2*s2*s4 - s0*s1**2 -', 1)]
+Q14 slice factorization: [('-1', 1), ('s2**2 + 1', 1), ('s1 - s2', 1), ('s0**4*s1**3*s2**2*s4**2 - 2*s0**4*s1**3*s2*s4 + s0**4*s1**3 + 2*s0**4*', 1)]
+
+hit01 raw Q resid: ['9.14e+5', '1.3e+3', '1.05e+7']
+   relations<1e-4: {}
+hit10 raw Q resid: ['-3.02e+7', '4.93e+6', '2.76e+9']
+   relations<1e-4: {}
+hit13 raw Q resid: ['9.51e-7', '-1.63e-6', '1.6e-6']
+   relations<1e-4: {'s2s3+1': '2.43765e-9'}
+hit17 raw Q resid: ['3.21e+7', '4.1e+5', '1.71e+8']
+   relations<1e-4: {}
+hit18 raw Q resid: ['-7.26e+7', '9.09e+4', '3.56e+8']
+   relations<1e-4: {}
+hit15 raw Q resid: ['-4.64e-5', '5.02e-6', '3.33e-5']
+   relations<1e-4: {'s2-s3': '0.0', 's0s4+1': '6.88401e-8'}

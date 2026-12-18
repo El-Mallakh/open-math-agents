@@ -1,0 +1,41 @@
+hit0: x=['-1.61506', '0.619244', '0.619222', '-6.78757', '0.619184'] cost=2.3e-16
+   refined resid=None KILLS_ZERO=[] near=[]
+hit1: x=['10.19728', '-0.09762', '-0.09785', '-2.18456', '-0.09789'] cost=5.9e-13
+   refined resid=None KILLS_ZERO=[] near=[]
+hit2: x=['0.169549', '5.576764', '-5.89798', '-5.84549', '5.576767'] cost=4.3e-17
+   refined resid=None KILLS_ZERO=[] near=[]
+hit3: x=['0.862635', '-1.04038', '1.285070', '1.285070', '-1.04038'] cost=3.0e-19
+   refined resid=None KILLS_ZERO=[] near=[]
+hit4: x=['0.368107', '-3.34033', '-0.38334', '-0.38334', '-2.71659'] cost=4.1e-17
+   refined resid=None KILLS_ZERO=[] near=[]
+hit5: x=['1.897441', '-0.51261', '-0.51259', '-8.48276', '-0.52702'] cost=2.0e-16
+   refined resid=None KILLS_ZERO=[] near=[]
+hit6: x=['0.653156', '0.889837', '-1.53102', '-1.56271', '0.889887'] cost=1.7e-17
+   refined resid=None KILLS_ZERO=[] near=[]
+hit7: x=['-0.57925', '1.726367', '-3.17764', '-3.17880', '1.583961'] cost=2.6e-13
+   refined resid=None KILLS_ZERO=[] near=[]
+hit8: x=['-0.79450', '1.306685', '1.306686', '-9.52280', '1.258638'] cost=2.2e-20
+   refined resid=None KILLS_ZERO=[] near=[]
+hit9: x=['1.570917', '-0.62957', '-0.63657', '7.541733', '-0.62961'] cost=2.4e-15
+   refined resid=None KILLS_ZERO=[] near=[]
+hit10: x=['-0.06102', '-0.06102', '12.18389', '-2.17197', '0.044943'] cost=9.5e-17
+   refined resid=None KILLS_ZERO=[] near=[]
+hit11: x=['-6.63465', '-0.16456', '-0.15762', '6.344052', '0.150567'] cost=1.2e-12
+   refined resid=None KILLS_ZERO=[] near=[]
+hit12: x=['-0.12620', '-0.54235', '7.923387', '-8.39278', '-0.54235'] cost=2.7e-21
+   refined resid=None KILLS_ZERO=[] near=[]
+hit13: x=['3.066488', '-0.17015', '-0.17015', '-3.19112', '-0.32610'] cost=7.7e-22
+   refined resid=None KILLS_ZERO=[] near=[]
+hit14: x=['-2.23574', '-5.58144', '0.446371', '0.446371', '0.447277'] cost=2.1e-12
+   refined resid=None KILLS_ZERO=[] near=[]
+hit15: x=['-0.89524', '-0.72940', '1.117017', '-6.28700', '-0.72940'] cost=1.4e-20
+   refined resid=None KILLS_ZERO=[] near=[]
+hit16: x=['-0.23499', '7.680577', '4.255364', '-1.03421', '7.680577'] cost=1.1e-18
+   refined resid=None KILLS_ZERO=[] near=[]
+hit17: x=['2.975647', '3.972020', '3.972014', '-0.33453', '-0.33606'] cost=5.6e-17
+   refined resid=None KILLS_ZERO=[] near=[]
+hit18: x=['0.311906', '-2.92091', '-2.91593', '-3.20609', '-3.21199'] cost=7.0e-13
+   refined resid=None KILLS_ZERO=[] near=[]
+hit19: x=['-0.26148', '3.812878', '3.812709', '-0.72561', '3.824334'] cost=2.3e-15
+   refined resid=None KILLS_ZERO=[] near=[]
+saved t367_refine_results.json

@@ -1,0 +1,53 @@
+== N1.sub0  (verify True)  deg R = 14
+   common factors:
+     KILL-circle-vacuous  ^2  s0**2 + 1
+     KILL-circle-vacuous  ^2  s1**2 + 1
+     KILL-circle-vacuous  ^2  s2**2 + 1
+     KILL-circle-vacuous  ^2  s3**2 + 1
+     KILL-circle-vacuous  ^2  s4**2 + 1
+     KILL-antipodal       ^2  s1*s3 + 1
+     KILL-antipodal       ^2  s2*s4 + 1
+     KILL-coincidence     ^2  s0 - s1
+     KILL-coincidence     ^2  s0 - s2
+   R factors:
+     num                  ^1 deg0  -4096
+     KILL-coincidence     ^1 deg1  s1 - s2
+     OTHER                ^1 deg13  s0**4*s1**3*s2**3*s3**2*s4 + s0**4*s1**3*s2**3*s3*s4**2 - s0**4*s1**3*s2**2*s3**2*s4**2 + 2*s0**4*s1**3*s2*s3*
+== N2.sub0  (verify True)  deg R = 4
+   common factors:
+     KILL-antipodal       ^2  s2*s4 + 1
+   R factors:
+     num                  ^1 deg0  4
+     KILL-circle-vacuous  ^1 deg2  s2**2 + 1
+     KILL-circle-vacuous  ^1 deg2  s4**2 + 1
+== N2.sub1  (verify True)  deg R = 12
+   common factors:
+     KILL-circle-vacuous  ^2  s0**2 + 1
+     KILL-circle-vacuous  ^2  s1**2 + 1
+     KILL-circle-vacuous  ^2  s3**2 + 1
+     KILL-antipodal       ^2  s1*s3 + 1
+     KILL-antipodal       ^2  s2*s4 + 1
+     KILL-coincidence     ^2  s0 - s1
+     KILL-circle-vacuous  ^1  s2**2 + 1
+     KILL-circle-vacuous  ^1  s4**2 + 1
+   R factors:
+     num                  ^1 deg0  -256
+     KILL-antipodal       ^1 deg2  s0*s3 + 1
+     KILL-coincidence     ^1 deg1  s1 - s2
+     KILL-coincidence     ^1 deg1  s1 - s4
+     OTHER                ^1 deg8  s0*s1**2*s2**3*s3*s4 - s0*s1**2*s2**3*s4**2 + s0*s1**2*s2**2*s3*s4**2 - s0*s1**2*s2**2*s4**3 + s0*s1**2*s2*s3*
+== N3.sub0  (verify True)  deg R = 14
+   common factors:
+     KILL-circle-vacuous  ^2  s0**2 + 1
+     KILL-circle-vacuous  ^2  s1**2 + 1
+     KILL-circle-vacuous  ^2  s2**2 + 1
+     KILL-circle-vacuous  ^2  s3**2 + 1
+     KILL-circle-vacuous  ^2  s4**2 + 1
+     KILL-antipodal       ^2  s0*s3 + 1
+     KILL-antipodal       ^2  s2*s4 + 1
+     KILL-coincidence     ^2  s0 - s1
+     KILL-coincidence     ^2  s1 - s2
+   R factors:
+     num                  ^1 deg0  -4096
+     OTHER                ^1 deg14  s0**4*s1**4*s2**3*s3**2*s4 + s0**4*s1**4*s2**3*s3*s4**2 - s0**4*s1**4*s2**2*s3**2*s4**2 + 2*s0**4*s1**4*s2*s3*
+saved t367_rep0_classification.json

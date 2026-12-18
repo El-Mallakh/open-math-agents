@@ -1,0 +1,8 @@
+       {s0=s2, s1=s4}: zeros in ['Q14']
+       {s1=s2, s3=s4}: zeros in ['Q8']
+FAMILY {s1=s4, s2=s3}: ALL THREE identically zero
+       {s0=s2, s1s3=-1}: zeros in ['Q14']
+
+slice num13 factor names: ['-1', 's2**2 + 1', 's0**4*s1**3*s2**2*s4**2 - 2*s0**4*s1**3*']
+slice num14 factor names: ['-1', 's2**2 + 1', 's1 - s2', 's0**4*s1**3*s2**2*s4**2 - 2*s0**4*s1**3*']
+SCAN DONE

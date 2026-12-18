@@ -7010,3 +7010,78 @@ commit e7855339df7+NOTES; beat ok).
   complete); (2) Lean kernelization of G/H SOS+slice kills (4 ring identities + case
   analysis - one reusable lemma, no per-rep re-proof); (3) List->Finset splice -> the
   last A2 axiom dies.
+
+## Turn 367 (2026-12-18) - rep0 coexistence system FULLY EXTRACTED: cap M + Q13/Q8/Q14, family identities exact, numerical census closed off all special loci
+
+Headline: the last open rep of the sBsB coexistence system (rep0) is no longer a
+mystery polynomial mess - it is an EXACT, classified, partly-identity-proven system
+{M=0, Q13=0, Q8=0, Q14=0} and a 404-start numerical census shows every real O(1)
+coexistence point sits on a kill locus or a non-kill special locus matching t361's
+census (0/819 GP-valid). This is the reduction-proof payload requested at the desk.
+
+### 1. Exact rep0 decomposition (t367_rep0_report.py -> t367_rep0_classification.json)
+- N1 = common1 * (-4096)(s1-s2) * Q13;  N3 = common3 * (-4096) * Q14.
+- N2 = nodeA * nodeB with nodeA = 4(s2s4+1)^2(s2^2+1)(s4^2+1) POSITIVE DEFINITE over R
+  (nodeA=0 <=> s2s4+1=0, an antipodal kill); nodeB = commonB * (-256)(s0s3+1)(s1-s2)(s1-s4) * Q8.
+- Q13 deg 13 (per-var (4,3,3,2,2)), Q8 deg 8 (per-var (1,2,3,1,3), BILINEAR in (s0,s3):
+  Q8 = C(s0s3-1) + A1 s0 + A2 s3), Q14 deg 14 (per-var (4,4,4,2,2)).
+  All irreducible over Q, pairwise coprime (verified). Stored: t367_qs.pkl, t367_qs_srepr.json.
+
+### 2. Cap equation M extracted + characterized (t367_cap.py, t367_cap_M.json)
+- M = cap_factored / (-8 * prod(s_i^2+1)): deg 8, IRREDUCIBLE over Q, degree exactly 2 in
+each variable, coprime to Q13/Q8/Q14. This is the missing "M=0" equation of t363's system.
+
+### 3. Family identities (ring-checkable => Lean-ready) (t367_components.py/.log, t367_familyscan.py/.log/.json)
+- Exhaustive scan of ALL coincidence/antipodal/mixed loci: the ONLY nontrivial family on
+  which the whole system vanishes identically is T1 = {s1=s4, s2=s3} (all three Q's AND M).
+- Diagonal {s0=s1=s2=s3=s4}: identically zero (kill s1=s2 inside).
+- T7 = {s0s1=-1, s1=s2=s4}: identically zero (kill s0=s1 inside).
+- {s2=s3, s0s4=-1}: M == 0 there identically (cap automatic on the hit15 locus).
+- SLICE IDENTITY (exact, ring-checkable): Q14 - (s1-s2)*Q13 = (s2s3+1)*Q12 with Q12 deg 12.
+  On {s3=-1/s2}: Q13 = -(s2^2+1)*B and Q14 = -(s2^2+1)(s1-s2)*B share the big factor B;
+  slice gcd(Q13,Q8,Q14) = (s2^2+1) only - vacuous over R (t367_slice.py/.log).
+
+### 4. Full-system numerical census (t367_full_probe.py/.log/.json; 404 starts)
+- CONV=370, POLISHED=106 at residual <1e-25 (least_squares + multi-start Newton, relation
+  table at 1e-6/1e-25). WITH_KILL=78, NO_KILL(empty) =28.
+- Every O(1) refined root lies on: (a) the origin (Q's have no constant term - Newton
+  attractor; all coincidental kills vanish there), (b) kill families {s0=s1=s2=a, s3=s4=-1/a}
+  (a in {sqrt(2/3), sqrt(9/5), sqrt(5/2),...}; kills s0=s1, s0=s2, s0s3+1 hold; Newton
+  stalls at 1e-11..1e-12 so relations read "near"), or (c) NON-KILL special loci:
+  {s2=s3, s0s4=-1} (18 roots), {s0s4=-1} (9), {s0s2=-1} (4), {s0=s3} (1),
+  {s0s1=-1, s3=s4} (1). Kill-pattern census in the .json.
+- Consistent with t361 census (819 converged, 0 GP-valid): the non-kill loci are
+  expected to be GP-degenerate (concyclic/coincide class) geometrically - needs the
+  s->point dictionary to confirm.
+
+### 5. Failed attempt (banked)
+- t367_modp_probe.py: mod-p Groebner (p=101) of the Q-system - sympy Buchberger stuck
+  >40 min, killed, no output. Do NOT retry without F4/F5 or Singular; degrees 13/8/14 x5 vars.
+
+### Lessons
+- L52 (candidate): the N_k factorization kill list is NOT the whole degeneracy story.
+  Cap M vanishes identically on every kill family found, and non-kill antipodal/diagonal
+  loci carry genuine coexistence zeros that must be GP-degenerate geometrically
+  (concyclic class), not kill-degenerate. Case analysis needs kills UNION concyclicity.
+- L53 (candidate): least_squares on the Q's alone is meaningless (underdetermined: 384
+  "hits"); the cap M is essential before any numerical hit counts as coexistence.
+
+### Artifacts (all .oma/scratch/, committed with -f)
+t367_rep0_report.py/.log + t367_rep0_classification.json; t367_extract_q.py/.log +
+t367_qs.pkl + t367_qs_srepr.json; t367_cap.py/.log + t367_cap_M.json;
+t367_components.py/.log; t367_familyscan.py/.log/.json; t367_slice.py/.log;
+t367_numeric_probe.py/.log/.json + t367_refine.py/.log + t367_refine2.py/.log +
+t367_refine_results.json + t367_refine2_results.json; t367_full_probe.py/.log/.json;
+t367_modp_probe.py/.log (failed); t367_save_roots.py/.log (writes t367_all_roots.json -
+full coordinate dump of every polished root).
+
+### NEXT queue (t368+)
+1. s->point dictionary (from t359/t362 derivations): PROVE the non-kill loci
+   ({s0s4=-1}, {s2=s3,s0s4=-1}, {s0s2=-1}, {s0=s3}, {s0s1=-1,s3=s4}) are GP-degenerate
+   (concyclic {0,1,3,4} class) - this CLOSES the rep0 case analysis:
+   coexistence => kills UNION concyclic => GP violation.
+2. Lean kernelization: family identities (T1/diagonal/T7 vanish; {s2=s3,s0s4=-1} cap
+   identity; slice identity Q14-(s1-s2)Q13=(s2s3+1)Q12) are pure ring checks - one
+   reusable lemma file, no per-rep re-proof.
+3. Reps 1-2 already killed (t366) => assemble the H3 solution once (1) lands;
+   then List->Finset splice -> last A2 axiom dies.
