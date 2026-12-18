@@ -1934,6 +1934,85 @@ theorem radii_ge_16 {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²))
     exact h3
   omega
 
+-- t339: census double-counting identity (queue item t338(2); scratch
+-- .oma/scratch/t339_sum3.lean r2 RC=0 zero warnings; python pre-check
+-- .oma/scratch/t339_design_probe.py). m_rho := number of circumradius-rho
+-- TRIPLES of X. Each triple has 3 members and each member a counts it in its
+-- own d_a, so the incidence swap gives the EXACT identity sum_a d_a = 3*m_rho
+-- (pure Finset arithmetic - NO general-position input). With da_sum_le
+-- (t337: sum_a d_a <= 1332) this yields Mtrip_le: m_rho <= 444 for EVERY
+-- radius - the census counting chain is complete:
+--   da_le' (t337) -> da_sum_le (t338) -> [identity t339] -> Mtrip_le (t339).
+-- Geometry probe (t339_design_probe.py, honest assessment for the live route):
+-- equal-circumradius 2-(v,3,2) designs ARE realizable at v=4 (4 points, 4
+-- blocks, each block circle excluding the 4th point) but NOT at v=6 in 10
+-- random restarts (suggestive, not proof); v=37 rigidity count ~70-71 eff
+-- dof vs 444 equal-circumradius equations (~6:1 overdetermined).
+
+/-- **m_rho**: number of circumradius-rho triples of X (census quantity;
+the per-radius design count of the t336 budget census). -/
+noncomputable def Mtrip (X : Finset ℝ²) (ρ : ℝ) : ℕ :=
+  ((X.powersetCard 3).filter (fun T => OnCircleOfRadius T ρ)).card
+
+/-- **Generic incidence double count** (no geometry): for any decidable
+predicate P on triples, summing fiber counts over points = 3 * total count,
+because every 3-subset of X has card 3. Toolkit: sum_boole (card = ite-sum),
+card_eq_sum_ite (subset indicator sum = card), sum_comm (swap), sum_const. -/
+lemma sum_card_filter_fibers {X : Finset ℝ²} {P : Finset ℝ² → Prop} [DecidablePred P] :
+    ∑ a ∈ X, ((((X.powersetCard 3).filter P)).filter (fun T => a ∈ T)).card
+      = 3 * ((X.powersetCard 3).filter P).card := by
+  set J := (X.powersetCard 3).filter P with hJ
+  calc ∑ a ∈ X, ((J.filter (fun T => a ∈ T)).card)
+      = ∑ a ∈ X, ∑ T ∈ J, if a ∈ T then 1 else 0 := by
+          refine Finset.sum_congr rfl (fun a _ => ?_)
+          exact (Finset.sum_boole (fun T => a ∈ T) J).symm
+    _ = ∑ T ∈ J, ∑ a ∈ X, if a ∈ T then 1 else 0 := Finset.sum_comm
+    _ = ∑ T ∈ J, T.card := by
+          refine Finset.sum_congr rfl (fun T hT => ?_)
+          have hT3 : T ∈ X.powersetCard 3 := (Finset.mem_filter.mp hT).1
+          have hTX : T ⊆ X := (Finset.mem_powersetCard.mp hT3).1
+          exact (Finset.card_eq_sum_ite hTX).symm
+    _ = ∑ _T ∈ J, 3 := by
+          refine Finset.sum_congr rfl (fun T hT => ?_)
+          have hT3 : T ∈ X.powersetCard 3 := (Finset.mem_filter.mp hT).1
+          exact (Finset.mem_powersetCard.mp hT3).2
+    _ = 3 * J.card := by
+          rw [Finset.sum_const]
+          simp [mul_comm]
+
+/-- **The census identity (exact form over `da`/`Mtrip`).** -/
+lemma da_sum_eq_three_mul_Mtrip {X : Finset ℝ²} (ρ : ℝ) :
+    ∑ a ∈ X, da X a ρ = 3 * Mtrip X ρ := by
+  have key : ∀ a : ℝ², a ∈ X →
+      da X a ρ = ((((X.powersetCard 3).filter (fun T => OnCircleOfRadius T ρ))).filter
+        (fun T => a ∈ T)).card := by
+    intro a _
+    show (((X.powersetCard 3).filter (fun T => a ∈ T ∧ OnCircleOfRadius T ρ)).card) =
+      ((((X.powersetCard 3).filter (fun T => OnCircleOfRadius T ρ))).filter
+        (fun T => a ∈ T)).card
+    congr 1
+    ext T
+    simp only [Finset.mem_filter]
+    tauto
+  calc ∑ a ∈ X, da X a ρ
+      = ∑ a ∈ X, ((((X.powersetCard 3).filter (fun T => OnCircleOfRadius T ρ))).filter
+          (fun T => a ∈ T)).card :=
+        Finset.sum_congr rfl (fun a ha => key a ha)
+    _ = 3 * ((X.powersetCard 3).filter (fun T => OnCircleOfRadius T ρ)).card :=
+        sum_card_filter_fibers (P := fun T => OnCircleOfRadius T ρ)
+    _ = 3 * Mtrip X ρ := by rw [Mtrip]
+
+/-- **Per-radius triple cap (census chain complete).** sum_a d_a <= 1332
+(t337) + the incidence identity => m_rho <= 444 for every radius rho. -/
+theorem Mtrip_le {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²))
+    (hX : X.card = 37) (ρ : ℝ) : Mtrip X ρ ≤ 444 := by
+  have h1 : ∑ a ∈ X, da X a ρ = 3 * Mtrip X ρ := da_sum_eq_three_mul_Mtrip ρ
+  have h2 : ∑ a ∈ X, da X a ρ ≤ 1332 := da_sum_le gp hX ρ
+  omega
+
+/-- Census constant pin (identity normalizer). -/
+lemma three_mul_444_pin : 3 * 444 = 1332 := by norm_num
+
 end OMA.Fiber827
 
 #print axioms OMA.Fiber827.pair_radius_fiber
@@ -1945,6 +2024,9 @@ end OMA.Fiber827
 #print axioms OMA.Fiber827.da_sum_le
 #print axioms OMA.Fiber827.EXRad_le
 #print axioms OMA.Fiber827.radii_ge_16
+#print axioms OMA.Fiber827.sum_card_filter_fibers
+#print axioms OMA.Fiber827.da_sum_eq_three_mul_Mtrip
+#print axioms OMA.Fiber827.Mtrip_le
 
 -- t334: twin rigidity block (scratch: .oma/scratch/t334_rigidity.lean, r2 RC=0)
 namespace OMA.Rigidity827

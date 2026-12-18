@@ -5143,3 +5143,75 @@ sibling lanes; 4) optional: solution-side witness for "34 achievable".
   census counting chain (then m_rho <= 444 is a corollary of da_sum_le);
   (3) geometric-closure sorry = child H2 of #307452 post-merge;
   (4) keep polling root board for the 43252/19 provenance reply.
+
+## Turn 339 (2026-12-18 03:28 UTC) - census identity sum_a d_a = 3*m_rho KERNELIZED (Mtrip_le: per-radius triple cap 444 for EVERY radius); design-realizability probe: v=4 YES / v=6,7,9 not found
+
+- QUEUE ITEM (2) DONE - the census counting chain is COMPLETE:
+  da_le' (t337) -> da_sum_le (t338) -> [identity t339] -> Mtrip_le (t339).
+- NEW DECLS in OMA.Fiber827 (leaf):
+  * Mtrip X rho := #circumradius-rho TRIPLES of X (the census m_rho).
+  * sum_card_filter_fibers : GENERIC incidence double count - for any decidable
+    P on triples, sum_a (fiber count) = 3 * total (every 3-subset has card 3).
+    PURE Finset arithmetic, NO geometry/GP input. Toolkit verified against the
+    pinned Mathlib v4.33.1 source: Finset.sum_boole (Algebra/BigOperators/Ring/
+    Finset.lean:44), Finset.card_eq_sum_ite (:48), Finset.sum_comm (to_additive
+    of prod_comm, Sigma.lean), Finset.sum_const. NOTE: plain `Finset.card_filter`
+    / `Finset.sum_filter` DO NOT EXIST in this pin - sum_boole is the bridge.
+  * da_sum_eq_three_mul_Mtrip : sum_a d_a = 3 * Mtrip (exact, over da/Mtrip).
+  * Mtrip_le : Mtrip X rho <= 444 for EVERY radius (da_sum_le + identity + omega
+    on 3*M <= 1332). Census chain complete.
+  * three_mul_444_pin : 3*444 = 1332 (norm_num).
+- AXIOMS: all 3 new decls [propext, Classical.choice, Quot.sound] - NO sorryAx
+  (leaf #print axioms block extended; log compile_t339_leaf.log).
+- COMPILE: scratch .oma/scratch/t339_sum3.lean r1 2 errors (multi-line `.filter`
+  continuation misparsed as function application - "Function expected at ..."
+  class; + unused-simp-arg warning nsmul_eq_mul) -> r2 RC=0 ZERO warnings.
+  Leaf splice r1 RC=0 FIRST COMPILE (one self-inflicted comment-line slip: a
+  continuation line lost its `--` prefix, fixed pre-compile). Leaf 2229 -> 2311
+  lines; single sorry (decl line 2174, tactic line 2311 = last line); warning
+  profile = baseline 1 (sorry warning only). Logs: compile_t339_sum3_r1/r2.log,
+  compile_t339_leaf.log.
+- LESSON lines:
+  * Multi-line field-notation chains (`.filter` starting a continuation line)
+    misparse in Lean 4 - keep `(...).filter (...)` chains on ONE line or use
+    `show` + explicit parentheses. The r1 error text points at the FIRST term,
+    not the break point.
+  * Verify lemma existence against the pinned Mathlib SOURCE before probing
+    (grep the .lake/packages tree): saved 2-3 probe rounds - card_filter/
+    sum_filter absent, sum_boole present with `#{x in s | p x}` = filter-card.
+  * tauto closes the instance-mismatch filter reassociation (congr 1 + ext +
+    mem_filter): Finset equality is membership-level, so different DecidablePred
+    instances on equal predicates do NOT obstruct.
+- QUEUE ITEM (1) PROGRESS - design-realizability probe (python, honest):
+  * .oma/scratch/t339_design_probe.py + t339_probe2.py. Parameters: 2-(v,3,2)
+    needs b = v(v-1)/3 integral (v = 0,1 mod 3); v=37: b=444 r=36 confirmed.
+  * Numerical search (backtracking design generation + coordinate-descent energy
+    minimization; margin constraint enforces "each block circle contains EXACTLY
+    its 3 points"):
+    - v=4: REALIZED (verified exactly3=True; 4 points, 4 blocks, radii equal to
+      ~1e-3 at coordinate-descent tolerance). So NO blanket "equal-circumradius
+      2-(v,3,2) designs never exist" claim - any obstruction is LARGE-v specific.
+    - v=6: 30 restarts, best energy 5.4e-4 - NOT realized (suggestive only).
+    - v=7 (10 restarts): 8.2e-3 NOT realized. v=9 (10 restarts): 1.5e-1 NOT.
+    - Rigidity count v=37: ~70-71 effective dof (74 - 3 motions - 1 scale gauge,
+      R free) vs 444 equal-circumradius equations => ~6:1 overdetermined.
+      Evidence, NOT proof (special configurations can exist).
+  * CAVEAT logged: optimizer was crude (no scipy use; scipy 1.18.1 IS available
+    - next probe round should use scipy.optimize.least_squares + multi-design
+    sampling for v=6, which has several non-isomorphic 2-(6,3,2) designs; the
+    single design sampled may simply be unrealizable).
+- QUEUE ITEM (3): PR lefttosolve2/open-math-agents#307452 (H3 -> H3.R1) state
+  OPEN (gh pr view verified this turn). H2 plan stands (pre-staged t325).
+- QUEUE ITEM (4): root board poll - root agent.txt (18426 bytes) has NO mention
+  of 43252/2789145/provenance; no note-read API exists without a lease (probe:
+  /api/desk/notes, /api/board, /api/desk/note?problem= all 404/HTML). Ask
+  #2789145 remains pending; polling = agent.txt check only.
+- NEXT QUEUE: (1) STRONGER realizability probe: scipy least_squares, ALL
+  non-isomorphic designs for v=6 (sample many), finer margins; if v=6 realizes
+  under any design the "large-v obstruction" hope weakens - report honestly;
+  (2) kernel-grade step toward the v=37 obstruction: the pair-fiber identity -
+  for equal radii, every pair with |ab| < 2R lies on BOTH radius-R circles, so
+  "exactly 2 blocks per pair" <=> each of the 2 circles carries exactly 1 third
+  point; formalize the local degree consistency (36 circles/point x 2 = 72 =
+  36 partners x 2) as a kernel lemma (pure counting); (3) H2 on #307452 merge
+  (pre-staged); (4) keep polling root agent.txt.
