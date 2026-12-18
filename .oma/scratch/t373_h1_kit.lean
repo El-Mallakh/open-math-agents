@@ -38,11 +38,16 @@ lemma prod_pred_le {s : Finset ℕ} (hn : s.Nonempty) (hs : ∀ p ∈ s, 2 ≤ p
     · have hs' : ∀ p ∈ s', 2 ≤ p := fun p hp => hs p (Finset.mem_insert_of_mem hp)
       have hle : (∏ p ∈ s', (p - 1)) ≤ (∏ p ∈ s', p) - 1 :=
         ih (Finset.nonempty_iff_ne_empty.mpr hse) hs'
-      calc (∏ p ∈ s', (p - 1)) * (a - 1)
-          ≤ ((∏ p ∈ s', p) - 1) * (a - 1) := by gcongr
-          _ ≤ (∏ p ∈ s', p) * a - 1 := by
-            have hP1 : 1 ≤ ∏ p ∈ s', p := by positivity
-            nlinarith
+      have hPpos : 0 < ∏ p ∈ s', p :=
+        Finset.prod_pos (fun p hp => by have := hs' p hp; omega)
+      calc (a - 1) * (∏ p ∈ s', (p - 1))
+          ≤ (a - 1) * ((∏ p ∈ s', p) - 1) := Nat.mul_le_mul (Nat.le_refl (a - 1)) hle
+        _ = a * ((∏ p ∈ s', p) - 1) - ((∏ p ∈ s', p) - 1) := by
+            rw [Nat.sub_mul, Nat.one_mul]
+        _ = a * (∏ p ∈ s', p) - a - ((∏ p ∈ s', p) - 1) := by
+            rw [Nat.mul_sub, Nat.mul_one]
+        _ ≤ a * (∏ p ∈ s', p) - a := Nat.sub_le _ _
+        _ ≤ a * (∏ p ∈ s', p) - 1 := Nat.sub_le_sub_left (by omega) _
 
 /-- Strict version: at least two elements. -/
 lemma prod_pred_lt {s : Finset ℕ} (hs : ∀ p ∈ s, 2 ≤ p) (hc : 2 ≤ s.card) :
@@ -54,33 +59,127 @@ lemma prod_pred_lt {s : Finset ℕ} (hs : ∀ p ∈ s, 2 ≤ p) (hc : 2 ≤ s.ca
     have ha2 : 2 ≤ a := hs a (Finset.mem_insert_self a s')
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     by_cases hse : s' = ∅
-    · subst hse; simp at hc; omega
+    · subst hse; simp at hc
     · have hs' : ∀ p ∈ s', 2 ≤ p := fun p hp => hs p (Finset.mem_insert_of_mem hp)
       have hle : (∏ p ∈ s', (p - 1)) ≤ (∏ p ∈ s', p) - 1 :=
         prod_pred_le (Finset.nonempty_iff_ne_empty.mpr hse) hs'
-      calc (∏ p ∈ s', (p - 1)) * (a - 1)
-          ≤ ((∏ p ∈ s', p) - 1) * (a - 1) := by gcongr
-          _ < (∏ p ∈ s', p) * a - 1 := by
-            have hP1 : 1 ≤ ∏ p ∈ s', p := by positivity
-            nlinarith
+      have hPpos : 0 < ∏ p ∈ s', p :=
+        Finset.prod_pos (fun p hp => by have := hs' p hp; omega)
+      have hP1 : 1 ≤ ∏ p ∈ s', p := by omega
+      have hmul : 2 ≤ a * (∏ p ∈ s', p) :=
+        calc (2 : ℕ) = 2 * 1 := by norm_num
+          _ ≤ a * (∏ p ∈ s', p) := Nat.mul_le_mul ha2 hP1
+      have hle' : a ≤ a * (∏ p ∈ s', p) :=
+        calc a = a * 1 := (Nat.mul_one a).symm
+          _ ≤ a * (∏ p ∈ s', p) := Nat.mul_le_mul (Nat.le_refl a) hP1
+      calc (a - 1) * (∏ p ∈ s', (p - 1))
+          ≤ (a - 1) * ((∏ p ∈ s', p) - 1) := Nat.mul_le_mul (Nat.le_refl (a - 1)) hle
+        _ = a * ((∏ p ∈ s', p) - 1) - ((∏ p ∈ s', p) - 1) := by
+            rw [Nat.sub_mul, Nat.one_mul]
+        _ = a * (∏ p ∈ s', p) - a - ((∏ p ∈ s', p) - 1) := by
+            rw [Nat.mul_sub, Nat.mul_one]
+        _ ≤ a * (∏ p ∈ s', p) - a := Nat.sub_le _ _
+        _ < a * (∏ p ∈ s', p) - 1 := by omega
 
-/-- Squarefree totient product identity (SORRY; route: prod_factorization_eq_prod_primeFactors
-    + Nat.totient_prime at each factor, multiplicativity over pairwise-coprime factors). -/
+/-- Squarefree totient product identity (PROVED: Mathlib Euler product formula
+    `Nat.totient_eq_div_primeFactors_mul` + `Nat.prod_primeFactors_of_squarefree`). -/
 lemma totient_eq_prod_pred_of_squarefree {n : ℕ} (hn : n ≠ 0) (hsq : Squarefree n) :
     Nat.totient n = ∏ p ∈ n.primeFactors, (p - 1) := by
-  sorry
+  rw [Nat.totient_eq_div_primeFactors_mul, Nat.prod_primeFactors_of_squarefree hsq,
+    Nat.div_self (Nat.pos_of_ne_zero hn), Nat.one_mul]
 
-/-- Squarefree n = product of its prime factors (SORRY; Mathlib squarefree route). -/
-lemma prod_primeFactors_eq {n : ℕ} (hn : n ≠ 1) (hsq : Squarefree n) :
-    ∏ p ∈ n.primeFactors, p = n := by
-  sorry
+/-- Squarefree n = product of its prime factors (PROVED: `Nat.prod_primeFactors_of_squarefree`). -/
+lemma prod_primeFactors_eq {n : ℕ} (hsq : Squarefree n) :
+    ∏ p ∈ n.primeFactors, p = n := Nat.prod_primeFactors_of_squarefree hsq
+
+/-- Product lemma: a Finset of naturals each = 2 (mod 3) has prod (q - 1) = 1 (mod 3).
+    (t374, PROVED standalone in t374_bandA_sieve.lean) -/
+lemma prod_pred_mod3 {s : Finset ℕ} (h : ∀ q ∈ s, q % 3 = 2) :
+    (∏ q ∈ s, (q - 1)) ≡ 1 [MOD 3] := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simp only [Finset.prod_empty]
+    exact Nat.ModEq.refl 1
+  | insert a s' ha ih =>
+    rw [Finset.prod_insert ha]
+    have ha2 : a % 3 = 2 := h a (Finset.mem_insert_self a s')
+    have h1 : (a - 1) ≡ 1 [MOD 3] := by
+      show (a - 1) % 3 = 1 % 3
+      norm_num
+      omega
+    have hP : (∏ q ∈ s', (q - 1)) ≡ 1 [MOD 3] :=
+      ih (fun q hq => h q (Finset.mem_insert_of_mem hq))
+    have := Nat.ModEq.mul h1 hP
+    simpa using this
+
+/-- Band-A sieve (t374, PROVED): squarefree n with 3 | n, 3 <= n and
+    n - 1 = k * phi(n) forces k = 1 (mod 3). Math record: phi = 2 * P with
+    P = prod over primeFactors.erase 3 (mul_prod_erase); no q | n, q != 3 with
+    q = 1 (mod 3) (else 3 | q-1 | P | phi | n-1 while 3 | n, so 3 | 1);
+    hence all q = 2 (mod 3), P = 1 (mod 3), and 2k = k*phi = n-1 = 2 (mod 3). -/
+lemma bandA_sieve {n k : ℕ} (hn : 3 ≤ n) (hsq : Squarefree n) (h3 : 3 ∣ n)
+    (hk : n - 1 = k * Nat.totient n) : k % 3 = 1 := by
+  have hφ : Nat.totient n = ∏ p ∈ n.primeFactors, (p - 1) := by
+    rw [Nat.totient_eq_div_primeFactors_mul, Nat.prod_primeFactors_of_squarefree hsq,
+      Nat.div_self (by omega : 0 < n), Nat.one_mul]
+  have h3mem : 3 ∈ n.primeFactors :=
+    Nat.mem_primeFactors.mpr ⟨by norm_num, h3, by omega⟩
+  have hφS : Nat.totient n = 2 * ∏ q ∈ n.primeFactors.erase 3, (q - 1) := by
+    rw [hφ, ← Finset.mul_prod_erase n.primeFactors (fun p => p - 1) h3mem]
+  have hclass : ∀ q ∈ n.primeFactors.erase 3, q % 3 = 2 := by
+    intro q hq
+    have hqP : q.Prime := Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase hq)
+    have hq3 : q ≠ 3 := Finset.ne_of_mem_erase hq
+    have hq2 : q % 3 ≠ 0 := by
+      intro hz
+      have h3q : 3 ∣ q := Nat.dvd_of_mod_eq_zero hz
+      rcases hqP.eq_one_or_self_of_dvd 3 h3q with h | h <;> omega
+    have hmod : q % 3 = 1 ∨ q % 3 = 2 := by
+      have := Nat.mod_lt q (by norm_num : 0 < 3)
+      omega
+    rcases hmod with h1 | h2
+    · have hq1 : (q - 1) % 3 = 0 := by omega
+      have h3dvd : 3 ∣ q - 1 := Nat.dvd_of_mod_eq_zero hq1
+      have h3dvdP : 3 ∣ ∏ x ∈ n.primeFactors.erase 3, (x - 1) :=
+        dvd_trans h3dvd (Finset.dvd_prod_of_mem (fun x => x - 1) hq)
+      have h3dvdφ : 3 ∣ Nat.totient n := by
+        rw [hφS]
+        obtain ⟨u, hu⟩ := h3dvdP
+        exact ⟨2 * u, by rw [hu]; ring⟩
+      obtain ⟨t, ht⟩ := h3dvdφ
+      obtain ⟨a, ha⟩ := h3
+      have hcontra : n - 1 = 3 * (k * t) := by rw [hk, ht]; ring
+      omega
+    · exact h2
+  have hPmodE : (∏ q ∈ n.primeFactors.erase 3, (q - 1)) ≡ 1 [MOD 3] :=
+    prod_pred_mod3 hclass
+  have hφE : Nat.totient n ≡ 2 [MOD 3] := by
+    rw [hφS]
+    have := Nat.ModEq.mul_left 2 hPmodE
+    simpa using this
+  have hkE : k * Nat.totient n ≡ n - 1 [MOD 3] := by
+    rw [hk]
+  have hn1E : n - 1 ≡ 2 [MOD 3] := by
+    have h0 : n % 3 = 0 := by
+      obtain ⟨a, ha⟩ := h3
+      omega
+    show (n - 1) % 3 = 2 % 3
+    norm_num
+    omega
+  have hfinal : k * 2 ≡ 2 [MOD 3] :=
+    (Nat.ModEq.mul_left k hφE).symm.trans (hkE.trans hn1E)
+  have hcong : (k * 2) % 3 = 2 % 3 := hfinal
+  have hfinal' : (k * 2) % 3 = 2 := by
+    rw [hcong]
+  omega
 
 /-- k=1 engine: phi(n) = n - 1 impossible for squarefree n with >= 2 prime factors. -/
 lemma engine {n : ℕ} (hn : 2 ≤ n) (hsq : Squarefree n) (hc : 2 ≤ n.primeFactors.card)
     (he : Nat.totient n = n - 1) : False := by
   have hφ : Nat.totient n = ∏ p ∈ n.primeFactors, (p - 1) :=
     totient_eq_prod_pred_of_squarefree (by omega) hsq
-  have hprod : ∏ p ∈ n.primeFactors, p = n := prod_primeFactors_eq (by omega) hsq
+  have hprod : ∏ p ∈ n.primeFactors, p = n := prod_primeFactors_eq hsq
   have hlt : ∏ p ∈ n.primeFactors, (p - 1) < n - 1 := by
     have h1 := prod_pred_lt (fun p hp => Nat.Prime.two_le (Nat.prime_of_mem_primeFactors hp)) hc
     have h2 : (∏ p ∈ n.primeFactors, p) - 1 = n - 1 := by rw [hprod]
@@ -88,7 +187,10 @@ lemma engine {n : ℕ} (hn : 2 ≤ n) (hsq : Squarefree n) (hc : 2 ≤ n.primeFa
   omega
 
 /-- H1 skeleton: 4 <= omega <= 13, odd squarefree composite => (n-1) % phi(n) != 0.
-    Bands A, B complete modulo the sorry'd ingredients; Band C k=2 = Cohen-Hagis band. -/
+    t374 state: totient identities PROVED (Mathlib Euler product), engine PROVED,
+    Band-A mod-3 sieve PROVED (bandA_sieve). Remaining documented sorries: the
+    three exact-ratio bounds (kbnd/kbnd3/kbnd2 - need sorted-prime product
+    machinery) and Band-C k=2 (Cohen-Hagis 1980 band). -/
 lemma h1_skeleton (n : ℕ) (hn3 : 3 ≤ n) (ho : Odd n) (hnp : ¬ n.Prime) (hsq : Squarefree n)
     (hc4 : 4 ≤ n.primeFactors.card) (hc13 : n.primeFactors.card ≤ 13) :
     (n - 1) % Nat.totient n ≠ 0 := by
@@ -103,7 +205,7 @@ lemma h1_skeleton (n : ℕ) (hn3 : 3 ≤ n) (ho : Odd n) (hnp : ¬ n.Prime) (hsq
     subst this; simp at hk; omega
   by_cases h3 : 3 ∣ n
   · -- BAND A (3 | n)
-    have sieved : k % 3 = 1 := by sorry -- mod-3 sieve (header record)
+    have sieved : k % 3 = 1 := bandA_sieve hn3 hsq h3 (by rw [hk, mul_comm])
     have kbnd : n < 4 * Nat.totient n := by sorry -- exact ratio 3.5281 < 4 for 3|n, w<=13
     have klt4 : k < 4 := by
       by_contra hkc; push Not at hkc
