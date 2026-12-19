@@ -7774,3 +7774,47 @@ new steps be taken by whoever; (3) hand to owner for a research bet on H3.
   `¬ BandCSol m C D` via bandC_elim + native_decide run + node-count examples; 13 sound_dead
   via cap-none decide checks; ordering: 41 first, 7 last with adapted counts); (4) compile the
   generated cert (parallel <=5 jobs cap); (5) wire into kit when PR #316291 merges.
+
+## Turn t12 (2026-12-18) - bandC_k2_dfs_core.lean COMPILES RC=0 (1064 lines, 1 sorry = bandCRec_sound as planned): okX0_false REBUILT from scratch (old hfin step was FALSE) + ~50 error-class fixes; r4:53 markers -> r5:13 -> r6:2 -> r7:RC=0
+- THE BIG ONE - bandC_okX0_false rebuild: the t11 proof's hfin step `A*(X0-1) <= (A+k)*(X0-rem-2)` is
+  DISPROVEN on paper (rem=0, A=5, k=3: 15 <= 8 false) - the whole old calc died with it. New route:
+  (1) NEW LEMMA bandC_bern_recip: (X+2)^rem * (X+1-rem) <= (X+1)^(rem+1) for X >= rem+3, clean
+  induction (step (X+2)(X-r) <= (X+1)(X+1-r), difference r+1 >= 1, via substitution + ring + omega).
+  (2) Floor algebra hB1 : A*X0*(X0+1) <= (A+k)*(X0-1)*(X0+1-rem) with t=(rem+1)A/k, k*t <= (rem+1)A:
+  polynomials M=(rem+1)t+rem^2+3rem+4, Q=t^2+(rem+6)t+4rem+8; identity eD: k(rem+1)Q + M =
+  k(t+1)M + E with E = t*(k(3rem+1)+rem+1) + k*(3rem^2+9rem+4) + (rem^2+3rem+4) >= 0 (sympy-derived;
+  first guess had 6*rem instead of 9*rem - Python check caught it, off by exactly 3*k*rem*t... 120 at
+  one probe); then eF regrouping + Nat.le_of_add_le_add_right + Nat.le_of_mul_le_mul_left cancellations.
+  Chain: bern * X0 + hB1 * (X0+1)^rem -> multiply-through by (X0+1-rem) > 0 -> cancel vs strict h.
+  Numeric validation BEFORE kernel work (standing lesson): 0 violations of the theorem over ~57k
+  (rem<=14, k<=14, A<=199) triples; worst relative margin 1.5e-4 (thin but exact-Nat provable).
+- Error-class census (all fixed, each with LESSON):
+  * omega/linarith/nlinarith do NOT ring-flatten products: C*P*(x*rest.prod)*w vs C*P*x*rest.prod*w
+    are DIFFERENT atoms -> after `simp only [List.prod_cons...] at heq` insert ring-regrouping
+    have+rw at heq (r_nec, c_nec). Same class: w*Dn vs Dn*w, x*(2DQ) vs 2DQ*x (rw comm at hyps).
+  * List.head! (x::rest) is an opaque omega atom -> prove reduced-form inequality then `simpa using`.
+  * subst on equalities between two locals (x = hi, lo+1 = hi) kills the WRONG variable ->
+    unknown-identifier cascades; replaced with rw-based contradiction spines (bandBsearch_spec).
+  * pow_succ rewrote the WRONG SIDE: rem+2 unifies with ?n+1 by defeq (both whnf succ(succ r)), so
+    `rw [pow_succ]` hit (x-1)^(rem+2) on the LHS first. FIX: explicit instance pow_succ (a) (n) + ring.
+  * `simp at h` CLOSES the goal when h simplifies to False -> trailing `omega` = "No goals" (2 places).
+  * simp [bandCTD_succ] normalized getD to getElem? form breaking atom matching -> rw [bandCTD_succ];
+    ih under dependent hj is an IMPLICATION -> `have ih' := ih (by omega)` before nlinarith.
+  * List.mem_cons_self / Nat.dvd_iff_mod_eq_zero are non-function terms in v4.33.1 (implicit args) ->
+    List.mem_cons.mpr (Or.inl rfl), .mp directly (9 sites).
+  * Nat.div_eq_of_eq_mul_right wants `E - 1 = Dn * w` (order!) -> mul_comm bridge; closed orientation-
+    agnostically via rw [eq] (works either way since both sides contain the pattern).
+  * `0 + (m-1) <= L` NOT defeq to `m-1 <= L` (Nat.add stuck on variable 2nd arg) -> bandC_elim now
+    passes (by omega) for the i+fuel bound and gained hm : 2 <= m (needed for 1 <= m-1 anyway).
+  * ring fails on truncated Nat subtraction (E*(w+1) - E) -> ring-have + omega; E*(w-1) identities via
+    cases w + simp + ring/omega; False-terms need False.elim for non-False goals (2 sites).
+  * `rw [<- hnc]` needs (2*D)*dG order vs dG*(2*D) -> mul_comm first (2 sites); `rw [<- mul_pow]`
+    can't see non-adjacent a^n*b^n -> forward mul_pow + ring; Nat.sub_add_cancel for x-1+1=x.
+- Status: 1064 lines, RC=0, single sorry at 1045 (bandCRec_sound) with the branch-analysis plan
+  comment in place (k=0 -> r_nec; cap none -> cap_nec+shape_down+bandCapPred_iff; okp lo false ->
+  c_nec+ok_iff+shape_down; head>=X0 -> okX0_false; head>bnd -> bandBsearch_spec; scan branch ->
+  all_true+mem_filter+mem_range' + child NodeSol rebuild (hinv via bandCTD/N_succ, hgi via
+  bandCG_step) + ih). Warnings: 4 cosmetic unused-variable (C/D/hA/hC binders) - clean at leaf time.
+- NEXT queue: (1) bandCRec_sound proof - 1-2 focused turns (unfold/split spine + child rebuild);
+  (2) 48-example cert generation (node-count cross-check vs JSON: 41 exact, 7 >=) + compile;
+  (3) kit wiring when PR #316291 merges.

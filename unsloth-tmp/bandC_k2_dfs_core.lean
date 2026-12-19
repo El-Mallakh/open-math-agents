@@ -83,11 +83,11 @@ theorem bandC_getD_mem (xs : List ℕ) (n : ℕ) (hn : n < xs.length) : xs.getD 
   have key : ∀ (l : List ℕ), ∀ m, m < l.length → l.getD m 0 ∈ l := by
     intro l
     induction l with
-    | nil => intro m hm; omega
+    | nil => intro m hm; simp at hm
     | cons a as ih =>
       intro m hm
       cases m with
-      | zero => simp [List.getD_cons_zero]
+      | zero => simp
       | succ m =>
         have this : as.getD m 0 ∈ as := ih m (by
           have : (a :: as).length = as.length + 1 := by simp
@@ -144,20 +144,27 @@ theorem bandBsearch_spec (pred : ℕ → Bool)
     rw [hred]
     refine ⟨hpt, by omega, by omega, ?_⟩
     intro x hx1 hx2 hpx
+    have hne : pred hi ≠ true := by rw [hph]; exact Bool.false_ne_true
     by_cases hxi : x = hi
-    · subst hxi
-      have hne : pred hi ≠ true := by rw [hph]; exact Bool.false_ne_true
+    · rw [hxi] at hpx
       exact absurd hpx hne
     · omega
   | succ f ih =>
     by_cases h : lo + 1 = hi
-    · subst h
-      have hred : bandBsearch pred lo hi (f + 1) = lo := by simp [bandBsearch, h]
+    · have hred : bandBsearch pred lo hi (f + 1) = lo := by
+        rw [show hi = lo + 1 from by omega]
+        simp [bandBsearch]
       rw [hred]
       refine ⟨hpt, by omega, by omega, ?_⟩
       intro x hx1 hx2 hpx
-      have : x = lo := by omega
-      omega
+      by_cases hxi : x ≤ lo
+      · exact hxi
+      · push Not at hxi
+        have hxi' : x = lo + 1 := by omega
+        rw [hxi'] at hpx
+        rw [h] at hpx
+        rw [hph] at hpx
+        exact False.elim (Bool.false_ne_true hpx)
     · have hmid1 : lo < (lo + hi) / 2 := by omega
       have hmid2 : (lo + hi) / 2 < hi := by omega
       have hmidge1 : 1 ≤ (lo + hi) / 2 := by omega
@@ -170,7 +177,7 @@ theorem bandBsearch_spec (pred : ℕ → Bool)
         refine ⟨hr1, by omega, by omega, ?_⟩
         intro x hx1 hx2 hpx
         by_cases hx3 : (lo + hi) / 2 ≤ x
-        · exact hr4 x (by omega) hx2 hx3
+        · exact hr4 x hx3 hx2 hpx
         · push Not at hx3
           omega
       · have hpm' : pred ((lo + hi) / 2) = false := by
@@ -183,8 +190,10 @@ theorem bandBsearch_spec (pred : ℕ → Bool)
         refine ⟨hr1, by omega, by omega, ?_⟩
         intro x hx1 hx2 hpx
         by_cases hx3 : (lo + hi) / 2 ≤ x
-        · have := hdc (by omega : 1 ≤ (lo + hi) / 2) hx3 hpx
-          omega
+        · have hcontr : pred ((lo + hi) / 2) = true :=
+              hdc (by omega : 1 ≤ (lo + hi) / 2) hx3 hpx
+          rw [hcontr] at hpm'
+          exact False.elim (Bool.false_ne_true hpm'.symm)
         · push Not at hx3
           exact hr4 x hx1 (by omega) hpx
 
@@ -248,7 +257,8 @@ theorem bandC_ok_iff (C D rem P Q x : ℕ) (hC : 1 ≤ C) :
         Q * (x - 1) * (x + 1) ^ rem * bandC_nG C D * C := by
       calc bandC_dG C D * (2 * D * Q * (x - 1) * (x + 1) ^ rem)
           = Q * (x - 1) * (x + 1) ^ rem * (bandC_dG C D * (2 * D)) := by ring
-        _ = Q * (x - 1) * (x + 1) ^ rem * (bandC_nG C D * C) := by rw [← hnc]; ring
+        _ = Q * (x - 1) * (x + 1) ^ rem * (bandC_nG C D * C) := by
+          rw [mul_comm (bandC_dG C D) (2 * D), ← hnc]
         _ = Q * (x - 1) * (x + 1) ^ rem * bandC_nG C D * C := by ring
     have h3 : bandC_dG C D * (C * P * x * (x + 2) ^ rem) =
         P * x * (x + 2) ^ rem * bandC_dG C D * C := by ring
@@ -290,7 +300,8 @@ theorem bandCapPred_iff (m i C D x : ℕ) (hC : 1 ≤ C) :
     have h2 : bandC_dG C D * (2 * D * bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i)) =
         bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i) * bandC_nG C D * C := by
       calc _ = bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i) * (bandC_dG C D * (2 * D)) := by ring
-        _ = bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i) * (bandC_nG C D * C) := by rw [← hnc]; ring
+        _ = bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i) * (bandC_nG C D * C) := by
+          rw [mul_comm (bandC_dG C D) (2 * D), ← hnc]
         _ = bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i) * bandC_nG C D * C := by ring
     have h3 : bandC_dG C D * (C * bandCTN i * x * (x + 2) ^ (m - 1 - i)) =
         bandCTN i * x * (x + 2) ^ (m - 1 - i) * bandC_dG C D * C := by ring
@@ -310,31 +321,33 @@ theorem bandC_shape_down (A B dG nG rem x y : ℕ)
   have hfx : y * (x - 1) ≥ x * (y - 1) := by
     obtain ⟨z, rfl⟩ : ∃ z, x = y + z := Nat.exists_eq_add_of_le hxy
     have hy1 : 1 ≤ y := by omega
-    have e1 : y + z - 1 = (y - 1) + z := by omega
-    have e2 : y + (y + z) - 1 = y + (y - 1) + z - 1 + 0 := by omega
-    calc y * (y + z - 1) = y * ((y - 1) + z) := by rw [e1]
-      _ = y * (y - 1) + y * z := by ring
-      _ ≥ y * (y - 1) + z * (y - 1) := Nat.add_le_add_left (Nat.mul_le_mul_right (y - 1) (by omega)) _
-      _ = (y + z) * (y - 1) := by ring
+    have e1 : y * (y + z - 1) = y * (y - 1) + y * z := by
+      have e1' : y + z - 1 = (y - 1) + z := by omega
+      rw [e1']; ring
+    have e2 : (y + z) * (y - 1) = y * (y - 1) + z * (y - 1) := by ring
+    have h2 : z * (y - 1) ≤ y * z := by
+      rw [Nat.mul_comm z (y - 1)]
+      exact Nat.mul_le_mul_right z (by omega : y - 1 ≤ y)
+    rw [e1, e2]
+    exact Nat.add_le_add_left h2 _
   have hgx : (y + 2) * (x + 1) ≥ (x + 2) * (y + 1) := by
     obtain ⟨z, rfl⟩ : ∃ z, x = y + z := Nat.exists_eq_add_of_le hxy
-    calc (y + 2) * (y + z + 1) = (y + 2) * (y + 1) + (y + 2) * z := by ring
-      _ ≥ (y + z + 2) * (y + 1) := by
-          have : (y + 2) * z ≥ (y + z + 2) * (y + 1) - (y + 2) * (y + 1) := by
-            have e : (y + z + 2) * (y + 1) = (y + 2) * (y + 1) + z * (y + 1) := by ring
-            rw [e]; omega
-          omega
-      _ = (y + z + 2) * (y + 1) := by ring
+    have e1 : (y + z + 2) * (y + 1) = (y + 2) * (y + 1) + z * (y + 1) := by ring
+    have e2 : (y + 2) * (y + z + 1) = (y + 2) * (y + 1) + z * (y + 2) := by ring
+    have h2 : z * (y + 1) ≤ z * (y + 2) :=
+      Nat.mul_le_mul (Nat.le_refl z) (by omega : y + 1 ≤ y + 2)
+    rw [e1, e2]
+    exact Nat.add_le_add_left h2 _
   have hpow : ((y + 2) * (x + 1)) ^ rem ≥ ((x + 2) * (y + 1)) ^ rem := by
     gcongr
   have hmul : y * (y + 2) ^ rem * (x - 1) * (x + 1) ^ rem ≥
       x * (x + 2) ^ rem * (y - 1) * (y + 1) ^ rem := by
     calc y * (y + 2) ^ rem * (x - 1) * (x + 1) ^ rem
         = (y * (x - 1)) * ((y + 2) * (x + 1)) ^ rem := by
-          rw [← mul_pow]; ring
+          rw [mul_pow]; ring
       _ ≥ (x * (y - 1)) * ((x + 2) * (y + 1)) ^ rem := Nat.mul_le_mul hfx hpow
       _ = x * (x + 2) ^ rem * (y - 1) * (y + 1) ^ rem := by
-          rw [← mul_pow]; ring
+          rw [mul_pow]; ring
   have hvx0 : 0 < B * (x - 1) * (x + 1) ^ rem * nG := by
     have hx1 : 1 ≤ x - 1 := by omega
     have : 0 < B := by omega
@@ -373,7 +386,7 @@ theorem bandC_step_id (x rem : ℕ) (hx : rem + 3 ≤ x) :
   have e1 : rem + 3 + z - 1 = rem + 2 + z := by omega
   have e2 : rem + 3 + z - rem - 3 = z := by omega
   have e3 : rem + 3 + z - rem - 2 = z + 1 := by omega
-  rw [e3, e1]
+  rw [e2, e3, e1]
   ring
 
 theorem bandC_pow_bound (x : ℕ) : ∀ rem, rem + 3 ≤ x →
@@ -396,7 +409,8 @@ theorem bandC_pow_bound (x : ℕ) : ∀ rem, rem + 3 ≤ x →
     intro hx
     have h1 := ih (by omega : rem + 3 ≤ x)
     have h3 : (x - rem - 3) * x ≤ (x - rem - 2) * (x - 1) := by
-      have := bandC_step_id x rem hx
+      have hid := bandC_step_id x rem (by omega)
+      rw [Nat.mul_comm x (x - rem - 3)] at hid
       omega
     have e1 : x - rem - 1 - 2 = x - rem - 3 := by omega
     calc (x - rem - 1 - 2) * x ^ (rem + 1 + 1)
@@ -405,8 +419,36 @@ theorem bandC_pow_bound (x : ℕ) : ∀ rem, rem + 3 ≤ x →
           Nat.mul_le_mul_right (x ^ (rem + 1)) h3
       _ = (x - rem - 2) * x ^ (rem + 1) * (x - 1) := by ring
       _ ≤ (x - 1) ^ (rem + 2) * (x - 1) := Nat.mul_le_mul_right (x - 1) h1
-      _ = (x - 1) ^ (rem + 1 + 1) := by
-          rw [pow_succ]; ring
+      _ = (x - 1) ^ (rem + 1 + 2) := by
+          rw [show rem + 1 + 2 = (rem + 2) + 1 from by omega, pow_succ (x - 1) (rem + 2)]
+
+-- * Bernoulli reciprocal bound powering the X0 lemma.
+theorem bandC_bern_recip (X : ℕ) : ∀ rem, rem + 3 ≤ X →
+    (X + 2) ^ rem * (X + 1 - rem) ≤ (X + 1) ^ (rem + 1) := by
+  intro rem
+  induction rem with
+  | zero => intro _; simp
+  | succ r ih =>
+    intro hx
+    have hXr : r + 3 ≤ X := by omega
+    have h1 := ih hXr
+    have hstep : (X + 2) * (X - r) ≤ (X + 1) * (X + 1 - r) := by
+      obtain ⟨z, hz⟩ : ∃ z, X = r + 3 + z := Nat.exists_eq_add_of_le hXr
+      subst hz
+      have e1 : r + 3 + z - r = z + 3 := by omega
+      have e2 : r + 3 + z + 1 - r = z + 4 := by omega
+      rw [e1, e2]
+      have e3 : (r + 3 + z + 2) * (z + 3) + (r + 1) = (r + 3 + z + 1) * (z + 4) := by ring
+      omega
+    calc (X + 2) ^ (r + 1) * (X + 1 - (r + 1))
+        = (X + 2) ^ r * ((X + 2) * (X - r)) := by
+          have e : X + 1 - (r + 1) = X - r := by omega
+          rw [e, pow_succ]
+          ring
+      _ ≤ (X + 2) ^ r * ((X + 1) * (X + 1 - r)) := Nat.mul_le_mul_left _ hstep
+      _ = (X + 1) * ((X + 2) ^ r * (X + 1 - r)) := by ring
+      _ ≤ (X + 1) * (X + 1) ^ (r + 1) := Nat.mul_le_mul_left _ h1
+      _ = (X + 1) ^ (r + 1 + 1) := by rw [pow_succ (X + 1) (r + 1)]; ring
 
 -- * X0: node-specific bound making the (C)-predicate false beyond it.
 /-- With `k > 0`, `A >= 1` and `X0 = rem+3+(rem+1)*A/k`, the (C)-inequality
@@ -416,60 +458,72 @@ theorem bandC_okX0_false (A k rem X0 : ℕ) (hA : 1 ≤ A) (hk : 0 < k)
     (hX0 : X0 = rem + 3 + (rem + 1) * A / k) :
     ¬ (A * X0 * (X0 + 2) ^ rem > (A + k) * (X0 - 1) * (X0 + 1) ^ rem) := by
   intro h
-  have hX3 : rem + 3 ≤ X0 := by rw [hX0]; omega
-  have hb := bandC_pow_bound X0 rem hX3
-  -- final monotonicity: A*(X0-1) ≤ (A+k)*(X0-rem-2)
-  have hq : X0 - rem - 2 = 1 + (rem + 1) * A / k := by rw [hX0]; omega
-  have hX01 : X0 - 1 = rem + 2 + (rem + 1) * A / k := by rw [hX0]; omega
-  have hfin : A * (X0 - 1) ≤ (A + k) * (X0 - rem - 2) := by
-    rw [hq, hX01]
-    have hd := Nat.div_add_mod ((rem + 1) * A) k
-    have hm := Nat.mod_lt ((rem + 1) * A) hk
-    have h1 : k * (1 + (rem + 1) * A / k) ≥ (rem + 1) * A + 1 := by omega
-    have eL : A * (rem + 2 + (rem + 1) * A / k) =
-        A * rem + 2 * A + A * ((rem + 1) * A / k) := by ring
-    have eR : (A + k) * (1 + (rem + 1) * A / k) =
-        A + A * ((rem + 1) * A / k) + k + k * ((rem + 1) * A / k) := by ring
-    rw [eL, eR]
-    have e3 : k * (1 + (rem + 1) * A / k) = k + k * ((rem + 1) * A / k) := by ring
-    have e4 : (rem + 1) * A = A * rem + A := by ring
-    omega
-  -- main inequality, cross-multiplied through the pow bound
-  have hmain : A * X0 * (X0 + 2) ^ rem ≤ (A + k) * (X0 - 1) * (X0 + 1) ^ rem := by
-    have hstep1 : (X0 + 2) * (X0 - 1) ≤ X0 * (X0 + 1) := by
-      obtain ⟨w', hw'⟩ : ∃ w', X0 = 3 + w' := ⟨X0 - 3, by omega⟩
-      subst hw'
-      ring_nf
+  have hX3 : rem + 3 ≤ X0 := by rw [hX0]; exact Nat.le_add_right _ _
+  have hbern : (X0 + 2) ^ rem * (X0 + 1 - rem) ≤ (X0 + 1) ^ (rem + 1) :=
+    bandC_bern_recip X0 rem hX3
+  -- key algebra: A*X0*(X0+1) <= (A+k)*(X0-1)*(X0+1-rem)
+  have hB1 : A * X0 * (X0 + 1) ≤ (A + k) * (X0 - 1) * (X0 + 1 - rem) := by
+    set t := (rem + 1) * A / k with ht
+    set r := (rem + 1) * A % k with hr
+    have hd : (rem + 1) * A = k * t + r := by
+      rw [ht, hr, Nat.div_add_mod]
+    have hm : r < k := by rw [hr]; exact Nat.mod_lt _ hk
+    have hfloor : A * (rem + 1) + 1 ≤ k * (t + 1) := by
+      have eA : (rem + 1) * A = A + rem * A := by ring
+      have eA2 : A * (rem + 1) = A + rem * A := by ring
+      have eK : k * (t + 1) = k * t + k := by ring
       omega
-    have hpow1 : ((X0 + 2) * (X0 - 1)) ^ rem ≤ (X0 * (X0 + 1)) ^ rem := by
-      gcongr
-    have hs1 : X0 * (X0 + 2) ^ rem * (X0 - 1) ^ rem ≤ X0 ^ (rem + 1) * (X0 + 1) ^ rem := by
-      calc X0 * (X0 + 2) ^ rem * (X0 - 1) ^ rem
-          = X0 * ((X0 + 2) * (X0 - 1)) ^ rem := by rw [mul_pow]; ring
-        _ ≤ X0 * (X0 * (X0 + 1)) ^ rem := Nat.mul_le_mul_left X0 hpow1
-        _ = X0 ^ (rem + 1) * (X0 + 1) ^ rem := by rw [mul_pow]; ring
-    have hM : 0 < (X0 - 1) ^ (rem + 1) * (X0 - rem - 2) := by
-      have h1 : 1 ≤ X0 - 1 := by omega
-      have h2 : 1 ≤ X0 - rem - 2 := by omega
-      positivity
-    apply Nat.le_of_mul_le_mul_right _ hM
-    calc A * X0 * (X0 + 2) ^ rem * ((X0 - 1) ^ (rem + 1) * (X0 - rem - 2))
-        = A * (X0 - rem - 2) * (X0 - 1) * (X0 * (X0 + 2) ^ rem * (X0 - 1) ^ rem) := by ring
-      _ ≤ A * (X0 - rem - 2) * (X0 - 1) * (X0 ^ (rem + 1) * (X0 + 1) ^ rem) :=
-          Nat.mul_le_mul_left _ hs1
-      _ = A * ((X0 - rem - 2) * X0 ^ (rem + 1)) * (X0 + 1) ^ rem * (X0 - 1) := by ring
-      _ ≤ A * (X0 - 1) ^ (rem + 2) * (X0 + 1) ^ rem * (X0 - 1) := by
-          apply Nat.mul_le_mul_left
-          exact Nat.mul_le_mul_right ((X0 + 1) ^ rem * (X0 - 1)) hb
-      _ = A * (X0 - 1) ^ (rem + 3) * (X0 + 1) ^ rem := by
-          rw [show rem + 3 = (rem + 2) + 1 from by omega, pow_succ]; ring
-      _ = (X0 - 1) ^ (rem + 2) * (X0 + 1) ^ rem * (A * (X0 - 1)) := by
-          rw [show rem + 3 = (rem + 2) + 1 from by omega, pow_succ]; ring
-      _ ≤ (X0 - 1) ^ (rem + 2) * (X0 + 1) ^ rem * ((A + k) * (X0 - rem - 2)) :=
-          Nat.mul_le_mul_left _ hfin
-      _ = (A + k) * (X0 - 1) * (X0 + 1) ^ rem * ((X0 - 1) ^ (rem + 1) * (X0 - rem - 2)) := by
-          rw [show rem + 2 = (rem + 1) + 1 from by omega, pow_succ]; ring
-  exact absurd hmain (by omega)
+    set M := (rem + 1) * t + rem ^ 2 + 3 * rem + 4 with hM
+    set Q := t ^ 2 + (rem + 6) * t + 4 * rem + 8 with hQ
+    have hG : A * M ≤ k * Q := by
+      have eD : k * (rem + 1) * Q + M = k * (t + 1) * M +
+          (t * (k * (3 * rem + 1) + rem + 1) + k * (3 * rem ^ 2 + 9 * rem + 4) +
+            (rem ^ 2 + 3 * rem + 4)) := by
+        simp only [hQ, hM]; ring
+      have hst2 : A * (rem + 1) * M + M ≤ k * (t + 1) * M := by
+        have hmm := Nat.mul_le_mul_right M hfloor
+        have e : (A * (rem + 1) + 1) * M = A * (rem + 1) * M + M := by ring
+        rwa [e] at hmm
+      have h4 : k * (rem + 1) * Q ≥ A * (rem + 1) * M := by omega
+      have eR1 : k * (rem + 1) * Q = (rem + 1) * (k * Q) := by ring
+      have eR2 : A * (rem + 1) * M = (rem + 1) * (A * M) := by ring
+      rw [eR1, eR2] at h4
+      exact Nat.le_of_mul_le_mul_left h4 (by omega)
+    have eX1 : X0 - 1 = rem + 2 + t := by rw [hX0]; omega
+    have eX2 : X0 + 1 - rem = t + 4 := by rw [hX0]; omega
+    have eX3 : X0 + 1 = rem + 4 + t := by rw [hX0]; omega
+    have eF : A * (rem + 3 + t) * (rem + 4 + t) + k * Q =
+        (A + k) * (rem + 2 + t) * (t + 4) + A * M := by
+      simp only [hQ, hM]; ring
+    have hfin2 : A * (rem + 3 + t) * (rem + 4 + t) + A * M ≤
+        (A + k) * (rem + 2 + t) * (t + 4) + A * M := by omega
+    have hgoal : A * (rem + 3 + t) * (rem + 4 + t) ≤
+        (A + k) * (rem + 2 + t) * (t + 4) := Nat.le_of_add_le_add_right hfin2
+    rw [eX2, eX3, eX1, hX0]
+    exact hgoal
+  have hpos : 0 < X0 + 1 - rem := by omega
+  have h1 : A * X0 * (X0 + 2) ^ rem * (X0 + 1 - rem) ≤ A * X0 * (X0 + 1) ^ (rem + 1) := by
+    have e : A * X0 * (X0 + 2) ^ rem * (X0 + 1 - rem)
+        = A * X0 * ((X0 + 2) ^ rem * (X0 + 1 - rem)) := by ring
+    rw [e]
+    exact Nat.mul_le_mul_left _ hbern
+  have h2 : A * X0 * (X0 + 1) ^ (rem + 1) ≤
+      (A + k) * (X0 - 1) * (X0 + 1 - rem) * (X0 + 1) ^ rem := by
+    have ep : (X0 + 1) ^ (rem + 1) = (X0 + 1) * (X0 + 1) ^ rem := pow_succ' _ _
+    rw [ep]
+    have e2 : A * X0 * ((X0 + 1) * (X0 + 1) ^ rem)
+        = (A * X0 * (X0 + 1)) * (X0 + 1) ^ rem := by ring
+    have e3 : (A + k) * (X0 - 1) * (X0 + 1 - rem) * (X0 + 1) ^ rem
+        = ((A + k) * (X0 - 1) * (X0 + 1 - rem)) * (X0 + 1) ^ rem := by ring
+    rw [e2, e3]
+    exact Nat.mul_le_mul_right _ hB1
+  have e4 : (A + k) * (X0 - 1) * (X0 + 1 - rem) * (X0 + 1) ^ rem
+      = (A + k) * (X0 - 1) * (X0 + 1) ^ rem * (X0 + 1 - rem) := by ring
+  have hstep : A * X0 * (X0 + 2) ^ rem * (X0 + 1 - rem) ≤
+      (A + k) * (X0 - 1) * (X0 + 1) ^ rem * (X0 + 1 - rem) :=
+    le_trans h1 (le_trans h2 (le_of_eq e4))
+  have hlt := Nat.mul_lt_mul_of_pos_right h hpos
+  omega
 
 -- * Leaf check (exact mirror of t380's rem==1 branch) and its no-solution content.
 def bandC_leafFound (C D P Q x : ℕ) : Bool :=
@@ -486,8 +540,13 @@ theorem bandC_leaf_no_sol (C D P Q x : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) (hQ : 
     ∀ w, bandC_leafFound C D P Q x = false →
       C * (P * x) * w = 2 * D * (Q * (x - 1)) * (w - 1) + 1 → x < w → False := by
   intro w hne heq hwx
-  have hP2 : 1 ≤ P * x := by nlinarith
-  have hE : 2 ≤ 2 * D * (Q * (x - 1)) := by nlinarith
+  have hE : 2 ≤ 2 * D * (Q * (x - 1)) := by
+    have h1 : 1 ≤ x - 1 := by omega
+    have h2 : 1 ≤ D * Q := by nlinarith
+    have h3 : 1 ≤ D * Q * (x - 1) := by nlinarith
+    have h4 : 2 ≤ 2 * (D * Q * (x - 1)) := by nlinarith
+    have e : 2 * D * (Q * (x - 1)) = 2 * (D * Q * (x - 1)) := by ring
+    rw [e]; exact h4
   have hw1 : 1 ≤ w := by omega
   set P2 := P * x with hP2d
   set Q2 := Q * (x - 1) with hQ2d
@@ -514,27 +573,37 @@ theorem bandC_leaf_no_sol (C D P Q x : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) (hQ : 
     have e1 : E * (w - 1) = E * w - E := by
       cases w with
       | zero => omega
-      | succ w => simp [Nat.succ_eq_add_one]; ring
+      | succ w =>
+        simp [Nat.succ_eq_add_one]
+        have e : E * (w + 1) = E * w + E := by ring
+        omega
     rw [e1] at heq
     have e3 : Dn * w = E * w - C * P2 * w := by
       rw [hDnd, Nat.sub_mul]
     have hle : C * P2 ≤ E := by omega
+    have hwE : E ≤ E * w := by
+      have := Nat.mul_le_mul_left E hw1
+      simpa using this
+    have ecm : w * Dn = Dn * w := Nat.mul_comm w Dn
     omega
   -- all leafFound components hold for wc = w, contradicting hne
   have hc2 : (E - 1) % Dn = 0 := by
+    have ecm : Dn * w = w * Dn := Nat.mul_comm Dn w
     have : Dn ∣ E - 1 := ⟨w, by omega⟩
-    exact Nat.dvd_iff_mod_eq_zero _ |>.mp this
+    exact Nat.dvd_iff_mod_eq_zero.mp this
   have hc3 : C * P2 * wc = E * (wc - 1) + 1 := by
     have hwc : wc = w := by
       rw [hWcd]
-      exact (Nat.div_eq_of_eq_mul_right hDn (by omega : E - 1 = w * Dn)).symm
+      rw [Nat.div_eq_of_eq_mul_right hDn
+        (by have ecm := Nat.mul_comm Dn w; omega : E - 1 = Dn * w)]
     rw [hwc]
     have : C * P2 * w = 2 * D * Q2 * (w - 1) + 1 := heq
     simpa [hEd, hQ2d, hP2d] using this
   have hc4 : x < wc := by
     have hwc : wc = w := by
       rw [hWcd]
-      exact (Nat.div_eq_of_eq_mul_right hDn (by omega : E - 1 = w * Dn)).symm
+      rw [Nat.div_eq_of_eq_mul_right hDn
+        (by have ecm := Nat.mul_comm Dn w; omega : E - 1 = Dn * w)]
     rw [hwc]; exact hwx
   exact hne ⟨hDn, hc2, hc3, hc4⟩
 
@@ -545,7 +614,7 @@ theorem bandC_prod_map_le (xs : List ℕ) (h : ∀ y ∈ xs, 1 ≤ y) :
   | nil => simp
   | cons y ys ih =>
     simp only [List.map_cons, List.prod_cons]
-    have hy1 : 1 ≤ y := h y (List.mem_cons_self y ys)
+    have hy1 : 1 ≤ y := h y (List.mem_cons.mpr (Or.inl rfl))
     have hys : ∀ z ∈ ys, 1 ≤ z := fun z hz => h z (List.mem_cons.mpr (Or.inr hz))
     calc (y - 1) * (ys.map (· - 1)).prod
         ≤ (y - 1) * ys.prod := Nat.mul_le_mul_left (y - 1) (ih hys)
@@ -561,14 +630,19 @@ theorem bandC_r_nec (C D P Q : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) (hP : 1 ≤ P)
   intro xs w hlen h41 hwx heq
   obtain ⟨x, rest, rfl⟩ : ∃ x rest, xs = x :: rest := by
     cases xs with
-    | nil => omega
+    | nil => simp at hlen
     | cons x rest => exact ⟨x, rest, rfl⟩
-  have hx41 : 41 ≤ x := h41 x (List.mem_cons_self x rest)
-  have hw : x < w := hwx x (List.mem_cons_self x rest)
+  have hx41 : 41 ≤ x := h41 x (List.mem_cons.mpr (Or.inl rfl))
+  have hw : x < w := hwx x (List.mem_cons.mpr (Or.inl rfl))
   simp only [List.prod_cons, List.map_cons, List.prod_cons] at heq
+  have eg1 : C * P * (x * rest.prod) * w = C * P * x * rest.prod * w := by ring
+  have eg2 : 2 * D * Q * ((x - 1) * (rest.map (· - 1)).prod) * (w - 1) =
+      2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * (w - 1) := by ring
+  rw [eg1, eg2] at heq
   -- leaf-prefix inequality: D2*Q*(x-1)*rest'.prod > C*P*x*rest.prod
   have hleaf : 2 * D * Q * (x - 1) * (rest.map (· - 1)).prod >
       C * P * x * rest.prod := by
+    have hx1 : 1 ≤ x - 1 := by omega
     have hQ2 : 1 ≤ Q * (x - 1) := by nlinarith
     have hE : 2 ≤ 2 * D * Q * (x - 1) * (rest.map (· - 1)).prod := by
       have : 1 ≤ (rest.map (· - 1)).prod := by
@@ -578,7 +652,11 @@ theorem bandC_r_nec (C D P Q : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) (hP : 1 ≤ P)
           have := h41 z (List.mem_cons.mpr (Or.inr hz))
           omega
         exact List.one_le_prod_of_one_le this
-      nlinarith
+      have h1 : 1 ≤ D * Q * (x - 1) := by nlinarith
+      have h2 : 1 ≤ D * Q * (x - 1) * (rest.map (· - 1)).prod := by nlinarith
+      have e : 2 * D * Q * (x - 1) * (rest.map (· - 1)).prod =
+          2 * (D * Q * (x - 1) * (rest.map (· - 1)).prod) := by ring
+      rw [e]; nlinarith
     have hw1 : 1 ≤ w := by omega
     have e1 : 2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * w =
         2 * D * Q * (rest.map (· - 1)).prod * (x - 1) * w := by ring
@@ -592,8 +670,7 @@ theorem bandC_r_nec (C D P Q : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) (hP : 1 ≤ P)
         | succ w => simp [Nat.succ_eq_add_one]; ring
       omega
     have h2 : 2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * (w - 1) + 1 =
-        C * P * x * rest.prod * w := by
-      linarith [heq]
+        C * P * x * rest.prod * w := heq.symm
     have h3 : 2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * w > C * P * x * rest.prod * w := by
       omega
     have h4 : 2 * D * Q * (x - 1) * (rest.map (· - 1)).prod > C * P * x * rest.prod := by
@@ -652,9 +729,11 @@ theorem bandC_r_nec (C D P Q : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) (hP : 1 ≤ P)
   have h6 : 2 * D * Q > C * P := by
     have hx1 : 0 < x - 1 := by omega
     have e1 : C * P * x ≥ C * P * (x - 1) + C * P := by
-      have : C * P * x = C * P * (x - 1) + C * P := by
-        have : x = (x - 1) + 1 := by omega
-        rw [this]; ring
+      have hx1 : 1 ≤ x := by omega
+      have h1 : C * P * (x - 1) + C * P = C * P * ((x - 1) + 1) := by
+        rw [Nat.mul_add, Nat.mul_one]
+      have h2 : (x - 1) + 1 = x := Nat.sub_add_cancel hx1
+      rw [h2] at h1
       omega
     have e2 : 2 * D * Q * (x - 1) > C * P * (x - 1) := by omega
     have e3 : 2 * D * Q * (x - 1) = (2 * D * Q) * (x - 1) := by ring
@@ -671,7 +750,10 @@ theorem bandC_r_nec (C D P Q : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) (hP : 1 ≤ P)
     omega
   have e3 : 2 * D * Q * x = x * (2 * D * Q) := by ring
   have e4 : C * P * x = x * (C * P) := by ring
-  omega
+  rw [e3] at e2
+  rw [e4] at h5
+  have hgoal : 2 * D * Q < x * (2 * D * Q - C * P) := by omega
+  simpa using hgoal
 
 -- * Factor and product bounds shared by (C)- and cap-necessity.
 theorem bandC_factor (x y : ℕ) (h : x + 2 ≤ y) : (y - 1) * (x + 2) ≥ y * (x + 1) := by
@@ -689,7 +771,7 @@ theorem bandC_prod_bound (x : ℕ) : ∀ (rest : List ℕ),
   | nil => simp
   | cons y ys ih =>
     intro hy
-    have hyx : x + 2 ≤ y := hy y (List.mem_cons_self y ys)
+    have hyx : x + 2 ≤ y := hy y (List.mem_cons.mpr (Or.inl rfl))
     have hys : ∀ z ∈ ys, x + 2 ≤ z := fun z hz => hy z (List.mem_cons.mpr (Or.inr hz))
     have h1 := ih hys
     have hf : (y - 1) * (x + 2) ≥ y * (x + 1) := bandC_factor x y hyx
@@ -721,7 +803,8 @@ theorem bandC_mem_getD : ∀ (l : List ℕ) (y : ℕ), y ∈ l →
     rcases List.mem_cons.mp hy with rfl | hy'
     · exact ⟨0, by simp, by simp⟩
     · obtain ⟨n, hn1, hn2⟩ := ih y hy'
-      exact ⟨n + 1, by simp [hn1], by simp [List.getD_cons_succ, hn2]⟩
+      exact ⟨n + 1, by simp only [List.length_cons]; omega,
+        by rw [List.getD_cons_succ, hn2]⟩
 
 -- * (C)-necessity: the solution's head passes the node's ok-predicate.
 theorem bandC_c_nec (C D : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) :
@@ -736,11 +819,11 @@ theorem bandC_c_nec (C D : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) :
   intro fuel P Q xs w hlen hf hP hQ h41 hpr hg hpw hwx heq
   obtain ⟨x, rest, rfl⟩ : ∃ x rest, xs = x :: rest := by
     cases xs with
-    | nil => omega
+    | nil => simp at hlen; omega
     | cons x rest => exact ⟨x, rest, rfl⟩
-  have hx41 : 41 ≤ x := h41 x (List.mem_cons_self x rest)
-  have hpx : Nat.Prime x := hpr x (List.mem_cons_self x rest)
-  have hwx' : x < w := hwx x (List.mem_cons_self x rest)
+  have hx41 : 41 ≤ x := h41 x (List.mem_cons.mpr (Or.inl rfl))
+  have hpx : Nat.Prime x := hpr x (List.mem_cons.mpr (Or.inl rfl))
+  have hwx' : x < w := hwx x (List.mem_cons.mpr (Or.inl rfl))
   have hw2 : x + 2 ≤ w := by
     by_contra hc
     push Not at hc
@@ -753,20 +836,24 @@ theorem bandC_c_nec (C D : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) :
   have hrest : ∀ y ∈ rest, x + 2 ≤ y := by
     intro y hy
     obtain ⟨n, hn1, hn2⟩ := bandC_mem_getD rest y hy
-    have e1 : xs.getD (n + 1) 0 = rest.getD n 0 := by
+    have e1 : (x :: rest).getD (n + 1) 0 = rest.getD n 0 := by
       rw [List.getD_cons_succ]
-    have e2 : xs.getD 0 0 + 2 * (n + 1) ≤ xs.getD (n + 1) 0 :=
-      bandC_gap_walk xs hg (n + 1) (by
-        have : xs.length = rest.length + 1 := by simp
+    have e2 : (x :: rest).getD 0 0 + 2 * (n + 1) ≤ (x :: rest).getD (n + 1) 0 :=
+      bandC_gap_walk (x :: rest) hg (n + 1) (by
+        have hl : (x :: rest).length = rest.length + 1 := by simp
         omega)
-    have e3 : xs.getD 0 0 = x := by simp
+    have e3 : (x :: rest).getD 0 0 = x := by simp
     omega
   simp only [List.prod_cons, List.map_cons, List.prod_cons] at heq
+  have eg1 : C * P * (x * rest.prod) * w = C * P * x * rest.prod * w := by ring
+  have eg2 : 2 * D * Q * ((x - 1) * (rest.map (· - 1)).prod) * (w - 1) =
+      2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * (w - 1) := by ring
+  rw [eg1, eg2] at heq
   have hAB : C * P * x * rest.prod * w >
       2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * (w - 1) := by omega
   have hpb := bandC_prod_bound x rest hrest
   have hleaf : (w - 1) * (x + 2) ≥ w * (x + 1) := bandC_factor x w hw2
-  have hfuel : fuel = rest.length + 1 := by simp [hlen]
+  have hfuel : fuel = rest.length + 1 := by rw [← hlen]; simp
   have hbig : (2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * (w - 1)) * (x + 2) ^ fuel ≥
       (2 * D * Q * (x - 1) * rest.prod * w) * (x + 1) ^ fuel := by
     rw [hfuel, pow_succ, pow_succ]
@@ -805,19 +892,21 @@ theorem bandCTD_pos (j : ℕ) (hj : j ≤ bandCG.length) : 1 ≤ bandCTD j := by
   | zero => simp [bandCTD]
   | succ j ih =>
     have hj' : j < bandCG.length := by omega
+    have ih' := ih (by omega)
     have h41 : 41 ≤ bandCG.getD j 0 := bandCG_getD_ge_41 j hj'
-    simp [bandCTD_succ]
+    rw [bandCTD_succ]
     have : 1 ≤ bandCG.getD j 0 - 1 := by omega
-    nlinarith [ih]
+    nlinarith [ih']
 
 theorem bandCTN_pos (j : ℕ) (hj : j ≤ bandCG.length) : 1 ≤ bandCTN j := by
   induction j with
   | zero => simp [bandCTN]
   | succ j ih =>
     have hj' : j < bandCG.length := by omega
+    have ih' := ih (by omega)
     have h41 : 41 ≤ bandCG.getD j 0 := bandCG_getD_ge_41 j hj'
-    simp [bandCTN_succ]
-    nlinarith [ih]
+    rw [bandCTN_succ]
+    nlinarith [ih']
 
 theorem bandC_cap_nec (m C D i : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) (hi : i ≤ bandCG.length) :
     ∀ {P Q x : ℕ} {rest : List ℕ} {w : ℕ},
@@ -844,7 +933,7 @@ theorem bandC_cap_nec (m C D i : ℕ) (hC : 1 ≤ C) (hD : 1 ≤ D) (hi : i ≤ 
     have hbig : (2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * (w - 1)) *
         (bandCTD i * (x + 2) ^ k) ≥
         (bandCTD i) * (2 * D * Q * (x - 1) * rest.prod * w * (x + 1) ^ k) := by
-      rw [hk, pow_succ]
+      rw [hk, pow_succ, pow_succ]
       have e1 : 2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * (w - 1) *
           (bandCTD i * ((x + 2) ^ rest.length * (x + 2))) =
           bandCTD i * (2 * D * Q * (x - 1)) *
@@ -900,7 +989,7 @@ theorem bandC_all_true {α : Type} : ∀ (l : List α) (f : α → Bool), l.all 
     rw [h1] at h
     have h2 : f a = true ∧ as.all f = true := by
       simpa using h
-    rcases hx with rfl | hx
+    rcases List.mem_cons.mp hx with rfl | hx
     · exact h2.1
     · exact ih f h2.2 x hx
 
@@ -974,6 +1063,6 @@ theorem bandCRec_sound (m C D : ℕ) :
     --   hgi + bandCTD/N_succ, hgi via bandCG_step) and applies ih.
     sorry
 
-theorem bandC_elim (m C D : ℕ) (hG : m - 1 ≤ bandCG.length) (hC : 1 ≤ C) (hD : 1 ≤ D)
-    (hrun : (bandC_rootRun m C D).1 = true) : ¬ BandCSol m C D :=
-  bandCRec_sound m C D (m - 1) 0 39 1 1 (by omega) hG hrun
+theorem bandC_elim (m C D : ℕ) (hm : 2 ≤ m) (hG : m - 1 ≤ bandCG.length) (hC : 1 ≤ C)
+    (hD : 1 ≤ D) (hrun : (bandC_rootRun m C D).1 = true) : ¬ BandCSol m C D :=
+  bandCRec_sound m C D (m - 1) 0 39 1 1 (by omega) (by omega) hrun
