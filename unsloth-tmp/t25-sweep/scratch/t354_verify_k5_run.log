@@ -1,0 +1,4 @@
+k5_type0 conv: 200 hits: 0 buckets: {'<1e-9': 174, '1e-9..1e-6': 26, '1e-6..1e-4': 0, '1e-4..1e-2': 0, '>1e-2': 0} which: {}
+k5_type1 conv: 200 hits: 8 buckets: {'<1e-9': 172, '1e-9..1e-6': 20, '1e-6..1e-4': 8, '1e-4..1e-2': 0, '>1e-2': 0} which: {'conc': 2, 'coll': 6}
+k6_type0 conv: 200 hits: 2 buckets: {'<1e-9': 163, '1e-9..1e-6': 35, '1e-6..1e-4': 2, '1e-4..1e-2': 0, '>1e-2': 0} which: {'coll': 2}
+DONE

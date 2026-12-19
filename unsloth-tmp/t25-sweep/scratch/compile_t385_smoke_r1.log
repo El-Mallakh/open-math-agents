@@ -1,0 +1,225 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:16:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:21:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:26:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:31:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:36:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:41:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:46:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:51:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:56:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:61:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:66:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:71:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:76:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:81:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:86:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:91:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:96:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:101:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:106:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:111:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:116:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:121:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:126:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:131:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen_t385_smoke.lean:136:4: error: Function expected at
+  t385_gapCheckBool
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  125067215
+
+Hint: The identifier `t385_gapCheckBool` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.

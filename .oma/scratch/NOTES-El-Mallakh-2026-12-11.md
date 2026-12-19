@@ -8532,3 +8532,45 @@ proof; decide_eq_true_iff carries the Bool hypotheses.
    + split-cert rebuild -> RC=0 -> facP chain -> soundness Step-2/3 sorry discharge.
 4. beq lemma direction CONFIRM: Nat.beq_eq_true_eq (Rat/Defs.lean:259 hit) for
    (prod == N0) = true -> prod = N0.
+
+## Turn t25 (2026-12-19) - UPLOAD SWEEP #2 (.oma side): 273 never-uploaded files mirrored to unsloth-tmp/t25-sweep (190 flat incl. 88 zero-byte watcher logs + 5 archives of gen chunks); clone side re-verified 93/93; desk notes t352/t362/t363 finally up
+
+### What went up (unsloth-tmp/t25-sweep/, MANIFEST.md has the full sha256 table)
+- t24 swept the BUILD CLONE (/c/fc) only. This pass sweeps the repo's own gitignored .oma/
+  tree - invisible to git status, found via `git ls-files --others`. 274 files whose sha256
+  is absent from all 105,321 hashed tracked files; 273 mirrored, byte-verified.
+- Flat (190): desk_note_t352/t362/t363.md (3 never-uploaded desk notes), tmp_t349_root_agent.txt
+  (22 KB) + tmp_t351/t359 agent txt, GapCheckBase.lean (t385 kernel base), H_expr.py, the
+  bandC_k2 cert set (dfs_cert, death_cert, soundcaps, certgen/splitgen t14/t15), 57 compile
+  logs (t349-t385 evidence), run_t385_watch.sh, .oma/batch/files/<3 hashes> (B2 split of
+  arxiv-2309.16252.R3.H2 Lean fragments), .oma/seen/Erdos827 marker, and 88 ZERO-BYTE logs
+  (gen_t384_000..065.log + 22 compile logs) recovered by a size==0 second pass.
+- Archives (gen chunks, 11.4x gz, extract-verified member-by-member): gen_t384 (101 files,
+  34.0 MB), gen_t385 (36, 1.3 MB), gen_t386_facp (32, 16.1 MB), data_t383 (pratt certs,
+  4.2 MB), gen_misc (facp_watch_v2.log). Generators that regenerate them are already tracked
+  (t384_gen.py, t384_emit.py, t386_gen_facp.py) - archives are insurance, not the only copy.
+- Skipped: .oma/batch-index.ipVXjd (17 MB transient site index, >1MB reproducible-dump rule),
+  14 pycache. No strays outside .oma. No true name collisions (the 68 "collisions" were
+  same-named files that already had identical tracked copies).
+
+### Clone side re-check
+93 untracked files in /c/fc/formal-conjectures: 92 identical to tracked t24-era copies;
+GapCheckBase.lean identical across clone / .oma/scratch / mirror (sha c264b579...). t24's
+36-file sweep needed no redo. Clone "modified tracked" = docbuild deletions + lakefile.toml
+M - checkout artifacts, not work.
+
+### LESSON lines
+- EMPTY FILES HASH-MATCH ANY EMPTY FILE: the sha256-missing scan silently "already uploaded"
+  88 zero-byte logs. Any hash-diff sweep needs a size==0 (and ideally size-class) second pass.
+- .oma/ is gitignored: untracked scratch work is invisible to `git status`. The only reliable
+  probe is `git ls-files --others` (+ prune the formal-conjectures symlink/submodule, per t24).
+- Generated chunks are worth archiving even when regenerate-able: 575 MB -> 50 MB gz, and the
+  "regenerate-able" claim (t23) silently depended on generators staying tracked forever.
+
+### Pipeline state (unchanged from t24, re-confirmed)
+gen/logs/RESULTS385.txt = 0 bytes: the t385 watcher died before writing a line. Batch chain
+still stalled, machine idle; restart plan (t385 -P 4 -> t386 -> t384 rerun tail) still gated.
+
+### NEXT queue
+1. User go-ahead to arm the batch restart (t385 -P 4, t386, t384 rerun tail).
+2. Nothing left un-uploaded on either side as of this sweep (MANIFEST.md is the checklist).
