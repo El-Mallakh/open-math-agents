@@ -23,10 +23,19 @@ def ratio(S):
     for p in S: r *= Fraction(p, p-1)
     return r
 
-def cap_X(i, m, nG, dG, hi=1000000):
+G13 = [41,43,47,53,59,61,67,71,73,79]   # minimal prime config: x_k >= G13[k] by induction
+
+def cap_X(j, m, nG, dG, hi=1000000):
+    """SOUND level-j cap: prefix UB T_j = prod_{k<j} g_k/(g_k-1) (since x_k >= g_k and
+    y/(y-1) is decreasing), then ratio(x) * ((x+2)/(x+1))^(m-1-j) for the remaining
+    factors (each future prime y >= x+2 contributes at most (x+2)/(x+1)-type factor).
+    LHS/RHS is strictly decreasing in x >= 41, so scan-with-break is exact."""
+    tn, td = 1, 1
+    for k in range(j): tn *= G13[k]; td *= G13[k]-1
+    k = m - 1 - j
     last = None
     for x in range(41, hi+1):
-        if x**i * (x+2)**(m-i) * dG > (x-1)**i * (x+1)**(m-i) * nG: last = x
+        if tn * x * (x+2)**k * dG > td * (x-1) * (x+1)**k * nG: last = x
         else: break
     return last
 
@@ -55,6 +64,11 @@ def replay_dfs(T, m, C, D2, caps):
         nodes += 1
         rem = m - i - 1
         lo = max(41, prev + 2)
+        # (R) leaf-necessity: a completion needs Dn = D2*Qfull - C*Pfull > 0 at the leaf;
+        # ratios grow along the search, so x*(D2*Q - C*P) > D2*Q is necessary for every child.
+        k = D2*Q - C*P
+        if k <= 0: return
+        lo = max(lo, D2*Q//k + 1)
         for x in PRIMES[bisect_left(PRIMES, lo):]:
             if x > caps[i]: break
             P2 = P*x; Q2 = Q*(x-1)
@@ -72,7 +86,7 @@ def replay_dfs(T, m, C, D2, caps):
                             print("  !! SOLUTION", T, m, xs+[x,w], flush=True)
             else:
                 rec(i+1, x, P2, Q2, xs+[x])
-    rec(0, 40, 1, 1, [])
+    rec(0, 39, 1, 1, [])   # root sentinel 39 => lo = max(41, 41) = 41 (x0=41 legal)
     return sols, nodes
 
 def brute_m3(T, m, C, D2, caps):
@@ -125,7 +139,7 @@ def main():
     assert mine == theirs, "skeleton set mismatch"
     print("SKELETON SET MATCH: %d skeletons re-enumerated independently" % len(mine), flush=True)
 
-    n_dp = n_cd = n_dfs = n_brute = 0; tot_nodes = 0
+    n_dp = n_cd = n_dfs = n_brute = n_sdead = 0; tot_nodes = 0
     for e in sk:
         T, m, C, D = e["T"], e["m"], e["C"], e["D"]
         D2 = 2*D
@@ -139,23 +153,29 @@ def main():
         elif e["cls"] == "cap_dead":
             G = Fraction(D2, C); nG, dG = G.numerator, G.denominator
             i = e["dead_level"]
-            assert cap_X(i, m, nG, dG) is None, "cap not dead at recorded level"
-            for j in range(1, i): assert cap_X(j, m, nG, dG) is not None
+            # SOUND deadness: some searched level j has sound cap None (pred fails at x=41)
+            deads = [j for j in range(0, m-1) if cap_X(j, m, nG, dG) is None]
+            assert deads, "sound cap never dead"
             n_cd += 1
         else:
             G = Fraction(D2, C); nG, dG = G.numerator, G.denominator
-            caps = [cap_X(j, m, nG, dG) for j in range(1, m)]
-            assert caps == e["caps"], "caps mismatch"
-            assert all(c is not None for c in caps)
+            caps = [cap_X(j, m, nG, dG) for j in range(0, m-1)]
+            if any(c is None for c in caps):
+                # re-classified sound-dead by the fixed (sound-prefix) caps
+                n_sdead += 1
+                print("  SOUND-DEAD reclass: omega=%d T=%s m=%d level=%d" %
+                      (e["omega"], e["T"], m, caps.index(None)), flush=True)
+                continue
             sols, nodes = replay_dfs(T, m, C, D2, caps)
             assert sols == 0
             tot_nodes += nodes
             if m == 3:
                 n_brute += brute_m3(T, m, C, D2, caps)
             n_dfs += 1
-    print("VERIFY: death_pair=%d cap_dead=%d dfs=%d (nodes=%d) m3_brute_solutions=%d TOTAL_SOLUTIONS=0"
-          % (n_dp, n_cd, n_dfs, tot_nodes, n_brute), flush=True)
-    assert (n_dp, n_cd, n_dfs) == (623, 5, 48)
+    print("VERIFY: death_pair=%d cap_dead=%d sound_dead_reclass=%d dfs=%d (nodes=%d) m3_brute_solutions=%d TOTAL_SOLUTIONS=0"
+          % (n_dp, n_cd, n_sdead, n_dfs, tot_nodes, n_brute), flush=True)
+    assert (n_dp, n_cd) == (623, 5)
+    assert n_dfs + n_sdead == 48
     print("ALL CHECKS PASSED in %.1fs -- BAND-C k=2 (m>=3) CERTIFICATE VERIFIED" % (time.time()-t0), flush=True)
 
 if __name__ == "__main__":

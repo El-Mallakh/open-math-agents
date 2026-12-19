@@ -7648,3 +7648,58 @@ new steps be taken by whoever; (3) hand to owner for a research bet on H3.
   48/676; (2) when PR #316291 merges: take H1, wire kit + bandC_k2_death_cert into
   proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean, discharge the last sorry; (3) desk note POST +
   beat with the new lease (this turn).
+
+## Turn 10 (2026-12-18) - Band-C k=2 SOUNDNESS REPAIR: two holes found via Lean-formalization drill, both fixed; 48-DFS elimination RE-VERIFIED with sound caps (13 sound-dead + 35 dfs'd, 559,077 nodes, 0 solutions); independent verifier PASSED with identical node count
+- WHY: formalizing the 48-dfs elimination forced re-derivation of every pruning rule; two
+  soundness holes fell out BEFORE any Lean was written (this is the formalization step paying off):
+  * HOLE 1 (unsound caps): `cap_X(i)` bounded level-i via `ratio(x)^i` for the PREFIX, but prefix
+    elements x_k < x_i have ratio(x_k) > ratio(x_i) - the prefix was UNDER-estimated, so the old
+    cap pruned branches no proven inequality excluded. SOUND fix: prefix UB T_j = prod_{k<j}
+    g_k/(g_k-1), g = [41,43,47,53,...] minimal config (x_k >= g_k by induction on prime gaps >= 2;
+    y/(y-1) decreasing). Sound level-j predicate: T_j * ratio(x) * ((x+2)/(x+1))^(m-1-j) > G
+    (each future prime y >= x+2 contributes ratio(y) <= (x+2)/(x+1) = ratio(x+2); leaf w >= x+2
+    contributes w/(w-1) <= (x+2)/(x+1); equation gives ratio_full * w/(w-1) > G). LHS/RHS strictly
+    decreasing in x => scan/bisect exact.
+  * HOLE 2 (root sentinel): `rec(0, 40, ...)` with `lo = max(41, prev+2)` gives lo = 42 at the
+    root - the legal value x_0 = 41 was NEVER scanned in t378's replay NOR t379's verifier replay
+    (nor t380's first control). Every "0 solutions" claim had this level-0 hole. Fix: sentinel 39.
+    Also fixed `bisect_right(...)+1` off-by-one (scanned one prime past the boundary/cap - harmless
+    superset but wasted work; removed). Verifier cap indexing `range(1,m)` -> `range(0,m-1)` to
+    match search levels 0..m-2.
+- NEW PRUNE (R) leaf-necessity (sound, replaces deep-level caps): a solution needs
+  Dn = D2*Qfull - C*Pfull > 0 at the leaf; ratio_full > 1 => C*P < D2*Q necessary at EVERY prefix;
+  ratios grow => x*(D2*Q - C*P) > D2*Q necessary for every child => lo >= D2*Q//k + 1, k = D2*Q - C*P.
+- RESULTS (t380_soundcaps.py, RC=0, 432.7s): 48 dfs -> 13 SOUND-DEAD (caps alone, sound predicate
+  fails at x=41; omega=11 x1, 12 x5, 13 x7 - identical set from both implementations) + 35 dfs'd
+  via (C)+(R)+sound caps+exact leaf solve = 0 solutions, 559,077 nodes total. Heaviest:
+  omega=13 T=[5,7,13,17,19,23,37] m=6, 406,107 nodes, 272.6s. All 5 original cap_dead re-confirmed
+  sound-dead (at earlier levels than certgen recorded).
+- POSITIVE CONTROLS (mechanism validation, both PASS): m=3 planted [41,43,47] -> extgcd Diophantine
+  solve C=16741 D2=17950 (C*P = D2*Q + 1), caps [42,43], machinery recovers leaf w=47 at level [2];
+  m=4 planted [41,43,47,53] -> C=14897 D2=16280, caps [44,46,48], recovers w=53 at level [3].
+  (First control run FAILED and exposed HOLE 2 - that is how the sentinel bug was caught.)
+- INDEPENDENT VERIFIER (t379_certverify.py patched: sound caps, sentinel 39, (R) added with
+  comment - linear prime scan, NO bisect, separate implementation): RC=0, 909.7s,
+  "death_pair=623 cap_dead=5 sound_dead_reclass=13 dfs=35 (nodes=559077) m3_brute_solutions=0
+  TOTAL_SOLUTIONS=0 - ALL CHECKS PASSED". Node count IDENTICAL to t380 (559,077) - cross-impl
+  consistency proof. 623 death witnesses + 5 cap-dead re-proved from raw integers; skeleton set
+  re-enumerated independently (match); m=3 no-pruning brute force inside sound caps: 0.
+- STATUS: Band-C k=2 m>=3 (676 skeletons) elimination is now FULLY sound-certificate-shaped:
+  623 death_pair + 5 cap_dead + 13 sound_dead = 641 with cap/witness certificates; 35 with
+  (C)+(R)+caps search certificates (0 solutions). NOT yet kernel-checked for the last 48.
+- LESSONS banked: (1) root sentinels - `lo = max(41, prev+2)` needs prev=39 at the root, not 40;
+  a planted-solution positive control CATCHES range holes (the control failed first, then the trace
+  found it). (2) `bisect_right` already returns the exclusive end - never `+1`. (3) Prefix UBs in
+  monotone-cap arguments must use the MINIMAL config T_j, not ratio(current)^j - the formalization
+  drill is what exposed it. (4) Two independent implementations agreeing on the EXACT node count
+  (559,077) is a stronger consistency signal than both agreeing on "0". (5) (C) predicate is
+  strictly decreasing in x (product of x/(x-1) and ((x+2)/(x+1))^k, both decreasing) - bisect and
+  break are both exact; the (C)+cap soundness chain: ratio_full * w/(w-1) > G with every factor
+  bounded by the minimal-prime config.
+- FILES: .oma/scratch/{t380_soundcaps.py, t380_sound.log, bandC_k2_soundcaps.json,
+  t379_certverify.py, t379_cert_verify.log} (mirrored to unsloth-tmp/).
+- NEXT queue: (1) Lean reduction proof for the last 48: sound-cap lemma (T_j prefix bound via
+  x_k >= g_k induction + monotonicity), (C) order-bound lemma, (R) necessity lemma, leaf uniqueness
+  (linear in w), embedded search-tree certificate (t374 pattern) -> extend bandC_k2_death_cert.lean
+  628/676 -> 676/676; (2) when PR #316291 merges: take H1, wire kit + cert into
+  proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean, discharge the last sorry; (3) desk note + beat.
