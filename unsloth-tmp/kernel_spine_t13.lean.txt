@@ -1,0 +1,520 @@
+-- * Helpers for the kernel spine.
+/-- The gcd-reduced numerator stays positive when `D >= 1`. -/
+theorem bandC_nG_pos (C D : ℕ) (hD : 1 ≤ D) : 1 ≤ bandC_nG C D := by
+  have hdvd : bandC_g C D ∣ 2 * D := bandC_g_dvd_left C D
+  have hg0 : 0 < bandC_g C D := Nat.pos_of_ne_zero fun h => by
+    rw [h] at hdvd
+    simp at hdvd
+    omega
+  have hle : bandC_g C D ≤ 2 * D := Nat.le_of_dvd hdvd (by omega)
+  have h1 : 1 * bandC_g C D ≤ 2 * D := by simpa using hle
+  exact (Nat.le_div_iff_mul_le hg0).mpr h1
+
+/-- A nonempty chain of primes >= 41 has product >= 41. -/
+theorem bandC_prod_ge_41 (xs : List ℕ) (hne : xs ≠ []) (h : ∀ y ∈ xs, 41 ≤ y) :
+    41 ≤ xs.prod := by
+  cases xs with
+  | nil => exact absurd rfl hne
+  | cons y ys =>
+    have hy1 : 1 ≤ ys.prod :=
+      List.one_le_prod_of_one_le (fun z hz => by
+        have := h z (List.mem_cons.mpr (Or.inr hz))
+        omega)
+    have hy : 41 ≤ y := h y (List.mem_cons.mpr (Or.inl rfl))
+    simp only [List.prod_cons]
+    calc 41 = 41 * 1 := by ring
+      _ ≤ y * ys.prod := Nat.mul_le_mul hy hy1
+
+/-- Two primes >= 41 with x < w satisfy x + 2 <= w (parity: w = x+1 impossible). -/
+theorem bandC_next_ge (x w : ℕ) (hx41 : 41 ≤ x) (hpx : Nat.Prime x) (hpw : Nat.Prime w)
+    (hwx : x < w) : x + 2 ≤ w := by
+  by_contra hc
+  push Not at hc
+  have hweq : w = x + 1 := by omega
+  have hxodd : x % 2 = 1 := (Nat.Prime.eq_two_or_odd hpx).resolve_left (by omega)
+  have hwodd : w % 2 = 1 := (Nat.Prime.eq_two_or_odd hpw).resolve_left (by omega)
+  rw [hweq] at hwodd
+  omega
+
+-- * The kernel spine. Proven (t13): the invariant `m - 1 = fuel + i` links the
+-- search exponent to the cap level; every prune branch of `bandCRec` is
+-- contradicted by the corresponding necessity lemma (r_nec / cap_nec / c_nec),
+-- and the recursive branch rebuilds the child solution and applies ih.
+/-- If the search reports exhaustion at a node, no node-level solution exists.
+`hmf` links the node exponent to the cap level (`fuel + i = m - 1`);
+`hG` keeps every G-index in range. -/
+theorem bandCRec_sound (m C D : ℕ) :
+    ∀ (fuel i prev P Q : ℕ), m - 1 = fuel + i → 1 ≤ fuel → i + fuel ≤ bandCG.length →
+      (bandCRec m C D fuel i prev P Q).1 = true →
+      ¬ BandCNodeSol m C D fuel i prev P Q := by
+  intro fuel
+  induction fuel with
+  | zero => intro i prev P Q _ hf _ _ _; omega
+  | succ f ih =>
+    intro i prev P Q hmf hf hG hrun hsol
+    obtain ⟨xs, w, hlen, h41, hpr, hg, hprev, hpw, hwx, heq, hinv, hgi⟩ := hsol
+    obtain ⟨x, rest, rfl⟩ : ∃ x rest, xs = x :: rest := by
+      cases xs with
+      | nil => exfalso; simp at hlen; omega
+      | cons => exact ⟨_, _, rfl⟩
+    have hrest_len : rest.length = f := by
+      simp only [List.length_cons] at hlen
+      omega
+    have hhead : (x :: rest).head! = x := by simp
+    rw [hhead] at hprev hgi
+    have hx41 : 41 ≤ x := h41 x (List.mem_cons.mpr (Or.inl rfl))
+    have hpx : Nat.Prime x := hpr x (List.mem_cons.mpr (Or.inl rfl))
+    have hwx0 : x < w := hwx x (List.mem_cons.mpr (Or.inl rfl))
+    have hw42 : 42 ≤ w := by omega
+    have hprod41 : 41 ≤ (x :: rest).prod := bandC_prod_ge_41 (x :: rest) (by simp) h41
+    -- positivity of C, D, P, Q from the node equation itself
+    have hC1 : 1 ≤ C := by
+      by_contra hc
+      have hC0 : C = 0 := by omega
+      have hz : C * P * (x :: rest).prod * w = 0 := by rw [hC0]; ring
+      omega
+    have hP1 : 1 ≤ P := by
+      by_contra hc
+      have hP0 : P = 0 := by omega
+      have hz : C * P * (x :: rest).prod * w = 0 := by rw [hP0]; ring
+      omega
+    have hL41 : 41 ≤ C * P * (x :: rest).prod * w := by
+      have hCP : 1 * 1 ≤ C * P := Nat.mul_le_mul hC1 hP1
+      have h1 : 1 * 1 * (x :: rest).prod * 42 ≤ C * P * (x :: rest).prod * w :=
+        Nat.mul_le_mul (Nat.mul_le_mul hCP (Nat.le_refl _)) hw42
+      have h42 : 42 ≤ 1 * 1 * (x :: rest).prod * 42 := by
+        calc 42 ≤ 41 * 42 := by norm_num
+          _ ≤ (x :: rest).prod * 42 := Nat.mul_le_mul_right 42 hprod41
+          _ = 1 * 1 * (x :: rest).prod * 42 := by ring
+      omega
+    have hD1 : 1 ≤ D := by
+      by_contra hc
+      have hD0 : D = 0 := by omega
+      have hr : 2 * D * Q * ((x :: rest).map (· - 1)).prod * (w - 1) + 1 = 1 := by
+        rw [hD0]; simp
+      omega
+    have hQ1 : 1 ≤ Q := by
+      by_contra hc
+      have hQ0 : Q = 0 := by omega
+      have hr : 2 * D * Q * ((x :: rest).map (· - 1)).prod * (w - 1) + 1 = 1 := by
+        rw [hQ0]; simp
+      omega
+    -- (R)-necessity: k > 0 and D2*Q < x*k
+    obtain ⟨hk0, hbig0⟩ := bandC_r_nec C D P Q hC1 hD1 hP1 hQ1
+      (by simp only [List.length_cons]; omega : 1 ≤ (x :: rest).length)
+      (fun y hy => h41 y (List.mem_cons.mpr (Or.inr hy)))
+      (fun y hy => hwx y (List.mem_cons.mpr (Or.inr hy)))
+      heq
+    set k := 2 * D * Q - C * P with hk
+    have hk0k : 0 < k := by rw [hk]; exact hk0
+    have hbig' : 2 * D * Q < x * k := by
+      rw [← hk]
+      exact hbig0
+    set lo := max 41 (max (prev + 2) (2 * D * Q / k + 1)) with hlo
+    have hdiv : 2 * D * Q / k < x := by
+      by_contra hc
+      push Not at hc
+      have hmul : x * k ≤ (2 * D * Q / k) * k := Nat.mul_le_mul_right k hc
+      have hdm : 2 * D * Q % k + k * (2 * D * Q / k) = 2 * D * Q := Nat.mod_add_div _ _
+      have ecm : k * (2 * D * Q / k) = (2 * D * Q / k) * k := Nat.mul_comm _ _
+      omega
+    have hlox : lo ≤ x := by
+      rw [hlo, max_le_iff]
+      exact ⟨hx41, by rw [max_le_iff]; exact ⟨hprev, by omega⟩⟩
+    have hlo2 : 2 ≤ lo := by
+      have h41lo : 41 ≤ lo := by rw [hlo]; exact Nat.le_max_left _ _
+      omega
+    -- cap-necessity (level-i), via the invariant hkm
+    have hkm : m - 1 - i = rest.length + 1 := by
+      have h1 : m - 1 = (f + 1) + i := hmf
+      omega
+    have hrestgap : ∀ y ∈ rest, x + 2 ≤ y := by
+      intro y hy
+      obtain ⟨n, hn1, hn2⟩ := bandC_mem_getD rest y hy
+      have e1 : (x :: rest).getD (n + 1) 0 = rest.getD n 0 := List.getD_cons_succ
+      have e2 : (x :: rest).getD 0 0 + 2 * (n + 1) ≤ (x :: rest).getD (n + 1) 0 :=
+        bandC_gap_walk (x :: rest) hg (n + 1) (by simp only [List.length_cons]; omega)
+      have e3 : (x :: rest).getD 0 0 = x := by simp
+      omega
+    have hw2 : x + 2 ≤ w := bandC_next_ge x w hx41 hpx hpw hwx0
+    have heqcap : C * P * x * rest.prod * w =
+        2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * (w - 1) + 1 := by
+      have e1 : C * P * x * rest.prod * w = C * P * (x * rest.prod) * w := by ring
+      have e2 : 2 * D * Q * (x - 1) * (rest.map (· - 1)).prod * (w - 1) + 1 =
+          2 * D * Q * ((x - 1) * (rest.map (· - 1)).prod) * (w - 1) + 1 := by ring
+      rw [e1, e2]
+      have h1 : (x :: rest).prod = x * rest.prod := by simp
+      have h2 : ((x :: rest).map (· - 1)).prod = (x - 1) * (rest.map (· - 1)).prod := by simp
+      rw [h1, h2] at heq
+      exact heq
+    have hnd1 : 1 ≤ bandC_nG C D := bandC_nG_pos C D hD1
+    have hcn : 2 * D * bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i) <
+        C * bandCTN i * x * (x + 2) ^ (m - 1 - i) :=
+      bandC_cap_nec m C D i hC1 hD1 (by omega) P Q x rest w hP1 hQ1 hinv hkm hrestgap hw2 heqcap
+    have hcapx : bandCapPred m i (bandC_nG C D) (bandC_dG C D) x = true :=
+      (bandCapPred_iff m i C D x hC1).mp hcn
+    -- (C)-necessity: the head passes the node ok-predicate
+    have hcne : 2 * D * Q * ((x :: rest).head! - 1) * ((x :: rest).head! + 1) ^ (f + 1) <
+        C * P * (x :: rest).head! * ((x :: rest).head! + 2) ^ (f + 1) :=
+      bandC_c_nec C D hC1 hD1 hlen (by omega) hP1 hQ1 h41 hpr hg hpw hwx heq
+    rw [hhead] at hcne
+    -- * Branch analysis over the search's decisions.
+    by_cases hcd : (k == 0) = true
+    · -- k = 0: contradicts r-necessity
+      have hkz : k = 0 := by cases h : k <;> simp_all
+      omega
+    · -- k != 0
+      have hcdB : (k == 0) = false := by cases h : (k == 0) <;> simp_all
+      rcases hex : bandCapAt m C D i with _ | cap
+      · -- cap = none: the level-41 cap predicate is false, but the solution
+        -- head passes it and the predicate is downward closed.
+        have hc41false : bandCapPred m i (bandC_nG C D) (bandC_dG C D) 41 = false := by
+          rcases h41c : bandCapPred m i (bandC_nG C D) (bandC_dG C D) 41 with _ | h41f
+          · exfalso
+            have hne : bandCapAt m C D i ≠ none := by
+              by_cases h1c : bandCapPred m i (bandC_nG C D) (bandC_dG C D) 1000000 = true <;>
+                simp [bandCapAt, h41c, h1c]
+            exact absurd hex hne
+          · exact h41f
+        have hraw : bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i) * bandC_nG C D <
+            bandCTN i * x * (x + 2) ^ (m - 1 - i) * bandC_dG C D := by
+          simp only [bandCapPred, decide_eq_true_iff] at hcapx
+          exact hcapx
+        have hdown41 : bandCapPred m i (bandC_nG C D) (bandC_dG C D) 41 = true := by
+          simp only [bandCapPred, decide_eq_true_iff]
+          exact bandC_shape_down (bandCTN i) (bandCTD i) (bandC_dG C D) (bandC_nG C D)
+            (m - 1 - i) x 41 (bandCTD_pos i (by omega)) hnd1 (by norm_num) hx41 hraw
+        simp only [hc41false] at hdown41
+        exact Bool.false_ne_true hdown41
+      · -- some cap
+        set okp := bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q with hkpd
+        set X0 := f + 1 + 3 + (f + 2) * C * P / k with hX0d
+        set bnd := bandBsearch okp lo X0 (X0 - lo) with hbnd
+        -- the head passes okp
+        have hokx : okp x = true := by
+          have hb : bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q x = true :=
+            (bandC_ok_iff C D (f + 1) P Q x hC1).mpr hcne
+          exact hb
+        -- X0 facts: okp X0 = false and X0 >= 2
+        have hA : 1 ≤ C * P := by
+          have h1 := Nat.mul_le_mul hC1 hP1
+          omega
+        have hX0def : X0 = (f + 1) + 3 + ((f + 1) + 1) * (C * P) / k := by
+          rw [hX0d]
+          have e1 : (f + 2) * C * P / k = (f + 2) * (C * P) / k := by
+            rw [show (f + 2) * C * P = (f + 2) * (C * P) from by ring]
+          have e2 : (f + 1) + 1 = f + 2 := by omega
+          rw [e1, e2]
+        have hsum : C * P + k = 2 * D * Q := by
+          rw [hk]
+          omega
+        have hX0f : ¬ (C * P * X0 * (X0 + 2) ^ (f + 1) >
+            2 * D * Q * (X0 - 1) * (X0 + 1) ^ (f + 1)) := by
+          have h1 := bandC_okX0_false (C * P) k (f + 1) X0 hA hk0k hX0def
+          rwa [hsum] at h1
+        have hX02 : 2 ≤ X0 := by rw [hX0d]; omega
+        -- raw -> reduced conversion for shape_down outputs (ok-shape)
+        have hraw2red : ∀ {z : ℕ}, Q * (z - 1) * (z + 1) ^ (f + 1) * bandC_nG C D <
+            P * z * (z + 2) ^ (f + 1) * bandC_dG C D →
+            2 * D * Q * (z - 1) * (z + 1) ^ (f + 1) < C * P * z * (z + 2) ^ (f + 1) := by
+          intro z hraw
+          have hb : bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q z = true := by
+            simp only [bandC_ok, decide_eq_true_iff]
+            exact hraw
+          exact (bandC_ok_iff C D (f + 1) P Q z hC1).mp hb
+        -- downward closedness of okp
+        have hdc_ok : ∀ {z1 z2 : ℕ}, 1 ≤ z2 → z2 ≤ z1 → okp z1 = true → okp z2 = true := by
+          intro z1 z2 hz21 hz2z1 hok
+          rcases Nat.eq_or_lt_of_le hz21 with rfl | h1
+          · have hb : bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q 1 = true := by
+              simp only [bandC_ok, decide_eq_true_iff]
+              have h0 : Q * (1 - 1) * (1 + 1) ^ (f + 1) * bandC_nG C D = 0 := by simp
+              have hpos : 0 < P * 1 * (1 + 2) ^ (f + 1) * bandC_dG C D := by
+                have hp : 0 < P := by omega
+                have hd : 0 < bandC_dG C D := by omega
+                have hp2 : 0 < (1 + 2) ^ (f + 1) := pow_pos (by omega) (f + 1)
+                positivity
+              omega
+            exact hb
+          · have hz2' : 2 ≤ z2 := by omega
+            have hraw : Q * (z1 - 1) * (z1 + 1) ^ (f + 1) * bandC_nG C D <
+                P * z1 * (z1 + 2) ^ (f + 1) * bandC_dG C D := by
+              have h2 : bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q z1 = true := hok
+              simp only [bandC_ok, decide_eq_true_iff] at h2
+              exact h2
+            have hdown := bandC_shape_down P Q (bandC_dG C D) (bandC_nG C D) (f + 1) z1 z2
+              hQ1 hnd1 hz2' hz2z1 hraw
+            have hb : bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q z2 = true := by
+              simp only [bandC_ok, decide_eq_true_iff]
+              exact hdown
+            exact hb
+        by_cases hok : okp lo = false
+        · -- prune: the head passes okp and lo <= x, so okp lo = true
+          have hoklo_t : okp lo = true := hdc_ok (by omega) hlox hokx
+          rw [hok] at hoklo_t
+          exact Bool.false_ne_true hoklo_t
+        · -- okp lo = true
+          have hokB : okp lo = true := by cases h : okp lo <;> simp_all
+          -- lo < X0 (else okp X0 true contradicts okX0_false)
+          have hlt : lo < X0 := by
+            by_contra hc
+            push Not at hc
+            have hrawlo : Q * (lo - 1) * (lo + 1) ^ (f + 1) * bandC_nG C D <
+                P * lo * (lo + 2) ^ (f + 1) * bandC_dG C D := by
+              have h2 : bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q lo = true := hokB
+              simp only [bandC_ok, decide_eq_true_iff] at h2
+              exact h2
+            have hdownX0 : Q * (X0 - 1) * (X0 + 1) ^ (f + 1) * bandC_nG C D <
+                P * X0 * (X0 + 2) ^ (f + 1) * bandC_dG C D :=
+              bandC_shape_down P Q (bandC_dG C D) (bandC_nG C D) (f + 1) lo X0
+                hQ1 hnd1 hX02 hc hrawlo
+            exact hX0f (hraw2red hdownX0)
+          have hokX0false : okp X0 = false := by
+            rcases h : okp X0 with _ | hokX0false
+            · exfalso
+              have hred : 2 * D * Q * (X0 - 1) * (X0 + 1) ^ (f + 1) <
+                  C * P * X0 * (X0 + 2) ^ (f + 1) :=
+                (bandC_ok_iff C D (f + 1) P Q X0 hC1).mp h
+              exact hX0f hred
+            · exact hokX0false
+          obtain ⟨_, hlo_bnd, _, hmax⟩ :=
+            bandBsearch_spec okp hdc_ok hlt (by omega : X0 - lo ≤ (X0 - lo) + 1) hokB hokX0false
+          have hlo_bnd' : lo ≤ bnd := hlo_bnd
+          -- x <= X0 and x <= bnd
+          have hxbnd : x ≤ bnd := by
+            have h1 : x ≤ X0 := by
+              by_contra hc
+              push Not at hc
+              have hrawx : Q * (x - 1) * (x + 1) ^ (f + 1) * bandC_nG C D <
+                  P * x * (x + 2) ^ (f + 1) * bandC_dG C D := by
+                have h2 : bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q x = true := hokx
+                simp only [bandC_ok, decide_eq_true_iff] at h2
+                exact h2
+              have hdownX0 : Q * (X0 - 1) * (X0 + 1) ^ (f + 1) * bandC_nG C D <
+                  P * X0 * (X0 + 2) ^ (f + 1) * bandC_dG C D :=
+                bandC_shape_down P Q (bandC_dG C D) (bandC_nG C D) (f + 1) x X0
+                  hQ1 hnd1 hX02 hc.le hrawx
+              exact hX0f (hraw2red hdownX0)
+            exact hmax x hlox h1 hokx
+          -- the shared tail: any scan bound >= lo with all-true results is impossible
+          have hfinal : ∀ (hi' : ℕ), lo ≤ hi' →
+              (((List.range' lo (hi' - lo + 1)).filter Nat.Prime).map
+                (fun x => if f == 0 then (bandC_leafNoSol C D P Q x, 0)
+                 else bandCRec m C D f (i + 1) x (P * x) (Q * (x - 1)))).all Prod.fst = true →
+              False := by
+            intro hi' hlohi hall
+            have hmem : x ∈ (List.range' lo (hi' - lo + 1)).filter Nat.Prime :=
+              List.mem_filter.mpr ⟨List.mem_range'.mpr ⟨x - lo, by omega, by omega⟩, hpx⟩
+            have hres := bandC_all_true _ Prod.fst hall _
+              (List.mem_map.mpr ⟨x, hmem, rfl⟩)
+            by_cases hf0 : (f == 0) = true
+            · -- leaf level: exact leaf solve contradiction
+              have hf0val : f = 0 := by cases h : f <;> simp_all
+              have hres' : bandC_leafNoSol C D P Q x = true := by
+                simpa [hf0] using hres
+              have hleaf : bandC_leafFound C D P Q x = false := by
+                cases h : bandC_leafFound C D P Q x <;> simp_all [bandC_leafNoSol]
+              have hrnil : rest = [] := by
+                cases rest with
+                | nil => rfl
+                | cons y ys =>
+                  simp only [List.length_cons] at hrest_len
+                  omega
+              subst hrnil
+              have heq' : C * (P * x) * w = 2 * D * (Q * (x - 1)) * (w - 1) + 1 := by
+                have h1 : (x :: []).prod = x * 1 := by simp
+                have h2 : ((x :: []).map (· - 1)).prod = (x - 1) * 1 := by simp
+                rw [h1, h2] at heq
+                have e1 : C * (P * x) * w = C * P * (x * 1) * w := by ring
+                have e2 : 2 * D * (Q * (x - 1)) * (w - 1) + 1 =
+                    2 * D * Q * ((x - 1) * 1) * (w - 1) + 1 := by ring
+                rw [e1, e2]
+                exact heq
+              exact bandC_leaf_no_sol C D P Q x hC1 hD1 hQ1 hx41 w hleaf heq' hwx0
+            · -- recursive level: rebuild the child solution, apply ih
+              have h1f : 1 ≤ f := by
+                have hne0 : f ≠ 0 := by
+                  intro hcon
+                  have hbt : (f == 0) = true := by subst hcon; rfl
+                  exact hf0 hbt
+                omega
+              have hf0B : (f == 0) = false := by cases h : (f == 0) <;> simp_all
+              have hres'' : (bandCRec m C D f (i + 1) x (P * x) (Q * (x - 1))).1 = true := by
+                simpa [hf0B] using hres
+              have hrest_ne : rest ≠ [] := by
+                intro hcon
+                rw [hcon] at hrest_len
+                simp at hrest_len
+                omega
+              obtain ⟨y, ys, rfl⟩ := List.exists_cons_of_ne_nil hrest_ne
+              have hlen' : (y :: ys).length = f := hrest_len
+              have hgap' : ∀ a, a + 1 < (y :: ys).length →
+                  (y :: ys).getD a 0 + 2 ≤ (y :: ys).getD (a + 1) 0 := by
+                intro a ha
+                have h1 := hg (a + 1) (by simp only [List.length_cons] at ha ⊢; omega)
+                rwa [List.getD_cons_succ, List.getD_cons_succ] at h1
+              have hxy : x + 2 ≤ y := by
+                have h1 := hg 0 (by simp only [List.length_cons]; omega)
+                have e1 : (x :: y :: ys).getD 0 0 = x := by simp
+                have e2 : (x :: y :: ys).getD 1 0 = y := by simp
+                rw [e1, e2] at h1
+                exact h1
+              have hprev' : x + 2 ≤ (y :: ys).head! := by
+                have e3 : (y :: ys).head! = y := by simp
+                rwa [e3]
+              have hgi' : bandCG.getD (i + 1) 0 ≤ (y :: ys).head! := by
+                have e3 : (y :: ys).head! = y := by simp
+                rw [e3]
+                by_contra hc
+                push Not at hc
+                exact bandCG_step i (by omega) x y hgi hpx hxy hc
+              have hgx : (bandCG.getD i 0 - 1) * x ≤ (x - 1) * bandCG.getD i 0 := by
+                obtain ⟨z, rfl⟩ : ∃ z, x = bandCG.getD i 0 + z :=
+                  Nat.exists_eq_add_of_le hgi
+                have eL : (bandCG.getD i 0 - 1) * (bandCG.getD i 0 + z)
+                    = (bandCG.getD i 0 + z) * bandCG.getD i 0 - (bandCG.getD i 0 + z) := by
+                  rw [Nat.sub_mul, Nat.one_mul]
+                  ring
+                have eR : (bandCG.getD i 0 + z - 1) * bandCG.getD i 0
+                    = (bandCG.getD i 0 + z) * bandCG.getD i 0 - bandCG.getD i 0 := by
+                  rw [Nat.sub_mul, Nat.one_mul]
+                rw [eL, eR]
+                omega
+              have hinv' : (P * x) * bandCTD (i + 1) ≤ (Q * (x - 1)) * bandCTN (i + 1) := by
+                rw [bandCTD_succ, bandCTN_succ]
+                calc (P * x) * (bandCTD i * (bandCG.getD i 0 - 1))
+                    = (P * bandCTD i) * (bandCG.getD i 0 - 1) * x := by ring
+                  _ ≤ (Q * bandCTN i) * (bandCG.getD i 0 - 1) * x :=
+                      Nat.mul_le_mul_right x (Nat.mul_le_mul hinv (Nat.le_refl _))
+                  _ = (Q * bandCTN i) * ((bandCG.getD i 0 - 1) * x) := by ring
+                  _ ≤ (Q * bandCTN i) * ((x - 1) * bandCG.getD i 0) :=
+                      Nat.mul_le_mul_left (Q * bandCTN i) hgx
+                  _ = (Q * (x - 1)) * (bandCTN i * bandCG.getD i 0) := by ring
+              have heq' : C * (P * x) * (y :: ys).prod * w =
+                  2 * D * (Q * (x - 1)) * ((y :: ys).map (· - 1)).prod * (w - 1) + 1 := by
+                have h1 : (x :: y :: ys).prod = x * (y :: ys).prod := by simp
+                have h2 : ((x :: y :: ys).map (· - 1)).prod =
+                    (x - 1) * ((y :: ys).map (· - 1)).prod := by simp
+                rw [h1, h2] at heq
+                have e1 : C * (P * x) * (y :: ys).prod * w =
+                    C * P * (x * (y :: ys).prod) * w := by ring
+                have e2 : 2 * D * (Q * (x - 1)) * ((y :: ys).map (· - 1)).prod * (w - 1) + 1 =
+                    2 * D * Q * ((x - 1) * ((y :: ys).map (· - 1)).prod) * (w - 1) + 1 := by ring
+                rw [e1, e2]
+                exact heq
+              have hwx' : ∀ z ∈ (y :: ys), z < w :=
+                fun z hz => hwx z (List.mem_cons.mpr (Or.inr hz))
+              have h41' : ∀ z ∈ (y :: ys), 41 ≤ z :=
+                fun z hz => h41 z (List.mem_cons.mpr (Or.inr hz))
+              have hpr' : ∀ z ∈ (y :: ys), Nat.Prime z :=
+                fun z hz => hpr z (List.mem_cons.mpr (Or.inr hz))
+              have hchild : BandCNodeSol m C D f (i + 1) x (P * x) (Q * (x - 1)) :=
+                ⟨y :: ys, w, hlen', h41', hpr', hgap', hprev', hpw, hwx', heq', hinv', hgi'⟩
+              exact ih (i + 1) x (P * x) (Q * (x - 1)) (by omega) h1f (by omega) hres'' hchild
+          by_cases hclt : cap < 1000000
+          · by_cases hhi : lo > min bnd cap
+            · -- prune fires only if the head is outside [lo, min bnd cap]:
+              -- x <= bnd and x <= cap contradict lo > min bnd cap
+              have hxcap : x ≤ cap := by
+                have hc41true : bandCapPred m i (bandC_nG C D) (bandC_dG C D) 41 = true := by
+                  rcases h41c : bandCapPred m i (bandC_nG C D) (bandC_dG C D) 41 with _ | h41f
+                  · exact h41f
+                  · have hnone : bandCapAt m C D i = none := by
+                      simp [bandCapAt, h41f]
+                    rw [hnone] at hex
+                    exact Option.noConfusion hex
+                have hc1M : bandCapPred m i (bandC_nG C D) (bandC_dG C D) 1000000 = false := by
+                  rcases h1c : bandCapPred m i (bandC_nG C D) (bandC_dG C D) 1000000 with _ | h1M
+                  · exfalso
+                    have hcap1M : bandCapAt m C D i = some 1000000 := by
+                      simp [bandCapAt, hc41true, h1c]
+                    rw [hcap1M] at hex
+                    have hceq : cap = 1000000 := Option.some.inj hex.symm
+                    omega
+                  · exact h1M
+                have hcapEq : cap = bandBsearch (bandCapPred m i (bandC_nG C D) (bandC_dG C D))
+                    41 1000000 (1000000 - 41) := by
+                  have hcapbs : bandCapAt m C D i =
+                      some (bandBsearch (bandCapPred m i (bandC_nG C D) (bandC_dG C D))
+                        41 1000000 (1000000 - 41)) := by
+                    simp [bandCapAt, hc41true, h1M]
+                  rw [hcapbs] at hex
+                  exact (Option.some.inj hex).symm
+                have hdc_cap : ∀ {z1 z2 : ℕ}, 1 ≤ z2 → z2 ≤ z1 →
+                    bandCapPred m i (bandC_nG C D) (bandC_dG C D) z1 = true →
+                    bandCapPred m i (bandC_nG C D) (bandC_dG C D) z2 = true := by
+                  intro z1 z2 hz21 hz2z1 hok
+                  rcases Nat.eq_or_lt_of_le hz21 with rfl | h1
+                  · simp only [bandCapPred, decide_eq_true_iff]
+                    have h0 : bandCTD i * (1 - 1) * (1 + 1) ^ (m - 1 - i) * bandC_nG C D = 0 := by
+                      simp
+                    have hctn : 1 ≤ bandCTN i := bandCTN_pos i (by omega)
+                    have hd : 0 < bandC_dG C D := by omega
+                    have hpos : 0 < bandCTN i * 1 * (1 + 2) ^ (m - 1 - i) * bandC_dG C D := by
+                      have h2' : 0 < (1 + 2) ^ (m - 1 - i) := pow_pos (by omega) (m - 1 - i)
+                      positivity
+                    omega
+                  · have hraw : bandCTD i * (z1 - 1) * (z1 + 1) ^ (m - 1 - i) * bandC_nG C D <
+                      bandCTN i * z1 * (z1 + 2) ^ (m - 1 - i) * bandC_dG C D := by
+                      simp only [bandCapPred, decide_eq_true_iff] at hok
+                      exact hok
+                    have hraw' : bandCTD i * (z2 - 1) * (z2 + 1) ^ (m - 1 - i) * bandC_nG C D <
+                        bandCTN i * z2 * (z2 + 2) ^ (m - 1 - i) * bandC_dG C D :=
+                      bandC_shape_down (bandCTN i) (bandCTD i) (bandC_dG C D) (bandC_nG C D)
+                        (m - 1 - i) z1 z2 (bandCTD_pos i (by omega)) hnd1 (by omega) hz2z1 hraw
+                    simp only [bandCapPred, decide_eq_true_iff]
+                    exact hraw'
+                have hx1M : x ≤ 1000000 := by
+                  by_contra hc
+                  push Not at hc
+                  have hdown : bandCapPred m i (bandC_nG C D) (bandC_dG C D) 1000000 = true := by
+                    simp only [bandCapPred, decide_eq_true_iff]
+                    have hraw : bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i) * bandC_nG C D <
+                        bandCTN i * x * (x + 2) ^ (m - 1 - i) * bandC_dG C D := by
+                      simp only [bandCapPred, decide_eq_true_iff] at hcapx
+                      exact hcapx
+                    exact bandC_shape_down (bandCTN i) (bandCTD i) (bandC_dG C D) (bandC_nG C D)
+                      (m - 1 - i) x 1000000 (bandCTD_pos i (by omega)) hnd1
+                      (by norm_num) hc.le hraw
+                  simp only [hc1M] at hdown
+                  exact Bool.false_ne_true hdown
+                obtain ⟨_, _, _, hmax⟩ :=
+                  bandBsearch_spec (bandCapPred m i (bandC_nG C D) (bandC_dG C D))
+                    hdc_cap (by norm_num : 41 < 1000000)
+                    (by omega : 1000000 - 41 ≤ (1000000 - 41) + 1) hc41true hc1M
+                have h1 : x ≤ bandBsearch (bandCapPred m i (bandC_nG C D) (bandC_dG C D))
+                    41 1000000 (1000000 - 41) := hmax x hx41 hx1M hcapx
+                rw [← hcapEq] at h1
+                exact h1
+              have hxmin : x ≤ min bnd cap := le_min hxbnd hxcap
+              omega
+            · -- final branch with hiScan = min bnd cap
+              have hstep : bandCRec m C D (f + 1) i prev P Q =
+                  (let xs := (List.range' lo (min bnd cap - lo + 1)).filter Nat.Prime
+                   let results := xs.map (fun x =>
+                     if f == 0 then (bandC_leafNoSol C D P Q x, 0)
+                     else bandCRec m C D f (i + 1) x (P * x) (Q * (x - 1)))
+                   (results.all Prod.fst, 1 + results.foldr (fun r acc => r.2 + acc) 0)) := by
+                simp [bandCRec, ← hk, ← hlo, ← hX0d, ← hkpd, ← hbnd, hex, hcdB, hokB, hclt, hhi]
+              rw [hstep] at hrun
+              have hrun' : (((List.range' lo (min bnd cap - lo + 1)).filter Nat.Prime).map
+                  (fun x => if f == 0 then (bandC_leafNoSol C D P Q x, 0)
+                   else bandCRec m C D f (i + 1) x (P * x) (Q * (x - 1)))).all Prod.fst = true :=
+                hrun
+              exact hfinal (min bnd cap) (by omega) hrun'
+          · -- cap >= 1000000: hiScan = bnd
+            by_cases hhi : lo > bnd
+            · omega
+            · have hstep : bandCRec m C D (f + 1) i prev P Q =
+                (let xs := (List.range' lo (bnd - lo + 1)).filter Nat.Prime
+                 let results := xs.map (fun x =>
+                   if f == 0 then (bandC_leafNoSol C D P Q x, 0)
+                   else bandCRec m C D f (i + 1) x (P * x) (Q * (x - 1)))
+                 (results.all Prod.fst, 1 + results.foldr (fun r acc => r.2 + acc) 0)) := by
+                simp [bandCRec, ← hk, ← hlo, ← hX0d, ← hkpd, ← hbnd, hex, hcdB, hokB, hclt, hhi]
+              rw [hstep] at hrun
+              have hrun' : (((List.range' lo (bnd - lo + 1)).filter Nat.Prime).map
+                  (fun x => if f == 0 then (bandC_leafNoSol C D P Q x, 0)
+                   else bandCRec m C D f (i + 1) x (P * x) (Q * (x - 1)))).all Prod.fst = true :=
+                hrun
+              exact hfinal bnd hlo_bnd' hrun'

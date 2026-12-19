@@ -7818,3 +7818,57 @@ new steps be taken by whoever; (3) hand to owner for a research bet on H3.
 - NEXT queue: (1) bandCRec_sound proof - 1-2 focused turns (unfold/split spine + child rebuild);
   (2) 48-example cert generation (node-count cross-check vs JSON: 41 exact, 7 >=) + compile;
   (3) kit wiring when PR #316291 merges.
+
+## Turn t13 (2026-12-19T01:58Z) - bandCRec_sound PROVEN: bandC_k2_dfs_core.lean RC=0, 1593 lines, ZERO sorry (t12 queue item 1 DONE)
+- THEOREM: bandCRec_sound (m C D) : forall fuel i prev P Q, m - 1 = fuel + i -> 1 <= fuel ->
+  i + fuel <= bandCG.length -> (bandCRec m C D fuel i prev P Q).1 = true -> ¬ BandCNodeSol m C D fuel i prev P Q.
+  Proof spine: fuel-induction; node solution destructured to (xs, w); xs = x :: rest.
+  Branch analysis mirrors the DFS decision tree exactly:
+  * k = 0 -> contradicts bandC_r_nec at the head (omega on length/exponent link m-1 = fuel+i).
+  * cap = none -> bandCapPred ... 41 = false (cases + bandCapAt unfolding) but the solution head
+    passes the level-41 predicate and bandC_shape_down is downward closed -> Bool.false_ne_true.
+  * okp lo = false -> prune fires but head passes (hdc_ok) + lo <= x -> contradiction.
+  * lo > X0 -> okp X0 = true (bandC_ok_iff) vs okX0_false via bandC_shape_down; lo > min bnd cap
+    -> x <= bnd (bnd-bsearch spec) and x <= cap (cap-bsearch spec) contradict via omega.
+  * final scan branch -> hstep (simp computes bandCRec value from hk/hlo/hX0d/hkpd/hbnd/hex/
+    hcdB/hokB/hclt/hhi), then the SHARED TAIL hfinal: every scanned prime's result is true;
+    leaf level (f == 0) -> bandC_leaf_no_sol after rest = []; recursive level -> full child
+    NodeSol rebuild (gap descent via getD_cons_succ, head x+2 <= y, G-descent via bandCG_step,
+    hinv' via (G-1)x <= (x-1)G sub_mul argument) + ih.
+  Helper theorems added: bandC_nG_pos, bandC_prod_ge_41, bandC_next_ge. bandC_elim call site
+  gained the third (by omega) level-link argument.
+- Compile rounds r9..r15 (evidence logs compile_bandC_core_r9..r15.log kept):
+  r9:7 errs (API order: Nat.le_of_dvd args, r_nec bare h41/hwx, set retro-fold, cap_nec implicits)
+  r10:6 (bandCapPred_iff .mp->.mpr; `rcases h: e with _ | h` does NOT bind Bool equations ->
+  `cases h : e`; omega mis-parses Nat /k as Int ediv -> Nat.le_add_right bridge; simp_all/rcases
+  isDefEq timeouts on the giant context -> explicit cases + absurd.elim)
+  r11:13 (Bool cases FALSE-FIRST - all three case blocks swapped; hfinal missing `x <= hi'`;
+  filter Nat.Prime membership via decide_eq_true_iff.mpr; simpa->explicit if_pos/if_neg)
+  r12:7 (motive abstraction: after `cases h : e` the false-branch goal is `false = false`, NOT
+  `e = false` - `exact hEq` fails, use rfl; absurd arg order absurd (h:P) (hok:~P), negation-first
+  gives `¬¬P` expected-type error; simp_all [bandC_leafNoSol] whnf-timeout -> targeted
+  rw+Bool.false_ne_true; 200k heartbeat walls -> set_option maxHeartbeats 4000000 before theorem)
+  r13:11 markers (rcases `with _ | h41f` binds NOTHING in first bullet -> unknown-identifier
+  cascades + unsolved-goal misattribution; bandCG_step wants Nat.Prime Y (the upper witness),
+  pass hpr y (by simp); `have hxcap` scoped inside first hhi bullet but consumed by second ->
+  HOIST above by_cases hhi (proof is hhi-independent); h1M stale name -> hc1M)
+  r14:1 (Option.noConfusion hex on `none = some cap`: motive inference fails,
+  "expected Eq.{?u+2} ?m ?m" -> `cases hex` closes constructor-mismatch equations directly)
+  r15: RC=0, 0 errors, 0 sorry. 1068 -> 1593 lines. 2 cosmetic unused-binder warnings
+  (hC/hD in bandC_elim) - clean at leaf time.
+- LESSONS (banked):
+  * `cases h : e` / `rcases h : e with ...` on e occurring in the TARGET motive-abstracts the
+    goal: false-branch goal is `false = false`, true-branch `true = true` - close with rfl, and
+    NEVER `exact` the equation hypothesis. Bool constructor order is false-then-true everywhere.
+  * bandCapAt if-chain (verified): pred41=false -> none; pred10^6=true -> some 10^6; else
+    some (bandBsearch ... 41 10^6 (10^6-41)). The cap<10^6 branch therefore PROVES pred10^6=false
+    (else cap = 10^6, omega) and bandBsearch_spec's hph argument is exactly that hc1M.
+  * Large-context tactics (simp_all, rcases on big And-chains) hit 200k-heartbeat whnf walls;
+    prefer explicit `cases` + narrow `rw [...] at h` + Bool.false_ne_true, and bump
+    maxHeartbeats 4000000 for the whole soundness theorem.
+- Status: kernel spine COMPLETE. File .oma/scratch/bandC_k2_dfs_core.lean (mirror of
+  unsloth-tmp/bandC_k2_dfs_core.lean), RC=0 log compile_bandC_core_r15.log mirrored too.
+- NEXT queue: (1) 48-example cert generation (node-count cross-check vs JSON: 41 exact,
+  7 >=) + compile; (2) kit wiring when PR #316291 merges - wire bandCRec_sound + death cert
+  into proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean, discharge last sorry; (3) optional: extend
+  the certificate file with the k=2 DFS exhaustion as a machine-checkable Bool computation.
