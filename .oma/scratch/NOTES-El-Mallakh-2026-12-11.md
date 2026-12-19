@@ -8319,3 +8319,63 @@ Problem: oeis-a215486.R1.H2.R1.H2 (lease d1c670e3-d7c8-41fd-a5b8-103e815d419b, 8
    enumeration <= 6144 elems, GMP-cheap; emit per-node theorems via generator (never
    hand-transcribe); chunk >10k-elem folds per the recursion-depth lesson (max 6144 OK).
 3. Soundness assembly + 2 native_decide rootRuns + split-cert rebuild -> RC=0.
+
+## Turn t21 (2026-12-19 03:10 local) - gapCheck WIRING BUILT: precheck 14243/14243 + probe RC=0 + 36 chunk files emitted; batch watcher armed
+## t384 batch 36/88 RC=0 mid-turn
+
+Problem: oeis-a215486.R1.H2.R1.H2 (lease d1c670e3-d7c8-41fd-a5b8-103e815d419b, 8pt).
+
+### What landed this turn (queue item 2 DONE pending batch)
+- **t385_gapcheck_precheck.py GREEN (14,243/14,243, 0 fails)**: exact mirror of the
+  kernel gapCheckBool semantics. Facts: prod pe-powers == N0 on every node (N0 =
+  4(DQ)^2 - k(2DQ+1), k = census gap_nodes[6] = 2DQ-CP spot-verified); k > 0
+  (kmin 1.16e9); **0 AP survivors** => the && chain short-circuits at the AP conjunct
+  so `decide (Nat.Prime x)` is NEVER forced by the kernel; total enumeration 3.07M elems.
+- **CORRECTION**: max bandEnumPow list length = **8192** (2^13, 13 distinct primes exp 1),
+  NOT 6144 (that was a prod(e_i+1) figure for a different worst case). Worst node:
+  13_7_3380195|5|867098|1734192|2253073209469|2086795576320, N0 126 bits.
+- **probe_t385_gapcheck.lean RC=0 ZERO warnings (r2, 69s)**: t385_cascadeBool +
+  t385_gapCheckBool + decides for worst AND smallest node. r1 = "maximum recursion depth"
+  on the 8192-elem decide (compile_t385_gapcheck_r1.log). FIX: file-level
+  `set_option maxRecDepth 2000000` + `maxHeartbeats 4000000` (NO `in`-scoping for
+  multiple decls; 400000 recdepth did NOT help >10k .sum literals but 2e6 clears this).
+- **t385_gen_gapcheck.py -> 36 chunk files** gen/gen_t385_000..035.lean (400 nodes each,
+  last 243; total 14,243) + **t385_gc_index.json** (idx -> key/C/D/P/Q/lo/hi/k/N0/pe).
+  Self-contained chunks (defs inlined per chunk, like t384). Theorem names t385_gc_<idx>,
+  comments carry the node key. Smoke chunk (25 nodes): RC=0 zero warnings, 19s.
+- **run_t385_watch.sh armed (bg task)**: polls gen/logs/RESULTS.txt to 88 lines, then
+  runs the 36-chunk t385 batch at -P 6 -> gen/logs/RESULTS385.txt. Avoids the memory
+  wall (t384 + t385 concurrent at -P 6 each = 12 lean jobs > commit limit).
+- Pocklington assembly naming CONFIRMED from gen_t384_000.lean: shared
+  `prime_of_pocklington` lemma + per-prime `primeP<p> : Nat.Prime <p>` theorems.
+  The all-prime conjunct of gapCheck will reference primeP<prime> (outside the decide).
+
+### LESSON lines (banked)
+- `decide` on List.all over an 8192-elem bandEnumPow list: DEFAULT maxRecDepth FAILS
+  ("maximum recursion depth"); file-level `set_option maxRecDepth 2000000` +
+  `set_option maxHeartbeats 4000000` (plain lines, NOT `... in` - `in` scopes one decl)
+  clears it. The old "400000 does not help" lesson was the >10k .sum-literal workload -
+  different failure mode; re-measure per workload.
+- N0 formula trap (1 precheck round burned): `k*(2*D*Q + 1)` with D2 := 2*D means
+  `k*(D2*Q + 1)` - writing `k*(D2+1)` gave prod-mismatch on ALL 14,243 nodes. Verify
+  ONE node against the fac table before running the full sweep.
+- k is NOT in the fac-table key: it is census gap_nodes tuple position 6,
+  (i, lo, hiScan, w, P, Q, k); join t381b_census.json by (skel, i, lo, hi, P, Q)
+  (assert uniqueness). k == 2DQ - CP holds (spot-checked exact).
+- Generator-patch escaping bug: a Python patch written through a 'EOF' heredoc with
+  \n literals silently no-op'd the DEFS insertion -> chunk files compiled without
+  bandEnumPow defs ("unknown identifier" x25). GREP generated files for every def
+  before compiling; smoke-compile ONE chunk before any batch.
+- Short-circuit design fact: with 0 AP survivors on every node, the kernel decide of
+  gapCheckBool never evaluates the Nat.Prime branch - primality facts live OUTSIDE the
+  decide (primeP<*> certs), keeping per-node decides GMP-cheap.
+
+### NEXT queue (t22)
+1. Monitor t384 batch to 88/88 RC=0 (was 36/88 at 03:10; ETA ~04:15). Then the watcher
+   fires t385 (36 chunks, -P 6; smoke pace suggests ~30-60min total; chunks with many
+   8192-elem nodes run slower - watch elapsed outliers, rerun -P 2 if OOM).
+2. Soundness assembly: bandCRecDiv leaf-case = gapCheck C D P Q lo hi with fail-closed
+   (P,Q) lookup into t385_gc_index; per-leaf proof = t385_gc_<idx> (prod+cascade) AND
+   primeP<prime> for every fac prime (all-prime conjunct); bandCRecDiv_sound = t13 copy
+   with modified leaf case (architecture IV, NOTES t16 section 3).
+3. 2 native_decide rootRuns (clamped DFS, ~10-30min each) + split-cert rebuild -> RC=0.
