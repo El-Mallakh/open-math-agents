@@ -1,0 +1,54 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:14:25: error: elaboration function for `Mathlib.Tactic.subscriptTerm` has not been implemented
+  ₘ
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:25:64: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  Nat.mul_dvd_mul_left p
+of type
+  ?m.103 ∣ ?m.104 → p * ?m.103 ∣ p * ?m.104
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:26:43: error: Application type mismatch: The argument
+  hdvd'
+has type
+  d' ∣ rest.prod
+but is expected to have type
+  ∀ p ∈ rest, Nat.Prime p
+in the application
+  ih hdvd'
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:27:25: error(lean.unknownIdentifier): Unknown constant `Multiset.cons_subset_cons.mpr`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:28:19: error: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.107`) in this equality
+  ?m.107 = m'.prod
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:33:43: error: Application type mismatch: The argument
+  hdvd'
+has type
+  d ∣ rest.prod
+but is expected to have type
+  ∀ p ∈ rest, Nat.Prime p
+in the application
+  ih hdvd'
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:34:26: warning: `HasSubset.Subset.trans` has been deprecated: Use `LE.le.trans` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} [inst : Preorder α] {a b c : α}, a ≤ b → b ≤ c → a ≤ c
+instead of
+  ∀ {α : Type u_1} [UsesSetNotationForOrder α] [inst : Preorder α] {a b c : α}, a ⊆ b → b ⊆ c → a ⊆ c
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.trans` to `LE.le.trans x`).
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:34:19: error: Invalid field notation: Function `HasSubset.Subset.trans` does not have a usable parameter of type `Subset ...` for which to substitute `hm'sub`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:41:75: error: elaboration function for `Mathlib.Tactic.subscriptTerm` has not been implemented
+  ₘ
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:64:2: error: `dsimp` made no progress
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:106:13: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+@bandC_exists_submultiset_prod_of_dvd_prod_prime : ∀ {fac : List ℕ} {d : ℕ},
+  (∀ p ∈ fac, Nat.Prime p) → d ∣ fac.prod → ∃ m ⊆ sorry, d = m.prod
+bandC_leafFound'_dvd_N0 : ∀ (C D P Q x : ℕ),
+  (2 * D * Q - C * P) * (2 * D * Q + 1) ≤ 4 * (D * Q) ^ 2 →
+    bandC_leafFound' C D P Q x = true →
+      ∃ w,
+        w * ((2 * D * Q - C * P) * x - 2 * D * Q) = 2 * D * Q * (x - 1) - 1 ∧
+          (2 * D * Q - C * P) * x - 2 * D * Q ∣ 4 * (D * Q) ^ 2 - (2 * D * Q - C * P) * (2 * D * Q + 1)
+bandEnumSub_mem_of_subset : ∀ (fac : List ℕ), ∀ m ⊆ sorry, m.prod ∈ bandEnumSub fac
