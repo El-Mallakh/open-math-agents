@@ -8251,3 +8251,71 @@ Problem: oeis-a215486.R1.H2.R1.H2 (lease d1c670e3-d7c8-41fd-a5b8-103e815d419b, 8
 3. Per-node gapCheck decide over bandEnumPow fac lists (leveraging the 87,465-prime
    certified substrate: primality via depP/And-decide is DONE).
 4. Soundness assembly + 2 native_decide rootRuns + split-cert rebuild -> RC=0.
+
+## Turn t20 (2026-12-19 02:55 local) - bandEnumPow BRIDGE CLOSED: soundness + completeness RC=0 zero warnings, 10 rounds
+## Batch 30/88 RC=0 mid-turn
+
+Problem: oeis-a215486.R1.H2.R1.H2 (lease d1c670e3-d7c8-41fd-a5b8-103e815d419b, 8pt).
+
+### What landed this turn (queue item 2 DONE)
+- Python pre-check on t381c_fac_table.json (complete, 2.1MB): 14,243 nodes, 3,575
+  non-squarefree, max exponent 6. CORRECTION to the old notes: max prod(e_i+1) =
+  **6144** (NOT 1536); worst 2^sum(e) = 8192. 126 nodes exceed 1536. Enumeration
+  design validated per-node: len(bandEnumPow fac) == prod(e_i+1), no collisions
+  (distinct primes), every member divides N0 (up to 126-bit N0).
+- probe_t384_pow.lean (155 lines): `bandEnumPowAux` (foldr-based; cons step =
+  flatMap over range(e+1) of `out.map (p^a * .)`) + `bandEnumPow pe := bandEnumPowAux 1 pe`
+  + `bandEnumPowAux_cons` (rfl equation) + three theorems, ALL COMPILED:
+  * `bandEnumPowAux_dvd` : d in enum(acc, pe) -> d | acc * prod(p_i^e_i)   [soundness]
+  * `exists_pow_extract` : prime p, d | p^e * r -> exists a <= e, p^a | d, d/p^a | r
+    [elementary exponent extraction - NO Mathlib factorization API; induction on e,
+    p | d case cancels via Nat.mul_left_cancel, else Prime.coprime_iff_not_dvd +
+    Coprime.pow_right + Coprime.dvd_of_dvd_mul_left]
+  * `bandEnumPow_complete` : all-primes pe, d | prod(p_i^e_i) -> d in bandEnumPow pe
+    [THE load-bearing direction for gapCheck: every divisor of N0 is enumerated]
+  * plumbing: `t384_flatMap_map` (local 6-line flatMap/map commute; List.bind_map is
+    GONE in this toolchain) + `bandEnumPowAux_map_mul`.
+- Compile: r1 (missing import - all downstream noise) .. r10 RC=0 zero warnings.
+  Log = only the three #check signatures. Evidence: compile_t384_pow.log.
+- Batch: 30/88 RC=0 at ritual time (waves ~7.2 min each, 0 warnings so far).
+
+### LESSON lines (banked)
+- `List.foldr` in this toolchain: `(a -> b -> b) -> b -> List a -> b` - arg order is
+  f, INIT, LIST (init BEFORE the list!) and the accumulator is f's FIRST argument.
+  `pe.foldr f init` dot-notation fails (list is not the first explicit arg). Two rounds
+  burned guessing; `#check @List.foldr` settles it in one 40s probe.
+- `List.bind` / `List.mem_bind` / `List.bind_map` / `List.join` DO NOT EXIST in
+  Mathlib v4.33.1 - use `List.flatMap` / `List.mem_flatMap`; no flatMap/map commute
+  lemma found - local `t384_flatMap_map` by structural recursion (map_append + IH).
+- Foldr-based defs: lambda binders elaborate BEFORE the list arg is known - annotate:
+  `fun (z : Nat x Nat) (out : List Nat) => ...` or projections get unresolved metavars.
+- `induction pe` with `hd : d in ... pe` in context FREEZES d as a motive parameter
+  (ih unusable for other d). Put d inside the goal: `... : forall {d}, d in ... -> ...`
+  and `intro d hd` AFTER induction. Then apply ih with the ORIGINAL acc: `ih acc hs`.
+- `rw [show e = a + (e - a) by omega]` rewrites EVERY occurrence - corrupts the
+  `p ^ (e - a)` on the RHS of the same equation. Use a standalone
+  `have h1 : p ^ e = p ^ a * p ^ (e - a) := by rw [<- pow_add]; congr 1; omega`.
+- pow_succ orientation: pin `hpow (k) : p ^ (k + 1) = p * p ^ k` once via
+  `rw [show k + 1 = 1 + k by omega, pow_add, pow_one]` - orientation-proof.
+- `Nat.mul_dvd_mul` needs explicit named args `(a := p) (b := p) (c := _) (d := _)` -
+  HO unification picks the wrong factorization of the goal's products.
+- `Nat.mul_left_cancel` wants `0 < p` NOT `p != 0` (RE-confirmed; pass hpos, not
+  hpos.ne'). `Nat.mul_div_mul_left _ _ hpos` likewise. `Nat.div_mul_cancel : a | b ->
+  b / a * a = b` (t382 idiom re-confirmed).
+- MATH TRAP (the real r10 error): from s | acc*restprod and d = p^a * s, the witness
+  arithmetic is d * (c * p^(e-a)) = p^a * (s*c) * p^(e-a) = p^a * (acc*restprod) *
+  p^(e-a) - NOT acc * p^e * restprod with witness c alone. Pattern: prove a side
+  equation `hL` that EXPOSES the divisibility-witness subterm (acc * restprod) as a
+  syntactic factor, rw [hL, hc, <- hsd], then ring closes the monomial identity.
+- Completeness `induction pe` with hpe hypothesis: ih takes the RESTRICTED hypothesis
+  as first arg - `ih (fun q e' hq => hpe q e' (by rw [List.mem_cons]; exact Or.inr hq))
+  (d / p^a) ha3`. `List.mem_cons_self` is a TERM (implicit a/as), not a 2-arg function.
+
+### NEXT queue (t21)
+1. Monitor batch to 88/88 RC=0 (ETA ~03:45-03:55 local). Chunks 84-87 (12.8/13.6/
+   14.5/7.3MB) = memory-wall watch; rerun at -P 2 if OOM. Snapshot RESULTS each wave.
+2. gapCheck wiring (queue item 3): per-node decide payload
+   `prod pe-powers = N0 /\ cascade-empty over bandEnumPow pe` with pe = fac-table pairs;
+   enumeration <= 6144 elems, GMP-cheap; emit per-node theorems via generator (never
+   hand-transcribe); chunk >10k-elem folds per the recursion-depth lesson (max 6144 OK).
+3. Soundness assembly + 2 native_decide rootRuns + split-cert rebuild -> RC=0.
