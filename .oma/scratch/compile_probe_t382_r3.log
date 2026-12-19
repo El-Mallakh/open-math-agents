@@ -1,0 +1,20 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:56:8: warning: declaration uses `sorry`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:131:6: error: `simp` made no progress
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:135:4: error: mod_cast has type
+  Int.subNatNat (2 * D * Q) (C * P) * ↑(E - 1) =
+    ↑(4 * (D * Q) ^ 2) - Int.subNatNat (2 * D * Q) (C * P) * ↑(2 * D * Q + 1) + ↑(2 * D * Q * Dn)
+but is expected to have type
+  (2 * D * Q - C * P) * (E - 1) = 4 * (D * Q) ^ 2 - (2 * D * Q - C * P) * (2 * D * Q + 1) + 2 * D * Q * Dn
+bandC_exists_submultiset_prod_of_dvd_prod_prime : ∀ (fac : List ℕ) {d : ℕ},
+  (∀ p ∈ fac, Nat.Prime p) → d ∣ fac.prod → ∃ m ⊆ ↑fac, d = m.prod
+bandC_leafFound'_dvd_N0 : ∀ (C D P Q x : ℕ),
+  C * P < 2 * D * Q →
+    0 < D →
+      0 < Q →
+        2 ≤ x →
+          (2 * D * Q - C * P) * (2 * D * Q + 1) ≤ 4 * (D * Q) ^ 2 →
+            bandC_leafFound' C D P Q x = true →
+              ∃ w,
+                w * ((2 * D * Q - C * P) * x - 2 * D * Q) = 2 * D * Q * (x - 1) - 1 ∧
+                  (2 * D * Q - C * P) * x - 2 * D * Q ∣ 4 * (D * Q) ^ 2 - (2 * D * Q - C * P) * (2 * D * Q + 1)
+bandEnumSub_mem_of_subset : ∀ (fac : List ℕ), ∀ m ⊆ ↑fac, m.prod ∈ bandEnumSub fac

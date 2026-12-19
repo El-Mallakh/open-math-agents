@@ -1,0 +1,42 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:56:8: warning: declaration uses `sorry`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:131:45: warning: This simp argument is unused:
+  Nat.cast_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:135:31: warning: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:135:45: warning: This simp argument is unused:
+  Nat.cast_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t382_bridge.lean:135:75: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_pow, Nat.cast_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+bandC_exists_submultiset_prod_of_dvd_prod_prime : ∀ (fac : List ℕ) {d : ℕ},
+  (∀ p ∈ fac, Nat.Prime p) → d ∣ fac.prod → ∃ m ⊆ ↑fac, d = m.prod
+bandC_leafFound'_dvd_N0 : ∀ (C D P Q x : ℕ),
+  C * P < 2 * D * Q →
+    0 < D →
+      0 < Q →
+        2 ≤ x →
+          (2 * D * Q - C * P) * (2 * D * Q + 1) ≤ 4 * (D * Q) ^ 2 →
+            bandC_leafFound' C D P Q x = true →
+              ∃ w,
+                w * ((2 * D * Q - C * P) * x - 2 * D * Q) = 2 * D * Q * (x - 1) - 1 ∧
+                  (2 * D * Q - C * P) * x - 2 * D * Q ∣ 4 * (D * Q) ^ 2 - (2 * D * Q - C * P) * (2 * D * Q + 1)
+bandEnumSub_mem_of_subset : ∀ (fac : List ℕ), ∀ m ⊆ ↑fac, m.prod ∈ bandEnumSub fac

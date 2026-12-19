@@ -8052,3 +8052,66 @@ certificates are per-concrete-node) is resolved by REACHABILITY + the clamped-tr
    ∏fac = N0 → all-prime → cascade empty) + full clamped-DFS simulation.
 4. native_decide rootRun for both skeletons (~10-30min each); split-cert rebuild RC=0.
 
+
+## Turn t17 (2026-12-19) - probe RC=0 + fac table landed + primality bottleneck FOUND and SOLVED on paper (Pocklington GO)
+
+### Work done
+1. t381c divcheck RERUN (t381c_divcheck3.log, 315s): fixed tuple-index bug (fac items at
+   r[12], not r[11]=len(prm) - crashed the FIRST rerun after 5min of factorization, exit 1).
+   Re-verified 14,243/14,243 gap nodes: 0 identity failures, 0 AP survivors, 0 final
+   survivors. **WROTE t381c_fac_table.json** (14,243 entries, 2.1MB; key
+   `skeleton|i|lo|bnd|P|Q`, value [[p,e],...]; max 13 distinct primes, max exponent 6).
+2. probe_t382_bridge.lean r3 -> **r4 RC=0** (compile_probe_t382_r4.log; only the (b) sorry
+   warning + unused-simp-arg linter warnings). Status:
+   - (a) bandC_exists_submultiset_prod_of_dvd_prod_prime: CLOSED (r3).
+     cons_subset_cons (s⊆t -> a::sm s ⊆ a::sm t, NOT an iff); Subset = `∀ ⦃a⦄, a ∈ s → a ∈ t`
+     (strict-implicit - lambda must be `fun {a} ha => ...`); mem_cons_of_mem takes b IMPLICIT
+     (pass via expected type); Nat.mul_left_cancel wants `0 < m` (.pos not .ne_zero);
+     ih takes hrest FIRST.
+   - (c) bandC_leafFound'_dvd_N0: CLOSED (r4). Signature now carries (hC : C*P < 2*D*Q)
+     (hD) (hQ) (hx2 : 2 ≤ x) - caller has all (k >= 1, D,Q >= 1, x prime). Core identity
+     k(E-1) = N0 + 2DQ*Dn via Int lift: Int.ofNat_sub sign-resolved casts +
+     `linear_combination (-(2*(D:ℤ)*(Q:ℤ))) * hDnz + (-(C:ℤ)*(P:ℤ)) * hEz` (certificate
+     hand-verified: G = -2DQ*(Dn-(E-CPx)) - CP*(E-2DQ(x-1)), ring-exact with k = 2DQ-CP).
+     hB = rw [hE1] + mul_assoc; final N0 = Dn*(k*wc-2DQ) via mul_tsub + omega. h2/h3
+     UNUSED by the algebra (only divisibility data needed). r3->r4 delta: hz ascription -
+     `((expr) : ℤ)` absorbs casts into Int.subNatNat / ↑(E-1), exact_mod_cast blind; fix =
+     `(((expr) : ℕ) : ℤ)` + reorder ofNat_sub (hEpos, hN, then cast_mul push exposes inner
+     ↑(2DQ-CP), then hC.le).
+   - (b) bandEnumSub_mem_of_subset: sorry (the only one left).
+   - (d) decide-with-opaque pattern: CLOSED.
+3. **PRIMALITY BOTTLENECK identified + paper-solved.** Fac-table stats: 31,131 distinct
+   primes, 25,142 > 1e6, largest 8.8e36 (37 digits). decide/norm_num/minFac primality
+   infeasible (sqrt up to 3e18 iterations; norm_num Prime ext = MinFacHelper wheel, checked
+   source; NO Pocklington/MR in Mathlib 4.33 - grepped). Feasibility study: factorint(p-1)
+   on the 6 largest primes: ALL < 0.5s, FULL factorizations, F = p-1 > sqrt(p) trivially
+   (p-1 smooth: e.g. [1,4,34]-digit factors). Small-prime-part-of-p-1 alone rarely exceeds
+   sqrt(p) (4/24) -> need full factorint (fast anyway). => PRATT/Pocklington certificate
+   pipeline is the route: recursive closure (factors q of p-1 need own certs via q-1),
+   per-cert decide payloads are GMP-cheap (pow mod on <=124-bit exponents).
+
+### LESSON lines (banked)
+- `: ℤ` ascription on a Nat expr absorbs Nat.cast into Int.subNatNat / cast-of-tsub;
+  exact_mod_cast then can't match. Ascribe INNER: `(((expr) : ℕ) : ℤ)`.
+- Nat.mul_left_cancel (4.33) wants `0 < m`, not `m ≠ 0`.
+- Multiset: cons_subset_cons is the forward implication; Subset has strict-implicit binder;
+  mem_cons_of_mem's `b` is implicit.
+- `2*D*(Q*(x-1))` vs `2*D*Q*(x-1)`: `← Nat.mul_assoc` BEFORE mul_tsub/tsub_mul; omega atom
+  mismatch C*(P*x) vs (C*P)*x -> mul_assoc-normalize first. Generalized names mul_tsub /
+  tsub_mul confirmed working on ℕ.
+- gapCheck enumeration must be bandEnumPow (∏(eᵢ+1) = divisor count <= 1536), NOT
+  bandEnumSub on the expanded list (2^Σe explodes; max exponent 6 observed).
+- divcheck tuple indices: read them off the return-spec, not memory (r[12] vs r[11] cost
+  a 5-min rerun). Write big artifacts incrementally.
+
+### NEXT queue (t18+)
+1. Python Pratt-cert pipeline: closure of primes (fac factors + p-1 factors, recursive),
+   per-prime factorint(p-1) + base search + certificate JSON; overnight parallel batch.
+2. Lean: formalize Pocklington/Pratt once (~200 lines: orderOf on ZMod r; p-1 | r-1 for
+   every prime r | p forces r = p; Mathlib: orderOf_dvd_of_pow_eq_one, ZMod.card_units).
+3. Close (b): enumeration-membership; restate over bandEnumPow; coverage bridge = (a) +
+   sub-multiset-of-repeated-prime -> exponent <= eᵢ argument.
+4. Per-node gapCheck decide: `∏fac = N0 ∧ cascade empty over bandEnumPow fac` (GMP-cheap;
+   chunk >10k-elem folds per the recursion-depth lesson).
+5. Generator (never hand-transcribe): chunked .lean files of per-prime primality theorems.
+6. Soundness assembly + 2 native_decide runs + split-cert rebuild -> RC=0.

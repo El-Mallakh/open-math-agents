@@ -89,7 +89,7 @@ def main():
     for r in results:
         if r[6] == "ok":
             k = "%s|%d|%d|%d|%d|%d" % (r[0], r[1], r[2], r[3], r[4], r[5])
-            table[k] = [[p, e] for p, e in r[11]]
+            table[k] = [[p, e] for p, e in r[12]]
     json.dump(table, open("t381c_fac_table.json","w"))
     print("WROTE t381c_divcheck.json + t381c_fac_table.json (%d entries)" % len(table))
 
