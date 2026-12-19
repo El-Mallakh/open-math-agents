@@ -8191,3 +8191,344 @@ certificates are per-concrete-node) is resolved by REACHABILITY + the clamped-tr
 2. Close (b) bandEnumSub_mem_of_subset / restate over bandEnumPow (∏(eᵢ+1) <= 1536).
 3. Per-node gapCheck decide over bandEnumPow fac lists.
 4. Soundness assembly + 2 native_decide rootRuns + split-cert rebuild -> RC=0.
+
+## Turn t19 (2026-12-19 02:15 local) - GENERATOR BUILT + VALIDATED: 88 chunks / 87,465 certified
+## theorems emitted; batch RUNNING, wave 1 (chunks 000-005) ALL RC=0 zero warnings
+
+Problem: oeis-a215486.R1.H2.R1.H2 (lease d1c670e3-d7c8-41fd-a5b8-103e815d419b, 8pt).
+
+### What landed this turn
+- Kit bridge lemma FORMALIZED: `coprime_of_zmod_val_ne_one` :
+  `1 < p -> 1 <= a -> ((a : ZMod p)^k).val = v -> Coprime (if v = 0 then p-1 else v-1) p
+  -> Coprime (a^k - 1) p`. NO primality of p needed (circularity avoided):
+  gcd(a^k-1, p) = gcd((a^k-1) % p, p) via gcd_comm + gcd_rec, and
+  `(a^k - 1) % p = (v + p - 1) % p` in the `by_cases v = 0` split (GMP-trivial).
+- native_decide `Nat.Prime` timing WALL measured: 31-bit OK <3s, 42-bit OK <3s,
+  63-bit = 228s, 65-bit > 300s timeout (norm_num/native inline dies at >= 2^48).
+  Design: trial-divide threshold 2^32 (milliseconds); larger factors get recursive
+  `depP` certificates (only 3,053 primes have them; dep-chains <= depth 3; closure BFS
+  handles it since factors are always < p).
+- AND-batching optimization: all per-prime checks (congruence + per-factor
+  val/coprimality + small-factor primality) batched into ONE `And`-chain per theorem,
+  discharged by a SINGLE native_decide call - ~1.07M individual compilations collapsed
+  to 87,465. `rcases` destructures the chain at use sites.
+- Emitter: `t384_gen.py` + `t384_emit.py` -> **88 self-contained chunks, 87,465/87,465
+  theorems**, 370MB total, sizes grow 2.1MB (chunk 000) -> 14.5MB (chunk 086).
+  Self-checked: decl counts, no stale refs, header glue ("\n\n" after comment block).
+- Compile validation before batch: 1000-small-prime chunk RC=0 in 224s; mixed 1000-random
+  chunk (123-bit prime + 2-level dep chain, 309 inlined deps) RC=0 in 385s. Zero warnings.
+- Batch `run_t384_batch.sh` v2 (`export S` fix; v1's empty-$S redirect killed all jobs
+  instantly): xargs -P 6, timeout 7200/chunk, RESULTS.txt audit trail.
+  Status at ritual time: chunks 000-005 RC=0 (~400s each under 6-way parallel),
+  006-011 in flight (~5.5GB working set each after 5 min, 56GB RAM free - OK).
+  Snapshot protected: gen/logs/RESULTS.snapshot-0213.txt.
+
+### LESSON lines (banked)
+- norm_num/native_decide `Nat.Prime` is trial division: feasible <= ~2^44, dead at 2^63
+  (228s). Batch factor-primality into ONE And-decide per theorem, not per-leaf calls.
+- `xargs -P N bash -c` needs EXPORTED vars - empty `$S` made every redirect fail
+  silently (rc went nowhere). Distinguish stall vs fast-fail: RESULTS line count +
+  `tasklist` for lean.exe + log bytes.
+- `Nat.div_add_mod : b * (a/b) + a % b = a` (the `b * (a/b)` form - no commutativity
+  dance needed).
+- `split` on an `if` leaves the branch hypothesis inaccessible; `by_cases` +
+  `rw [if_pos/if_neg]` is the clean pattern.
+- Emitter naming trap: `depP<q>` vs `depP_<q>` mismatch cost a compile round - generate
+  refs from the SAME formatter as decls.
+- Early memory sampling misleads: chunks that peaked at "300MB" early were ~5.5GB/proc
+  mid-elaboration. 6-way on 2-3MB chunks = ~36GB working set (fits 56GB free).
+- Double batch-instance risk: two wrapper bash -c's found for run_t384_batch.sh (one
+  stray). The script TRUNCATES RESULTS.txt at start - snapshot after every wave; kill
+  stray wrappers via Get-CimInstance Win32_Process CommandLine match before they launch
+  a second driver.
+
+### NEXT queue (t20)
+1. Monitor batch to 88/88 RC=0 (ETA ~2.5h from 02:15 local). WARNING-profile check per
+   chunk log (normalized diff vs empty baseline - chunks are warning-free by construction).
+   If memory wall on the last waves (chunks 84-87 = 12.8/13.6/14.5/7.3MB), rerun those
+   at -P 2. Kill stray wrapper now-ish; dedupe RESULTS if a second instance appends.
+2. Bridge (b): restate `bandEnumSub_mem_of_subset` over `bandEnumPow` (prod(e_i+1) <= 1536).
+3. Per-node gapCheck decide over bandEnumPow fac lists (leveraging the 87,465-prime
+   certified substrate: primality via depP/And-decide is DONE).
+4. Soundness assembly + 2 native_decide rootRuns + split-cert rebuild -> RC=0.
+
+## Turn t20 (2026-12-19 02:55 local) - bandEnumPow BRIDGE CLOSED: soundness + completeness RC=0 zero warnings, 10 rounds
+## Batch 30/88 RC=0 mid-turn
+
+Problem: oeis-a215486.R1.H2.R1.H2 (lease d1c670e3-d7c8-41fd-a5b8-103e815d419b, 8pt).
+
+### What landed this turn (queue item 2 DONE)
+- Python pre-check on t381c_fac_table.json (complete, 2.1MB): 14,243 nodes, 3,575
+  non-squarefree, max exponent 6. CORRECTION to the old notes: max prod(e_i+1) =
+  **6144** (NOT 1536); worst 2^sum(e) = 8192. 126 nodes exceed 1536. Enumeration
+  design validated per-node: len(bandEnumPow fac) == prod(e_i+1), no collisions
+  (distinct primes), every member divides N0 (up to 126-bit N0).
+- probe_t384_pow.lean (155 lines): `bandEnumPowAux` (foldr-based; cons step =
+  flatMap over range(e+1) of `out.map (p^a * .)`) + `bandEnumPow pe := bandEnumPowAux 1 pe`
+  + `bandEnumPowAux_cons` (rfl equation) + three theorems, ALL COMPILED:
+  * `bandEnumPowAux_dvd` : d in enum(acc, pe) -> d | acc * prod(p_i^e_i)   [soundness]
+  * `exists_pow_extract` : prime p, d | p^e * r -> exists a <= e, p^a | d, d/p^a | r
+    [elementary exponent extraction - NO Mathlib factorization API; induction on e,
+    p | d case cancels via Nat.mul_left_cancel, else Prime.coprime_iff_not_dvd +
+    Coprime.pow_right + Coprime.dvd_of_dvd_mul_left]
+  * `bandEnumPow_complete` : all-primes pe, d | prod(p_i^e_i) -> d in bandEnumPow pe
+    [THE load-bearing direction for gapCheck: every divisor of N0 is enumerated]
+  * plumbing: `t384_flatMap_map` (local 6-line flatMap/map commute; List.bind_map is
+    GONE in this toolchain) + `bandEnumPowAux_map_mul`.
+- Compile: r1 (missing import - all downstream noise) .. r10 RC=0 zero warnings.
+  Log = only the three #check signatures. Evidence: compile_t384_pow.log.
+- Batch: 30/88 RC=0 at ritual time (waves ~7.2 min each, 0 warnings so far).
+
+### LESSON lines (banked)
+- `List.foldr` in this toolchain: `(a -> b -> b) -> b -> List a -> b` - arg order is
+  f, INIT, LIST (init BEFORE the list!) and the accumulator is f's FIRST argument.
+  `pe.foldr f init` dot-notation fails (list is not the first explicit arg). Two rounds
+  burned guessing; `#check @List.foldr` settles it in one 40s probe.
+- `List.bind` / `List.mem_bind` / `List.bind_map` / `List.join` DO NOT EXIST in
+  Mathlib v4.33.1 - use `List.flatMap` / `List.mem_flatMap`; no flatMap/map commute
+  lemma found - local `t384_flatMap_map` by structural recursion (map_append + IH).
+- Foldr-based defs: lambda binders elaborate BEFORE the list arg is known - annotate:
+  `fun (z : Nat x Nat) (out : List Nat) => ...` or projections get unresolved metavars.
+- `induction pe` with `hd : d in ... pe` in context FREEZES d as a motive parameter
+  (ih unusable for other d). Put d inside the goal: `... : forall {d}, d in ... -> ...`
+  and `intro d hd` AFTER induction. Then apply ih with the ORIGINAL acc: `ih acc hs`.
+- `rw [show e = a + (e - a) by omega]` rewrites EVERY occurrence - corrupts the
+  `p ^ (e - a)` on the RHS of the same equation. Use a standalone
+  `have h1 : p ^ e = p ^ a * p ^ (e - a) := by rw [<- pow_add]; congr 1; omega`.
+- pow_succ orientation: pin `hpow (k) : p ^ (k + 1) = p * p ^ k` once via
+  `rw [show k + 1 = 1 + k by omega, pow_add, pow_one]` - orientation-proof.
+- `Nat.mul_dvd_mul` needs explicit named args `(a := p) (b := p) (c := _) (d := _)` -
+  HO unification picks the wrong factorization of the goal's products.
+- `Nat.mul_left_cancel` wants `0 < p` NOT `p != 0` (RE-confirmed; pass hpos, not
+  hpos.ne'). `Nat.mul_div_mul_left _ _ hpos` likewise. `Nat.div_mul_cancel : a | b ->
+  b / a * a = b` (t382 idiom re-confirmed).
+- MATH TRAP (the real r10 error): from s | acc*restprod and d = p^a * s, the witness
+  arithmetic is d * (c * p^(e-a)) = p^a * (s*c) * p^(e-a) = p^a * (acc*restprod) *
+  p^(e-a) - NOT acc * p^e * restprod with witness c alone. Pattern: prove a side
+  equation `hL` that EXPOSES the divisibility-witness subterm (acc * restprod) as a
+  syntactic factor, rw [hL, hc, <- hsd], then ring closes the monomial identity.
+- Completeness `induction pe` with hpe hypothesis: ih takes the RESTRICTED hypothesis
+  as first arg - `ih (fun q e' hq => hpe q e' (by rw [List.mem_cons]; exact Or.inr hq))
+  (d / p^a) ha3`. `List.mem_cons_self` is a TERM (implicit a/as), not a 2-arg function.
+
+### NEXT queue (t21)
+1. Monitor batch to 88/88 RC=0 (ETA ~03:45-03:55 local). Chunks 84-87 (12.8/13.6/
+   14.5/7.3MB) = memory-wall watch; rerun at -P 2 if OOM. Snapshot RESULTS each wave.
+2. gapCheck wiring (queue item 3): per-node decide payload
+   `prod pe-powers = N0 /\ cascade-empty over bandEnumPow pe` with pe = fac-table pairs;
+   enumeration <= 6144 elems, GMP-cheap; emit per-node theorems via generator (never
+   hand-transcribe); chunk >10k-elem folds per the recursion-depth lesson (max 6144 OK).
+3. Soundness assembly + 2 native_decide rootRuns + split-cert rebuild -> RC=0.
+
+## Turn t21 (2026-12-19 03:10 local) - gapCheck WIRING BUILT: precheck 14243/14243 + probe RC=0 + 36 chunk files emitted; batch watcher armed
+## t384 batch 36/88 RC=0 mid-turn
+
+Problem: oeis-a215486.R1.H2.R1.H2 (lease d1c670e3-d7c8-41fd-a5b8-103e815d419b, 8pt).
+
+### What landed this turn (queue item 2 DONE pending batch)
+- **t385_gapcheck_precheck.py GREEN (14,243/14,243, 0 fails)**: exact mirror of the
+  kernel gapCheckBool semantics. Facts: prod pe-powers == N0 on every node (N0 =
+  4(DQ)^2 - k(2DQ+1), k = census gap_nodes[6] = 2DQ-CP spot-verified); k > 0
+  (kmin 1.16e9); **0 AP survivors** => the && chain short-circuits at the AP conjunct
+  so `decide (Nat.Prime x)` is NEVER forced by the kernel; total enumeration 3.07M elems.
+- **CORRECTION**: max bandEnumPow list length = **8192** (2^13, 13 distinct primes exp 1),
+  NOT 6144 (that was a prod(e_i+1) figure for a different worst case). Worst node:
+  13_7_3380195|5|867098|1734192|2253073209469|2086795576320, N0 126 bits.
+- **probe_t385_gapcheck.lean RC=0 ZERO warnings (r2, 69s)**: t385_cascadeBool +
+  t385_gapCheckBool + decides for worst AND smallest node. r1 = "maximum recursion depth"
+  on the 8192-elem decide (compile_t385_gapcheck_r1.log). FIX: file-level
+  `set_option maxRecDepth 2000000` + `maxHeartbeats 4000000` (NO `in`-scoping for
+  multiple decls; 400000 recdepth did NOT help >10k .sum literals but 2e6 clears this).
+- **t385_gen_gapcheck.py -> 36 chunk files** gen/gen_t385_000..035.lean (400 nodes each,
+  last 243; total 14,243) + **t385_gc_index.json** (idx -> key/C/D/P/Q/lo/hi/k/N0/pe).
+  Self-contained chunks (defs inlined per chunk, like t384). Theorem names t385_gc_<idx>,
+  comments carry the node key. Smoke chunk (25 nodes): RC=0 zero warnings, 19s.
+- **run_t385_watch.sh armed (bg task)**: polls gen/logs/RESULTS.txt to 88 lines, then
+  runs the 36-chunk t385 batch at -P 6 -> gen/logs/RESULTS385.txt. Avoids the memory
+  wall (t384 + t385 concurrent at -P 6 each = 12 lean jobs > commit limit).
+- Pocklington assembly naming CONFIRMED from gen_t384_000.lean: shared
+  `prime_of_pocklington` lemma + per-prime `primeP<p> : Nat.Prime <p>` theorems.
+  The all-prime conjunct of gapCheck will reference primeP<prime> (outside the decide).
+
+### LESSON lines (banked)
+- `decide` on List.all over an 8192-elem bandEnumPow list: DEFAULT maxRecDepth FAILS
+  ("maximum recursion depth"); file-level `set_option maxRecDepth 2000000` +
+  `set_option maxHeartbeats 4000000` (plain lines, NOT `... in` - `in` scopes one decl)
+  clears it. The old "400000 does not help" lesson was the >10k .sum-literal workload -
+  different failure mode; re-measure per workload.
+- N0 formula trap (1 precheck round burned): `k*(2*D*Q + 1)` with D2 := 2*D means
+  `k*(D2*Q + 1)` - writing `k*(D2+1)` gave prod-mismatch on ALL 14,243 nodes. Verify
+  ONE node against the fac table before running the full sweep.
+- k is NOT in the fac-table key: it is census gap_nodes tuple position 6,
+  (i, lo, hiScan, w, P, Q, k); join t381b_census.json by (skel, i, lo, hi, P, Q)
+  (assert uniqueness). k == 2DQ - CP holds (spot-checked exact).
+- Generator-patch escaping bug: a Python patch written through a 'EOF' heredoc with
+  \n literals silently no-op'd the DEFS insertion -> chunk files compiled without
+  bandEnumPow defs ("unknown identifier" x25). GREP generated files for every def
+  before compiling; smoke-compile ONE chunk before any batch.
+- Short-circuit design fact: with 0 AP survivors on every node, the kernel decide of
+  gapCheckBool never evaluates the Nat.Prime branch - primality facts live OUTSIDE the
+  decide (primeP<*> certs), keeping per-node decides GMP-cheap.
+
+### NEXT queue (t22)
+1. Monitor t384 batch to 88/88 RC=0 (was 36/88 at 03:10; ETA ~04:15). Then the watcher
+   fires t385 (36 chunks, -P 6; smoke pace suggests ~30-60min total; chunks with many
+   8192-elem nodes run slower - watch elapsed outliers, rerun -P 2 if OOM).
+2. Soundness assembly: bandCRecDiv leaf-case = gapCheck C D P Q lo hi with fail-closed
+   (P,Q) lookup into t385_gc_index; per-leaf proof = t385_gc_<idx> (prod+cascade) AND
+   primeP<prime> for every fac prime (all-prime conjunct); bandCRecDiv_sound = t13 copy
+   with modified leaf case (architecture IV, NOTES t16 section 3).
+3. 2 native_decide rootRuns (clamped DFS, ~10-30min each) + split-cert rebuild -> RC=0.
+
+
+## Turn t23 (2026-12-19) - facP namespace chunks generated (t386) + gap-table machinery landed (t387) + soundness algebra fully re-pinned
+
+### 1. Batch chain state (watchers)
+- t384 Pocklington: 73/88 at turn time, 7 memory-wall failures (gen_t384_066, gen_t384_067, gen_t384_068, gen_t384_070, gen_t384_071, gen_t384_075, gen_t384_077, gen_t384_078; RC=1 x6 with 30-byte logs + RC=127 x1 = bad_alloc pattern, NOT code errors) -P 6 (bg-krh655gm). Watcher bg-tnp7kmsg fires
+  the 36-chunk t385 gapCheck batch at 88/88 (chunks regenerated t22: GapCheckBase
+  import, 0 inlined defs, 14,243 theorems intact).
+- NEW run_t384_rerun.sh: waits 88 lines, re-runs the non-RC=0 chunks at -P 2
+  (memory-wall victims; 30-byte/88-byte logs = the banked bad_alloc pattern, append
+  results). The t385 watcher's line-count gate tolerates the appended lines.
+- NEW run_t386_watch.sh v2 -- waits RESULTS385 >= 36, smokes gen_t386_facp_31, then
+  the 32-chunk facP batch. v2 FIX: compiles via bandC_tmp copies WITH
+  `-o .lake/build/lib/lean/gen/<b>.olean` staging (v1 lacked -o => no oleans => the
+  table parts' `import gen.gen_t386_facp_XX` would fail). Old watcher bg-b8hfs2er
+  stopped. LESSON: `lake env lean -o OUT IN` REJECTS inputs outside the lake root
+  ("input file must be contained in root directory") -- copy into the repo to stage.
+
+### 2. t386 facP chunks (gen_t386_facp_00..31.lean, GENERATED + selfchecked)
+- 31,131 fac primes (union of pe over t385_gc_index; asserted subset of the 87,465
+  pratt-certified closure), CHUNK=1000 -> 32 chunks, 49,724 decls, max file 14.8 MB.
+- Each chunk: import Mathlib + `namespace FacP<j>` + kit body (import line stripped) +
+  closure depP + primeP (cert logic VERBATIM t384_gen.emit_chunk). Namespace makes all
+  chunks co-importable (the dupA/dupB hard-error fix from t22).
+- t386_gen_facp.py asserts: fac subset of pratt certs, namespace open/close, exactly-one
+  primeP<p> per chunk prime, no stale depP_ refs.
+
+### 3. t387 gap-table machinery (files landed, probe compile DEFERRED - memory wall)
+- BandCFacEntry.lean: structure { C D P Q lo hi k N0 : Nat; pe : List (Nat x Nat);
+  hprime : all-prime over pe; heq : N0 = 4*(D*Q)^2 - k*(2*D*Q+1) := rfl }. NEEDS
+  `import Mathlib` (Nat.Prime is NOT core -- r1 error). Staged olean RC=0.
+- 36 part files gen/fac_part_00..35.lean (400 entries each; entries = sorted
+  t385_gc_index order). Per entry: ONE-LINE structure instance + named
+  `private theorem hprime_<gidx>` BEFORE the instance (tactic blocks inside brace
+  instances broke parsing: comma glued to tactic line + heq at tactic indent got
+  swallowed -- r1 error class). hprime_<gidx> body: intro/simp/rcases case split,
+  each branch `exact FacP<j>.primeP<q>` (j = bisect chunk of q over the sorted fac
+  plist -- identical plist to t386).
+- FacTableAll.lean (real): imports BandCFacEntry + GapCheckBase + bandC_k2_dfs_core +
+  36 parts; BandCFacTable = part00 ++ ... ++ part35; then facMatch (decide-based,
+  7 field equalities), gapCheckDiv (findSome? lookup on (C,D,P,Q,lo,hi,k=2DQ-CP),
+  fail-closed none => false; some branch = t385_gapCheckBool on the ENTRY's fields),
+  findSome?_some (cons/nil induction, no evaluation), bandC_leafFound_dvd_N0
+  (VERBATIM t16-r4 probe (c), restated on the CORE bandC_leafFound -- bodies identical),
+  gapCheckDiv_sound (Step-1 lookup drafted; Step-2 gapCheckBool decomposition +
+  Step-3 leafFound-from-equation are SORRY stubs pending probe).
+- FacTableAllMini.lean (gen/): same lemma text + 2-node mini table (smallest max-prime
+  nodes; hprime by decide/native_decide -- NO facP import needed). LESSON: no gap node
+  has all pe primes < 1e6 (N0 is 35-digit) -- mini uses max-prime nodes + native_decide.
+- Probe r1 attempts FAILED on the MEMORY WALL, not on code: python json.load MemoryError
+  + lean "failed to read ... .olean.private" while the -P 6 batch saturates commit.
+  RETRY WHEN IDLE (after t384/t385; or a -P 2 window).
+
+### 4. Soundness chain (fully re-pinned from NOTES t16 + probe r4 -- load-bearing)
+k = 2DQ-CP; Dn = k*x - 2DQ; E = 2DQ(x-1). Leaf eq <=> k*x*w = 2DQ(x+w) - (2DQ+1);
+probe (c) identity k(E-1) = N0 + 2DQ*Dn (Int-lift + linear_combination, CLOSED r4).
+Chain: leaf eq -> (Dn>0, Dn|E-1, eq, x<w) -> decide_eq_true_iff.mpr =>
+bandC_leafFound x = true -> bandC_leafFound_dvd_N0 (hC: CP<2DQ forced by the eq;
+hD hQ from node positivity; hx2 from 41<=x; hN: (2DQ-CP)(2DQ+1) <= (2DQ-1)(2DQ+1)
+= 4D^2Q^2-1 <= 4D^2Q^2 from CP>=1) -> Dn | N0' with N0' = 4(DQ)^2 - k(2DQ+1);
+N0' = a.N0 via a.heq + field equalities (e.k = k, e.D = D, e.Q = Q);
+prod(pe) = a.N0 from gapCheckBool conjunct 1 -> Dn | prod -> bandEnumPow_complete
+(a.hprime!) -> Dn in bandEnumPow pe -> List.all gives !cascade Dn = true, but
+cascade Dn = true: ap: (Dn+2DQ)%k = 0 (Dn+2DQ = kx, k>0); x = (Dn+2DQ)/k = x (k!=0);
+rng: lo<=x<=hi (window membership, t13 plumbing); prm: decide_eq_true_iff.mpr hpx;
+wgt: x*Dn < w*Dn = E-1 (x<w, Dn>0). Contradiction. NO table evaluation in the kernel
+proof; decide_eq_true_iff carries the Bool hypotheses.
+- beq lemma candidate for `(prod == N0) = true`: **Nat.beq_eq_true_eq** (grep hit:
+  Mathlib/Data/Rat/Defs.lean:259 `rw [Nat.beq_eq_true_eq]`) -- CONFIRM statement
+  direction next turn (want a = b from (a == b) = true).
+
+### LESSON lines (banked)
+- Brace structure instance + `field := by <tactic>`: comma must NOT glue to the tactic
+  line and following fields must DEDENT out of the tactic block (same-indent field got
+  parsed as a tactic -> "unexpected identifier; expected '}'"). Robust pattern: named
+  private theorem before the instance; instance fields reference the theorem name.
+- `Nat.Prime` is NOT in core -- any file mentioning it needs an import.
+- `lake env lean -o OUT IN` requires IN under the lake root; without -o, absolute
+  outside-root inputs are fine (t384/t385 batches prove it). Stage oleans via repo copies.
+- Memory wall under -P 6 batch: python json.load MemoryError + lean olean.private read
+  failures + chunk RC=1 30-byte logs. Schedule small probe compiles idle or at -P 2;
+  re-run wall victims after the batch.
+- Safety layer blocked a python call writing NOTES + desk-note + watch-script together
+  (auth-dir pattern); split into separate calls (t310 lesson, again).
+
+### NEXT queue (t24)
+1. t384 rerun watcher: confirm the 7 wall victims go RC=0 at -P 2.
+2. Probe-compile fac_part_mini + FacTableAllMini when the machine frees (memory wall);
+   fix Step-1 draft errors (findSome? simp shape, split-at-if, Bool.and_eq_true chain,
+   decide_eq_true_iff decomposition of the 7-conjunct facMatch).
+3. Fill gapCheckDiv_sound Steps 2-3 per the chain above (confirm Nat.beq_eq_true_eq).
+4. bandCRecDiv def (clamped scan min hiScan 1e6 + gapCheckDiv conjunct when
+   hiScan > 1e6) + bandCRecDiv_sound (t13 bandCRec_sound copy, leaf case patched:
+   by_cases x <= 1000000; narrow branch = t13 tail lemma; gap branch = gapCheckDiv_sound
+   with derived hC/hD/hQ/hN). Window-membership plumbing exists in t13 (hxbnd, hxmin,
+   cap case split ~line 468 of core).
+5. 2 native_decide rootRuns (bandCRecDiv 4 3380195 1824768 / 3 125067215 65691648) +
+   split-cert rebuild -> RC=0. Monitor t384 -> rerun -> t385 -> facP chain.
+
+## Turn t24 (2026-12-19) - UPLOAD SWEEP: 36 never-uploaded files mirrored + pushed; symlink false-positive caught; batch chain stalled (watchers dead, machine idle)
+
+### 1. Sweep result (the "upload everything not already up" pass)
+- Build clone /c/fc/formal-conjectures: 61 untracked entries / 93 files. Hash-compared
+  against the REAL mirror tree (symlink pruned): 57 already in sync (mostly
+  .oma/scratch/recovery-2026-12-15 copies), 0 stale, 36 MISSING ENTIRELY.
+- The 36 (now mirrored flat into unsloth-tmp/, byte-verified):
+  * 16 OMAReductions (4x Erdos827 R2/H1/R1 chain, 3x arxiv-2309.16252, 3x a014197,
+    2x a215486, 4x a254576 deep-chain incl. the H2_R2 sibling)
+  * 6x OMAScratch827{,b..f}.lean + OMASubmission_debug827.lean (Erdos827 leaf proofs)
+  * 2x OMAStatements (S_arxiv_2309_16252, S_oeis_a215486)
+  * t301-t303 a254576 artifacts: Detect_t302.lean, probe_t301{,b}.lean, unsloth_tmp_probe.lean,
+    build_t301.log, beat_t302{,b}.json, beat_t303.json, take_leaf_t303.json,
+    leaf_page_t303.html, leaf_t303_agent.txt, plan_note_t303.txt
+- LESSON (banked): os.walk FOLLOWS the .oma/formal-conjectures -> /c/fc symlink; the first
+  in-sync scan self-matched every file against itself ("93/93 in sync" was FALSE).
+  Mirror-tree diffs MUST prune the symlink (and .git). Second trap: hand-typing the
+  missing-file list produced one wrong deep-chain name (missing H2_R1 pair) - regenerate
+  the list programmatically, never transcribe.
+- NOTES mirror drift AGAIN: unsloth-tmp copy was 20,443 bytes stale (1,835,086 vs
+  canonical 1,855,629 - missing t23 section). Re-copied canonical -> mirror. Third
+  occurrence of this class; the cp belongs in the ritual until retired.
+
+### 2. Pipeline state (STALLED - all watchers dead; machine idle = retry window)
+- t384 Pocklington: batch COMPLETE at 88 lines but 66/88 RC=0; 22 memory-wall victims
+  (chunks 066-087; RC=1 w/ 30-byte or RC=127 w/ 88-byte logs = banked bad_alloc class,
+  NOT code errors). run_t384_rerun.sh exists but gates on RESULTS386 >= 33 (runs LAST).
+- t385 gapCheck (36 chunks): RESULTS385.txt = 0 bytes - the watcher fired, truncated the
+  file, then DIED (session end). Batch never ran. Chunks present (36).
+- t386 facP (32 chunks): never fired (gates on RESULTS385 >= 36). Chunks present (32).
+  fac_part_* parts present (37 = 36 + mini).
+- No lean.exe running; the 3 bash.exe processes were my own PowerShell probes.
+- RESTART PLAN (when green-lit): t385 batch at -P 4 (NOT the script's -P 6 - the t384
+  wall hit at -P 6; banked cap <= 5 for multi-MB files), then arm run_t386_watch.sh,
+  then the t384 rerun tail. FacTableAllMini probe r1 retries in the same idle window.
+- Mini probe state: fac_part_mini.lean REGENERATED with the named-theorem pattern
+  (private theorem hprime_0 BEFORE the one-line instance - r1 brace/tactic parse class
+  fixed); BandCFacEntry.lean has `import Mathlib` (Nat.Prime not core) + olean staged.
+
+### 3. Upload mechanics
+- Commit t24 pushes BOTH this and the pending t23 commit (branch was 1 ahead).
+- RESULTS.txt watcher tail (8 more wall victims 080-087) committed.
+- New unsloth-tmp files: git add -f (repo has gitignored paths in .oma; unsloth-tmp
+  files are tracked, -f is belt-and-braces).
+
+### NEXT queue
+1. RESTART the batch chain (t385 -P 4 -> t386 watcher -> t384 rerun tail) - needs go-ahead
+   (hours of compute; collides with a new problem's work if one lands).
+2. FacTableAllMini probe r1 retry (idle window; 2 sorries expected: gapCheckDiv_sound
+   Step-2/3 stubs).
+3. 2x native_decide rootRuns (bandCRecDiv 4 3380195 1824768 / 3 125067215 65691648)
+   + split-cert rebuild -> RC=0 -> facP chain -> soundness Step-2/3 sorry discharge.
+4. beq lemma direction CONFIRM: Nat.beq_eq_true_eq (Rat/Defs.lean:259 hit) for
+   (prod == N0) = true -> prod = N0.

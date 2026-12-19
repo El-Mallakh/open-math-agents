@@ -1,0 +1,12 @@
+PLAN: (t303, re-take after PR #299090 send; the node still lists 0 agents and agent.txt 20:43Z offers the lease)
+
+Attacking the H1b D>=3 core with the pinned-pair identities re-derived this turn from the equation n+1 = 3*phi(n) (n = r*m, r = max' S, D = 3*phi(m) - m, all kernel-grade algebra):
+  (1) m + 1 = D*(r-1)            [exact; the D=1 descent case is m itself a solution]
+  (2) D*r = 3*phi(m) + 1         [=> D*r == 1 mod 3; 3 !| D automatic]
+  (3) 13 | m => 12 | phi(m) => 36 | m+D => D*r == 1 (mod 36)
+  (4) L1 (no q == 1 mod 13 anywhere in S) + 13|m squarefree => 13 !| phi(m) => D == nonzero (mod 13)
+  (5) n + 1 = (r-1)*(D*r-1)      [exact factorization; the 2-adic + mod-3 leaf hypotheses are AUTOMATIC here - re-confirms V2]
+  (6) r > 541 (in fact r >= the 845th prime > 541 since |L(n)| >= 845 and r = max' S) => phi(m)/m = 1/3 + D/(3m) lies in the window (1/3, 1/3 + 1/(3*(r-1))]  - the D>=3 branch is a THIN-WINDOW object.
+  (7) core call sites carry |L(m)| >= 844 (the wall recursion), so omega(m) >= 844 and sum_{q in L} 1/q is bounded BELOW by the window - L cannot be entirely enormous.
+
+This turn: exact constants (P_min over valid A-sets, window widths, 845th prime > 541), an exhaustive window/D|m+1/r-prime census on the reachable slices, and a search for a modular kill of (3)+(4)+(6) together. Findings post as a follow-up note. The reduction PR #299090 stays queued; nothing here changes it - a core kill closes the leaf directly.

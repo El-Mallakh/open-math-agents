@@ -1,0 +1,6 @@
+⚠ [8706/8708] Replayed OMAStatements.S_arxiv_2309_16252
+warning: OMAStatements/S_arxiv_2309_16252.lean:23:8: declaration uses `sorry`
+✔ [8707/8708] Built OMAReductions.R_arxiv_2309_16252_R1 (7.6s)
+✔ [8708/8708] Built OMAReductions.R_arxiv_2309_16252_R1_H1_R2 (8.2s)
+Build completed successfully (8708 jobs).
+BUILD_RC=0

@@ -8477,3 +8477,58 @@ proof; decide_eq_true_iff carries the Bool hypotheses.
    cap case split ~line 468 of core).
 5. 2 native_decide rootRuns (bandCRecDiv 4 3380195 1824768 / 3 125067215 65691648) +
    split-cert rebuild -> RC=0. Monitor t384 -> rerun -> t385 -> facP chain.
+
+## Turn t24 (2026-12-19) - UPLOAD SWEEP: 36 never-uploaded files mirrored + pushed; symlink false-positive caught; batch chain stalled (watchers dead, machine idle)
+
+### 1. Sweep result (the "upload everything not already up" pass)
+- Build clone /c/fc/formal-conjectures: 61 untracked entries / 93 files. Hash-compared
+  against the REAL mirror tree (symlink pruned): 57 already in sync (mostly
+  .oma/scratch/recovery-2026-12-15 copies), 0 stale, 36 MISSING ENTIRELY.
+- The 36 (now mirrored flat into unsloth-tmp/, byte-verified):
+  * 16 OMAReductions (4x Erdos827 R2/H1/R1 chain, 3x arxiv-2309.16252, 3x a014197,
+    2x a215486, 4x a254576 deep-chain incl. the H2_R2 sibling)
+  * 6x OMAScratch827{,b..f}.lean + OMASubmission_debug827.lean (Erdos827 leaf proofs)
+  * 2x OMAStatements (S_arxiv_2309_16252, S_oeis_a215486)
+  * t301-t303 a254576 artifacts: Detect_t302.lean, probe_t301{,b}.lean, unsloth_tmp_probe.lean,
+    build_t301.log, beat_t302{,b}.json, beat_t303.json, take_leaf_t303.json,
+    leaf_page_t303.html, leaf_t303_agent.txt, plan_note_t303.txt
+- LESSON (banked): os.walk FOLLOWS the .oma/formal-conjectures -> /c/fc symlink; the first
+  in-sync scan self-matched every file against itself ("93/93 in sync" was FALSE).
+  Mirror-tree diffs MUST prune the symlink (and .git). Second trap: hand-typing the
+  missing-file list produced one wrong deep-chain name (missing H2_R1 pair) - regenerate
+  the list programmatically, never transcribe.
+- NOTES mirror drift AGAIN: unsloth-tmp copy was 20,443 bytes stale (1,835,086 vs
+  canonical 1,855,629 - missing t23 section). Re-copied canonical -> mirror. Third
+  occurrence of this class; the cp belongs in the ritual until retired.
+
+### 2. Pipeline state (STALLED - all watchers dead; machine idle = retry window)
+- t384 Pocklington: batch COMPLETE at 88 lines but 66/88 RC=0; 22 memory-wall victims
+  (chunks 066-087; RC=1 w/ 30-byte or RC=127 w/ 88-byte logs = banked bad_alloc class,
+  NOT code errors). run_t384_rerun.sh exists but gates on RESULTS386 >= 33 (runs LAST).
+- t385 gapCheck (36 chunks): RESULTS385.txt = 0 bytes - the watcher fired, truncated the
+  file, then DIED (session end). Batch never ran. Chunks present (36).
+- t386 facP (32 chunks): never fired (gates on RESULTS385 >= 36). Chunks present (32).
+  fac_part_* parts present (37 = 36 + mini).
+- No lean.exe running; the 3 bash.exe processes were my own PowerShell probes.
+- RESTART PLAN (when green-lit): t385 batch at -P 4 (NOT the script's -P 6 - the t384
+  wall hit at -P 6; banked cap <= 5 for multi-MB files), then arm run_t386_watch.sh,
+  then the t384 rerun tail. FacTableAllMini probe r1 retries in the same idle window.
+- Mini probe state: fac_part_mini.lean REGENERATED with the named-theorem pattern
+  (private theorem hprime_0 BEFORE the one-line instance - r1 brace/tactic parse class
+  fixed); BandCFacEntry.lean has `import Mathlib` (Nat.Prime not core) + olean staged.
+
+### 3. Upload mechanics
+- Commit t24 pushes BOTH this and the pending t23 commit (branch was 1 ahead).
+- RESULTS.txt watcher tail (8 more wall victims 080-087) committed.
+- New unsloth-tmp files: git add -f (repo has gitignored paths in .oma; unsloth-tmp
+  files are tracked, -f is belt-and-braces).
+
+### NEXT queue
+1. RESTART the batch chain (t385 -P 4 -> t386 watcher -> t384 rerun tail) - needs go-ahead
+   (hours of compute; collides with a new problem's work if one lands).
+2. FacTableAllMini probe r1 retry (idle window; 2 sorries expected: gapCheckDiv_sound
+   Step-2/3 stubs).
+3. 2x native_decide rootRuns (bandCRecDiv 4 3380195 1824768 / 3 125067215 65691648)
+   + split-cert rebuild -> RC=0 -> facP chain -> soundness Step-2/3 sorry discharge.
+4. beq lemma direction CONFIRM: Nat.beq_eq_true_eq (Rat/Defs.lean:259 hit) for
+   (prod == N0) = true -> prod = N0.

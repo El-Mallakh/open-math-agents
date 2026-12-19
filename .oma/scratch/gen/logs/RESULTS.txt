@@ -78,3 +78,11 @@ gen_t384_076 RC=127 elapsed=306s bytes=88
 gen_t384_072 RC=127 elapsed=839s bytes=88
 gen_t384_073 RC=127 elapsed=710s bytes=88
 gen_t384_069 RC=127 elapsed=1272s bytes=88
+gen_t384_080 RC=1 elapsed=631s bytes=30
+gen_t384_082 RC=1 elapsed=630s bytes=30
+gen_t384_084 RC=127 elapsed=642s bytes=88
+gen_t384_087 RC=127 elapsed=504s bytes=88
+gen_t384_086 RC=127 elapsed=504s bytes=88
+gen_t384_081 RC=127 elapsed=1138s bytes=88
+gen_t384_083 RC=127 elapsed=1138s bytes=88
+gen_t384_085 RC=127 elapsed=1137s bytes=88
