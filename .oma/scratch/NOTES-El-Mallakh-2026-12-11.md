@@ -7950,3 +7950,25 @@ new steps be taken by whoever; (3) hand to owner for a research bet on H3.
   argument assembly from t11 X0 analysis) OR a trace-based certificate;
   (3) regenerate single-file cert with the split layout documented; (4) kit wiring when
   PR #316291 merges; (5) desk note + beat.
+- t15 PROBE RESULTS (appended post-commit): BOTH eval backends infeasible for the 136k
+  tree, identical failure phase => algorithm property, not eval quirk:
+  * #eval (bandC_rootRun 7 3380195 1824768).2: ~20 min CPU flat at 3.5 GB, then sudden
+    jump to ~69 GB, +0.5 GB/min linear, killed at 23 min (probe_t15_big136k_mem.log).
+  * native_decide standalone (probe_t15_big136k_nd.lean, 45-min budget): identical curve -
+    ~22 min CPU at 3.5 GB, jump to ~70 GB, +0.45 GB/min, killed at 33 min / 72.9 GB /
+    2020 s CPU, no plateau (probe_t15_big136k_nd_mem.log).
+  * Machine envelope: 128 GB RAM + 58 GB pagefile, commit limit 186 GB, ~30 GB headroom
+    with llama-server resident => the 406k tree (3x the work, ~60-70 min CPU, extrapolated
+    200+ GB jump) cannot fit. The ~9 ms/node steady-state cost is itself pathological vs
+    the Python replay (559k nodes total in 909 s) - the late-phase jump smells like huge
+    intermediate structure construction in the 10^6-ceiling scan phase of bandCRec.
+- DECISION: plan 2b is the path. The 7 ceiling skeletons get kernel-proven NON-DFS
+  eliminations: the core's cap=none branch (t13: "cap=none -> level-41 pred false vs
+  shape_down closure") plus bandC_okX0_false should cover any (m,C,D) whose effective caps
+  only SHRINK the search space - a cap-effective level argument implies the unbounded one.
+  Next turn: per-skeleton hypothesis check for the 7 ceiling (m,C,D) against the core's
+  unbounded-case lemma preconditions (Python first, then a small probe file); if any
+  skeleton's hypotheses fail, fall back to a trace-based certificate or a memory-lean
+  re-derivation of just that scan phase. The other 41 dfs + 13 sound_dead examples are
+  DONE-cheap (14.4 s probe) and the split cert file compiles to RC=0 the moment the 2 big
+  examples are removed/replaced.
