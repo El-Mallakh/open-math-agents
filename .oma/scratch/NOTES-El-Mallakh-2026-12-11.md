@@ -7972,3 +7972,83 @@ new steps be taken by whoever; (3) hand to owner for a research bet on H3.
   re-derivation of just that scan phase. The other 41 dfs + 13 sound_dead examples are
   DONE-cheap (14.4 s probe) and the split cert file compiles to RC=0 the moment the 2 big
   examples are removed/replaced.
+
+## Turn t16 (2026-12-19) - gap-node divisor verification COMPLETE (14,243/14,243 clean) + architecture (IV) settled + bridge probe r1/r2
+
+### 1. Replay validation (t381_bigreplay.py/.log/.json, committed)
+Byte-faithful Python mirror of Lean bandCRec reproduces BOTH big trees exactly:
+nodes=136133 (7,3380195,1824768) / 406107 (6,125067215,65691648) = soundcaps JSON.
+336s / 503s; leaf_found=0. Caps: [90,114,174,575,1e6,1e6] / [120,202,3828,1e6,1e6].
+Level nodes s1: {0:1,1:12,2:85,3:603,4:5083,5:130349}; s2: {0:1,1:18,2:232,3:4223,4:401633}.
+KEY FACTS: (i) ALL gap nodes (hiScan>1e6) are at the LEAF level (s1: 8278 @ i=5; s2:
+5965 @ i=4) - internal levels have caps <1e6 (clamped identically) or bnd<=1e6 at all
+reachable states => clamped-DFS and unclamped-DFS share the IDENTICAL tree up to the
+leaf scan, differing only on leaf windows (1e6, bnd]. (ii) Widest node s1:
+(fuel=1,i=5,prev=178873,P=1788367424429,Q=1656383339520) lo=5208184424 bnd=10416368846
+(the R-bound lo=max(41,prev+2,D2Q/k+1) dominates; range' over 5.2e9 = the OOM).
+
+### 2. FULL divisor-certificate pre-check (t381c_divcheck.py/.log/.json) - THE load-bearing fact
+Every one of the 14,243 gap nodes checked (multiprocessing, 302s): N0 = 4D^2Q^2 - k(2DQ+1),
+k = 2DQ-CP. Identity k(E-1) = N0 + 2DQ*Dn spot-checked (2 random x/node): 0 failures.
+AP filter (k | d+2DQ) over all divisors of N0: **0 AP survivors on every node**.
+Full cascade (AP -> range -> prime -> w>x): **0 final survivors = 0 leaf solutions**.
+Non-squarefree N0: 3575 nodes (max 1536 divisors) => bridge must be SUBMULTISET-form
+(exponents >1), not subset-of-distinct-primes. Regeneration with per-node factorization
+output (t381c_fac_table.json, keyed skeleton|i|lo|bnd|P|Q) in flight: bg-bn6wftay.
+
+### 3. Architecture (IV) - settled after closing the connection problem
+The earlier "connection problem" (DFS leaf step has VARIABLE prefix (P,Q); divisor
+certificates are per-concrete-node) is resolved by REACHABILITY + the clamped-tree fact:
+- A solution's x_4 <= bnd_4 <= 1e6 (empirical, census) => its leaf state IS a census
+  leaf state; x_5 <= 1e6: covered by the clamped-DFS native_decide (~10-30min, memory
+  bounded: windows <=1e6 => 28MB transient); x_5 > 1e6: its leaf state is a census GAP
+  node (bnd_5 > 1e6) whose window divcheck-certified empty.
+- Kernel shape: bandCRecDiv = bandCRec with leaf level = narrow clamped scan AND
+  `gapCheck C D P Q lo hi` := decide (fac.prod = N0 /\ all-prime fac /\
+  forall d in bandEnumSub fac, ¬cascade d) with fac = shipped-table lookup by (P,Q)
+  (fail-closed). Soundness theorem = t13 copy + modified leaf case: the child-call
+  result gives gapCheck = true at the solution's state WITHOUT evaluation; leafFound
+  -> Dn | N0 (algebra) -> bridge (Dn = m.prod, m ⊆ fac, unique factorization -
+  NO rho-correctness spec needed: the decide-Prop carries the factorization facts as
+  opaque hypotheses) -> bandEnumSub membership -> ¬cascade Dn contradicts
+  cascade Dn = true (AP automatic: Dn+2DQ = k*x).
+- N0 simplified form (verified by hand + ring): N0 = C*P*(2DQ+1) - 2DQ when CP <= 2DQ.
+
+### 4. Probe probe_t382_bridge.lean r1/r2 (compile_probe_t382_r1/r2.log)
+(a) bridge bandC_exists_submultiset_prod_of_dvd_prod_prime: statement + nil case +
+    ih plumbing + coprime/cons split + decide of Nat.mul_left_cancel route ALL compile;
+    r2's single real error = `.ne_zero` vs `.pos` (1-line fix). TWO Multiset-subset
+    steps sorried (cons/skip lemma names - grep next turn).
+(b) bandEnumSub + membership: sorry-stub (plumbing, next turn).
+(c) bandC_leafFound'_dvd_N0 algebra: NOT closed - hE assoc fix (rw leaves
+    2*D*(Q*(x-1)) vs goal 2*D*Q*(x-1): add `ring`), and ring_nf+omega FAILS on the
+    nonlinear identity (omega abstracts products as atoms). Needs: hypotheses
+    (hC hD hQ hx:41<=x) like core bandC_leaf_no_sol + manual k>0 derivation
+    (leafFound 0<Dn -> E>CPx -> x(2DQ-CP)>2DQ -> 2DQ-CP>0) + nlinarith/manual steps.
+(d) decide-with-opaque-function pattern: CLOSED (decide_eq_true_iff.mp works).
+
+### LESSON lines (banked)
+- `⊆ₘ` subscript glyph NOT implemented in this toolchain (subscriptTerm elaboration
+  error) - use plain `⊆` with explicit coercion `m ⊆ (fac : Multiset ℕ)`.
+- `Nat.mul_dvd_mul_left` is ONE-DIRECTIONAL (a ∣ b → p*a ∣ p*b); the reverse goes via
+  `Nat.mul_left_cancel` (needs `0 < p`: use `Nat.Prime.pos`, NOT `.ne_zero`).
+- `induction fac generalizing d` gives ih with the PRIME hypothesis as first explicit
+  arg; robust fix: restate as `(fac : List ℕ) : ∀ {d}, ...` so ih = {d} → hrest → hdvd.
+- `ring_nf; omega` does NOT close nonlinear Nat identities - omega abstracts each
+  product as an atom; identities like k(E-1) = N0 + 2DQ*Dn need nlinarith/manual
+  chains plus explicit positivity hypotheses (k>0 is NOT omega-derivable from
+  E > CP*x; needs x(2DQ-CP) > 2DQ → 2DQ-CP > 0 by hand).
+- dsimp on decide-let components: "made no progress" - the core leaf_no_sol pattern
+  (simp only [def]; rw [decide_eq_false_iff_not]; set ...) needs NO dsimp.
+
+### NEXT queue (t17)
+1. Probe r3: `.pos` fix in (a); grep Multiset.Subset cons/skip lemma names, close the
+   two sorries + (b) membership; rework (c) with (hC hD hQ hx41) hypotheses + manual
+   k>0 + nlinarith; target RC=0 zero-warning probe.
+2. bandCRecDiv def + bandCRecDiv_sound (copy of t13 bandCRec_sound, leaf-case
+   modification per architecture (IV)); gapCheck + bandEnumSub + shipped factorization
+   table (from t381c_fac_table.json, generated Lean literal, never hand-transcribed).
+3. Python pre-validation of the EXACT VM gapCheck semantics per gap node (lookup →
+   ∏fac = N0 → all-prime → cascade empty) + full clamped-DFS simulation.
+4. native_decide rootRun for both skeletons (~10-30min each); split-cert rebuild RC=0.
+
