@@ -8115,3 +8115,79 @@ certificates are per-concrete-node) is resolved by REACHABILITY + the clamped-tr
    chunk >10k-elem folds per the recursion-depth lesson).
 5. Generator (never hand-transcribe): chunked .lean files of per-prime primality theorems.
 6. Soundness assembly + 2 native_decide runs + split-cert rebuild -> RC=0.
+
+## Turn t18 (2026-12-19) - PRATT PIPELINE DONE (87,465/87,465) + POCKLINGTON FORMALIZED RC=0 + mini end-to-end PROVED
+
+### Work done
+1. **t383_pratt.py COMPLETE + FULL BATCH GREEN** (t383_pratt_full.log): Pocklington/Pratt
+   certificate pipeline. Phase 1 (parallel, 14 workers): closure BFS over prime factors of
+   p-1 (full factorint(p-1), base search range(2,128) skipping gcd(a,p)!=1, per-factor
+   pow+gcd checks); Phase 2: independent re-verification + tree assembly.
+   **31,131 root primes -> 87,465-prime closure, 10 rounds, 86s, 0 failures, 0 verify
+   failures, 0 missing sub-certs.** Output t383_pratt_certs.json (16MB): per-prime
+   {f: full factorization of p-1, base, checks: [[q, a^((p-1)/q) mod p],...]}.
+   Smoke first (206 roots -> 972 closure, found the 5641-needs-base-14 case).
+2. **probe_t383_pocklington.lean RC=0 zero-warning** (compile_probe_t383.log; r1-r6 logs):
+   `prime_of_pocklington (p a : ℕ) (hp : 1 < p) (h1 : a^(p-1) ≡ 1 [MOD p])
+   (h2 : ∀ q, q ∣ p-1 → Prime q → Coprime (a^((p-1)/q) - 1) p) : Nat.Prime p`.
+   Private lemmas: `aux_false_of_dvd_sub` (r ∣ k-1 ∧ r ∣ k ∧ k ≥ 1 ∧ r ≥ 2 → False),
+   `aux_eq_of_dvd_not_dvd_div` (d ∣ n ∧ ∀ q prime ∣ n, ¬ d ∣ n/q → n = d).
+   Proof spine: by_contra → prime r ∣ p, r < p → ¬ r ∣ a (via r ∣ p ∣ a^(p-1)-1) →
+   unit u = mk0 a in ZMod r (Fact/NeZero instances) → orderOf u ∣ p-1 (pow eq) and
+   ∣ r-1 (card = φ r = r-1) → ¬ orderOf ∣ (p-1)/q for prime q ∣ p-1 (else r ∣ gcd = 1)
+   → maximality p-1 = orderOf u → p-1 ≤ r-1 < p-1 ⊥.
+3. **probe_t383_native.lean RC=0 in 11s total** (compile_probe_t383_native.log): native_decide
+   feasibility for the 123-bit max prime: (1) ZMod pow a^(p-1) = 1, (2) a^((p-1)/2) = -1,
+   (3) literal Coprime check, (4) full ModEq bridge via natCast_eq_natCast_iff. GMP makes
+   modular exponentiation instant; literal a^k (k ~ 2^122) would be ~10^36 bits - NEVER
+   build it; always ZMod pow or precomputed residues.
+4. **probe_t383_e2e.lean RC=0** (compile_probe_t383_e2e.log): mini end-to-end -
+   `example : Nat.Prime 5641` via prime_of_pocklington + ZMod/native_decide congruence +
+   factor-membership reduction (Prime.dvd_mul chain + dvd_of_dvd_pow +
+   eq_one_or_self_of_dvd + omega) + per-factor native_decide coprime checks.
+   This is EXACTLY the generator's per-prime proof shape, validated.
+
+### LESSON lines (banked)
+- Mathlib 4.33: `Nat.Prime p` is DEFINED as `Irreducible p`; `Nat.Prime.ne'` does not
+  exist (use `ne_zero`, `two_le`). Dot-notation on hr.ne' errors "Irreducible.ne'".
+- omega CANNOT unfold Nat.Prime/Irreducible - extract `hr.two_le : 2 ≤ r` as an explicit
+  hyp before any omega that needs a lower bound on r.
+- `Nat.exists_eq_add_of_lt` returns `∃ k, m = n + k + 1` (the +1 form!), not n + k.
+- `Nat.modEq_iff_dvd' (h : b ≤ a) : b ≡ a [MOD n] ↔ n ∣ a - b` - .mp takes the ModEq,
+  .mpr takes the dvd. And the ModEq side is `b ≡ a`, so h1.symm when h1 : a^(p-1) ≡ 1.
+- `orderOf_dvd_of_pow_eq_one (h : x ^ n = 1)` - x, n implicit. `orderOf_dvd_card (x := u)`
+  - x implicit. `orderOf_dvd_iff_pow_eq_one` iff works.
+- `rw [← Nat.cast_one]` rewrites the FIRST `1` it finds - can hit the exponent `p - 1`!
+  Prefer: build the cast-equality via `(ZMod.natCast_eq_natCast_iff _ _ r).mpr hcong` then
+  `simpa using` it (simp does cast_pow/cast_one direction for free).
+- `Nat.div_eq_of_eq_mul_left (h : 0 < c) (H : a = b * c) : a / c = b` - H association is
+  `b * c` (quotient times divisor), not `c * b`.
+- `Nat.dvd_gcd (h1 : k ∣ m) (h2 : k ∣ n) : k ∣ gcd m n` - argument order matters.
+- `ZMod.natCast_zmod_eq_zero_iff_dvd` DOES NOT EXIST in 4.33 (only intCast version).
+  Nat cast bridge = `ZMod.natCast_eq_natCast_iff (a b c) : (a : ZMod c) = (b : ZMod c)
+  ↔ a ≡ b [MOD c]`.
+- `ZMod.card_units_eq_totient` (NOT card_units) needs [NeZero n]; `Nat.totient_prime`.
+  `Units.mk0` needs GroupWithZero (ZMod r): `haveI : Fact r.Prime := ⟨hr⟩` +
+  `haveI : NeZero r := ⟨hr.ne_zero⟩`; silencing haveILetI linter: file-level
+  `set_option linter.style.haveILetI false`.
+- `Nat.lt_of_mul_lt_mul_left : a * b < a * c → b < c` works; omega-on-products is
+  unreliable (drops product equations) - restructure so omega only sees pure-linear goals
+  (atoms OK: `have hmul : r*s = r*t + r*j := by rw [hj]; ring` then omega).
+- Pratt bases need NOT be prime: any a with ord(a) = p-1 works (5641 needs 14 = 2*7;
+  no prime base < 47 works). Candidate range(2,128), skip gcd(a,p) != 1.
+- Closure BFS timing: factorint(p-1) is ~instant on this dataset (p-1 smooth); 87,465
+  primes in 86s wall on 14 workers. Process rounds by pending-set fixed point; factors
+  are always < p so ascending order is automatic.
+
+### NEXT queue (t19+)
+1. GENERATOR (validated pattern from e2e + native probes): chunked .lean files of
+   per-prime theorems over the 87,465 closure. Kit preamble = prime_of_pocklington +
+   cast bridges + residue lemma. Small p (a^k literal small): direct native_decide.
+   Large p: coprime check needs the ZMod-residue bridge (kit lemma:
+   `((a : ZMod p)^k).val = v` by native_decide + `Coprime (a^k - 1) p` via gcd_rec +
+   (a^k - 1) % p = (v + p - 1) % p identity; v = 0 case gives gcd(p-1, p) = 1).
+   Factor-membership reduction per e2e. Estimate: ~250 bytes/theorem -> 22MB Lean in
+   chunks; compile-time test on one chunk first.
+2. Close (b) bandEnumSub_mem_of_subset / restate over bandEnumPow (∏(eᵢ+1) <= 1536).
+3. Per-node gapCheck decide over bandEnumPow fac lists.
+4. Soundness assembly + 2 native_decide rootRuns + split-cert rebuild -> RC=0.
