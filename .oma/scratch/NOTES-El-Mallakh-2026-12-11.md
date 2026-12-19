@@ -7703,3 +7703,74 @@ new steps be taken by whoever; (3) hand to owner for a research bet on H3.
   (linear in w), embedded search-tree certificate (t374 pattern) -> extend bandC_k2_death_cert.lean
   628/676 -> 676/676; (2) when PR #316291 merges: take H1, wire kit + cert into
   proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean, discharge the last sorry; (3) desk note + beat.
+
+## Turn t11 (2026-12-18) - bandC_k2_dfs_core.lean ROUNDS 1-3: generic soundness core WRITTEN (978 lines) - X0 node-bound discovery (10^6 cutoff was CONDITIONAL for the 7 cap-10^6 skeletons) + leaf-polarity fix; r1:90 -> r2:62 -> r3:63 errors, all classified; sound theorem stated (sorry), proof is next turn
+- WHY X0: formalizing the (C)-necessity chain exposed that t380's `hi = min(cap, 1000000)` cutoff
+  is NOT covered by any proven bound at levels where the cap predicate is asymptotically true
+  (T_j > G, j >= 4-ish): there okp can stay true up to ~2*C*P/k >> 10^6 and the leaf integrality
+  only bounds x < 2*D2*Q/k + 2. The 41 all-effective-cap skeletons (28 dfs + 13 sound_dead) are
+  UNAFFECTED (head <= cap proven via pred-downward-closedness + spec). FIX (in the core): scan
+  boundary X0 := rem+3+(rem+1)*C*P/k per node, with bandC_okX0_false (Bernoulli-type bound
+  bandC_pow_bound: (x-rem-2)*x^(rem+1) <= (x-1)^(rem+2), induction + step identity) making
+  okp(X0) false ALWAYS => head < X0 proven generically => bnd = bsearch boundary => head <= bnd
+  => scanned => contradiction. hiScan = min(bnd, cap) when cap < 10^6 (effective: head <= cap
+  proven; node counts match Python exactly), else bnd (complete). 7 skeletons: node counts may
+  exceed JSON where ceiling nodes are reached (extra scans find nothing) - cross-check adapts.
+- CORE FILE (bandC_k2_dfs_core.lean, 978 lines, C:\fc\formal-conjectures + mirrored):
+  bandCG=[41,43,...,89] (12 elts, m<=13 coverage) + bandCG_step (no-prime-in-gap, 11 interval
+  cases, omega/interval_cases/decide) + bandCG_le_of_chain (x_j >= G[j]) + bandCTN/CTD (T_j) +
+  bandBsearch + bandBsearch_spec (needs lo<hi hypothesis - added r2; zero/succ cases) +
+  bandC_g/nG/dG (gcd fraction) + bandC_hnc (nG*C = 2D*dG) + bandC_ok/bandCapPred (explicit
+  `decide` wrappers - elaboration-safe) + bandC_ok_iff/bandCapPred_iff (C-multiplication +
+  dG-cancellation cross-mult chains) + bandCapAt (lastX mirror: pred41-false => none,
+  pred1e6-true => some 1e6, else bsearch) + bandC_shape_down (generic downward-closedness of
+  the B(x-1)(x+1)^r nG < A x(x+2)^r dG shape via cross-factor [y(x-1)>=x(y-1)] and
+  [(y+2)(x+1)>=(x+2)(y+1)] + pow monotonicity) + bandC_factor/bandC_prod_bound ((y-1)(x+2) >=
+  y(x+1) factor-wise; list-induction product version) + bandC_gap_walk + bandC_mem_getD +
+  bandC_getD_mem + bandC_pow_bound/bandC_step_id/bandC_okX0_false (X0 lemma, full cross-mult
+  chain) + bandC_leafFound/bandC_leafNoSol (!leafFound POLARITY FIX - run.1=true means
+  exhausted-NO-solution; leaf branch must negate) + bandC_leaf_no_sol (Dn>0 forced, w*Dn=E-1
+  unique, all-components-true contradiction) + bandC_prod_map_le + bandC_r_nec (k>0 and
+  head*k > D2*Q at every node; via leaf-prefix D2*Qleaf > C*Pleaf + rest.prod >= rest'.prod
+  + (x-1)-cancellation) + bandC_c_nec (head passes ok: eq+1 > 0, prod_bound*(x+2)^fuel,
+  rest.prod*w cancellation) + bandC_cap_nec (T_i lift: eq => (2) => *td => hinv P*td<=Q*tn =>
+  Q-cancellation; needs hkm : m-1-i = rest.length+1 hypothesis - added r2) + bandCTD_pos/
+  bandCTN_pos + bandC_all_true (List.all reflection, manual) + BandCNodeSol (xs, w, constraints,
+  hinv, hgi:=G[i]<=head invariants - hinv/hgi maintained inductively: hinv(child) via
+  head>=G[i], hgi(child) via bandCG_step) + bandCRec (t380 mirror: k==0 prune, cap-none prune,
+  okp-lo prune, bnd=bsearch on [lo,X0], hiScan, range'/filter Nat.Prime scan, leaf f==0 /
+  recurse f, (exhausted, nodes) with nodes = 1 + sum child nodes matching Python) +
+  bandC_rootRun (m-1, 0, 39, 1, 1) + BandCSol + bandCRec_sound (STATED, sorry - proof next
+  turn: unfold+split the 4 ifs and cap match; prune branches via r_nec/cap_nec+shape_down/
+  c_nec+okX0_false; scan branch via bsearch_spec + all_true + mem_filter/range'; recursive
+  branch rebuilds child NodeSol) + bandC_elim (wrapper).
+- COMPILE ROUNDS (lake env lean, logs compile_bandC_core_r{1,2,3}.lean mirrored): r1: 90 errors
+  (getD not reducing without simp in bandCG_step branches; List.getD_mem_self unknown; spec
+  omega/type-mismatch cascade; omega [...] invalid syntax; rw-at-theorem; pow_le_pow renamed);
+  r2: 62 (batch fix: simp [bandCG] in gap branches; bandCG_getD_ge_41 via interval_cases;
+  spec rewritten with hlt : lo < hi + explicit bandBsearch reduction hred before refine +
+  hpm' Bool-eq_false; gcongr for pow monotonicity (BOTH pow_le_pow_of_le_left names dead in
+  v4.33.1); omega[..] -> have+omega; rw-at-theorem -> have-based; okX0 garbage obtain removed;
+  Nat.mul_le_mul_left _ hs1 underscore-k); r3: 63 (bandC_getD_mem `induction n generalizing xs`
+  reverted hn - RESTRUCTURED to list-induction + cases m, fix applied but NOT yet compiled -
+  r4 is next turn's first action). Remaining r3 classes: bandBsearch_spec succ-case simp
+  [bandBsearch, h, hpm] reductions (verify equation-lemma unfolding), ok_iff/capPred_iff calc
+  `rw [hnc]` pattern-match failures (ring-normalized calc sides), leaf_no_sol/r_nec omega &
+  linarith gaps (nlinarith for products), X0 calc pow_succ rewrites. API verified by probe:
+  List.getD/getD_cons_{zero,succ} OK, Nat.mul_le_mul_left (k) (h) OK, decide_eq_true_iff OK,
+  Nat.lt_of_mul_lt_mul_{left,right} OK, Nat.div_eq_of_eq_mul_right OK, pow_le_pow_of_le_left
+  DEAD (both namespaces), List.getD_mem_self DEAD, List.mem_iff_get? DEAD.
+- TOOLCHAIN: native_decide + List.range'/filter Nat.Prime/List.all + equation-lemma unfolding
+  all probe-verified RC=0 (probe_t11/probe.lean); native_decide is the eval engine for the
+  per-skeleton examples (559K-node trees infeasible for kernel decide; trust = compiled eval,
+  standard). Python semantics pinned: t380 rec mirrored exactly (sentinel 39, lo components,
+  leaf solve, node counting); node-count cross-check examples vs bandC_k2_soundcaps.json will
+  catch divergence (41 exact-expected; 7 >=).
+- PUSH STILL BLOCKED: GitHub "Internal Server Error" on oma/handoff-2026-12-11 (5th attempt
+  this session, t10-t11) - commits a33135a56b6 + t11 below accumulate locally.
+- NEXT queue: (1) r4 compile + fix bandC_getD_mem (done, uncompiled) then the r3 classes
+  above -> core RC=0 with ZERO sorry except bandCRec_sound; (2) bandCRec_sound proof (the
+  unfold/split spine - 1-2 focused turns); (3) generate per-skeleton file (Python: 48 examples
+  `¬ BandCSol m C D` via bandC_elim + native_decide run + node-count examples; 13 sound_dead
+  via cap-none decide checks; ordering: 41 first, 7 last with adapted counts); (4) compile the
+  generated cert (parallel <=5 jobs cap); (5) wire into kit when PR #316291 merges.
