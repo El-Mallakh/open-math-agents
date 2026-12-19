@@ -8191,3 +8191,63 @@ certificates are per-concrete-node) is resolved by REACHABILITY + the clamped-tr
 2. Close (b) bandEnumSub_mem_of_subset / restate over bandEnumPow (∏(eᵢ+1) <= 1536).
 3. Per-node gapCheck decide over bandEnumPow fac lists.
 4. Soundness assembly + 2 native_decide rootRuns + split-cert rebuild -> RC=0.
+
+## Turn t19 (2026-12-19 02:15 local) - GENERATOR BUILT + VALIDATED: 88 chunks / 87,465 certified
+## theorems emitted; batch RUNNING, wave 1 (chunks 000-005) ALL RC=0 zero warnings
+
+Problem: oeis-a215486.R1.H2.R1.H2 (lease d1c670e3-d7c8-41fd-a5b8-103e815d419b, 8pt).
+
+### What landed this turn
+- Kit bridge lemma FORMALIZED: `coprime_of_zmod_val_ne_one` :
+  `1 < p -> 1 <= a -> ((a : ZMod p)^k).val = v -> Coprime (if v = 0 then p-1 else v-1) p
+  -> Coprime (a^k - 1) p`. NO primality of p needed (circularity avoided):
+  gcd(a^k-1, p) = gcd((a^k-1) % p, p) via gcd_comm + gcd_rec, and
+  `(a^k - 1) % p = (v + p - 1) % p` in the `by_cases v = 0` split (GMP-trivial).
+- native_decide `Nat.Prime` timing WALL measured: 31-bit OK <3s, 42-bit OK <3s,
+  63-bit = 228s, 65-bit > 300s timeout (norm_num/native inline dies at >= 2^48).
+  Design: trial-divide threshold 2^32 (milliseconds); larger factors get recursive
+  `depP` certificates (only 3,053 primes have them; dep-chains <= depth 3; closure BFS
+  handles it since factors are always < p).
+- AND-batching optimization: all per-prime checks (congruence + per-factor
+  val/coprimality + small-factor primality) batched into ONE `And`-chain per theorem,
+  discharged by a SINGLE native_decide call - ~1.07M individual compilations collapsed
+  to 87,465. `rcases` destructures the chain at use sites.
+- Emitter: `t384_gen.py` + `t384_emit.py` -> **88 self-contained chunks, 87,465/87,465
+  theorems**, 370MB total, sizes grow 2.1MB (chunk 000) -> 14.5MB (chunk 086).
+  Self-checked: decl counts, no stale refs, header glue ("\n\n" after comment block).
+- Compile validation before batch: 1000-small-prime chunk RC=0 in 224s; mixed 1000-random
+  chunk (123-bit prime + 2-level dep chain, 309 inlined deps) RC=0 in 385s. Zero warnings.
+- Batch `run_t384_batch.sh` v2 (`export S` fix; v1's empty-$S redirect killed all jobs
+  instantly): xargs -P 6, timeout 7200/chunk, RESULTS.txt audit trail.
+  Status at ritual time: chunks 000-005 RC=0 (~400s each under 6-way parallel),
+  006-011 in flight (~5.5GB working set each after 5 min, 56GB RAM free - OK).
+  Snapshot protected: gen/logs/RESULTS.snapshot-0213.txt.
+
+### LESSON lines (banked)
+- norm_num/native_decide `Nat.Prime` is trial division: feasible <= ~2^44, dead at 2^63
+  (228s). Batch factor-primality into ONE And-decide per theorem, not per-leaf calls.
+- `xargs -P N bash -c` needs EXPORTED vars - empty `$S` made every redirect fail
+  silently (rc went nowhere). Distinguish stall vs fast-fail: RESULTS line count +
+  `tasklist` for lean.exe + log bytes.
+- `Nat.div_add_mod : b * (a/b) + a % b = a` (the `b * (a/b)` form - no commutativity
+  dance needed).
+- `split` on an `if` leaves the branch hypothesis inaccessible; `by_cases` +
+  `rw [if_pos/if_neg]` is the clean pattern.
+- Emitter naming trap: `depP<q>` vs `depP_<q>` mismatch cost a compile round - generate
+  refs from the SAME formatter as decls.
+- Early memory sampling misleads: chunks that peaked at "300MB" early were ~5.5GB/proc
+  mid-elaboration. 6-way on 2-3MB chunks = ~36GB working set (fits 56GB free).
+- Double batch-instance risk: two wrapper bash -c's found for run_t384_batch.sh (one
+  stray). The script TRUNCATES RESULTS.txt at start - snapshot after every wave; kill
+  stray wrappers via Get-CimInstance Win32_Process CommandLine match before they launch
+  a second driver.
+
+### NEXT queue (t20)
+1. Monitor batch to 88/88 RC=0 (ETA ~2.5h from 02:15 local). WARNING-profile check per
+   chunk log (normalized diff vs empty baseline - chunks are warning-free by construction).
+   If memory wall on the last waves (chunks 84-87 = 12.8/13.6/14.5/7.3MB), rerun those
+   at -P 2. Kill stray wrapper now-ish; dedupe RESULTS if a second instance appends.
+2. Bridge (b): restate `bandEnumSub_mem_of_subset` over `bandEnumPow` (prod(e_i+1) <= 1536).
+3. Per-node gapCheck decide over bandEnumPow fac lists (leveraging the 87,465-prime
+   certified substrate: primality via depP/And-decide is DONE).
+4. Soundness assembly + 2 native_decide rootRuns + split-cert rebuild -> RC=0.
