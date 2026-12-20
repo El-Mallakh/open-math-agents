@@ -1,0 +1,176 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen/FacTableAllMini.lean:46:30: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen/FacTableAllMini.lean:46:43: warning: Variable name `hQ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hQ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen/FacTableAllMini.lean:104:45: warning: This simp argument is unused:
+  Nat.cast_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen/FacTableAllMini.lean:108:31: warning: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen/FacTableAllMini.lean:108:45: warning: This simp argument is unused:
+  Nat.cast_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen/FacTableAllMini.lean:108:75: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_pow, Nat.cast_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen/FacTableAllMini.lean:368:4: error: Tactic `generalize` failed: result is not type correct
+  4 * (D * Q) ^ 2 - (2 * D * Q - C * P) * (2 * D * Q + 1) = ((2 * D * Q - C * P) * x - 2 * D * Q) * hw2'.1 →
+    Dn ∣ 4 * (D * Q) ^ 2 - k * (2 * D * Q + 1)
+
+C D P Q lo hi : ℕ
+hdiv : gapCheckDiv C D P Q lo hi = true
+x w : ℕ
+hlo : lo ≤ x
+hhi : x ≤ hi
+hpx : Nat.Prime x
+hx41 : 41 ≤ x
+hkpos : C * P < 2 * D * Q
+hDpos : 0 < D
+hQpos : 0 < Q
+hwx : x < w
+k : ℕ := 2 * D * Q - C * P
+hN : k * (2 * D * Q + 1) ≤ 4 * (D * Q) ^ 2
+hk : k = 2 * D * Q - C * P
+a : BandCFacEntry
+ha : a ∈ BandCFacTable
+hCe : a.C = C
+hDe : a.D = D
+hPe : a.P = P
+hQe : a.Q = Q
+hloe : a.lo = lo
+hgie : a.hi = hi
+hke : a.k = k
+hgap : t385_gapCheckBool a.C a.D a.P a.Q a.lo a.hi a.k a.N0 a.pe = true
+hbeq : ((List.map (fun x => x.1 ^ x.2) a.pe).prod == a.N0) = true
+hall : ((bandEnumPow a.pe).all fun d => !t385_cascadeBool C D P Q lo hi k d) = true
+hprod : (List.map (fun x => x.1 ^ x.2) a.pe).prod = a.N0
+hC : C * P < 2 * D * Q
+hx2 : 2 ≤ x
+P2 : ℕ := P * x
+hP2d : P2 = P * x
+Q2 : ℕ := Q * (x - 1)
+hQ2d : Q2 = Q * (x - 1)
+E : ℕ := 2 * D * Q2
+heq : C * P2 * w = E * (w - 1) + 1
+hEd : E = 2 * D * Q2
+Dn : ℕ := E - C * P2
+hDnd : Dn = E - C * P2
+wc : ℕ := (E - 1) / Dn
+hWcd : wc = (E - 1) / Dn
+hE80 : 80 ≤ E
+hE1 : 1 ≤ E
+hCPx_le : C * P2 ≤ E
+hwDn : w * Dn = E - 1
+hDn0 : 0 < Dn
+hwc : wc = w
+hlf : bandC_leafFound C D P Q x = true
+w' : ℕ
+hw1' : w' * ((2 * D * Q - C * P) * x - 2 * D * Q) = 2 * D * Q * (x - 1) - 1
+hw2' : (2 * D * Q - C * P) * x - 2 * D * Q ∣ 4 * (D * Q) ^ 2 - (2 * D * Q - C * P) * (2 * D * Q + 1)
+hDne : Dn = k * x - 2 * D * Q
+hk0 : 0 < k
+hkmul : Dn + 2 * D * Q = k * x
+hxD : (Dn + 2 * D * Q) / k = x
+hN0e : a.N0 = 4 * (D * Q) ^ 2 - k * (2 * D * Q + 1)
+⊢ Dn ∣ 4 * (D * Q) ^ 2 - k * (2 * D * Q + 1)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen/FacTableAllMini.lean:379:4: error: Type mismatch
+  List.all_eq_true.mp hall Dn hmem
+has type
+  (!t385_cascadeBool C D P Q lo hi k Dn) = true
+but is expected to have type
+  (!decide (t385_cascadeBool C D P Q lo hi k Dn = true)) = true
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/gen/FacTableAllMini.lean:381:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ¬?b = true
+in the target expression
+  (!decide (t385_cascadeBool C D P Q lo hi k Dn = true)) = true
+
+C D P Q lo hi : ℕ
+hdiv : gapCheckDiv C D P Q lo hi = true
+x w : ℕ
+hlo : lo ≤ x
+hhi : x ≤ hi
+hpx : Nat.Prime x
+hx41 : 41 ≤ x
+hkpos : C * P < 2 * D * Q
+hDpos : 0 < D
+hQpos : 0 < Q
+hwx : x < w
+k : ℕ := 2 * D * Q - C * P
+hN : k * (2 * D * Q + 1) ≤ 4 * (D * Q) ^ 2
+hk : k = 2 * D * Q - C * P
+a : BandCFacEntry
+ha : a ∈ BandCFacTable
+hCe : a.C = C
+hDe : a.D = D
+hPe : a.P = P
+hQe : a.Q = Q
+hloe : a.lo = lo
+hgie : a.hi = hi
+hke : a.k = k
+hgap : t385_gapCheckBool a.C a.D a.P a.Q a.lo a.hi a.k a.N0 a.pe = true
+hbeq : ((List.map (fun x => x.1 ^ x.2) a.pe).prod == a.N0) = true
+hall : ((bandEnumPow a.pe).all fun d => !t385_cascadeBool C D P Q lo hi k d) = true
+hprod : (List.map (fun x => x.1 ^ x.2) a.pe).prod = a.N0
+hC : C * P < 2 * D * Q
+hx2 : 2 ≤ x
+P2 : ℕ := P * x
+hP2d : P2 = P * x
+Q2 : ℕ := Q * (x - 1)
+hQ2d : Q2 = Q * (x - 1)
+E : ℕ := 2 * D * Q2
+heq : C * P2 * w = E * (w - 1) + 1
+hEd : E = 2 * D * Q2
+Dn : ℕ := E - C * P2
+hDnd : Dn = E - C * P2
+wc : ℕ := (E - 1) / Dn
+hWcd : wc = (E - 1) / Dn
+hE80 : 80 ≤ E
+hE1 : 1 ≤ E
+hCPx_le : C * P2 ≤ E
+hwDn : w * Dn = E - 1
+hDn0 : 0 < Dn
+hwc : wc = w
+hlf : bandC_leafFound C D P Q x = true
+w' : ℕ
+hw1' : w' * ((2 * D * Q - C * P) * x - 2 * D * Q) = 2 * D * Q * (x - 1) - 1
+hw2' : (2 * D * Q - C * P) * x - 2 * D * Q ∣ 4 * (D * Q) ^ 2 - (2 * D * Q - C * P) * (2 * D * Q + 1)
+hDne : Dn = k * x - 2 * D * Q
+hk0 : 0 < k
+hkmul : Dn + 2 * D * Q = k * x
+hxD : (Dn + 2 * D * Q) / k = x
+hN0e : a.N0 = 4 * (D * Q) ^ 2 - k * (2 * D * Q + 1)
+hdvd : Dn ∣ (List.map (fun x => x.1 ^ x.2) a.pe).prod
+hmem : Dn ∈ bandEnumPow a.pe
+hallDn : (!decide (t385_cascadeBool C D P Q lo hi k Dn = true)) = true
+⊢ t385_cascadeBool C D P Q lo hi k Dn = false

@@ -8574,3 +8574,75 @@ still stalled, machine idle; restart plan (t385 -P 4 -> t386 -> t384 rerun tail)
 ### NEXT queue
 1. User go-ahead to arm the batch restart (t385 -P 4, t386, t384 rerun tail).
 2. Nothing left un-uploaded on either side as of this sweep (MANIFEST.md is the checklist).
+
+## Turn t26 (2026-12-19) - gapCheckDiv_sound PROVED (mini RC=0 zero-warnings, 8 rounds) + ported into the real FacTableAll (0 sorries; compiles when the t385/t386 batches land)
+
+### The proved theorem (the t23 queue item 3, closed)
+- .oma/scratch/gen/FacTableAllMini.lean: 401 lines, RC=0, 0 errors, 0 warnings, 0
+  sorries. `gapCheckDiv_sound`: gapCheckDiv C D P Q lo hi = true => no leaf solution
+  (x, w) in the window. Full chain per t23 section 4:
+  * Step-1 fail-closed lookup: findSome?_some helper (nil: simp-closes; cons:
+    simpa [hfa] + injection), cases on facMatch (true: rw [hfac] + simpa + injection
+    a = e + hgap2 rebuild; false: simp-closes), hfc0 left-nested + tauto renest.
+  * Step-2: simp only [t385_gapCheckBool] + rw the 7 field equalities;
+    Bool.and_eq_true split; Nat.beq_eq_true_eq gives prod pe = a.N0.
+  * Step-3a: hC : C*P < 2*D*Q forced by the leaf eq (by_contra; (x-1)(w-1)+1 <= x*w
+    via mul_tsub/sub_mul calc + bandE_bound-free Nat route; 2DQ <= 1 vs 2 <= 2DQ).
+  * Step-3b: set P2/Q2/E/Dn/wc; w*Dn = E-1 (heq rearrange, mul_tsub + omega with
+    supplied E <= E*w); Dn > 0; wc = w (Nat.div_eq_of_eq_mul_right);
+    bandC_leafFound x = true via decide_eq_true_iff + fold-simp to the set atoms.
+  * Step-3c: bandC_leafFound_dvd_N0 (obtain splits Dvd into witness c + proof hc);
+    Dn | prod pe (calc: k-delta rfl step + hc + congrArg (·*c) hDne.symm);
+    bandEnumPow_complete a.hprime => Dn in bandEnumPow a.pe => List.all gives
+    (!cascade Dn) = true; cases-with => cascade = false; but hct proves
+    cascade = true (ap: beq_eq_true + hkmul + mod 0; rng: decide pair;
+    prm: decide_eq_true_iff; wgt: Nat.mul_lt_mul_of_pos_right via hEE/hwDn) =>
+    simp closes False.
+- PRIVATE bandE_bound (80 <= 2*D*Q*(x-1) from 1<=D, 1<=Q, 40<=x-1) proved via
+  Nat.mul_le_mul/mul_le_mul_left + calc + ring (gcongr-free, pollution-free).
+- PORTED into the real .oma/scratch/FacTableAll.lean: kept head (36-part table def
+  + facMatch + gapCheckDiv), replaced findSome?_some..EOF with the mini's proven
+  region => 0 sorries. Compiles the moment the t385/t386 batches stage the
+  facTablePart_XX + FacP oleans. FacTableAllMini.olean STAGED (RC=0) for the
+  bandCRecDiv work.
+
+### Compile rounds r1-r8, error classes (logs compile_FacTableAllMini_r{1..6},_final)
+- r1 (14): nil noConfusion needs findSome? unfold; injection needs iota;
+  mem_cons_self implicit-args; Nat.mul_tsub UNKNOWN (bare mul_tsub here);
+  hgb type parsed A && (B = true) (= binds tighter than &&); heartbeat timeouts
+  (nlinarith on polluted context).
+- r2-r4: Option.noConfusion NEVER elaborates on none = some b (Eq universe) -
+  simp-at-hypothesis False-elimination instead; cases hs : X does NOT rewrite X in
+  unrelated hypotheses (hdiv) - rebuild via have + rw [hs] + iota-exact; gcongr
+  factor-pairing emits unprovable side goals (2 <= 2*D, D <= Q, Q <= x, 1 <= x) -
+  all gcongrs replaced by Nat.mul_le_mul_left/right + simpa / omega + explicit
+  atom facts; set FOLDS hypotheses (simp ... at heq became "no progress" - dropped);
+  simp LEFT-normalizes conjunctions (and_assoc in simp set) - hfc0 + tauto renest;
+  local-def rw motive failures - omega-only arithmetic, congrArg, calc with by-rfl
+  delta steps; `!b = true` annotation parses !(b = true) with decide insertion -
+  write (!b) = true; Bool.not_eq_true is Not-of-eq (wrong shape for (!b) = true) -
+  cases-with + simp; calc needs explicit ring step for 2*(D*Q) vs 2*D*Q assoc.
+- r8 final: RC=0, 0 warnings (simpa-linter hint -> simp [hc2] at hallDn).
+
+### LESSON lines (banked)
+- `A && B = true` in a have-type parses as `A && (B = true)` - parenthesize.
+- gcongr is unreliable on repeated-factor products; use mul_le_mul_left/right +
+  simpa, or omega with the needed atom inequality supplied.
+- rw across a `set` local-def equation => motive/generalize failures; prefer omega
+  (equation as hypothesis), congrArg, or calc + by-rfl delta steps.
+- cases hs : X leaves X in other hypotheses; rebuild matches via have := h; rw [hs].
+- Option.noConfusion on none = some b: Eq-universe mismatch, never elaborates.
+- simp left-nests And; tauto renests. obtain on Dvd.dvd auto-splits witness+proof.
+- Nat sub-pos iff names (Nat.sub_pos/tsub_pos) unresolvable here - derive via
+  by_contra + Nat.sub_eq_zero_of_le + omega.
+- omega needs E <= E*w supplied explicitly before closing E*w - (E*w - E + 1) goals.
+
+### NEXT queue
+1. Batch restart (go-ahead): t385 -P 4 -> t386 -> t384 rerun tail; stage
+   facTablePart_XX oleans -> real FacTableAll.lean compiles (0 sorries).
+2. bandCRecDiv def + bandCRecDiv_sound (t23 queue 4): clamped scan min hiScan 1e6
+   + gapCheckDiv conjunct; by_cases x <= 1000000; narrow = t13 tail lemma;
+   gap = gapCheckDiv_sound (NOW PROVED).
+3. 2x native_decide rootRuns (bandCRecDiv 4 3380195 1824768 / 3 125067215 65691648)
+   + split-cert rebuild -> RC=0.
+4. DONE: Nat.beq_eq_true_eq direction confirmed ((a == b) = true) = (a = b), used.

@@ -6,34 +6,34 @@ private theorem hprime_0 : ∀ q e, (q, e) ∈ [(5, 1), (7, 1), (19, 1), (23, 1)
   intro q e h
   simp only [List.mem_cons, List.mem_nil_iff, or_false, Prod.mk.injEq] at h
   rcases h with ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
 
 private theorem hprime_1 : ∀ q e, (q, e) ∈ [(5, 1), (7, 1), (13, 1), (41, 1), (53, 1), (229, 1), (587, 1), (25163, 1), (25469, 1), (204923, 1), (2023547, 1), (2088139, 1)] → Nat.Prime q := by
   intro q e h
   simp only [List.mem_cons, List.mem_nil_iff, or_false, Prod.mk.injEq] at h
   rcases h with ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
-  · exact by decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
+  · exact by native_decide
   · exact by native_decide
   · exact by native_decide
 
