@@ -8828,3 +8828,53 @@ LESSON lines (banked):
 - Two heavy single-process Lean jobs + a -P 3 batch coexist on this box (5 lean procs,
   ~50 GB free): the clamp keeps the big-tree footprint at ~3 GB instead of 70 GB, so
   parallelism is no longer the constraint it was at t15.
+
+## Turn 30 (2026-12-20 10:12) - a215486 R3 wiring swap PRE-STAGED: Div kit generated + stubcheck RC=0 + gated runner live
+
+Work this turn (no new compute won; the t29 jobs were still running - this turn removes
+ALL remaining human steps between bigcert RC=0 and the completed kit):
+
+1. `certdivgen_t30.py` - generator for the R3 swap from `bandC_k2_dfs_cert_split.lean`:
+   - rewires the TWO ceiling sites to the clamped eliminations:
+     `example : ¬ BandCSol 7 3380195 1824768 := elimDiv_s1` and
+     `example : ¬ BandCSol 6 125067215 65691648 := elimDiv_s2`
+   - DELETES the two one-sided unclamped cross-check lines (`136133 <=` / `406107 <=`),
+     which re-evaluate the OOM unclamped trees; the clamped count is a new quantity
+     (optional audit line re-addable after one VM run, queue item 3 below).
+   - adds `import bandC_elimDiv_bigcert_t29` (module = file basename; the olean lands
+     in `.lake/build/lib/lean/` next to bandC_k2_dfs_core.olean / bandCRecDiv_stage.olean).
+   - 9-point self-check ALL PASS: 48 BandCSol examples, 46 bandC_elim bodies, 1x elimDiv_s1,
+     1x elimDiv_s2, zero unclamped rootRun refs for s1/s2, 33 native_decide lines,
+     comment blocks balanced.
+2. `bandC_k2_dfs_cert_div_t30.lean` - the generated kit (17.4 KB).
+3. STUBCHECK (parse/elaboration gate, NOT shipped): temp copy with the bigcert import
+   replaced by `axiom elimDiv_s1/s2` stubs -> `lake env lean` **RC=0, 0-byte log** at
+   10:10. All 46 remaining native_decide sites + header comments elaborate clean; the
+   only unproved refs are the two axiom stubs, which the real import discharges.
+4. `run_certdiv_t30.sh` - gated runner (bg task bg-tkejr3rt): polls
+   RESULTS_bigcert_t29.txt up to ~7.5 h; on RC=0 builds
+   `bandC_elimDiv_bigcert_t29.olean` into the lake build lib, then compiles the div kit
+   -> RESULTS_certdiv_t30.txt. On bigcert non-zero: aborts RC=2 (t15 plan 2b fallback).
+
+Status of the t29 jobs at 10:11:
+- bigcert (lean PID 16912): **memory PLATEAU at 3.11 GB** over ~20 min (wall ~30 min,
+  CPU 22.9 min) - the clamp is holding exactly as designed (t15 unclamped curve: 70 GB+).
+- chain stage B: facP chunks 24/25/26 all **RC=0, 0-byte logs** (27/32 done incl. smoke;
+  27 running, 28-32 queued, -P 3). Stages C/D fire autonomously on their gates.
+
+LESSON (banked): a header note INSERTED after an existing `-/` must itself be wrapped in
+`/- -/` - the r1 generated file had 7 lines of bare text between comment blocks (parse
+error class). Caught pre-ship by the comment-balance self-check + stubcheck; generator
+fixed and re-run (deterministic output, all 9 checks pass again).
+
+NEXT QUEUE:
+1. bigcert RESULTS_bigcert_t29.txt: RC=0 => the gated runner (bg-tkejr3rt) builds the
+   olean + compiles the kit AUTOMATICALLY; verify RESULTS_certdiv_t30.txt certdiv_kit
+   RC=0 and promote the div kit to the verdict-PR assembly. Non-zero => t15 plan 2b.
+2. Chain: stage B remainder (5 chunks, ~40-50 min), then C (36 parts) + D (FacTableAll).
+   If D OOMs: -P 1 with parts staged.
+3. Optional audit artifact: clamped node counts K1/K2, one VM run per skeleton
+   (`example : K <= (bandC_rootRunDiv m C D).2 := by native_decide`), replacing the two
+   deleted unclamped cross-checks. No soundness weight.
+4. Then the kit wiring + node PR (NOTES a215486-t6 queue item 3): with the div kit
+   RC=0 + FacTableAll staged, the PR is now a text change in 2 files.
