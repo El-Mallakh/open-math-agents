@@ -1,0 +1,231 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+bandCRecDiv_stage.lean:718:92: error: unsolved goals
+m C D f : ℕ
+ih :
+  ∀ (i prev P Q : ℕ),
+    m - 1 = f + i →
+      1 ≤ f → i + f ≤ bandCG.length → (bandCRecDiv m C D f i prev P Q).1 = true → ¬BandCNodeSol m C D f i prev P Q
+i prev P Q : ℕ
+hmf : m - 1 = f + 1 + i
+hf : 1 ≤ f + 1
+hG : i + (f + 1) ≤ bandCG.length
+hrun : (bandCRecDiv m C D (f + 1) i prev P Q).1 = true
+w : ℕ
+hpw : Nat.Prime w
+hinv : P * bandCTD i ≤ Q * bandCTN i
+x : ℕ
+rest : List ℕ
+hlen : (x :: rest).length = f + 1
+h41 : ∀ y ∈ x :: rest, 41 ≤ y
+hpr : ∀ y ∈ x :: rest, Nat.Prime y
+hg : ∀ (a : ℕ), a + 1 < (x :: rest).length → (x :: rest).getD a 0 + 2 ≤ (x :: rest).getD (a + 1) 0
+hprev : prev + 2 ≤ x
+hwx : ∀ y ∈ x :: rest, y < w
+heq : C * P * (x :: rest).prod * w = 2 * D * Q * (List.map (fun x => x - 1) (x :: rest)).prod * (w - 1) + 1
+hgi : bandCG.getD i 0 ≤ x
+hrest_len : rest.length = f
+hhead : (x :: rest).head! = x
+hx41 : 41 ≤ x
+hpx : Nat.Prime x
+hwx0 : x < w
+hw42 : 42 ≤ w
+hprod41 : 41 ≤ (x :: rest).prod
+hC1 : 1 ≤ C
+hP1 : 1 ≤ P
+hL41 : 41 ≤ C * P * (x :: rest).prod * w
+hD1 : 1 ≤ D
+hQ1 : 1 ≤ Q
+k : ℕ := 2 * D * Q - C * P
+hk0 : 0 < k
+hbig0 : 2 * D * Q < (x :: rest).head! * k
+hk : k = 2 * D * Q - C * P
+hk0k : 0 < k
+hbig' : 2 * D * Q < x * k
+lo : ℕ := max 41 (max (prev + 2) (2 * D * Q / k + 1))
+hlo : lo = max 41 (max (prev + 2) (2 * D * Q / k + 1))
+hdiv : 2 * D * Q / k < x
+hlox : lo ≤ x
+hlo2 : 2 ≤ lo
+hkm : m - 1 - i = rest.length + 1
+hrestgap : ∀ y ∈ rest, x + 2 ≤ y
+hw2 : x + 2 ≤ w
+heqcap : C * P * x * rest.prod * w = 2 * D * Q * (x - 1) * (List.map (fun x => x - 1) rest).prod * (w - 1) + 1
+hnd1 : 1 ≤ bandC_nG C D
+hcn : 2 * D * bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i) < C * bandCTN i * x * (x + 2) ^ (m - 1 - i)
+hcapx : bandCapPred m i (bandC_nG C D) (bandC_dG C D) x = true
+hcne : 2 * D * Q * (x - 1) * (x + 1) ^ (f + 1) < C * P * x * (x + 2) ^ (f + 1)
+hcd : ¬(k == 0) = true
+hcdB : (k == 0) = false
+cap : ℕ
+hex : bandCapAt m C D i = some cap
+okp : ℕ → Bool := bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q
+hkpd : okp = bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q
+X0 : ℕ := f + 1 + 3 + (f + 2) * C * P / k
+hX0d : X0 = f + 1 + 3 + (f + 2) * C * P / k
+bnd : ℕ := bandBsearch okp lo X0 (X0 - lo)
+hbnd : bnd = bandBsearch okp lo X0 (X0 - lo)
+hokx : okp x = true
+hA : 1 ≤ C * P
+hX0def : X0 = f + 1 + 3 + (f + 1 + 1) * (C * P) / k
+hsum : C * P + k = 2 * D * Q
+hX0f : ¬C * P * X0 * (X0 + 2) ^ (f + 1) > 2 * D * Q * (X0 - 1) * (X0 + 1) ^ (f + 1)
+hX02 : 2 ≤ X0
+hraw2red :
+  ∀ {z : ℕ},
+    Q * (z - 1) * (z + 1) ^ (f + 1) * bandC_nG C D < P * z * (z + 2) ^ (f + 1) * bandC_dG C D →
+      2 * D * Q * (z - 1) * (z + 1) ^ (f + 1) < C * P * z * (z + 2) ^ (f + 1)
+hdc_ok : ∀ {z1 z2 : ℕ}, 1 ≤ z2 → z2 ≤ z1 → okp z1 = true → okp z2 = true
+hok : ¬okp lo = false
+hokB : okp lo = true
+hlt : lo < X0
+hokX0false : okp X0 = false
+left✝¹ : okp (bandBsearch okp lo X0 (X0 - lo)) = true
+hlo_bnd : lo ≤ bandBsearch okp lo X0 (X0 - lo)
+left✝ : bandBsearch okp lo X0 (X0 - lo) ≤ X0
+hmax : ∀ (x : ℕ), lo ≤ x → x ≤ X0 → okp x = true → x ≤ bandBsearch okp lo X0 (X0 - lo)
+hlo_bnd' : lo ≤ bnd
+hxbnd : x ≤ bnd
+hxcap_imp : cap < 1000000 → x ≤ cap
+hf0' : ¬f = 0
+hf0b : (f == 0) = false
+hfinalDiv :
+  ∀ (hi' : ℕ),
+    lo ≤ hi' →
+      x ≤ hi' →
+        (List.map (fun x => bandCRecDiv m C D f (i + 1) x (P * x) (Q * (x - 1)))
+                  (List.filter (fun b => decide (Nat.Prime b)) (List.range' lo (hi' - lo + 1)))).all
+              Prod.fst =
+            true →
+          False
+hclt : cap < 1000000
+hxmin : x ≤ min bnd cap
+hhi : ¬lo > min bnd cap
+⊢ bandCRecDiv m C D (f + 1) i prev P Q =
+    let xs := List.filter (fun b => decide (Nat.Prime b)) (List.range' lo (min bnd cap - lo + 1));
+    let results := List.map (fun x => bandCRecDiv m C D f (i + 1) x (P * x) (Q * (x - 1))) xs;
+    (results.all Prod.fst, 1 + List.foldr (fun r acc => r.2 + acc) 0 results)
+bandCRecDiv_stage.lean:719:16: error: 'show' tactic failed, pattern
+  bandCRecDiv m C D f.succ i prev P Q =
+    let xs := List.filter (fun b => decide (Nat.Prime b)) (List.range' lo (min bnd cap - lo + 1));
+    let results := List.map (fun x => bandCRecDiv m C D f (i + 1) x (P * x) (Q * (x - 1))) xs;
+    (results.all Prod.fst, 1 + List.foldr (fun r acc => r.2 + acc) 0 results)
+is not definitionally equal to target
+  False
+bandCRecDiv_stage.lean:725:18: error: No goals to be solved
+bandCRecDiv_stage.lean:734:92: error: unsolved goals
+m C D f : ℕ
+ih :
+  ∀ (i prev P Q : ℕ),
+    m - 1 = f + i →
+      1 ≤ f → i + f ≤ bandCG.length → (bandCRecDiv m C D f i prev P Q).1 = true → ¬BandCNodeSol m C D f i prev P Q
+i prev P Q : ℕ
+hmf : m - 1 = f + 1 + i
+hf : 1 ≤ f + 1
+hG : i + (f + 1) ≤ bandCG.length
+hrun : (bandCRecDiv m C D (f + 1) i prev P Q).1 = true
+w : ℕ
+hpw : Nat.Prime w
+hinv : P * bandCTD i ≤ Q * bandCTN i
+x : ℕ
+rest : List ℕ
+hlen : (x :: rest).length = f + 1
+h41 : ∀ y ∈ x :: rest, 41 ≤ y
+hpr : ∀ y ∈ x :: rest, Nat.Prime y
+hg : ∀ (a : ℕ), a + 1 < (x :: rest).length → (x :: rest).getD a 0 + 2 ≤ (x :: rest).getD (a + 1) 0
+hprev : prev + 2 ≤ x
+hwx : ∀ y ∈ x :: rest, y < w
+heq : C * P * (x :: rest).prod * w = 2 * D * Q * (List.map (fun x => x - 1) (x :: rest)).prod * (w - 1) + 1
+hgi : bandCG.getD i 0 ≤ x
+hrest_len : rest.length = f
+hhead : (x :: rest).head! = x
+hx41 : 41 ≤ x
+hpx : Nat.Prime x
+hwx0 : x < w
+hw42 : 42 ≤ w
+hprod41 : 41 ≤ (x :: rest).prod
+hC1 : 1 ≤ C
+hP1 : 1 ≤ P
+hL41 : 41 ≤ C * P * (x :: rest).prod * w
+hD1 : 1 ≤ D
+hQ1 : 1 ≤ Q
+k : ℕ := 2 * D * Q - C * P
+hk0 : 0 < k
+hbig0 : 2 * D * Q < (x :: rest).head! * k
+hk : k = 2 * D * Q - C * P
+hk0k : 0 < k
+hbig' : 2 * D * Q < x * k
+lo : ℕ := max 41 (max (prev + 2) (2 * D * Q / k + 1))
+hlo : lo = max 41 (max (prev + 2) (2 * D * Q / k + 1))
+hdiv : 2 * D * Q / k < x
+hlox : lo ≤ x
+hlo2 : 2 ≤ lo
+hkm : m - 1 - i = rest.length + 1
+hrestgap : ∀ y ∈ rest, x + 2 ≤ y
+hw2 : x + 2 ≤ w
+heqcap : C * P * x * rest.prod * w = 2 * D * Q * (x - 1) * (List.map (fun x => x - 1) rest).prod * (w - 1) + 1
+hnd1 : 1 ≤ bandC_nG C D
+hcn : 2 * D * bandCTD i * (x - 1) * (x + 1) ^ (m - 1 - i) < C * bandCTN i * x * (x + 2) ^ (m - 1 - i)
+hcapx : bandCapPred m i (bandC_nG C D) (bandC_dG C D) x = true
+hcne : 2 * D * Q * (x - 1) * (x + 1) ^ (f + 1) < C * P * x * (x + 2) ^ (f + 1)
+hcd : ¬(k == 0) = true
+hcdB : (k == 0) = false
+cap : ℕ
+hex : bandCapAt m C D i = some cap
+okp : ℕ → Bool := bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q
+hkpd : okp = bandC_ok C D (bandC_nG C D) (bandC_dG C D) (f + 1) P Q
+X0 : ℕ := f + 1 + 3 + (f + 2) * C * P / k
+hX0d : X0 = f + 1 + 3 + (f + 2) * C * P / k
+bnd : ℕ := bandBsearch okp lo X0 (X0 - lo)
+hbnd : bnd = bandBsearch okp lo X0 (X0 - lo)
+hokx : okp x = true
+hA : 1 ≤ C * P
+hX0def : X0 = f + 1 + 3 + (f + 1 + 1) * (C * P) / k
+hsum : C * P + k = 2 * D * Q
+hX0f : ¬C * P * X0 * (X0 + 2) ^ (f + 1) > 2 * D * Q * (X0 - 1) * (X0 + 1) ^ (f + 1)
+hX02 : 2 ≤ X0
+hraw2red :
+  ∀ {z : ℕ},
+    Q * (z - 1) * (z + 1) ^ (f + 1) * bandC_nG C D < P * z * (z + 2) ^ (f + 1) * bandC_dG C D →
+      2 * D * Q * (z - 1) * (z + 1) ^ (f + 1) < C * P * z * (z + 2) ^ (f + 1)
+hdc_ok : ∀ {z1 z2 : ℕ}, 1 ≤ z2 → z2 ≤ z1 → okp z1 = true → okp z2 = true
+hok : ¬okp lo = false
+hokB : okp lo = true
+hlt : lo < X0
+hokX0false : okp X0 = false
+left✝¹ : okp (bandBsearch okp lo X0 (X0 - lo)) = true
+hlo_bnd : lo ≤ bandBsearch okp lo X0 (X0 - lo)
+left✝ : bandBsearch okp lo X0 (X0 - lo) ≤ X0
+hmax : ∀ (x : ℕ), lo ≤ x → x ≤ X0 → okp x = true → x ≤ bandBsearch okp lo X0 (X0 - lo)
+hlo_bnd' : lo ≤ bnd
+hxbnd : x ≤ bnd
+hxcap_imp : cap < 1000000 → x ≤ cap
+hf0' : ¬f = 0
+hf0b : (f == 0) = false
+hfinalDiv :
+  ∀ (hi' : ℕ),
+    lo ≤ hi' →
+      x ≤ hi' →
+        (List.map (fun x => bandCRecDiv m C D f (i + 1) x (P * x) (Q * (x - 1)))
+                  (List.filter (fun b => decide (Nat.Prime b)) (List.range' lo (hi' - lo + 1)))).all
+              Prod.fst =
+            true →
+          False
+hclt : ¬cap < 1000000
+hhi : ¬lo > bnd
+⊢ bandCRecDiv m C D (f + 1) i prev P Q =
+    let xs := List.filter (fun b => decide (Nat.Prime b)) (List.range' lo (bnd - lo + 1));
+    let results := List.map (fun x => bandCRecDiv m C D f (i + 1) x (P * x) (Q * (x - 1))) xs;
+    (results.all Prod.fst, 1 + List.foldr (fun r acc => r.2 + acc) 0 results)
+bandCRecDiv_stage.lean:735:16: error: 'show' tactic failed, pattern
+  bandCRecDiv m C D f.succ i prev P Q =
+    let xs := List.filter (fun b => decide (Nat.Prime b)) (List.range' lo (bnd - lo + 1));
+    let results := List.map (fun x => bandCRecDiv m C D f (i + 1) x (P * x) (Q * (x - 1))) xs;
+    (results.all Prod.fst, 1 + List.foldr (fun r acc => r.2 + acc) 0 results)
+is not definitionally equal to target
+  False
+bandCRecDiv_stage.lean:741:18: error: No goals to be solved

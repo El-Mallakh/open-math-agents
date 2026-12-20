@@ -8646,3 +8646,64 @@ still stalled, machine idle; restart plan (t385 -P 4 -> t386 -> t384 rerun tail)
 3. 2x native_decide rootRuns (bandCRecDiv 4 3380195 1824768 / 3 125067215 65691648)
    + split-cert rebuild -> RC=0.
 4. DONE: Nat.beq_eq_true_eq direction confirmed ((a == b) = true) = (a = b), used.
+
+## Turn t27 (2026-12-20) - bandCRecDiv_stage COMPLETE: RC=0, 0 sorries (r12) - both indentation-column bugs that blocked r1-r11 fixed; leaf-clamped-scan certificate architecture now kernel-proved
+
+Problem: oeis-a215486.R1.H2.R1.H2 (lease 93ca0f5f-9fba-46bc-bd79-35791e686566).
+
+DELIVERABLE: C:cormal-conjecturesandCRecDiv_stage.lean - 736 lines, 0 sorries,
+`lake env lean` RC=0 (round r12). Warning profile: headerless ring-suggestion ghost only
+("The ring tactic failed / Try this: [apply] ring_nf") - INHERITED cosmetic artifact, same
+text in compile_bandC_core_olean_t15.log and every stage round r4-r12; no error:/warning:
+header, deterministic, harmless (baseline = r12 log, mirrored as compile_bandCRecDiv.log).
+
+DECLARATIONS (proof spines):
+- def bandCRecDiv - bandCRec with the leaf (f=0) branch patched: scan clamped to
+  min bnd (min cap 1000000) + gapCheckDiv certificate conjunct that fires exactly when the
+  clamp bites (1e6 <= cap /\ 1e6 < bnd), INCLUDING the lo > hiScan prune branch (kills the
+  t16 OOM node lo=5.2e9 by certificate). Non-leaf branch byte-identical to t13 (t16 KEY
+  FACT: all gap nodes in the two big trees are leaf-level).
+- theorem bandC_hN_bound - gapCheckDiv_sound's hN side condition (2DQ-CP)(2DQ+1) <= 4(DQ)^2
+  from C*P >= 1 alone: k <= 2DQ-1 -> k(2DQ+1) <= (2DQ-1)(2DQ+1) = 4(DQ)^2 - 1.
+- theorem bandC_leafEq - rest=[] leaf-form equation restatement (used by the narrow branch).
+- def bandC_rootRunDiv - root entry: bandCRecDiv m C D (m-1) 0 39 1 1.
+- theorem bandCRecDiv_sound - full t13 spine (induction + imported-lemma section, extracted
+  verbatim from bandC_k2_dfs_core) with the patched leaf case: by_cases x <= 1000000 inside
+  the leaf call; narrow branch = t13 tail lemma bandC_leaf_no_sol; gap branch forces
+  bnd > 1e6 and cap >= 1e6 (hxcap_imp hoist) so the certificate conjunct = true, then
+  gapCheckDiv_sound (FacTableAllMini, proved t26) kills the solution.
+
+COMPILE ROUNDS THIS TURN + THE TWO FIXES:
+- r11 (after FIX #1): hstep PROVED at both non-leaf sites for the first time, but 4 errors:
+  "unsolved goals (False)" at the two hstep bullets + "No goals to be solved" at the rw lines.
+- r12 (after FIX #2): RC=0, zero errors, zero sorry warnings.
+- FIX #1 (sites 715-724 / 727-736): the show/simp by-block tactics sat at col 16 = the
+  `have` keyword's column (bullet-inline `* have`), so Lean parsed them at BULLET level
+  against goal False -> this was the r7-r10 error class ("not definitionally equal to target
+  False" / "simp made no progress" / "rewrite pattern not found"). Fix: deleted the 4-line
+  show block (f+1 vs Nat.succ f defeq is never needed - t13 never had it), re-indented the
+  simp lines to col 18/20 (> have col 16).
+- FIX #2 (lines 721-724 / 733-736): rw [hstep] at hrun / have hrun' / exact hfinalDiv sat at
+  col 14 = the BULLET's own column, not the bullet's tactic column (16) -> they fell OUTSIDE
+  the `* have hstep` block: the block ended after the have (False unsolved, reported at the
+  bullet) and the col-14 tactics ran with no goals ("No goals to be solved"). Fix: re-indented
+  those 6 lines to col 16, matching t13's proven sequence exactly.
+- LESSON (banked): Lean 4 tactic-block columns are a trapdoor at bullet-inline depth.
+  (a) by-block tactics must be at col STRICTLY GREATER than the `have` keyword's col; equal
+  col = parsed at bullet level vs goal False - tell-tales: "target False", "no progress" on
+  False, "pattern not found". (b) every tactic of a bullet's sequence must sit at the bullet's
+  tactic column exactly; a line at the bullet's own col silently ENDS the block - the have
+  survives in the context dump but the goal is reported unsolved and the next tactic dies with
+  "No goals to be solved". This is an extraction-artifact class: re-indenting a copied block's
+  HEAD (have/simp) without its TAIL (rw/have/exact). Diagnostic that cracked it in one shot:
+  side-by-side `cat -A | cut -c1-60` column dumps of the working t13 core vs the stage file,
+  plus reading the context dump in the error (hstep present + goal False = block boundary).
+- Also banked: the headerless ring_nf ghost in logs is inherited from the core (t15), not an
+  error - do not chase it when RC=0.
+
+NEXT QUEUE:
+1. Stage bandCRecDiv.olean (lean -o into the lake lib path) so FacTableAll.lean can import it.
+2. Restart the batch chain (t385 -P 4 -> t386 -> t384 rerun tail) so the real FacTableAll.lean
+   compiles.
+3. FacTableAll wiring: swap bandCRec rootRuns -> bandC_rootRunDiv x2 + split-cert rebuild ->
+   leaf closure for oeis-a215486.R1.H2.R1.H2.
