@@ -8936,3 +8936,40 @@ RC=124 (elaboration works, needs hours not seconds). Relaunched all three:
 - LESSON (repeat offender): set_option BEFORE import = parse/behavior bug. Hit twice this turn (mrd probe attempt 1; first generated FacTableAll_full draft - self-caught before compile). Generated-file generator must emit imports first, options second, ALWAYS.
 - Background: bigcert (bg-4rmvz8kt) running 1h08m, lean alive at 3.2GB clamp plateau, no output yet; certdiv gated runner (bg-tbzff7vv) running, auto-assembles 48-elimination kit on bigcert RC=0; facfix batch finished.
 - NEXT queue: (1) wire gapCheckDiv to BandCFacTableFull - expect the 14k-element findSome?/fold recursion wall per banked lesson; fallback = banked chunk pattern (per-chunk defs + shallow fold + decide). (2) bigcert RC -> gated runner kit assembly -> H3 closure statement. (3) two ceiling skeletons (t16 queue item 4). (4) desk-note cap watch: 12/lease.
+
+## Turn 33 (2026-12-20 22:05) - gapCheckDiv WIRED to BandCFacTableFull: RC=0, sorryAx=0, concrete gapCheckDiv=true on a skeleton-2 entry; both ceiling (C,D) pairs fully covered
+- Artifact: `GapCheckDivWired.lean` (408 lines, .oma/scratch + bandC_tmp copy) = mechanical
+  Python transform of FacTableAll.lean (t387): the 36 root `facTablePart_XX` imports (whose
+  oleans no longer exist) replaced by `FacTableAll_full`; `BandCFacTable := BandCFacTableFull`
+  alias; facMatch / gapCheckDiv / findSome?_some / bandC_leafFound_dvd_N0 / gapCheckDiv_sound
+  byte-identical. Generator self-checks: 36 imports removed, alias in place, zero stray part refs.
+- Compile: RC=0 in 16s (`lake env lean -o .lake/build/lib/lean/GapCheckDivWired.olean`,
+  run from bandC_tmp - LESSON: `-o` requires the INPUT under the lake root, scratch paths
+  404 with "must be contained in root directory").
+- Axiom audit (`check_axioms_t33.lean`, `#print axioms` on all 5 decls): **sorryAx count = 0**.
+  Output is 8.8MB of FacP0.primeP*._native_decide axioms (the table's primality certs - expected).
+- LESSON (new, benign-noise class): wired compile printed a FRAGMENTARY ring-hint block
+  ("Try this: [apply] ring_nf ...") with NO file:line:col header and RC=0. Verdict: benign
+  diagnostic noise, not a failed proof - `grep -c sorryAx` = 0 settles it. Do not chase; audit axioms.
+- Probe r1 FAILURE (banked shape, again): `BandCFacTableFull[0]'(by decide)` - the decide bound
+  over the 14k table = kernel fold in ELABORATION -> lean at 6.3 GB / 10 min. Killed before the
+  bystander-memory-wall could take bigcert. LESSON: never by-decide bound-index the full table;
+  part-scope the indexing (400-entry decide is cheap) and let gapCheckDiv's VM scan touch the
+  full table (data-only, no kernel reduction).
+- Probe r2 GREEN: facTablePart_00.length = 400. Head entry = **skeleton-2 pair**
+  (C=125067215, D=65691648, P=6503754601, Q=6191095680, lo=10005093, hi=20010183):
+  k-identity `2*D*Q - C*P == k` true; **gapCheckDiv = true** through the full wired table.
+  Tail entry (399): k-identity true, gapCheckDiv slow -> ISOLATED via probe399_t33.lean:
+  `t385_gapCheckBool` on that entry alone times out at 150s => per-entry VM cost is
+  data-dependent; the SCAN is not the problem. Mitigation: t385 batch (t28) already holds
+  14,243 kernel certs (8m16s) - the 48-kit must reuse per-entry certs, not re-evaluate.
+- Probe r4 coverage (VM, cheap): table.any/countP - skeleton 1 (C=3380195, D=1824768):
+  **8,278 entries**; skeleton 2 (C=125067215, D=65691648): **5,965 entries**; 8278+5965 =
+  14,243 = the whole table. BOTH ceiling skeletons fully covered by the wired table.
+- Background: bigcert bg-4rmvz8kt ~1h35m, 3.26 GB plateau stable, no results yet; certdiv
+  gated runner bg-tbzff7vv polling RESULTS_bigcert_t29.txt.
+- NEXT queue: (1) bigcert RC -> gated runner 48-kit assembly -> H3 closure statement.
+  (2) concrete gapCheckDiv cert instances for the 48 DFS skeletons' clamped windows:
+  chunk-pattern kernel proof of the 14k findSome? fold + per-entry t385 certs (never the
+  expensive-entry VM re-eval). (3) entry-399-class slow entries: identify via the t385 cert
+  batch data, precompute their N0/pe certificates. (4) PR #316291 merge = external blocker.
