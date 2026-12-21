@@ -1,0 +1,9 @@
+"S0: imports+setup done"
+true
+"S1: prod-check done"
+96
+"S2: enumeration done"
+false
+"S3: prime-decide microbench done"
+false
+"S4: single-d cascade done"

@@ -1,0 +1,110 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (false && false) = true then false && false else false) = false) && false && false && false
+is not definitionally equal to the right-hand side
+  true
+
+case false.false.false.false
+⊢ (decide ((if (false && false) = true then false && false else false) = false) && false && false && false) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (false && false) = true then false && true else false) = false) && false && false && true
+is not definitionally equal to the right-hand side
+  true
+
+case false.false.false.true
+⊢ (decide ((if (false && false) = true then false && true else false) = false) && false && false && true) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (false && false) = true then true && false else false) = false) && false && true && false
+is not definitionally equal to the right-hand side
+  true
+
+case false.false.true.false
+⊢ (decide ((if (false && false) = true then true && false else false) = false) && false && true && false) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (false && false) = true then true && true else false) = false) && false && true && true
+is not definitionally equal to the right-hand side
+  true
+
+case false.false.true.true
+⊢ (decide ((if (false && false) = true then true && true else false) = false) && false && true && true) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (false && true) = true then false && false else false) = false) && true && false && false
+is not definitionally equal to the right-hand side
+  true
+
+case false.true.false.false
+⊢ (decide ((if (false && true) = true then false && false else false) = false) && true && false && false) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (false && true) = true then false && true else false) = false) && true && false && true
+is not definitionally equal to the right-hand side
+  true
+
+case false.true.false.true
+⊢ (decide ((if (false && true) = true then false && true else false) = false) && true && false && true) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (false && true) = true then true && false else false) = false) && true && true && false
+is not definitionally equal to the right-hand side
+  true
+
+case false.true.true.false
+⊢ (decide ((if (false && true) = true then true && false else false) = false) && true && true && false) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (true && false) = true then false && false else false) = true) && false && false && false
+is not definitionally equal to the right-hand side
+  true
+
+case true.false.false.false
+⊢ (decide ((if (true && false) = true then false && false else false) = true) && false && false && false) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (true && false) = true then false && true else false) = true) && false && false && true
+is not definitionally equal to the right-hand side
+  true
+
+case true.false.false.true
+⊢ (decide ((if (true && false) = true then false && true else false) = true) && false && false && true) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (true && false) = true then true && false else false) = true) && false && true && false
+is not definitionally equal to the right-hand side
+  true
+
+case true.false.true.false
+⊢ (decide ((if (true && false) = true then true && false else false) = true) && false && true && false) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (true && false) = true then true && true else false) = true) && false && true && true
+is not definitionally equal to the right-hand side
+  true
+
+case true.false.true.true
+⊢ (decide ((if (true && false) = true then true && true else false) = true) && false && true && true) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (true && true) = true then false && false else false) = true) && true && false && false
+is not definitionally equal to the right-hand side
+  true
+
+case true.true.false.false
+⊢ (decide ((if (true && true) = true then false && false else false) = true) && true && false && false) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (true && true) = true then false && true else false) = true) && true && false && true
+is not definitionally equal to the right-hand side
+  true
+
+case true.true.false.true
+⊢ (decide ((if (true && true) = true then false && true else false) = true) && true && false && true) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:49:50: error: Tactic `rfl` failed: The left-hand side
+  decide ((if (true && true) = true then true && false else false) = true) && true && true && false
+is not definitionally equal to the right-hand side
+  true
+
+case true.true.true.false
+⊢ (decide ((if (true && true) = true then true && false else false) = true) && true && true && false) = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:57:2: error: Type mismatch
+  t35_bool_if_guard ?m.4 ?m.5 ?m.6 ?m.7
+has type
+  (decide ((if (?m.4 && ?m.5) = true then ?m.6 && ?m.7 else false) = ?m.4) && ?m.5 && ?m.6 && ?m.7) = true
+but is expected to have type
+  (if ((d + 2 * D * Q) % k == 0 && (decide (lo ≤ (d + 2 * D * Q) / k) && decide ((d + 2 * D * Q) / k ≤ hi))) = true then
+      decide (Nat.Prime ((d + 2 * D * Q) / k)) &&
+        decide ((d + 2 * D * Q) / k * d < 2 * D * Q * ((d + 2 * D * Q) / k - 1) - 1)
+    else false) =
+    ((d + 2 * D * Q) % k == 0 && (decide (lo ≤ (d + 2 * D * Q) / k) && decide ((d + 2 * D * Q) / k ≤ hi)) &&
+        decide (Nat.Prime ((d + 2 * D * Q) / k)) &&
+      decide ((d + 2 * D * Q) / k * d < 2 * D * Q * ((d + 2 * D * Q) / k - 1) - 1))

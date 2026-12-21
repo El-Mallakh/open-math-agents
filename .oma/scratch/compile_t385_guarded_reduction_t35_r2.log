@@ -1,0 +1,28 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:52:61: error: unsolved goals
+case false.false
+c e : Bool
+⊢ False
+
+case false.true
+c e : Bool
+⊢ c = true ∧ e = true
+
+case true.false
+c e : Bool
+⊢ False
+
+case true.true
+c e : Bool
+⊢ ((c = true ∧ e = true) ∧ c = true) ∧ e = true
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t385_guarded_reduction_t35.lean:61:2: error: Type mismatch
+  t35_bool_if_guard ?m.4 ?m.5 ?m.6 ?m.7
+has type
+  (decide ((if (?m.4 && ?m.5) = true then ?m.6 && ?m.7 else false) = ?m.4) && ?m.5 && ?m.6 && ?m.7) = true
+but is expected to have type
+  (if ((d + 2 * D * Q) % k == 0 && (decide (lo ≤ (d + 2 * D * Q) / k) && decide ((d + 2 * D * Q) / k ≤ hi))) = true then
+      decide (Nat.Prime ((d + 2 * D * Q) / k)) &&
+        decide ((d + 2 * D * Q) / k * d < 2 * D * Q * ((d + 2 * D * Q) / k - 1) - 1)
+    else false) =
+    ((d + 2 * D * Q) % k == 0 && (decide (lo ≤ (d + 2 * D * Q) / k) && decide ((d + 2 * D * Q) / k ≤ hi)) &&
+        decide (Nat.Prime ((d + 2 * D * Q) / k)) &&
+      decide ((d + 2 * D * Q) / k * d < 2 * D * Q * ((d + 2 * D * Q) / k - 1) - 1))

@@ -1,0 +1,105 @@
+2000/14243 elapsed=0s
+4000/14243 elapsed=0s
+6000/14243 elapsed=0s
+8000/14243 elapsed=1s
+10000/14243 elapsed=1s
+12000/14243 elapsed=1s
+14000/14243 elapsed=1s
+{
+ "n_entries": 14243,
+ "n_guarded_hang_entries": 0,
+ "guarded_hang_entries": [],
+ "top20_nonguardedhang_by_cost": [
+  {
+   "key": "9999",
+   "cost": 0
+  },
+  {
+   "key": "9998",
+   "cost": 0
+  },
+  {
+   "key": "9997",
+   "cost": 0
+  },
+  {
+   "key": "9996",
+   "cost": 0
+  },
+  {
+   "key": "9995",
+   "cost": 0
+  },
+  {
+   "key": "9994",
+   "cost": 0
+  },
+  {
+   "key": "9993",
+   "cost": 0
+  },
+  {
+   "key": "9992",
+   "cost": 0
+  },
+  {
+   "key": "9991",
+   "cost": 0
+  },
+  {
+   "key": "9990",
+   "cost": 0
+  },
+  {
+   "key": "999",
+   "cost": 0
+  },
+  {
+   "key": "9989",
+   "cost": 0
+  },
+  {
+   "key": "9988",
+   "cost": 0
+  },
+  {
+   "key": "9987",
+   "cost": 0
+  },
+  {
+   "key": "9986",
+   "cost": 0
+  },
+  {
+   "key": "9985",
+   "cost": 0
+  },
+  {
+   "key": "9984",
+   "cost": 0
+  },
+  {
+   "key": "9983",
+   "cost": 0
+  },
+  {
+   "key": "9982",
+   "cost": 0
+  },
+  {
+   "key": "9981",
+   "cost": 0
+  }
+ ],
+ "candidates_total": 0,
+ "candidates_max": 0,
+ "candidates_mean": 0.0,
+ "entry_399": {
+  "n_cand": 0,
+  "cost": 0,
+  "hang": false,
+  "hang_x_samples": []
+ },
+ "elapsed_s": 1.4
+}
+DONE
