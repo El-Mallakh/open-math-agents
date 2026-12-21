@@ -8878,3 +8878,52 @@ NEXT QUEUE:
    deleted unclamped cross-checks. No soundness weight.
 4. Then the kit wiring + node PR (NOTES a215486-t6 queue item 3): with the div kit
    RC=0 + FacTableAll staged, the PR is now a text change in 2 files.
+
+## Turn 31 (2026-12-20 21:14) - a215486 MASTER REDUCTION PROOF written; 9h idle diagnosed (dead jobs); chain restarted - facP 32/32 GREEN, stage C maxRecDepth wall diagnosed
+
+### Master reduction proof (the turn's main artifact)
+`unsloth-tmp/`REDUCTION-master_a215486_t31.md`
+(147 lines, committed). Consolidates t1-t30 into one end-to-end chain, one pointer per claim:
+- Node claim = Lehmer totient problem restricted to 4 <= omega(n).
+- Reduction graph: root -> @givanse R1.H2.R1 -> our t1 reduction (kernel-accepted,
+  PR #316291 OPEN since 12-18, merge = the H1-step blocker) -> H1/H2/H3.
+- KEY STRUCTURAL FACT: node closes <=> H3 closes. H2's band is VACUOUS by
+  Burcsi-Czirbusz-Farkas 2011; H1 (4 <= omega <= 13) is what the kit constructively
+  proves (Bands A/B wired; Band-C k=2 = 676 skeletons = 623 death + 5 cap + 48 DFS).
+- Residual obligations (a)-(f) listed with owners; bigcert = the two clamped ceiling
+  skeletons (elimDiv_s1/s2) currently in flight.
+
+### 9h idle diagnosis
+All 3 background jobs (bigcert, chain resume, audit) died ~11:01 with ZERO RESULTS
+written - session-scoped processes die with the session (banked lesson, AGAIN).
+File health verified independently: audit probe ran a full 10 min until timeout
+RC=124 (elaboration works, needs hours not seconds). Relaunched all three:
+- bg-4rmvz8kt bigcert: lean alive at 3.2 GB PLATEAU - clamp holding (unclamped = 70 GB+).
+- bg-x7ykpysb chain t31b: FINISHED, exit 2 = RESUME_ABORT_C (see below).
+- bg-tbzff7vv certdiv gated runner: polling RESULTS_bigcert_t29.txt, will build olean
+  + compile 48-elimination kit automatically on bigcert RC=0 (fallback: t15 plan 2b).
+
+### Chain t31b outcome (stage-by-stage)
+- B' (facP chunk 30 rerun, -P 1 solo): **RC=0 in 1555s** -> facP **32/32 RC=0 GREEN**.
+  The t31 memwall death was contention, not code (banked lesson confirmed).
+- C (36 facTablePart files, -P 3): **0/36, all RC=1, identical 219-byte log**:
+  `facTablePart_XX.lean:4389:4: error: maximum recursion depth has been reached`
+  = the def site of the 400-entry `List BandCFacEntry` literal (each entry carries
+  `heq := rfl` over N0 literals up to 36 digits). NOT a memory wall - known error
+  class (kernel recursion depth scales with data size).
+  LESSON: fac_part chunking at 400 entries/def is still too fat for kernel recursion
+  when each entry holds an rfl-checked big-Nat identity; the 500-element chunk lesson
+  applies to folds, but rfl-bearing entry tables need smaller chunks OR a proof-rewrite
+  (separate the per-entry rfl theorems into their own defs, keep the list def rfl-free).
+- D/E: not reached (gated on C 36/36).
+- Probe live: facTablePart_00_mrd.lean = part 00 + `set_option maxRecDepth 400000` +
+  `maxHeartbeats 1600000` at top, background (1800s timeout), log gen/logs/facTablePart_00_mrd.log.
+  Banked lesson says maxRecDepth 400000 did NOT help for 10k-element .sum lists - if this
+  probe also dies, the fix is the chunk-split (2 defs x 200 entries, or rfl-theorem extraction).
+
+### NEXT queue (t32)
+1. Read mrd probe result; if dead -> regenerate fac_part_XX as chunked defs (banked 500->200
+   element chunks + per-chunk rfl theorems), rerun stage C at -P 1..2 (bigcert live).
+2. Stage D FacTableAll + stage E audit reruns (gated on C 36/36).
+3. bigcert ceiling runs -> certdiv kit assembly (gated runner already live).
+4. PR #316291 merge follow-up = the only external blocker on the H1 step file.
