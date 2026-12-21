@@ -8973,3 +8973,37 @@ RC=124 (elaboration works, needs hours not seconds). Relaunched all three:
   chunk-pattern kernel proof of the 14k findSome? fold + per-entry t385 certs (never the
   expensive-entry VM re-eval). (3) entry-399-class slow entries: identify via the t385 cert
   batch data, precompute their N0/pe certificates. (4) PR #316291 merge = external blocker.
+
+## Turn 34 (2026-12-21 12:10) - overnight job loss recovered; queue item 3 CLOSED with a negative result (no slow-entry class exists) + cert-reuse map built
+
+- **Overnight loss**: Studio restart killed both bg jobs (bg-4rmvz8kt bigcert, bg-tbzff7vv
+  certdiv gate); lean.exe PID 42936 (3.26 GB, ~1.9h CPU) gone; RESULTS_bigcert_t29.txt
+  never written; r1 log 0 bytes since 20:29 Dec 20. LESSON: bg tasks die with Studio
+  restarts - long compiles need a nohup/detached wrapper or a restart-proof runner if
+  they must survive idle sessions.
+- **Recovered**: restarted `run_bigcert_t29.sh` (bg-6wguenqf, timeout 21600s) and
+  `run_certdiv_t30.sh` gated runner (bg-xjqvjy7v, polls gen/logs/RESULTS_bigcert_t29.txt).
+- **Queue item 3 analysis (t34_slowclass.py -> t34_cost_predictors.json, all 14,243)**:
+  cost model of `t385_cascadeBool` = short-circuit `ap && rng && prm && wgt`; computed
+  per entry: enumeration size prod(e_i+1) (max 8,192; 22 entries >= 4,096), N0 bits
+  (range 104-130), and **in-window divisor count** (#d with (d+2DQ)%k==0 and lo<=x<=hi).
+  RESULT: **inwin = 0 for ALL 14,243 entries** - the `decide (Nat.Prime x)` branch is
+  NEVER forced anywhere (matches t385 precheck "0 AP survivors"). Entry 399 (96 divs,
+  127-bit N0, inwin=0) is MEDIAN class: the 8,192-div entries kernel-compiled in the
+  same 35-76s chunks. CONCLUSION: there is no data-identifiable slow-entry class; the
+  probe399 150s timeout was a PROBE-PATH artifact (#eval gapCheckDiv over the
+  fail-closed full-table scan), not intrinsic per-entry cost. Mitigation unchanged and
+  strengthened: the 48-kit must import per-node kernel certs, never VM-eval.
+- **Cert-reuse map built (t34_cert_map.json)**: idx -> {chunk file, theorem name, key,
+  enum, N0bits} for all 14,243. Chunk layout verified exact: chunk = idx//400,
+  gen_t385_000 (0..399, contains t385_gc_399) ... gen_t385_035 (14000..14242, 243);
+  grep-verified all 14,243 `theorem t385_gc_<idx>` present; spot-check (0, 399, 1483,
+  last-3) 0 missing. All 36 chunks RC=0 (35-76s each; RESULTS385.txt 36 lines).
+- Files: t34_slowclass.py, t34_cost_predictors.json, t34_cert_map.json (scratch).
+- NEXT queue: (1) bigcert RC=0 -> gated certdiv runner assembles 48-kit -> H3 closure
+  statement (running now, bg-6wguenqf/bg-xjqvjy7v). (2) Concrete gapCheckDiv cert
+  instances for the 48 DFS skeletons' clamped windows: consume t34_cert_map.json -
+  import exactly the chunks covering each window's idx set, per-entry theorems, no
+  VM re-eval. (3) ~~entry-399-class slow entries~~ CLOSED (negative result above);
+  residual: re-run probe399 shape once with #eval! on the SINGLE entry (bypass table
+  scan) to confirm the artifact diagnosis, cheap. (4) PR #316291 merge = external.
