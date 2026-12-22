@@ -109,3 +109,4 @@ chunk_t37_s2_0008 RC=0 elapsed=1377s bytes=0
 chunk_t37_s2_0009 RC=0 elapsed=1252s bytes=0
 trunk_t37_s1 RC=1 elapsed=315s
 trunk_t37_s1 RC=0 elapsed=76s
+bandC_k2_dfs_cert_div_t37_stubcheck RC=0 elapsed=30s bytes=0

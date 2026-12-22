@@ -9251,3 +9251,45 @@ tool-budget-exhausted turns - honest back-log marker.)
   upload. LESSON banked in gen_t37_split.py: wide Or membership chains need
   synthInstance.maxSize raised BEFORE the def; maxRecDepth/heartbeats do not
   touch this failure class.
+
+## Turn t45 (2026-12-22 ~17:30 EST) - FINAL ASSEMBLY PRE-STAGED + STUBCHECK RC=0; pipeline now autonomous (chunks -> trunk gate -> kit compile)
+
+- STATE: bg-fwgpxw2b healthy, s2 at 13+/346 green (chunks 0007-0009 RC=0 this
+  window). NOTE corrected ETA: s2 chunks are ~6x heavier than s1 (~21-26 min vs
+  ~4 min; larger modulus B=6,C=125067215), so 336 remaining / -P 2 is ~55-65h,
+  NOT the ~12h quoted in t42-t43 (those used the s1 pace). Still unattended.
+- VERIFIED NO FIX NEEDED ON CHUNKS: the width-wall patch (synthInstance.maxSize)
+  was NOT in the s2 chunk files (generated 12-21, pre-fix) - and it does not
+  matter: chunks are per-item `native_decide` checks, the wall was only ever in
+  the TRUNK's 101-way Or simp/Decidable synthesis. 10/10 s2 chunks RC=0 without
+  it; trunk_t37_s2.lean carries the fix (grep-confirmed, patched 12-22 14:54).
+- NEW THIS TURN (the last human step, pre-staged):
+  1. make_certdiv_t37.py - patches the stubcheck-validated t30 kit at EXACTLY 4
+     sites (import bandC_elimDiv_bigcert_t29 -> import trunk_t37_s1 + trunk_t37_s2;
+     header comment; the two `:= elimDiv_s1/s2` examples -> `:= elimDiv_s1_t37 /
+     elimDiv_s2_t37`). Self-checks: exact-count patches, import inventory,
+     46 bandC_elim bodies, deleted-cross-check invariants, plus DIFF-INVARIANCE
+     (native_decide x81 and bandC_elim-body x46 counts byte-identical t30 vs t37).
+  2. bandC_k2_dfs_cert_div_t37.lean generated (17403 bytes, all checks pass) -
+     this IS the a215486 R3 leaf's final assembly kit.
+  3. STUBCHECK PASSED (bg-fbb7tbsn): stub variant (real `import trunk_t37_s1`,
+     s2 replaced by `axiom elimDiv_s2_t37_stub`) compiled RC=0 in 30s, 0-byte
+     log. So the ENTIRE 17KB kit elaborates against the real s1 olean TODAY;
+     the only unproved ref left is the s2 stub.
+  4. wire_t37.sh LAUNCHED (bg-prh9rey2): polls every 5 min for
+     .lake/build/lib/lean/trunk_t37_s2.olean (run_t37_chunks.sh phase-2 gate
+     produces it at all-green), then compiles the real t37 kit -> RESULTS37.txt.
+     80h deadline, RC=2 on timeout.
+- NET: after ~60h of unattended batch, ZERO human steps remain - the batch's own
+  gate compiles trunk_t37_s2 and the poller compiles the kit. On
+  `bandC_k2_dfs_cert_div_t37 RC=0 bytes=0` the reduction proof is complete:
+  both ceiling facts (¬BandCSol 7 3380195 1824768 via elimDiv_s1_t37,
+  ¬BandCSol 6 125067215 65691648 via elimDiv_s2_t37) discharge the kit's two
+  ceiling examples, closing the R3 wiring swap for oeis-a215486.
+- LESSON (banked): a stubcheck against a HALF-available dependency (real s1 +
+  axiom s2) de-risks the final assembly to a pure import swap - do it as soon
+  as the first half exists, don't wait for the batch.
+- NEXT QUEUE: (1) bg-fwgpxw2b + bg-prh9rey2 unattended (~60h); (2) on
+  WIRE_T37_DONE RC=0: verify kit olean axioms, write the reduction-proof upload
+  for the leaf, desk note + beat; (3) if timeout RC=2: check s2 batch phase-2
+  log for why trunk_t37_s2 didn't build (gate/ordering), rerun wire_t37.sh.
