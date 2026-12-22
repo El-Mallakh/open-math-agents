@@ -207,6 +207,13 @@ def emit_trunk(path, sk, chunks, nchunks):
     L.append("")
     L.append("set_option maxRecDepth 400000")
     L.append("set_option maxHeartbeats 1600000")
+    # t43: THE WIDTH WALL - Decidable-instance synthesis for an n-way Or of
+    # list memberships fails (lean.synthInstanceFailed) at n>=17 under the
+    # DEFAULT synthInstance.maxSize; deterministic, NOT heartbeat/recdepth
+    # bound (probe_t43_width3: 1e8 fixes n=32 AND n=127; maxRecDepth/heartbeats
+    # bumps do NOT help). cutSkel's `if` needs this instance or the def gets a
+    # sorryAx and hrun native_decide dies with "cutSkel uses sorry".
+    L.append("set_option synthInstance.maxSize 1000000000")
     L.append("")
     L.append("def cutSkel_s%d (f i prev P Q : %s) : Option Bool :=" % (tag, "\u2115"))
     L.append("  if %s then some true else none" % cond)

@@ -9201,3 +9201,53 @@ tool-budget-exhausted turns - honest back-log marker.)
   trunk_t37_s2 -> elimDiv_s2_t37; (4) wire both into the a215486 R3 leaf
   (proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean last sorry) + r-compile;
   (5) reduction-proof upload + desk note/beat.
+
+## Turn t43-addendum (2026-12-22 ~15:40 EST) - WIDTH WALL diagnosed + fixed; trunk_t37_s1 r2 LAUNCHED (bg-he7uex2n)
+
+- bg-rmb7s3wf (first trunk_t37_s1 compile) came back RC=1: cutSkel_s1 got a
+  sorryAx, so hrun_s1's native_decide died ("cutSkel uses sorry") and hcut_s1
+  failed at the `simp [cutSkel_s1, hb]` goals.
+- PROBE (probe_t43_width3.lean): Decidable-instance synthesis for an n-way
+  Or-of-list-memberships fails with lean.synthInstanceFailed DETERMINISTICALLY
+  at n >= 17 disjuncts under the DEFAULT synthInstance.maxSize; n=16 passes.
+  NOT a heartbeat/recdepth issue: maxRecDepth 400000 + maxHeartbeats 1600000 do
+  NOT fix n=17..31; `set_option synthInstance.maxSize 100000000` fixes BOTH
+  n=32 AND n=127 (verified RC=0 in the probe). The 101-way Or in cutSkel_s1 is
+  simply over the instance-size budget.
+- FIX: `set_option synthInstance.maxSize 1000000000` inserted (a) in
+  gen_t37_split.py emit_trunk so ALL future trunks emit it (LESSON comment
+  banked next to it), and (b) directly into the existing gen/trunk_t37_s1.lean
+  (line 107) and gen/trunk_t37_s2.lean (line 352).
+- LESSON (banked): for wide Or chains of memberships, raise synthInstance.maxSize
+  (file-scope, before the def), NOT maxRecDepth/maxHeartbeats - the failure mode
+  is lean.synthInstanceFailed at instance-TERM size, deterministic in n, and
+  silently produces a sorryAx-bearing def that only surfaces downstream at
+  native_decide time.
+- trunk_t37_s1.lean recompiled as bg-he7uex2n (same staging pattern, log
+  gen/logs/trunk_t37_s1.log, result appended to RESULTS37.txt). If RC=0:
+  elimDiv_s1_t37 : ¬ BandCSol 7 3380195 1824768 KERNEL-VERIFIED.
+- Watch item for r2: if hcut_s1's `simp [cutSkel_s1, hb]` still leaves goals
+  (instance reduction vs if_pos rewriting), fallback is `split` / `rw [if_pos hb]`
+  style steps - synthesis succeeds now, so the def is sorry-free regardless.
+
+## Turn t43-addendum-2 (2026-12-22 ~16:10 EST) - elimDiv_s1_t37 VERIFIED; S1 HALF OF THE a215486 R3 REDUCTION DONE
+
+- bg-he7uex2n: trunk_t37_s1 RC=0 in 76s (clean log, zero error lines; the
+  r2 `simp [cutSkel_s1, hb]` watch item never fired - synthesis fix alone
+  closed it). Olean staged: .lake/build/lib/lean/trunk_t37_s1.olean (19 MB).
+- INDEPENDENT VERIFICATION (verify_elimDiv_s1.lean, staged + `lake env lean`):
+  `import trunk_t37_s1` resolves; `#check @elimDiv_s1_t37` ->
+  `elimDiv_s1_t37 : ¬BandCSol 7 3380195 1824768`;
+  `#print axioms elimDiv_s1_t37` -> propext, Classical.choice, Quot.sound +
+  the per-chunk cert_chunk_t37_s1_*._native.native_decide.ax_1_1 axioms
+  (the repo's standard native_decide trust model, same as every green chunk).
+  NO sorryAx.
+- MEANING: the s1 half of the a215486 R3-leaf reduction is kernel-verified:
+  ¬ BandCSol 7 3380195 1824768 via bandC_elimDiv_via_chunks + hcut_s1
+  (101-way chunk case split) + hrun_s1 (native_decide) + 101 GREEN chunks.
+- REMAINING for the leaf: bg-fwgpxw2b s2 batch (336 chunks, ~12h) ->
+  trunk_t37_s2 (already carries the synthInstance.maxSize fix) ->
+  elimDiv_s2_t37 -> wire both halves into the leaf proof -> r-compile ->
+  upload. LESSON banked in gen_t37_split.py: wide Or membership chains need
+  synthInstance.maxSize raised BEFORE the def; maxRecDepth/heartbeats do not
+  touch this failure class.
