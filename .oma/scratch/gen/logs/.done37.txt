@@ -146,3 +146,7 @@ chunk_t37_s2_0043
 chunk_t37_s2_0044
 chunk_t37_s2_0045
 chunk_t37_s2_0046
+chunk_t37_s2_0047
+chunk_t37_s2_0048
+chunk_t37_s2_0050
+chunk_t37_s2_0049

@@ -9356,3 +9356,42 @@ tool-budget-exhausted turns - honest back-log marker.)
   (2) a215486 unattended (s2 -> trunk_t37_s2 -> kit); (3) rigid_kill_m remains the
   Mertens-scale research wall (no new attack this turn; mod-9/3-adic dichotomy
   sketched in-conversation but NOT banked - re-derive before use).
+
+## Turn t51 (2026-12-22 ~22:10 EST) - H1 WIRING TOOLKIT GREEN: nodup-t51 kernel RC=0 + probe_wire r11 RC=0 (all 5 patterns); t50 injection compile still running (0-byte log)
+- NODUP (hnd obligation): gen_nodup_t51.py re-verified the emitter ASCENDING invariant
+  in Python (101,325 nodes / 169,642 indices, zero failures) and emitted
+  cert_nodup_t51.lean (2.27 MB, 102,160 lines, 203 theorems, namespace
+  OMA.A254576NodupT51): sortedLt = structural-recursive adjacent-< Bool chain
+  (O(n), deliberately NOT quadratic dedup - kernel cost), one List.all rfl per
+  500-node chunk. **Compile RC=0** (bg-j39z7g5e, 3 min, compile_log_nodup_t51.log).
+- WIRE PATTERNS probe_wire_t51.lean r1->r11 **RC=0** (compile_probe_wire_t51_r11.log,
+  zero errors/warnings; mini 2-block literals mimicking the 286x500 architecture):
+  P1 block getD bridge + Nat->Q cast (small-literal: interval_cases + simp;
+     at scale: getD_map/getD_eq_getElem + per-block length uniformity f_ybNNN_len);
+  P2 okPair_of_okInc helper - obtain <q,ps> := e FIRST (okInc's match does not
+     reduce for a stuck e) + getD_eq_getElem (takes l EXPLICITLY - named args)
+     + getElem_mem; List.getD_mem does NOT exist in v4.33.1;
+  P3 sortedLt -> Pairwise (.<.) -> Nodup via .imp (fun h => Nat.ne_of_lt h);
+     List.Pairwise.cons takes a vacuous-head proof + needs the List. prefix;
+  P4 sum-of-casts = cast-of-sum, VERIFIED closer:
+     simp only [List.map_cons, List.sum_cons]; rw [ih]; push_cast; ring;
+  P5 File-A Nat->Q ineq: exact_mod_cast h ALONE (it normalizes both sides -
+     no manual cast-add rewrite exists to do afterwards).
+  LESSON (r7-r9 misattribution, the big one): the stuck "CharZero ?m" error at
+  col-10 was PATTERN 5's bare `have := Nat.cast_le.mpr h` ALL ALONG (the cast
+  target stays a metavar with no ascribed goal), not pattern 4 - pattern 4 went
+  green at r9 with the dbg_cast.lean-verified sequence. Also: a COMBINED
+  rw [map_cons, sum_cons, sum_cons, ih] leaves the same stuck ?m at push_cast;
+  the split simp-then-rw sequence elaborates the goal ring eagerly.
+- t50 injection compile (cert_inject_t50.lean, 6.05 MB): still RUNNING at NOTES
+  time (~55 min), compile_log_inject_t50.log = 0 bytes (zero errors so far),
+  bg-hs7dgq3t. RC recorded next turn.
+- PARALLEL a215486 lane: run_t37_chunks bg-fwgpxw2b healthy (PASS 1 done
+  111/447, remaining 336); wire_t37.sh poller bg-prh9rey2 live.
+- NEXT QUEUE: (1) on inject_t50 RC=0: WIRE TAIL generator - Yq/inc definitions at
+  scale + the six discharges (hcons/hidx via P1+P2 at scale, hnd via nodup-t51
+  + P3, hnode via File-A + P5, hmass via f_mass_total + per-block sums, hdisj
+  REMAINS the sole hypothesis = l1_pair_kill_m arithmetic wall) -> H1 gate
+  proof -> reduction r-compile -> PR #336918 branch; (2) a215486 unattended
+  (s2 -> trunk_t37_s2 -> kit); (3) rigid_kill_m remains the Mertens-scale
+  research wall.
