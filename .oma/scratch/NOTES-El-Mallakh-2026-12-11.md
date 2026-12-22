@@ -9141,6 +9141,19 @@ tool-budget-exhausted turns - honest back-log marker.)
   two bigcert facts; (3) wire into the leaf file + r-compile; (4) desk note
   per turn.
 
+## Turn t42 (2026-12-22) - t37 batch 10h checkpoint: 86/447 GREEN, zero failures under -P 2
+
+- STATE: bg-cz3z579m running 10h; RESULTS37.txt 86 lines, ALL RC=0 (no
+  retries consumed, no OOM since the t41 -P 4 -> -P 2 fix). 361 chunks
+  remain at ~220-250s each / 2 workers -> ETA ~11h (trunks expected
+  overnight/early t43 window).
+- NO new proofs this turn; this is a progress checkpoint + notes upload.
+  The t41 triage note (RAM-bound parallelism, stale-olean false I/O errors)
+  remains the standing lesson.
+- NEXT: on all-green, trunks compile -> elimDiv_s1_t37 / elimDiv_s2_t37 :
+  ¬ BandCSol; wire both into the a215486 R3 leaf file + r-compile; then
+  reduction-proof upload for oeis-a215486 R3 if the wiring closes.
+
 ## Turn 41 (2026-12-21 23:5x EST) - batch OOM triage: -P 4 -> -P 2 + retry passes; s1_0001-0003 GREEN
 - DIAGNOSIS: first batch launch (bg-95q583ht) was dying wholesale: bad_alloc (RC=127),
   `INTERNAL PANIC: out of memory`, and "failed to read file ...olean" errors on files that
