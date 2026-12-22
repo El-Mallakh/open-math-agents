@@ -9140,3 +9140,24 @@ tool-budget-exhausted turns - honest back-log marker.)
   elimDiv_s1_t37/elimDiv_s2_t37 : ¬ BandCSol exist as the a215486 R3 leaf's
   two bigcert facts; (3) wire into the leaf file + r-compile; (4) desk note
   per turn.
+
+## Turn 41 (2026-12-21 23:5x EST) - batch OOM triage: -P 4 -> -P 2 + retry passes; s1_0001-0003 GREEN
+- DIAGNOSIS: first batch launch (bg-95q583ht) was dying wholesale: bad_alloc (RC=127),
+  `INTERNAL PANIC: out of memory`, and "failed to read file ...olean" errors on files that
+  DO exist (gen_t386_facp_18.lean is 60MB, present since 12-20). All one root cause:
+  -P 4 concurrent native_decide chunks; a single chunk peaks ~18.6GB, four spike past
+  free RAM -> allocator failures + mmap read failures. Also: RESULTS37.txt had ~50 stale
+  junk lines from the pre-STAGE-export launch (archived to RESULTS37.stale_t40).
+- FIX: run_t37_chunks.sh now runs -P 2 (128GB box, ~35GB headroom at steady state)
+  wrapped in up to 5 passes so any transient-OOM-killed chunk retries automatically
+  (failed chunks never enter .done37.txt; resume semantics unchanged). Killed the old
+  batch + stragglers, relaunched as bg-cz3z579m.
+- VALIDATED: s1_0001/0002/0003 - all three had failed at -P 4 (OOM/127) - now RC=0 at
+  222/252/221s. Memory plateaus ~18.6GB/worker, free RAM flat (no downward drift).
+  Pace ~2 chunks/4min -> ETA ~15h for 447; overnight batch, no human needed.
+- LESSON (banked): on this box, lean native_decide chunk parallelism is RAM-bound, not
+  CPU-bound: cap -P at 2. And "failed to read file X.olean" under a parallel batch is
+  usually MEMORY exhaustion masquerading as I/O error - check the file exists before
+  chasing staging bugs.
+- NEXT QUEUE unchanged: (1) bg-cz3z579m to all-green; (2) trunks auto-gate ->
+  elimDiv_s1_t37/elimDiv_s2_t37; (3) wire into the a215486 R3 leaf; (4) desk note/beat.
