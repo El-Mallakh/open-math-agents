@@ -9034,3 +9034,62 @@ RC=124 (elaboration works, needs hours not seconds). Relaunched all three:
 - Standing: bigcert t29 (bg-6wguenqf) timeout ~18:04; certdiv (bg-xjqvjy7v) gated on its RESULTS; t36 (bg-4gg6sndu) timeout ~17:46.
 - NEXT QUEUE: (1) whichever of t29/t36 lands RC=0 first feeds the olean + gated certdiv 48-kit -> H3 closure (t36 olean is name-compatible via elimDiv_s1/s2); (2) 48-skeleton clamped-window instances via t34_cert_map.json; (3) PR #316291 merge (external).
 - T36 RESULT (17:46): RC=124 at 5400s (90min timeout), 0 errors in log (only an unused-variable linter note from elaboration) -- the two guarded native_decide rootRuns did NOT complete in 90min. NEGATIVE RESULT, cost-model refinement: the t35 guarded reduction removes the gapCheck PAYLOAD hang-class but the skeletons' bottleneck is the DFS TREE ITSELF (136,133 / 406,107 unclamped nodes; per-node bandC_ok work + leaf prime filters) -- t29 unguarded is >5.7h CPU-active on the same computation with no completion. Guarding cannot fix a structural scan cost. IMPLICATION: the single-rootRun native_decide route for skeleton 1/2 is dead at any practical timeout, guarded or not; the viable route is the t15-style SPLIT certificate (decompose the tree, certify subtrees separately -- the t15 split cert's node-count cross-checks already exist for both skeletons) or per-node certificate assembly à la the 48-kit. t36b relaunched (bg-v9a3q9ak, 4h window) as cheap insurance in case the guarded def needs >90min but <4h; t29 RESULTS due ~18:04 (expect RC=124 -> certdiv gate=fail -> auto-abort; the gate then needs re-pointing at whichever artifact lands).
+
+## Turn 37 (2026-12-21 21:30) - SPLIT-CERTIFICATE ROUTE: census DONE (both skeletons exact) + the split REDUCTION PROVED (t37_split_reduction_t37.lean, r6 RC=0, olean staged) + norun stage built
+
+- CENSUS (t37_splitcensus.py, exact clamped mirror; SMOKE 5/5 vs t29 probe counts;
+  gap-leaf sets EXACT vs census both skeletons -- the first-version mismatch was a
+  recording bug: census counts EVERY leaf with bnd > 1e6 incl. the 4,986 that scan
+  [lo, 1e6] first then fire the gap conjunct; fixed recorder: 8,278 = 8,278):
+  * skeleton 1 (m=7, C=3380195, D=1824768): nodes 136,133 (=json), level_width
+    {0:50, 1:410, 2:2,945, 3:27,177, 4:1,032,733, 5:6,957,247,456}; CUT STATES at
+    level 3: 581; scan leaves 126,509; gap leaves 8,278. Subtree widths under the
+    581 cuts: total 6.958e9, MAX 6.406e9 (ONE monster), mean 1.20e7; nodes max
+    32,565; gaps max 8,090.
+  * skeleton 2 (m=6, C=125067215, D=65691648): nodes 406,107 (=json), level_width
+    {3: 3,452,218, 4: 11,487,344,771}; CUT STATES at level 3: 4,180; scan leaves
+    398,419; gap leaves 5,965 = census exact. Subtree widths: total 1.149e10, MAX
+    2.927e9, mean 2.75e6; nodes max 16,584; gaps max 2,201.
+  * REFINEMENT (vs the level-3 "each chunk 1-10s" plan): a level-3 cut leaves ONE
+    dominant cut state per skeleton (6.41e9 of 6.96e9 / 2.93e9 of 1.15e10) -- the
+    generator must ADAPTIVELY DEEPEN cuts inside monster subtrees (the reduction
+    theorem below is parameterized by an arbitrary cut table, so deeper cuts are
+    fine). Chunk-count feasibility: the 48-kit precedent compiled 14,243 per-entry
+    theorems in 36 chunk files (35-76s each) -- thousands of per-chunk
+    native_decides are processable.
+- REDUCTION PROOF LANDED (t37_split_reduction_t37.lean, 165 lines, r6 RC=0 in 20s,
+  olean staged .lake/build/lib/lean/t37_split_reduction_t37.olean 488KB):
+  * `bandCRecCut cut m C D` = bandCRecDiv verbatim + a cut-match at state entry
+    (listed state -> certified Bool, count 0; only `.1` is ever consumed).
+  * `bandCRecCut_fst_eq`: cut table correct on listed states (hcut) => cut DFS
+    = original DFS on `.1` at EVERY state (induction on fuel; guard cascade via
+    repeat' split; children via two congruence lemmas listAux/allAux).
+  * `bandC_elimDiv_via_chunks`: per-chunk certs + one trunk cert on bandCRecCut
+    (with hm/hG = bandC_elimDiv's exact premises) => not BandCSol, via
+    bandCRecDiv_sound. Pure transfer, zero computation.
+  * LESSONS (r1-r6, all in compile_t37_reduction_r*.log): (r1) generic list lemmas
+    need the CONCRETE pair type (g h : α → Bool × ℕ, not ℕ × ℕ -- Prod.fst must
+    resolve); (r2) `List.mem_cons_self` takes NO explicit args in v4.33.1;
+    (r3) split cascade on the zeta-inlined body needs 4M heartbeats (200k
+    deterministic whnf timeout); (r4) the LEAF branch's `1000000 < bnd` dike is a
+    1e6-unrolling trap for Nat.decLt (literal vs symbolic bandBsearch) AND split
+    there produced an asymmetric `true = gapCheckDiv` goal -- FIX: case on f
+    FIRST (f=0 closes by rfl; recursive branch's dikes all symbolic/stuck);
+    (r4) docstring-then-`set_option ... in` = the known parse bug (bare
+    set_option after imports instead); (r5) simp COMMUTES `(filter p xs).map g).all
+    Prod.fst` into `xs.all (fun a => !p a || (g a).1)` -- hence allAux; (r6) Eq.symm
+    direction in the glue (fst_eq : cut.1 = div.1, need .symm.trans hrun).
+- bandCRecDivG_stage_norun.lean (191 lines) BUILT (t36's proven machinery minus
+  the two doomed big native_decides; verified 0 native_decide sites, 0
+  elimDiv_s1/runDivG_s1 refs) -- olean staging launched bg-87eebs39 (chunk files
+  import it for the guarded-def + transfer lemmas).
+- Standing: t36b (bg-v9a3q9ak, 4h window) STILL RUNNING at ~4h -- results due any
+  minute (RESULTS_t36b.txt); t29 dead (RC=124 @ 6h), certdiv gate auto-aborted
+  (bg-xjqvjy7v exit 2, as designed).
+- NEXT QUEUE: (1) norun olean (bg-87eebs39) + t36b result; (2) gen_t37_split.py:
+  adaptive-deepening cut sets (level-3 base + deeper cuts inside the 2 monster
+  subtrees until per-chunk width <= ~5e7), chunk files (guarded native_decide per
+  cut state + transfer via bandCRecDivG_eq), trunk file (bandCRecCut + decidable
+  cut-table lookup + ONE native_decide), gated batch runner (t28-chain pattern,
+  <=5 concurrent); (3) smoke ONE chunk end-to-end, then launch; (4) PR #316291
+  merge (external).
