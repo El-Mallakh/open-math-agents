@@ -9395,3 +9395,58 @@ tool-budget-exhausted turns - honest back-log marker.)
   proof -> reduction r-compile -> PR #336918 branch; (2) a215486 unattended
   (s2 -> trunk_t37_s2 -> kit); (3) rigid_kill_m remains the Mertens-scale
   research wall.
+
+## Turn t52 (2026-12-22 18:49 EST) - INJECT r1 RC=1 DIAGNOSED+RECHUNKED (r2 compiling); WIRE-TAIL ARCHITECTURE DECIDED (Design B'); cert_fileA2_t52 emitted+compiling
+
+- T51 ADDENDUM: INJECT_T50 r1 finished 46 min, **RC=1** (wrapper exit 0 masked
+  it; log compile_log_inject_t50.log, 2 errors only): maxRecDepth at the
+  inc000 DEF (25939:4 - 1.14 MB literal elaboration) + whnf timeout 8M hb at
+  f_inc000 (26442). Root cause: NODE-COUNT chunking - chunk 000 (nodes 0-499)
+  carries 60,343 pairs vs median 454 / max-healthy 3,704. All other 202 chunks
+  + 572 yb + 406 zb theorems + totals compiled clean.
+- R2 FIX (gen_cert_inject_t50.py, banked): PAIR-BUDGET chunking - SUB_CAP 2000
+  (big nodes split into (idx, slice) sub-entries; okInc is per-entry ps.all so
+  the forall semantics is exact), PAIR_CAP 3000, NODE_CAP 500 -> 228 chunks,
+  max 2,998 pairs/chunk, max single-node 2,000. Every def gets
+  set_option maxRecDepth 2000000 in; every chunk theorem
+  set_option maxHeartbeats 64000000 in (r1 observed ~133 hb per yAt lookup:
+  14k-lookup node = ~1.9M hb, 34x margin). 6.07 MB, 129,988 lines.
+  Compile RUNNING (bg-yhhs8uju, compile_log_inject_t50_r2.log).
+- WIRE-TAIL ARCHITECTURE (DESIGN B', decided this turn - the tail's hypotheses
+  are FORALL q IN S, variable q; every certified fact is a literal per-node
+  list, so access must be uniform):
+  * inc q := indices(q).map (fun e => (e, (yAt e : Q))), indices(q) read
+    NODE-ALIGNED from nodup-t51 chunks via getD (q/500)(q%500) (layout: chunk
+    c = nodes 500c.., last 325; nodup compiled RC=0 t51).
+  * hcons: definitional kv.2 = yAt kv.1 + block-getD bridge to Yq.getD.
+  * hidx: range certificate (fileA2 okNodeRng theorems).
+  * hnd: nodup sortedLt -> Pairwise -> Nodup (P3) uniformly.
+  * hnode: NEW cert_fileA2_t52 (below) - File-A re-issued in yAt form.
+  * hmass: f_mass_total + per-block sums (inject cert). hdisj: REMAINS the sole
+    hypothesis (l1_pair_kill_m wall). hkap/hSlt: zAt node-aligned (inject cert).
+  * DATA FACTS: nodes 0-4 = primes 7,13,17,19,23 (13,973/6,382/4,580/4,035/
+    3,256 pairs) - ALL ADMISSIBLE, all can lie in S; nodes ascending, q in
+    7..1,799,999, all 101,325 admissible; max pairs for nodes >= 5 is 1,969.
+- cert_fileA2_t52 (gen_fileA2_t52.py): self-contained (own yblocks/yAt copy, no
+  import/staging dep; yb SUM theorems omitted - hmass lives in the inject cert).
+  Layout mirrors cert_check_full_t276 (node-aligned 500-chunks) EXCEPT chunk 0:
+  nodes 0-4 INDIVIDUAL theorems (f_a2_nd*/f_a2_rnd*, <= 14k lookups each) +
+  nodes 5-499 grouped (a2c00b, ~28k lookups, 64M bump); chunks 1-202 node-aligned
+  (max ~3.7k lookups). Checks: okNodeA2 (c <= (is.map yAt).sum + kz, Nat) +
+  okNodeRng (all e < 142857) per node. Plus cblocks (node-aligned c_q access,
+  203 len theorems) for W q := (cAt q : Q). Python pre-checks: yAt-form File-A
+  verified for ALL 101,325 nodes (raw==yAt sums, c <= sum + kz, range,
+  ascending), zero failures. 5.66 MB, 129,513 lines, 416 bumped check theorems.
+  LESSON: name collision caught pre-compile - individual f_a2_a2001..004 vs
+  chunk theorems f_a2_a2001..004; renamed individuals to f_a2_nd*/f_a2_rnd*.
+  Compile RUNNING (bg-xvqdxr7f, compile_log_fileA2_t52_r1.log).
+- PARALLEL a215486 lane: run_t37_chunks bg-fwgpxw2b healthy (RESULTS37 153
+  lines, all RC=0, 0-byte logs); wire poller bg-prh9rey2 live.
+- NEXT QUEUE: (1) r2 + fileA2 RCs -> NOTES addendum; (2) WIRE-TAIL generator: the
+    one new proof object = foldr-append getD bridge lemma ((l.foldr (·++·) []).getD
+    i d = (l.getD (i/500) []).getD (i%500) d for uniform 500-blocks; induction +
+    omega; P1 validated the mini shape) + the 10 certificate_duality discharges
+    (hnode case-split q in {0..4} individual / q >= 5 chunk getD with the
+    q-5 offset for a2c00b) + H1 gate + reduction r-compile + PR #336918 branch;
+    (3) a215486 unattended (s2 -> trunk_t37_s2 -> kit); (4) rigid_kill_m
+    research wall unchanged.
