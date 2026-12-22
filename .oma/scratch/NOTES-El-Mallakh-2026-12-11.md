@@ -9174,3 +9174,30 @@ tool-budget-exhausted turns - honest back-log marker.)
   chasing staging bugs.
 - NEXT QUEUE unchanged: (1) bg-cz3z579m to all-green; (2) trunks auto-gate ->
   elimDiv_s1_t37/elimDiv_s2_t37; (3) wire into the a215486 R3 leaf; (4) desk note/beat.
+
+## Turn t43 (2026-12-22 14:55 EST) - batch dead-found + relaunched (bg-fwgpxw2b); S1 GATE CLOSED 101/101; trunk_t37_s1 COMPILE LAUNCHED (elimDiv_s1_t37 : ¬ BandCSol)
+
+- STATE FOUND: t37 chunk batch (bg-cz3z579m) had DIED ~11:46 local (no lean
+  processes; background task gone with the session). Progress banked: 111/447
+  (.done37.txt), all RC=0 - S1 COMPLETE 101/101, s2 at 10/346.
+  Bookkeeping note: .done37 has 111 entries vs 109 RESULTS37 lines (2 result
+  lines lost in the t40 stale-archive); resume is driven by .done37 alone, so
+  nothing recompiles - benign.
+- ACTION 1: run_t37_chunks.sh RELAUNCHED resumable as bg-fwgpxw2b (skips the
+  111 done, -P 2, 5 retry passes). 336 chunks remain, ETA ~12h at ~220-250s/chunk.
+- ACTION 2 (reduction progress THIS TURN): trunk_t37_s1.lean imports ONLY
+  bandCRecDivG_stage_norun + t37_split_reduction_t37 + the 101 s1 chunks - all
+  oleans staged - so the s1 half of the reduction is UNBLOCKED without waiting
+  for s2. Compiled via the t39 staging pattern
+  (cp -> $R/.t37stage/, `lake env lean -o .lake/build/lib/lean/trunk_t37_s1.olean`)
+  as bg-rmb7s3wf, log gen/logs/trunk_t37_s1.log, result appended to RESULTS37.txt.
+  If RC=0: `elimDiv_s1_t37 : ¬ BandCSol 7 3380195 1824768` is KERNEL-VERIFIED
+  (via bandC_elimDiv_via_chunks glue + hcut_s1 101-way case split + hrun_s1
+  native_decide) - first of the two halves the a215486 R3 leaf needs.
+- LESSON (banked): gate trunks PER SKELETON, not on the full batch - the runner's
+  all-447 gate was needlessly holding back the s1 half once s1 was complete.
+- NEXT QUEUE: (1) bg-rmb7s3wf trunk_t37_s1 RC=0 -> olean staged (verify import
+  works from a scratch file); (2) bg-fwgpxw2b s2 batch to green (~12h); (3)
+  trunk_t37_s2 -> elimDiv_s2_t37; (4) wire both into the a215486 R3 leaf
+  (proofs/oeis-a215486.R1.H2.R1.H2.R1.H1.lean last sorry) + r-compile;
+  (5) reduction-proof upload + desk note/beat.
