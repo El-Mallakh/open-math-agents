@@ -9319,3 +9319,40 @@ tool-budget-exhausted turns - honest back-log marker.)
 - Blocker resolved: fork OAuth token lacked `workflow` scope; upstream main workflows (31 files) differ from stale fork main (21 files) so new-branch pushes were rejected. `gh auth refresh -s workflow` (user approved device code 10CE-D0AC) -> push succeeded. Lesson banked: check `gh auth status` scopes before new-branch pushes touching .github/workflows; also fork git-refs API 404s for shas absent from the fork DB (read API falls through to parent).
 - a215486 lane: s2 batch 42/346 green (RC=0, bytes=0, ~150-400s/chunk, ETA ~21h); wire poller bg-prh9rey2 live (80h deadline, 5-min poll); s2 olean not yet present.
 - Next: H1 gate proof = t278 gen_cert_inject data-injection generator (286x500 y-blocks, chunked-500 rfl pattern); rigid_kill_m remains the Mertens-scale research wall.
+
+## Turn t50 (2026-12-22 ~18:00 EST) - H1 GATE DATA INJECTION BUILT: gen_cert_inject_t50.py + cert_inject_t50.lean (6.05 MB, 129,393 lines), kernel compile RUNNING (bg-hs7dgq3t)
+- LEAF: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2, lease 6132c926 (renewed t48; beat ok this turn).
+- STATE: leaf file unchanged (single sorry rigid_kill_m:971); reduction PR #336918 open
+  (H1 large-factor gate + H2 gated core, wire kernel-proven). t49 NEXT QUEUE item 2
+  (H1 gate proof = t278 data injection) EXECUTED this turn.
+- WORK: gen_cert_inject_t50.py (new, .oma/scratch) - the H1-wiring data-injection generator:
+  * PYTHON PRE-CHECKS (all passed, zero failures): node order idx==pos; 169,642 emitted
+    pairs over 101,325 nodes; 84,821 distinct edge indices; ZERO (edgeIdx,y) conflicts
+    across node lists; File-A c <= sum(ks)+kappa RE-CHECKED per node from raw JSON
+    (independent of cert_check_full_t276.lean RC=0); E = 608145378634098 exact,
+    Z = 247758819199653, E+Z = B = 855904197833751 exact.
+  * EMITS cert_inject_t50.lean: Y = full 142,857-entry edge-dual array (zeros for the
+    58,036 massless edges) padded to 143,000 = 286x500 blocks (yb000..yb285);
+    yblocks/yAt block getD accessor (probe_lemmas_t278 r4 architecture);
+    okPair = (e < 142857 && y = yAt e); okInc per-node all-gate;
+    inc000..inc202 = per-node emitted pairs (nodeIdx, [(edgeIdx,y),...]) in 500-node
+    chunks, one List.all rfl theorem each (f_incNNN);
+    zb000..zb202 = node slacks kappa in node-index order + per-block len/sum rfl;
+    per-block len+sum rfl theorems for all 286 Y-blocks (f_ybNNN_len/sum, 500-length
+    and GMP-exact sums); yblkSums/zblkSums literal lists + f_ymass/f_zmass/f_mass_total
+    by decide (shallow-fold pattern; NEVER one rfl on the flat 143k/186k fold - the
+    wiki failure note's kernel recursion wall, chunked-500 salvage applied).
+  * Namespace OMA.A254576InjectT50 (collision-free vs dual_sum_v2/certA defs).
+- COMPILE: lake env lean from C:\fc\formal-conjectures, bg-hs7dgq3t, log
+  compile_log_inject_t50.log; still running at NOTES time (7+ min; certA-scale file).
+  RC recorded in the desk note / next turn's NOTES addendum.
+- PARALLEL LANES: s2 chunk batch bg-fwgpxw2b healthy (RESULTS37.txt 146 RC=0 total;
+  s2 at 44/346, latest chunks 143-1849s); wire poller bg-prh9rey2 live.
+- NEXT QUEUE: (1) on inject RC=0: stage olean, write the H1 wiring file
+  (certificate_duality instantiation: inc q from inc-chunks via block access, hcons via
+  the probe getD lemmas, hidx/hnd from f_inc folds, hdisj from l1_pair_kill_m,
+  hkap/zAt, mass bound from f_mass_total + per-block sums) -> H1 gate proof ->
+  reduction file r-compile -> push to PR #336918 branch;
+  (2) a215486 unattended (s2 -> trunk_t37_s2 -> kit); (3) rigid_kill_m remains the
+  Mertens-scale research wall (no new attack this turn; mod-9/3-adic dichotomy
+  sketched in-conversation but NOT banked - re-derive before use).
