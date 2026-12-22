@@ -9293,3 +9293,11 @@ tool-budget-exhausted turns - honest back-log marker.)
   WIRE_T37_DONE RC=0: verify kit olean axioms, write the reduction-proof upload
   for the leaf, desk note + beat; (3) if timeout RC=2: check s2 batch phase-2
   log for why trunk_t37_s2 didn't build (gate/ordering), rerun wire_t37.sh.
+
+## t46 monitoring check (2026-12-22 15:05 UTC-ish)
+- Host/session restarted ~14:45 local: run_t37_chunks.sh auto-resumed (RESUMABLE design worked) —
+  skipped the 10 green s2 chunks, now compiling s2 chunks 0010+0011 under -P 2 (two lean procs, ~11min CPU each at check).
+- wire_t37.sh poller also resumed (80h deadline from ~15:00 local; ETA ~57h at recent chunk pace:
+  last-10 s2 avg 1237s → 334 remaining / 2 workers ≈ 57h + trunk gate — inside deadline).
+- Disk ground truth: RESULTS37.txt = 111 RC=0 (all s1 + trunk s1 + stubcheck + 10/346 s2). trunk_t37_s2.olean absent as expected.
+- No intervention needed. Next human step unchanged: on WIRE_T37_DONE RC=0 → kit-axiom verify + reduction-proof upload.
