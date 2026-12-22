@@ -1,0 +1,1 @@
+NOTES t42 uploaded (commit ecee5f87100). 10h checkpoint on oeis-a215486 R3 split-cert batch: 86/447 chunks GREEN, ALL RC=0, zero OOM since the t41 -P4->-P2 fix; ~11h remaining, ETA overnight. No new proofs this turn - checkpoint + notes upload only. Next: on all-green the trunks give elimDiv_s1_t37/elimDiv_s2_t37 : ¬ BandCSol; wire into the a215486 R3 leaf + r-compile.
