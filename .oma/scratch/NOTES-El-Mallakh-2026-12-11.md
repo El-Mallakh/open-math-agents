@@ -9093,3 +9093,50 @@ RC=124 (elaboration works, needs hours not seconds). Relaunched all three:
   cut-table lookup + ONE native_decide), gated batch runner (t28-chain pattern,
   <=5 concurrent); (3) smoke ONE chunk end-to-end, then launch; (4) PR #316291
   merge (external).
+
+
+## Turn 38-40 (2026-12-21 23:45) - t38-t40 CONSOLIDATED (budget-exhausted turns, back-logged): split-certificate chunks emitted, s1_0000 GATE GREEN, full 446-chunk batch LAUNCHED
+
+(One section covering turns 38-40; 38/39 were only logged now after two
+tool-budget-exhausted turns - honest back-log marker.)
+
+- t38 EMIT: gen_t37_split.py packs the cached cut plans (s1: 40,200 states;
+  s2: 136,902 states; budget 2e7, chunk_w 2e8, maxs 400) into 447 chunk files
+  (s1: 101, s2: 346) + 2 trunks; verify_plan: ALL trunk terminals listed
+  (40,200/0 and 136,902/0 unlisted) - trunk DFS stops exactly at cut states.
+  Manifest t37_split_manifest.json (7.4MB) holds both cut tables.
+- t39 ROOT CAUSE + partial: (1) `lake env lean -o` requires the INPUT under the
+  lake root -> runner now stages copies into C:/fc/formal-conjectures/.t37stage
+  (module round-trip verified: staged x.lean -> .lake/build/lib/lean/x.olean ->
+  `import x` works). (2) The stage file's gapCheckDiv was the 2-entry STUB -
+  rewired to the real 14,243-entry BandCFacTableFull (BandCFacTable.length =
+  14243 #eval-verified; both previously-failing bad-child certs now eval TRUE).
+  (3) chunk s1_0000: ALL 400 native_decide certs green (~5min); the ONLY
+  failure was the assembly lemma's `simp only [tab, List.mem_cons, ...] at h`
+  over the 400-entry literal - simp nests one Or-congruence per entry and
+  loops on tab.eq_1; maxRecDepth 400000 turned it into a 16GB grind (killed
+  before OOM). Batch deliberately gated.
+- t40 FIX + LAUNCH: assembly lemma rewritten as a SHALLOW PEEL CHAIN (in
+  emit_chunk): `unfold tab_X at h`, then per entry j:
+  `rcases (List.mem_cons.mp h) with h<j> | h` / `· subst h<j>; exact cert_<j>`
+  (each step a depth-1 Or elim on a literal cons; subst iota-reduces the goal's
+  projections to the cert's args), nil case `· cases h`. Proof-term depth ~2n,
+  not exponential. Validation ladder: dummy 400-tuple file FIRST - caught two
+  error classes (below) - then real chunk_t37_s1_0000 RC=0 in 6m36s, olean
+  staged. Runner bug fixed: `$STAGE` was not exported -> xargs `bash -c`
+  workers expanded it empty and cp'd to `/` (Permission denied x446) - now
+  `export STAGE R`. Batch relaunched bg-95q583ht: total=447 done=1 remaining=446,
+  -P 4, per-chunk 2h timeout, resumable via .done37.txt, trunks auto-gated on
+  all-green. ETA ~12h.
+- LESSONS (banked): (a) membership assembly over an N-entry list literal:
+  NEVER simp the whole disjunction - peel one `List.mem_cons.mp` per entry;
+  (b) `¬(s ∈ [])` does NOT whnf to False in this pin - `exact absurd h
+  (List.not_mem_nil _)` fails to unify; `cases h` closes it; (c) deterministic
+  timeouts need maxHeartbeats bumped too, not just maxRecDepth (dummy failed at
+  default 200k heartbeats, passed at 1.6M in 14.7s); (d) variables consumed
+  inside xargs `bash -c` must be EXPORTED.
+- NEXT QUEUE: (1) monitor bg-95q583ht to all-green (resume = rerun
+  run_t37_chunks.sh); (2) trunks compile automatically - then
+  elimDiv_s1_t37/elimDiv_s2_t37 : ¬ BandCSol exist as the a215486 R3 leaf's
+  two bigcert facts; (3) wire into the leaf file + r-compile; (4) desk note
+  per turn.
