@@ -9671,3 +9671,18 @@ tool-budget-exhausted turns - honest back-log marker.)
   OOM-SECONDARY, not data-size pathology. Retry-with-whole-machine (runner stopped)
   is the right next move; if nd004 fails again in isolation => inspect okNodeA2 proof
   shape for that node specifically.
+
+## Turn t57 (2026-12-22 20:50) - staging chain auto-orchestrated (inject -> fileA2 solo retry)
+- inject -o CONFIRMED RUNNING: pid 17720, start 20:39:18, ~9.6 cores, 13.9 GB WS at +5 min,
+  log scratch_stage/stage_inject.log. Target olean: .lake/build/lib/lean/cert_inject_t50.olean.
+  Prior bare attempts today: r2 19:00 log = "INTERNAL PANIC: out of memory"; r3 19:07 empty.
+- fileA2 failure log re-confirmed (stage_fileA2.log): OOM panic + recursion error at
+  15213:4, RC_FILEA2_STAGE=1. Source staged: scratch_stage/cert_fileA2_t52.lean (5.79 MB, 20:13).
+- Chunk runner (wire_t37.sh, bash pid 459) healthy: 180 chunk oleans built, now on
+  chunk_t37_s2_0078/0079 (pids 7980/13668).
+- NEW: stage_fileA2_retry_t57.sh launched (bg-exvz776k): waits pid 17720 exit -> checks
+  cert_inject_t50.olean -> kills wire runner + chunk lean children -> fileA2 -o SOLO retry
+  (timeout 7200, log scratch_stage/stage_fileA2_retry.log, marker RC_FILEA2_RETRY).
+- NEXT: read stage_fileA2_retry.log; if RC=0 -> tail -o stage; else inspect okNodeA2 proof
+  shape for nd004 (maxRecDepth probe on that single theorem). Then full32x32 + FileB +
+  dualsum -o staging -> gen_gate_assembly.
