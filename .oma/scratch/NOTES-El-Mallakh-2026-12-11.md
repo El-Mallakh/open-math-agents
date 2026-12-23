@@ -9741,3 +9741,37 @@ tool-budget-exhausted turns - honest back-log marker.)
   expected: kernel-level depth on the a2c rfl theorems (elaboration is now fixed); fallback
   is 50-element sub-defs per chunk with per-subdef .all theorems + append-combine lemma.
   Resume wire runner (chunk staging) once RAM frees.
+
+
+## Turn t60 (2026-12-22 20:58) - t60: inject health watch + repo artifact sync (fileA2 copy was stale); patch integrity verified
+
+### Inject (cert_inject_t50.lean, pid 17720, started 20:39:18 EST)
+- Samples: cpu 5558s -> 5720 -> 5798; WS 22.6 -> 26.7 -> 24.9 -> 24.4 GB (oscillating = GC active, NOT monotonic climb).
+- Free RAM 47.2-47.9 GB of 128. r2 history (19:00:36) = "INTERNAL PANIC: out of memory"; r3 log 0 bytes; current run = the t57-launched one.
+- stage_inject.log 0 bytes = lean silent (no error yet). No cert_inject_t50.olean yet.
+
+### Structural fact (changes waiter semantics)
+- cert_fileA2_t52.lean has ZERO imports (self-contained pure-core file) -> the waiter's
+  cert_inject_t50.olean check is INFORMATIONAL ONLY; fileA2 compiles regardless of inject's olean.
+- Sequencing kept anyway: RAM contention (both heavy, 47 GB headroom).
+- Waiter bg-akega2n4 polls pid 17720 via powershell every 60s, then `timeout 7200 lake env lean
+  -o .lake/build/lib/lean/cert_fileA2_t52.olean scratch_stage/cert_fileA2_t52.lean`,
+  writes RC_FILEA2_RETRY2 to /c/fc/formal-conjectures/scratch_stage/stage_fileA2_retry.log.
+
+### Patch integrity (verified this turn)
+- Live /c/fc/.../scratch_stage/cert_fileA2_t52.lean: 619 x "maxRecDepth 2000000" AND 619 x
+  "maxHeartbeats 64000000" = 416 + 203 defs ✓. a2c00b: BUMP pair at 15213-15214, def at 15215 ✓.
+- gen_fileA2_t52.py: BUMP constant present (line 97) ✓.
+- FOUND + FIXED: repo copy .oma/scratch/cert_fileA2_t52.lean was STALE (416 bumps, pre-patch);
+  t59 only patched the live file. Copied live -> repo, diff (CR-insensitive) clean.
+  LESSON: when patching a file that lives in BOTH /c/fc scratch_stage and the repo .oma/scratch
+  mirror, the sync step is explicit - add "sync mirror + md5/diff check" to the patch ritual.
+- desk_note_t59.md was untracked; committed now.
+
+### NEXT queue
+1. Watch inject: olean appears = success; INTERNAL PANIC OOM (r2 pattern) = split cert_inject_t50
+   into 2-3 chunk files (Y / inc / Z blocks) or shrink literal widths; WS oscillation is the good sign.
+2. Waiter fires fileA2 compile -> read RC_FILEA2_RETRY2. RC=0 -> proceed tail -o, full32x32,
+   FileB, dualsum -> gate assembly.
+3. If new error class = kernel recursion on a2c rfl THEOREMS (defs fixed, theorems consume the defs):
+   fallback = 50-element sub-defs per tuple + append-combine lemma, regenerate via patched generator.
