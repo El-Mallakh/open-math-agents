@@ -9598,3 +9598,45 @@ tool-budget-exhausted turns - honest back-log marker.)
   literals, per-node getD discharges (q<5 individual / q>=5 chunk offset), H1 gate,
   emit full-scale wire tail + reduction r-compile; (3) a215486 unattended (336 chunks
   left, then trunk gate -> kit); (4) desk-note/beat ritual each turn.
+
+### Addendum (2026-12-22 20:45 EST) - gate CRITICAL PATH found: full32/FileB/dualsum oleans were never staged; automated chain launched
+- Tail imports CONFIRMED: h1_wire_tail_t56.lean imports Mathlib + bridge_mass_t277 +
+  bridge_gen_t56 + cert_fileA2_t52 + cert_inject_t50 -> tail compile is gated on BOTH
+  data oleans (bridge oleans already staged RC=0).
+- Serial staging (bg-adgc9j9r) verified: fileA2 -o lean running since 20:13:58
+  (62.8 GB, stage_fileA2.log clean), inject -o auto-runs after (old bad_alloc
+  stage_inject.log is the pre-relaunch parallel casualty; the job truncates it).
+- **CRITICAL PATH DISCOVERY**: the gate's analytic inputs were bare-compiled RC=0 at
+  t276 but NEVER `-o`-staged - NO oleans exist anywhere (checked
+  /c/fc/formal-conjectures/.lake/build/lib/lean: only bridge_gen_t56 + bridge_mass_t277
+  + bandC* present; find across /c/fc + project tree for *full32* = empty):
+  * bridge_full32_c{0..31}_t276.lean (32 x ~2.6 MB, 38,084 lines each; log(q/(q-1)) <= U_q
+    for all 101,325 admissible q - Lemma L + per-instance norm_num)
+  * bridge_fold_full_t276.lean (File B, 4.58 MB; 101,325 GMP comparisons U_q <= c_q form)
+  * gen/dual_sum_v2_t276.lean (dualSumEq: E+Z = 855904197833751)
+  The gate assembly file imports these -> they MUST be re-staged with -o. LESSON: "RC=0
+  bare compile" does NOT produce a reusable olean; any file a later file imports needs
+  its own -o stage. Bank it.
+- AUTOMATED CHAIN now: (1) bg-adgc9j9r: fileA2 -o -> inject -o; (2) bg-7aj6kkjh watcher:
+  waits ALLDONE in stage_inject.log -> tail -o (stage_tail.log, RC_TAIL_STAGE + TAILDONE);
+  (3) DETACHED watcher (pid 4136, nohup - background-task slots were 3/3 full): waits
+  TAILDONE -> stages 32 full32 + FileB + dualsum at concurrency 3 (stage_full32.log,
+  per-file RC lines + FULL32DONE). File A (cert_check_full_t276) NOT needed: its hnode
+  role is subsumed by fileA2 (tail W/kap read okNodeA2 records, hnode matches exactly).
+- GATE MATH PINNED EXACTLY (closes the forced-weight reconstruction): forced weight =
+  log((p-2)/phi(p-2)) = log(5m/(4 phi(m))) = log(15m/(5m+1)) = log 3 - log(1 + 1/(5m+1))
+  >= log(3*323323/323324) = 1.0986 once p-1 = 5m+1 >= 323324 (m huge: omega>=96 factors
+  >= 7). Chain: sum_S log(q/(q-1)) = log(m/phi(m)) [S = ALL m-factors when all < 1.8e6]
+  <= sum_S U_q/10^15 (full32) <= sum_S W_q (FileB GMP) = (S.map W).sum <= Y.sum+Z.sum
+  = Btilde = 0.855904197833751 (h1_dual_mass, hdisj sole hyp) < 1.0986 -> CONTRADICTION
+  -> H1 gate: exists q in (p-2).primeFactors, q >= 1800000.
+- Gate generator needs from the merged reduction file: leaf-hyp -> m-world theorems
+  (q = p-2 = 5m, 12 phi(m) = 5m+1, m-factors admissible, p-1 >= 323324) +
+  pairwise_no_dvd_pred / l1_pair_kill_m for hdisj (the one real wall).
+- a215486 lane: RESULTS37 at 178 lines; chunk 0072 segfaulted RC=139 (runner loop
+  self-continues; retried on later passes).
+- NEXT QUEUE: (1) watch stage_fileA2/stage_inject RCs -> launch nothing new (chain is
+  automatic); (2) when stage_tail.log RC_TAIL_STAGE=0 -> write gen_gate_assembly_t57.py
+  (leaf hyps from reduction + h1_dual_mass + full32/FileB/dualsum imports -> H1 gate
+  theorem); (3) reduction r-compile -> PR #336918 branch; (4) if tail heartbeat-fails:
+  per-chunk split + all_cons combination (documented fallback).
