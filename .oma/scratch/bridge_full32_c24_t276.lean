@@ -92,6 +92,7 @@ def dfltN : ℕ := 0
 def P (i : ℕ) : Prop := Real.log ((qslices.getD i dfltN : ℝ)/((qslices.getD i dfltN : ℝ) - 1)) ≤ (cslices.getD i dfltN : ℝ)/1000000000000000
 
 set_option maxRecDepth 4000000 in
+set_option maxHeartbeats 32000000 in
 theorem master : ∀ i ∈ List.range 3167, P i := by
   intro i hi
   simp only [List.mem_range] at hi

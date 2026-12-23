@@ -9902,3 +9902,48 @@ tool-budget-exhausted turns - honest back-log marker.)
   gen_gate_assembly_t57.py per the design above (masters staged => imports real);
   (4) gate compile -> H1 leaf file -> reduction r-compile -> PR #336918 branch;
   (5) a215486 lane unattended.
+
+### Addendum t64 (2026-12-22 23:55 EST) - GATE ASSEMBLY WRITTEN: zero-scan membership architecture; gate_kill_t57.lean emitted (5.2 MB); canary heartbeat lesson
+- **THE STRUCTURAL GAP CLOSED ON PAPER: prime -> node index, with NO membership
+  scans anywhere.** The naive route (q in primesList via List.get scans, 1.8M
+  decide queries x O(101k) scans = 1e10+ kernel steps) is fatally slow. V3 design:
+  (1) info-table (chunked 512-blocks, 3516 blocks) encodes the node index
+  DIRECTLY: entry = -(r+1) if q = primesList[r], 0 if q % 5 = 1, spf(q) if
+  composite. (2) `rankOf q := -(infoAt q + 1)` reads the node index straight
+  from the table - no indexOf, no joins, no `in` decides. (3) 16 `comp_` decide
+  lemmas: entry < 0 \/ q % 5 = 1 \/ (e >= 2 /\ e < q /\ e | q) for all q in
+  [7, 1.8e6) split in 16 ranges (~3e8 kernel steps each at 512-chunking, which
+  is the optimal block size: N/512 + 512 minimized at ~sqrt(N)). (4) 16 `corr_`
+  lemmas: entry < 0 -> -(e+1) < 101325 /\ plistAt (-(e+1)) = q (chunked prime
+  access, ~710 steps/q -> 7e7 total). (5) 32 `chunkmatch_` lemmas:
+  MasterC{k} qslices agree with primesList chunk k (lineage, bounded decides).
+- **primesList IS the admissible set** (Python-verified: q in list <=> 7 <= q <
+  1.8e6, prime, q % 5 != 1; 101,325 elements, strictly ascending; 11/31/41 absent
+  by construction). This pairs EXACTLY with the kernel-proven
+  l5_no_factor_one_mod5 re-emitted into the gate file (lineage: verbatim grab from
+  the proof file, generator regex now accepts lemma|theorem).
+- **Mathematical content of the all-small kill (certified in Python first)**:
+  W(i) = U_i EXACTLY for all 101,325 nodes (0 mismatches). Certificate duality:
+  sum_S log(q/(q-1)) <= sum_S U_q/1e15 <= Btilde = 855904197833751/1e15 (via
+  h1_dual_mass + tail W records). Forced weight: sum = log(12m/(5m+1)) >=
+  log(12*323323/(5*323323+1)) = 0.87547... > 0.85590 (margin 0.0196; m >= 7^96
+  via prod_le_prod', card >= 96, factors >= 7; constant log(12*323323/1616616)).
+- **Deliverable: .oma/scratch/gen_gate_assembly_t57.py (10.5 KB)** -> emits
+  /c/fc/formal-conjectures/scratch_stage/gate_kill_t57.lean (5,249,396 bytes):
+  198 prime blocks + 3516 info blocks + 64 bounded decide lemmas (16 comp +
+  16 corr + 32 chunkmatch) + l1_pair_kill_m/l5_no_factor_one_mod5 re-emitted +
+  rankOf_valid/log_le_W/kill_all_small skeleton with the 6-step compile-round
+  plan inline (hdisj via edge facts; phi-product plumbing; the ONE tactic hunt:
+  exp numeral bound for the forced-weight comparison; fallback = series
+  truncation with rational tail bound).
+- LESSON (canary r1 died, r2 running): generated masters set `maxRecDepth` ONLY;
+  the 3167-deep dispatch tree needs `maxHeartbeats 32000000` too - r1 hit the
+  default 200k heartbeat cap before any error text. Generator patched, all 32
+  masters regenerated; canary r2 (bg-q38bkj4k) clean 18+ min in.
+- Job state at ritual time: tail stage bg-fx3drzva 36 min (4 h timeout), full32
+  watcher bg-m8xvbzr8 armed on TAILDONE, canary r2 running.
+- NEXT: (1) canary RC=0 -> watcher stages 32 masters (~1 h) -> gate compile:
+  64 decides first (measure per-lemma), then fill the 3 sorries per the inline
+  plan; (2) exp-bound tactic: first try norm_num on the exact rational, else
+  truncation bound; (3) wire kill_all_small as the all-small branch of
+  rigid_kill_m -> H1 leaf -> r-compile -> PR.
