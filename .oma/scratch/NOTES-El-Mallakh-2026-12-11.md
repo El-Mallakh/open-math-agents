@@ -9546,6 +9546,25 @@ tool-budget-exhausted turns - honest back-log marker.)
   the <=5 cap. Tail compile unblocks when both fileA2 r2 RC=0 + its olean stage.
 - Ritual done this turn: NOTES t56, commit 60b29fd67ad pushed, desk note id 3005720,
   beat ok (role lead).
+- GATE ARCHITECTURE PINNED (read the merged reduction file on lefttosolve2): H1 (PROVED
+  sibling) = SMALL-cardinality kill (omega <= 96); our leaf H2 = LARGE-cardinality
+  RIGID CORE (omega >= 97). `main : H1 -> H2 -> parent` needs BOTH - route (a)
+  (derive H2 from proved H1) is DEAD. The leaf equation p-1 = 3*phi(p-2) with q = 5m
+  (q squarefree, 3 !| q, m odd, prime factors of m >= 7 and != 1 mod 5) becomes
+  12*phi(m) = 5m+1, i.e. phi(m)/m = 5/12 + 1/(12m). The certificate route: duality
+  caps sum W over disjoint admissible sets at Btilde = 0.855904197833751; the forced
+  weight log(3*323323/323324) = 1.0986 > Btilde gives the contradiction. The gate
+  assembly = "final assembly wiring": h1_dual_mass (tail) + t276 analytic side
+  (Lemma L + 32-chunk log <= U_q theorems, File A node ineqs, File B GMP comparisons,
+  dualsum) + l1_pair_kill_m/pairwise_no_dvd_pred for hdisj.
+- MEMORY WALL #2 (20:35): fileA2 r2 + inject olean staging launched in PARALLEL both
+  died std::bad_alloc RC=127 (~110-byte logs) while the a215486 chunk runner held
+  13.4+7.9 GB in two lean processes. LESSON: "<=5 concurrent" is not enough - on this
+  box ONE multi-MB -o staging job + the chunk runner is the real cap when free RAM <
+  ~60 GB; check Get-CimInstance Win32_OperatingSystem FreePhysicalMemory before adding
+  a second heavy lean. Relaunched SERIAL in one job (bg-adgc9j9r): fileA2 -o staging
+  first, then inject -o staging. inject r3's bare compile survived alongside the
+  runner, so a single job should hold.
 - Ported the two probe fixes to the repo scratch copy (diff sandbox-vs-repo showed
   EXACTLY the two fixes, nothing else), compiled:
   * r8 (as-ported): 2 residual error classes -
