@@ -95,10 +95,23 @@ def grab(name):
 L1 = grab("l1_pair_kill_m")
 L5 = grab("l5_no_factor_one_mod5")
 
-# t66 FIX: top-level module names - staging writes .lake/build/lib/lean/<name>.olean;
-# there is no OMA/ subdir on the lean path, so `import OMA.MasterCK` never resolved.
-# Namespaces inside the gate body (OMA.MasterCK.qslices etc.) are unaffected.
-imports = "\n".join("import bridge_full32_c" + str(k) + "_t276" for k in range(NCH))
+# t72 SPLIT REWRITE: 256 sub-module imports (t69 split architecture replaced the
+# 32 OOM'd 3167-leaf masters). Staging writes top-level oleans; namespaces inside
+# the gate body (OMA.SplitCkSj.qslices etc.) are unaffected.
+SPLIT_BLK = 400
+sub_ranges = []  # (k, j, base, n) per sub-file, global order preserved
+for k in range(NCH):
+    base_k = k * PER
+    n_k = min(PER, NQ - base_k)
+    if n_k <= 0:
+        break
+    for j in range((n_k + SPLIT_BLK - 1) // SPLIT_BLK):
+        base = base_k + j * SPLIT_BLK
+        n = min(SPLIT_BLK, base_k + n_k - base)
+        sub_ranges.append((k, j, base, n))
+assert sum(n for _, _, _, n in sub_ranges) == NQ
+imports = "\n".join(
+    "import bridge_split_c" + str(k) + "_s" + str(j) + "_t276" for k, j, _, _ in sub_ranges)
 span = (N + NRANGE - 1) // NRANGE
 
 out = []
@@ -158,13 +171,21 @@ for r in range(NRANGE):
       + " plistAt (" + str(KOV) + " - e - 1) = j + " + str(a) + ") := by")
     w("  decide")
     w("")
-for k in range(NCH):
-    sel = primes[k * PER:(k + 1) * PER]
-    if not sel:
-        continue
-    w("/-- master chunk " + str(k) + " index lineage: local getD = plistAt of global rank. -/")
-    w("theorem chunkmatch_" + str(k) + " : " + FORALL + " j < " + str(len(sel)) + ",")
-    w("    OMA.MasterC" + str(k) + ".qslices.getD j 0 = plistAt (" + str(k * PER) + " + j) := by")
+# t72: per-sub-file lineage decides (chunkmatch: certificate prime list; wmatch:
+# tail W-table vs certificate c-constant, as Rationals). maxRecDepth 200000
+# REQUIRED: probe_dispatch_t72 r1 - default 512 dies on getD 400 + plistAt getD 512.
+for k, j, base, n in sub_ranges:
+    ns = "OMA.SplitC" + str(k) + "S" + str(j)
+    w("/-- sub-chunk " + str(k) + "/" + str(j) + " index lineage: local getD = plistAt of global rank. -/")
+    w("set_option maxRecDepth 200000 in")
+    w("theorem chunkmatch_c" + str(k) + "_s" + str(j) + " : " + FORALL + " i < " + str(n) + ",")
+    w("    " + ns + ".qslices.getD i 0 = plistAt (" + str(base) + " + i) := by")
+    w("  decide")
+    w("")
+    w("/-- sub-chunk " + str(k) + "/" + str(j) + " W-lineage: tail weight table = certificate c (exact, as Q). -/")
+    w("set_option maxRecDepth 200000 in")
+    w("theorem wmatch_c" + str(k) + "_s" + str(j) + " : " + FORALL + " i < " + str(n) + ",")
+    w("    W (" + str(base) + " + i) = (" + ns + ".cslices.getD i 0 : " + "\u211A" + ") := by")
     w("  decide")
     w("")
 w("/-- THE validity bundle for admissible primes of the range. -/")
@@ -175,16 +196,74 @@ w("  -- compile round: comp_r case split on (q-7)/span; the 1-mod-5 and spf bran
 w("  -- contradict hq (prime) / h5 via the e-clause; e < " + str(KOV) + " -> corr_r gives both goals")
 w("  -- (rankOf q = " + str(KOV) + " - e - 1 by def).")
 w("")
+# t72: THE dispatch proof, generated. Shape probe-validated (probe_dispatch_t72 r3
+# RC=0): simp only [P, dfltN] at hm BEFORE rw (def-hiding), master-side rewrite
+# chain + exact. Chain-style by_cases (probe_depth2: depth-3167 chain OK with
+# trivial leaves). k-chain 32 branches x j-chain 8 = 256 leaves; leaf = master +
+# chunkmatch + wmatch + hbi(omega) + push_cast. Goal RHS fixed to (W r : R) - the
+# old (W r : N) ascription was a latent type error (W : Q, no Q-to-N cast).
+REAL = "\u211D"
+w("/-- dispatch: every rank r carries its certificate bound, via the 256 sub-masters. -/")
+w("theorem master_dispatch : " + FORALL + " r < " + str(NQ) + ",")
+w("    Real.log ((plistAt r : " + REAL + ") / ((plistAt r : " + REAL + ") - 1)) " + RL
+  + " (W r : " + REAL + ") / " + SCALE + " := by")
+w("  intro r hr")
+def build_j2(k, base_k, n_k):
+    nj = (n_k + SPLIT_BLK - 1) // SPLIT_BLK
+    def rec(j, ind):
+        base = base_k + j * SPLIT_BLK
+        n = min(SPLIT_BLK, base_k + n_k - base)
+        ns = "OMA.SplitC" + str(k) + "S" + str(j)
+        leaf = [ind + "set i := r - " + str(base) + " with hi_def",
+                ind + "have hbi : " + str(base) + " + i = r := by omega",
+                ind + "have hm := " + ns + ".master i (List.mem_range.mpr (by omega))",
+                ind + "have hc := chunkmatch_c" + str(k) + "_s" + str(j) + " i (by omega)",
+                ind + "have hw := wmatch_c" + str(k) + "_s" + str(j) + " i (by omega)",
+                ind + "simp only [" + ns + ".P, " + ns + ".dfltN] at hm",
+                ind + "rw [hc, hbi] at hm",
+                ind + "have hw' : (W r : " + "\u211D" + ") = (" + ns + ".cslices.getD i 0 : " + "\u211D" + ") := by",
+                ind + "  rw [hbi.symm, hw]",
+                ind + "  push_cast",
+                ind + "rw [hw']",
+                ind + "exact hm"]
+        if j == nj - 1:
+            return leaf
+        outl = [ind + "by_cases hj" + str(j) + " : r < " + str(base + n), ind + "\u00b7"]
+        outl += [ind + "  " + x for x in leaf]
+        outl.append(ind + "\u00b7")
+        outl += rec(j + 1, ind + "  ")
+        return outl
+    return rec(0, "  ")
+
+def build_k2():
+    res = []
+    ks = [k for k, j, b, n in sub_ranges if j == 0]
+    def rec(idx, ind):
+        k = ks[idx]
+        base_k = k * PER
+        n_k = min(PER, NQ - base_k)
+        if idx == len(ks) - 1:
+            outl = [ind + "\u00b7 -- chunk " + str(k) + " (last: bounds from negations + hr)"]
+            outl += [ind + "  " + l for l in build_j2(k, base_k, n_k)]
+            return outl
+        outl = [ind + "by_cases hk" + str(idx) + " : r < " + str(base_k + n_k), ind + "\u00b7"]
+        outl += [ind + "  " + l for l in build_j2(k, base_k, n_k)]
+        outl.append(ind + "\u00b7")
+        outl += rec(idx + 1, ind + "  ")
+        return outl
+    return rec(0, "  ")
+for l in build_k2():
+    w(l)
+w("")
 w("/-- THE per-prime real bound: log(q/(q-1)) <= W(rankOf q)/10^15. -/")
 w("theorem log_le_W (q : " + NAT + ") (hq : q.Prime) (h7 : 7 " + RL + " q)")
 w("    (hX : q < " + str(X) + ") (h5 : q % 5 " + NE + " 1) :")
-w("    Real.log ((q : " + NAT + ") / ((q : " + NAT + ") - 1)) " + RL
-  + " (W (rankOf q) : " + NAT + ") / " + SCALE + " := by sorry")
-w("  -- compile round: r := rankOf q; k := r / " + str(PER) + "; MasterC{k}.master (r % " + str(PER) + ")")
-w("  -- (List.mem_range) gives log(qslices.getD (r%" + str(PER) + ") 0 / ...) <= c/10^15;")
-w("  -- chunkmatch_k converts qslices.getD to plistAt r = q; W(r) = c EXACT (data,")
-w("  -- verified) so the c/10^15 bound IS the W/10^15 bound (rfl-level, decide the")
-w("  -- per-chunk W-vs-c table if the olean W does not reduce by rfl).")
+w("    Real.log ((q : " + REAL + ") / ((q : " + REAL + ") - 1)) " + RL
+  + " (W (rankOf q) : " + REAL + ") / " + SCALE + " := by")
+w("  obtain ⟨hrlt, hqr⟩ := rankOf_valid q hq h7 hX h5")
+w("  have hd := master_dispatch (rankOf q) hrlt")
+w("  rw [hqr] at hd")
+w("  exact hd")
 w("")
 w("-- ===================== re-emitted m-world lemmas (verbatim lineage) =====================")
 w(L1)

@@ -857,3 +857,55 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5).
   chunkmatch decides); (4) gate compile: 64 bounded decides, then the 3
   sorries (exp-bound norm_num attempt, truncation fallback); (5) step H1
   takeability re-check -> submit.
+
+## Turn 72 (2026-12-23 18:45) - GATE DISPATCH REWRITE DONE + probe-validated (2 probes green); gate regenerated 256-module
+Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT item (3).
+
+- **gen_gate_assembly_t57.py REWRITTEN for the split architecture**:
+  - imports: 32 bridge_full32 -> 256 bridge_split_cK_sJ (sub_ranges table,
+    assert sum(n) == 101325);
+  - chunkmatch: 32 -> 256 bounded decide lemmas (per-sub-file base = k*3167+j*400);
+  - NEW wmatch (256 decide lemmas): W (base+i) = (cslices.getD i 0 : ℚ) - the
+    tail-weight-table vs certificate-c bridge, decide-as-referee (header claim
+    "W(i) = U_i exact" now has a machine-checkable per-node form);
+  - NEW master_dispatch theorem: ∀ r < 101325, log(plistAt r/(plistAt r-1)) <=
+    (W r : ℝ)/1e15, proof = generated k-chain (31 by_cases) x j-chain (224) =
+    256 leaves; leaf = master + chunkmatch + wmatch + isolated-have assembly;
+  - log_le_W: NOW A PROOF (obtain rankOf_valid + master_dispatch + rw [hqr]);
+    goal RHS fixed to (W r : ℝ) - the old (W r : ℕ) ascription was a LATENT TYPE
+    ERROR (W : ℚ, no ℚ→ℕ coercion; the file had never compiled past generation);
+  - remaining sorries: 2 (rankOf_valid, kill_all_small) per the t64 plan.
+- **probe_dispatch_t72 (RC=0, 54 s, r3)**: chunkmatch decide x2 (400-node +
+  367-node short tail) + node-0 leaf assembly. r1 errors banked:
+  LESSON: bounded-∀ decides over getD chains die at DEFAULT maxRecDepth 512
+  (getD 400 + plistAt getD 512 + match > 512) -> every lineage decide needs
+  `set_option maxRecDepth 200000 in` (512 in the gate now).
+  LESSON: master's `P` is a def - rw cannot see through it; and dfltN is a def
+  too: `simp only [ns.P, ns.dfltN] at hm` BEFORE any rw (r2 error: pattern
+  `getD 0 0` vs displayed `getD 0 dfltN`).
+- **probe_dispatch2_t72 (RC=0, 2m51s, r2)**: full k=0 chain (8 sub-files,
+  W-free plistC variant): validates by_cases orientation (positive = inside
+  sub-chunk), omega bounds from negated hypotheses, set i/hbi, master +
+  chunkmatch + simp + rw, exact-hm-through-P-delta. r1 error banked:
+  LESSON: chunkmatch/wmatch LHS is `X (base + i)` but the goal mentions `X r` -
+  direct rw MISSES; assemble via isolated `have hpc : plistC r = cslices.getD i 0
+  := by rw [hbi.symm]; exact hcs` then `rw [hpc]` (no LHS contamination of the
+  plistAt side). Gate leaf updated to the same pattern with
+  `have hw' : (W r : ℝ) = (cslices.getD i 0 : ℝ) := by rw [hbi.symm, hw]; push_cast`.
+  NOTE: only wmatch-decide + push_cast (ℚ→ℝ) remain unvalidated - both need the
+  tail olean (W lives in h1_wire_tail_t56).
+- **decide cost calibration**: ~15-20 s per 400-node lineage lemma -> the gate's
+  512 lineage decides ≈ 2-4 h kernel work in the (one-time) gate compile. Acceptable.
+- **gate_kill_t57.lean REGENERATED**: 15,703,068 bytes; self-check: 256 imports /
+  0 full32, 256 chunkmatch + 256 wmatch + 512 maxRecDepth opts, 31+224 by_cases,
+  256 leaves, 256 hw', 2 sorries, leaf bases 0 and 100977 present. Mirrored to
+  .oma/scratch. NOT yet compiled (needs 256 oleans + tail).
+- Jobs at turn end: split batch 77/256 rc=0 (pace ~3/min, ETA ~19:40); tail r4
+  still elaborating (767 s+ CPU at 18:22, only unused-tactic linter warnings at
+  line 829 - f_gchunk_len_200 - benign, warning-profile check later).
+- NEXT: (1) batch -> 256/256 (watcher: batch_split.done); (2) tail r4 RC=0 ->
+  #print axioms + stage olean; (3) THEN compile probe_dispatch2-with-W (wmatch
+  spot-check x2) BEFORE the big gate compile; (4) gate compile: comp/corr 64
+  decides measured first, then lineage decides, then the 2 sorries
+  (rankOf_valid: comp_r/corr_r assembly; kill_all_small: the 6-step t65 plan);
+  (5) step H1 takeability re-check -> submit.
