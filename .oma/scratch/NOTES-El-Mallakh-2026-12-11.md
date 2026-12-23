@@ -9450,3 +9450,64 @@ tool-budget-exhausted turns - honest back-log marker.)
     q-5 offset for a2c00b) + H1 gate + reduction r-compile + PR #336918 branch;
     (3) a215486 unattended (s2 -> trunk_t37_s2 -> kit); (4) rigid_kill_m
     research wall unchanged.
+
+## Turn t53 (2026-12-22 ~17:30 EST, retroactive) - WIRE-TAIL BRIDGE LEMMA KERNEL-GREEN RC=0 (bridge_getD_t53)
+- bridge_getD_t53.lean: the ONE new proof object of Design B' - uniform-block getD
+  bridge: `(l.foldr (fun a b => a ++ b) []).getD i d = (l.getD (i/500) []).getD (i%500) d`
+  for uniform 500-blocks; induction + omega. 4 compile rounds, **r4 RC=0, empty log**.
+- Error classes r1-r3 (evidence kept):
+  * r1: "Function expected at" + unknown `List.getD_append_eq_right`
+  * r2: unknown `List.getD_append` / `List.getD_append_right` - those Mathlib lemmas
+    do not exist in v4.33.1 under those names.
+  * LESSON: prove the bridge by direct induction on the block list + omega on the
+    i/500, i%500 arithmetic instead of hunting append/getD distribution lemmas.
+- probe_wire_tail_t53.lean created (mini-scale template: inc_snd, cast_sum_yAt,
+  hnode_shape at abstract S with q<3); rounds r1-r3 in flight.
+
+## Turn t54 (2026-12-22 ~18:30 EST, retroactive) - PROBE rounds r3-r7; EDITS LANDED IN WRONG COPY (never compiled in repo)
+- probe rounds r5/r6/r7 error classes:
+  * r5: `induction ... with | nil | cons` on Nat-typed match - "Invalid alternative
+    name nil/cons: Expected zero or succ" (recursor for the wrong type in scope).
+  * r6/r7: `congr 1` then `funext x` -> "No goals to be solved" (congr 1 ALONE
+    closes the funext-level definitional goal); bare `Nat.cast_le.mpr` -> stuck
+    CharZero metavariable (typeclass can't run with metavar args).
+- **LESSON (process, important)**: the two t54 edit_file calls used a RELATIVE path
+  and were written to the sandbox working-dir copy, NOT the repo scratch copy - edits
+  "succeeded" but the repo file was never touched. Always edit/verify at the repo
+  absolute path; diff sandbox-vs-repo copies to detect drift.
+- t54 ritual (NOTES/commit/desk note) was NOT executed - retroactively written in t55.
+
+## Turn t55 (2026-12-22 19:07 EST) - PROBE r9 RC=0: WIRE-TAIL TEMPLATE FULLY VALIDATED; inject/fileA2 memory-wall diagnosed + relaunched
+- Ported the two probe fixes to the repo scratch copy (diff sandbox-vs-repo showed
+  EXACTLY the two fixes, nothing else), compiled:
+  * r8 (as-ported): 2 residual error classes -
+    - after `simp only [inc, List.map_map]` the goal is a funext-level definitional
+      equality; `congr 1` CLOSES it (r6's "No goals" was the FOLLOWING funext line,
+      not congr). Fix: `simp only [inc, List.map_map]; congr 1` - nothing more.
+    - `Nat.cast_le (R := ℚ)` -> "Invalid argument name R"; the parameter is **alpha**
+      (Mathlib signature `Nat.cast_le {alpha} [AddMonoidWithOne alpha] [CharZero alpha]`).
+      Fix: `(Nat.cast_le (alpha := Q)).mpr hnat`.
+  * r9: **RC=0**, single warning (unused hS binder at hcons_shape, line 175 - kept
+    deliberately: the generator emits the same shape at full scale; profile delta =
+    1 unused-variable warning, documented here as the baseline offset).
+- VALIDATED TEMPLATE (goes into gen_wire_tail at full scale): inc_snd (simp+congr 1),
+  cast_sum_yAt (induction, simp+cast_add+ih), hnode_shape (interval_cases+decide at
+  Nat -> (Nat.cast_le (alpha := Q)).mpr -> rw Nat.cast_add -> rw inc_snd/cast_sum_yAt).
+  Plus bridge_getD_t53 RC=0. All wire-tail proof objects now exist and kernel-compile.
+- BACKGROUND RCs banked:
+  * inject r2 (bg-yhhs8uju): exit0 but lean RC=1, 30-byte log "INTERNAL PANIC: out of
+    memory" - MEMORY WALL, not a code error.
+  * fileA2 r1 (bg-xvqdxr7f): RC=127, 88-byte log std::bad_alloc - memory wall.
+  * Both relaunched SEQUENTIALLY in one job (bg-grsfatuz: inject r3 -> fileA2 r2)
+    with 66.8 GB free RAM at launch; only 2 lean processes concurrently (a215486
+    chunk runner + wire poller).
+- a215486 lane: run_t37_chunks PASS 1 healthy (111/447 done at 4h21m, 336 remaining,
+  RESULTS37 all RC=0); wire poller bg-prh9rey2 live, no output yet (expected - waits
+  for chunk completions).
+- LESSON (banked): edit_file relative path = working dir (sandbox), not repo - verify
+  edits landed by diffing the repo copy after any edit round.
+- NEXT QUEUE: (1) inject r3 + fileA2 r2 RCs -> NOTES addendum; (2) write
+  gen_wire_tail_t53.py: copy bridge_getD verbatim, swap mini literals for certificate
+  literals, per-node getD discharges (q<5 individual / q>=5 chunk offset), H1 gate,
+  emit full-scale wire tail + reduction r-compile; (3) a215486 unattended (336 chunks
+  left, then trunk gate -> kit); (4) desk-note/beat ritual each turn.

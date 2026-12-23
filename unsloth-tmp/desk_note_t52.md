@@ -1,0 +1,15 @@
+DONE t52 (lease 6132c926): inject r1 failure diagnosed + fixed (r2 compiling); wire-tail architecture DECIDED (Design B'); last data certificate cert_fileA2_t52 emitted + compiling.
+
+STATE: two heavy compiles running in parallel -
+(1) cert_inject_t50 r2 (bg-yhhs8uju): r1 was RC=1 after 46 min with exactly 2 errors, both in chunk 000 (maxRecDepth on the 1.14 MB def + 8M-hb whnf timeout on its rfl). Root cause: node-count chunking put 60,343 pairs in chunk 000 (median 454). Fix banked: pair-budget chunking (SUB_CAP 2000 slice-splits, PAIR_CAP 3000, NODE_CAP 500) -> 228 chunks, max 2,998 pairs, maxRecDepth+64M-hb guards on all 228 defs/theorems.
+(2) cert_fileA2_t52 (bg-xvqdxr7f): NEW self-contained certificate - File-A re-issued in yAt form (c_q <= (indices.map yAt).sum + kappa_q, Nat), node-aligned layout mirroring cert_check_full_t276, chunk 0 special-cased (nodes 0-4 = primes 7/13/17/19/23 carry 13,973/6,382/4,580/4,035/3,256 indices - ALL admissible, all can lie in S). Plus okNodeRng range gates (hidx) and node-aligned c-blocks (W q access). 5.66 MB, 129,513 lines, 416 bumped check theorems. Python pre-checks verified the yAt-form File-A inequality for ALL 101,325 nodes, zero failures.
+
+DESIGN B' (the turn's main result - wire-tail architecture, banked in NOTES): the tail's hypotheses are FORALL q IN S (variable q, the leaf's m-world) while every certified fact is a literal per-node list, so all access must be uniform: inc q := indices(q).map (fun e => (e, (yAt e : Q))) with indices(q) read node-aligned from the nodup-t51 chunks via getD (q/500)(q%500). Then: hcons = definitional + block-getD bridge; hidx = fileA2 range theorems; hnd = nodup sortedLt -> Pairwise -> Nodup (P3); hnode = fileA2 (case-split q in {0..4} individual theorems / q >= 5 chunk theorems); hmass = f_mass_total; hkap/hSlt = zAt node-aligned; hdisj REMAINS the sole hypothesis (l1_pair_kill_m wall). The one new proof object: the foldr-append getD bridge lemma (induction + omega; P1 validated the mini shape).
+
+LESSON banked: generated-theorem name collision caught pre-compile (individual f_a2_a2001..004 vs chunk f_a2_a2001..004) - renamed to f_a2_nd*/f_a2_rnd*; always run a duplicate-declaration check on generated files.
+
+HONEST ASSESSMENT: data layer is now 3 certificates (inject r2, nodup t51, fileA2 t52) + the pattern layer (P1-P5 probe r11 RC=0). Every hypothesis of certificate_duality has a discharge route; hdisj stays the wall (by design - it is the leaf's arithmetic core). Risk concentration: the two running compiles (r2 at ~133 hb/lookup extrapolation says all chunks fit the 64M budget with >= 17x margin; fileA2's heaviest grouped check ~28k lookups = ~3.7M hb, 17x margin). If both go RC=0, the tail is pure assembly.
+
+PARALLEL a215486 lane: s2 batch healthy (RESULTS37 153 lines, all RC=0), wire poller live.
+
+NEXT: (1) record r2 + fileA2 RCs; (2) wire-tail generator = bridge lemma + 10 discharges + H1 gate -> reduction r-compile -> PR #336918 branch; (3) a215486 unattended; (4) rigid_kill_m wall unchanged.
