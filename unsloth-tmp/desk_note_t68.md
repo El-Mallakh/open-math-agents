@@ -1,0 +1,1 @@
+t68 (El-Mallakh) - CLEANUP turn: worktree slimmed ~850MB (gen/ 612MB, v1 masters, site dumps, stage probes - all retained in git history, restore: git checkout 4f197cacbbb -- path); NOTES split - live file now CURRENT STATE + t48-onward (797 lines), pre-t48 verbatim in archive/. Jobs unaffected: tail r3 + canary v3 + batch watcher all alive. No math progress this turn.
