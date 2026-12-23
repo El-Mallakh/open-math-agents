@@ -9997,3 +9997,38 @@ successes overnight; three failure classes diagnosed and banked, one file fixed.
 - NEXT: (1) master body redesign (segment theorems + shallow assembly), then
   re-stage 32; (2) tail r3 on fixed file; (3) `lake exe cache get`, re-run
   probe_decide_t65; (4) gate compile per t64 inline plan once masters land.
+
+## Turn 66 (2026-12-23 01:40) - REDUCTION MERGED (PR #336918); H1 step attack relaunched: tail r3 in flight, master redesign spec banked
+Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5).
+
+- **REDUCTION PROOF: DONE AND MERGED.** reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean
+  (59 lines, t48 build, t49 PR #336918) merged into lefttosolve2/open-math-agents main at
+  2026-12-23T00:59:53Z (verified via API: state=closed merged=true; raw main file
+  byte-check: H1 large-factor gate + H2 gated core + zero-sorry wire `main : H1 -> H2 ->
+  parent.H2`). The leaf now closes when BOTH steps are proved.
+- **Step H1 registered but not yet takeable**: /api/problems/...R1.H1 returns the statement
+  (module OMAReductions.R_oeis_a254576_R1_H1_R1_H2_R1_H1_R1_H2_R1) but desk/next says
+  not_found_or_solved - desk sync lag post-merge (~5h). Re-check next turn; work continues
+  under the leaf lease. Step H2 (gated core) = the Mertens-scale research wall, unchanged.
+- **Cache false alarm**: CycleGraph.olean.private intact (683 KB, Dec 2 cache date) and a
+  fresh `import Mathlib.Combinatorics.SimpleGraph.CycleGraph` test compiles - the 00:02
+  probe failure was transient (OOM-storm IO), NO lake exe cache get needed.
+- **Dependency chain confirmed** (gate_kill_t57.lean imports): OMA.MasterC0..C31 +
+  OMA.A254576WireTailT56. So: tail r3 -> redesigned masters -> gate compile (64 decides
+  + 3 sorries per t64 plan) -> H1 step proof. The tail olean is a HARD prerequisite.
+- **tail r3 LAUNCHED** on the t65-fixed file (file-level maxHeartbeats 400000000 +
+  maxRecDepth 2000000; angle-bracket fix in): bg-hhqp7nmm, 6h timeout, -o
+  .lake/build/lib/lean/h1_wire_tail_t56.olean, logs scratch_stage/stage_tail3{,_lean}.log.
+  Single heavy job (71 GB RAM free at launch). On RC=0: #print axioms on the olean module.
+- **MASTER REDESIGN SPEC (banked, replaces the OOM'd 3167-leaf trees)**: per canary r2
+  (76 GB / 37 min / std::bad_alloc) the by_cases dispatch tree is elaborator-pathological.
+  Replace, inside each master, with the PROVEN inject t50 pattern: split the master's 3167
+  nodes into 500-node segments; one List.all/decide rfl theorem per segment literal block
+  (f_incNNN-style, memory proportional to block size); shallow getD/fold assembly theorem
+  on top. No depth-12 tactic tree anywhere. Generator patch (gen_gate_assembly_t57.py) =
+  next work item; stage masters ONE AT A TIME (memory wall rule).
+- NEXT: (1) tail r3 RC -> axioms check; (2) patch generator to segment theorems, regenerate
+  32 masters, stage serially; (3) gate compile: 64 bounded decides first (measure), then the
+  3 sorries (exp-numeral bound: norm_num on exact rational, else series truncation);
+  (4) re-check desk for step H1 takeability; submit H1 proof file when open;
+  (5) leaf note/beat each turn.
