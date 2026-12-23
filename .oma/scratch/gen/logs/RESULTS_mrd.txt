@@ -1,3 +1,0 @@
-mrd probe RC=1 elapsed=3s
-mrd2 probe RC=1 elapsed=13s
-mrd2 probe RC=0 elapsed=21s

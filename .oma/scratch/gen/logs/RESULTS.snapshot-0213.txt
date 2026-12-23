@@ -1,6 +1,0 @@
-gen_t384_000 RC=0 elapsed=381s bytes=0
-gen_t384_001 RC=0 elapsed=395s bytes=0
-gen_t384_002 RC=0 elapsed=407s bytes=0
-gen_t384_003 RC=0 elapsed=409s bytes=0
-gen_t384_004 RC=0 elapsed=416s bytes=0
-gen_t384_005 RC=0 elapsed=424s bytes=0

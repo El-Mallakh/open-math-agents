@@ -1,7 +1,0 @@
-ratio1: (s1*s3 + 1)^2 divides: True
-Traceback (most recent call last):
-  File "C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t363_divcheck.py", line 31, in <module>
-    assert n.as_poly().is_polynomial or True
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'Poly' object has no attribute 'is_polynomial'. Did you mean: 'is_monomial'?
-EXIT 1

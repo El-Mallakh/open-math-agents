@@ -1,4 +1,0 @@
-'OMA.C827.four_distinct_radii' depends on axioms: [propext, Classical.choice, Quot.sound, class_le_four, no_433, no_442]
-'OMA.C827.bad_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OMA.C827.census3' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OMA.C827.c_bad_shape' depends on axioms: [propext, Classical.choice, Quot.sound, class_le_four, no_433, no_442]

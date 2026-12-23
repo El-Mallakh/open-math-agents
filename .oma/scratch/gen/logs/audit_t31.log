@@ -1,4 +1,0 @@
-[audit 12-20 10:21:30] === audit start (stage 1: #eval counts) ===
-[audit 12-20 10:21:50] stage1 RC=1 elapsed=19s
-[audit 12-20 10:21:50] ABORT stage1
-[audit 12-20 10:33:25] === audit start (stage 1: #eval counts) ===

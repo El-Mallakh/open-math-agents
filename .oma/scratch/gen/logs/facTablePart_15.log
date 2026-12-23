@@ -1,3 +1,0 @@
-C:/fc/formal-conjectures/facTablePart_15.lean:4968:4: error: maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
