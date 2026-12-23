@@ -9478,6 +9478,63 @@ tool-budget-exhausted turns - honest back-log marker.)
 - t54 ritual (NOTES/commit/desk note) was NOT executed - retroactively written in t55.
 
 ## Turn t55 (2026-12-22 19:07 EST) - PROBE r9 RC=0: WIRE-TAIL TEMPLATE FULLY VALIDATED; inject/fileA2 memory-wall diagnosed + relaunched
+
+## Turn t56 (2026-12-22 19:55 EST) - GENERALIZED BRIDGE RC=0 (short last block); WIRE-TAIL GENERATOR WRITTEN + FULL-Scale TAIL EMITTED (246 theorems, 0 sorry)
+
+### Kernel-green proof objects
+- `foldr_append_getD_block_gen` (.oma/scratch/bridge_gen_t56.lean, mirrored unsloth-tmp,
+  RC=0): two-level getD bridge for chunk layouts whose LAST block may be short (325),
+  all others exactly 500. Hypothesis shape: `∃ m s, l = m ++ [s] ∧ (∀ b ∈ m, b.length = 500)
+  ∧ s.length ≤ 500`. Staged olean RC=0 (scratch_stage/ pattern: `lake env lean -o` requires
+  the INPUT to live under C:\fc\formal-conjectures - absolute scratch paths get rejected).
+- LESSON: **`List.init` and `List.dropRight` DO NOT EXIST in this toolchain (Mathlib
+  v4.33.1)** - "the environment does not contain List.init". The existential layout form
+  above replaces them (and is cleaner for induction anyway).
+- LESSON: the aux induction must quantify `i` INSIDE (`∀ m s, hyps → ∀ i, claim`), else ih
+  fixes `i` and the `i - 500` peel step fails. `ih` arg order: `ih s ht hs (i - 500)`.
+- LESSON: `List.getD_eq_default` takes EXPLICIT `(l) (d)`: `s.getD_eq_default d hge`.
+  `List.getD_cons_succ` + `congr 1` closes the index residual (a following `omega` fires
+  "No goals"). `++` binds tighter than `::`: `(b :: t) ++ [s]` needs `List.cons_append`
+  to become `b :: (t ++ [s])`.
+- `of_decide_eq_true` transfer validated (scratch RC=0): `okNodeA2 rec = true →
+  rec.1 ≤ (rec.2.1.map yAt).sum + rec.2.2`. Core lemma, NO namespace (`Bool.of_decide_eq_true`
+  doesn't exist). Nested tuples: `.2.1`/`.2.2`, never `.3`. Structure-eta makes it fire at
+  stuck `recAt q` (match-on-Prod reduces by eta).
+
+### Wire-tail generator + emitted full-scale file
+- `gen_wire_tail_t53.py` (497 lines): Python pre-checks P1-P4 ALL GREEN (JSON
+  re-derivation: pairs 169642, E 608145378634098, Z 247758819199653, B 855904197833751;
+  a2c00b = nodes[5:500] endpoints, a2c001..202 node-aligned, last chunk 325;
+  FileA2.yblocks == inject.yblocks (286 blocks); yblkSums/zblkSums recomputed).
+  Emits `h1_wire_tail_t56.lean`: **275,443 bytes, 977 lines, 246 theorems, 0 sorry**.
+- KEY DESIGN DECISION (kills the t55 per-node getD-discharge complexity): the tail
+  RE-ESTABLISHES node-aligned layout itself - `rc00 := a2indivT56 ++ FileA2T52.a2c00b`
+  (restores nodes 0-499 alignment lost to fileA2's 0-4/5-499 split),
+  `recChunks := [rc00, a2c001..a2c202]`, `recAt q` = two-level getD. Then THREE uniform
+  all-theorems (`f_rec_all_a2/rng/sl`, single `rfl` each, maxHeartbeats 200M = ~8x the
+  ~23M-hb estimate for the File-A re-check) make EVERY discharge uniform:
+  `all_getD x2 + of_decide_eq_true` - no interval_cases, no per-q case splits, no
+  cross-structure literal comparisons.
+- `W q := ((recAt q).1 : ℚ)`, `kap q := ((recAt q).2.2 : ℚ)` read the SAME records as
+  fileA2's `okNodeA2` → hnode matches by defeq. Z side fully structural:
+  `ZQchunks := recChunks.map gchunk` → hkap = `getD_map x3` + the new bridge, no data
+  comparison. Y side: `YNat := FileA2T52.yblocks.foldr`; sums via `foldr_append_sum` +
+  rfl block-sum recompute (`f_ybmap`/`f_zchunksmap`) + inject's `f_ymass`/`f_zmass`.
+  Main theorem `h1_dual_mass` (line 964): certificate_duality instantiated, **hdisj the
+  SOLE hypothesis** (the l1_pair_kill_m wall is the only real content left).
+- LESSON: generated-emitter bug class this round - unterminated f-string when a
+  `""" + var + f"..."` concatenation isn't closed (line 302); fixed by building each
+  emitted block as ONE parenthesized concatenation of individually-closed strings.
+
+### Background state at turn end
+- inject r3 (cert_inject_t50.lean) running since 19:07, log 0 bytes at +22min (clean);
+  r1 took 46min. fileA2 r2 queued after. a215486 chunk runner healthy (RESULTS37 at
+  160 RC=0 lines); wire poller alive.
+- NEXT QUEUE: (1) bridge_mass_t277 stage RC=0 check; (2) inject r3 RC → launch fileA2 r2
+  → stage both oleans; (3) r-compile h1_wire_tail_t56.lean (first unknown: single-theorem
+  heartbeat of f_rec_all_a2; fallback = per-chunk split + all_cons combination, patterns
+  documented); (4) H1 gate assembly (duality + t277 analytic side: log ≤ U_q chain +
+  forced weight) → reduction r-compile → PR #336918 branch; (5) a215486 unattended.
 - Ported the two probe fixes to the repo scratch copy (diff sandbox-vs-repo showed
   EXACTLY the two fixes, nothing else), compiled:
   * r8 (as-ported): 2 residual error classes -
