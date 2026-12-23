@@ -9775,3 +9775,38 @@ tool-budget-exhausted turns - honest back-log marker.)
    FileB, dualsum -> gate assembly.
 3. If new error class = kernel recursion on a2c rfl THEOREMS (defs fixed, theorems consume the defs):
    fallback = 50-element sub-defs per tuple + append-combine lemma, regenerate via patched generator.
+
+## Turn 62 (2026-12-22 22:45 EST) - inject PASSED (olean 775 MB); fileA2 failure diagnosed + patched (cb-family bumps); recompile running
+
+### Inject gate: DONE
+- cert_inject_t50 compile finished clean at 21:22 EST: .lake/build/lib/lean/cert_inject_t50.olean,
+  775,569,048 bytes. r2-OOM + 43-min-retry pattern ended successfully (lean silent, RC=0 path).
+
+### fileA2 retry2 failure: exact root cause (NEW error class, cheap fix)
+- Waiter chain fired correctly: INJECT_PROC_GONE_CONFIRMED -> INJECT_OLEAN_OK -> compile.
+  RC_FILEA2_RETRY2=1 at 22:19:10 after ~55 min of successful work.
+- FIRST error = line 129713 `theorem f_cb000_len : cb000.length = 500 := by rfl`, cascading
+  through all f_cbNNN_len theorems; maxErrors (100) cut the run at line 129813.
+- Cause: the t59 BUMP patch (maxRecDepth 2000000 / maxHeartbeats 64000000) covered 619 sites
+  (yb*/inc*/zb*/a2c* families) but MISSED the cb-block region: 203 `f_cbNNN_len` + f_cblocks_card.
+  `rfl` on .length of a 500-element literal nests List.cons past default maxRecDepth 512.
+  Everything before 129713 elaborated fine -> okNodeRng/okNodeA2/a2c machinery + patched regions GREEN.
+- LESSON: bump-patches must cover EVERY `by rfl` proof over list literals, not just the families
+  the generator looped over. Audit rule: `grep -B1 "^theorem .*:= by rfl" | grep -c set_option`
+  must equal the rfl-theorem count. (cb defs are plain literals, no proofs -> no bump needed.)
+
+### Fix applied (this turn)
+- Patched BOTH copies (live /c/fc scratch_stage + repo .oma/scratch mirror, both now 130327 lines):
+  inserted the BUMP pair above all 204 cb-region theorems (verified counts before/after).
+- gen_fileA2_t52.py fixed at both emit sites (f_cbNNN_len loop + f_cblocks_card) so re-issue is safe.
+- Recompile launched 22:47 EST: task bg-78uur2k3, `timeout 9000 lake env lean
+  -o .lake/build/lib/lean/cert_fileA2_t52.olean scratch_stage/cert_fileA2_t52.lean`,
+  RC_FILEA2_RETRY3 -> scratch_stage/stage_fileA2_retry.log. Expect ~55-70 min.
+
+### NEXT queue
+1. Read RC_FILEA2_RETRY3. RC=0 -> olean exists -> proceed: tail step (-o full32 output), full32x32
+   witness runs, FileB, dualsum wiring (consumes BOTH new oleans: inject_t50 + fileA2_t52),
+   leaf gate assembly, leaf compile + warning-profile check.
+2. RC=1 -> read first error line; if it is ANOTHER unpatched rfl region, same fix (audit rule above);
+   if a2c-family recursion again -> 50-element sub-def + append-combine fallback.
+3. Desk note + beat per ritual. Lease 6132c926 (oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2).
