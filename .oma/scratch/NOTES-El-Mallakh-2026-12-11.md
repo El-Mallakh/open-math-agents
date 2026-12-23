@@ -9823,3 +9823,17 @@ tool-budget-exhausted turns - honest back-log marker.)
   marker lines, 0 unbumped hits for every tactic class. File is fully bump-safe.
 - Next: full32x32 witness runs -> FileB -> dualsum wiring -> leaf gate assembly +
   warning-profile check -> PR.
+
+### Addendum 3 (2026-12-22 23:20 EST) - tail -o launched; full32 watcher re-armed
+- With both data oleans confirmed present (cert_fileA2_t52.olean 771,680,072 B;
+  cert_inject_t50.olean 775,569,048 B; bridge_gen_t56 + bridge_mass_t277 staged),
+  launched tail stage: h1_wire_tail_t56.lean copied to /c/fc scratch_stage,
+  bg-fx3drzva compiling `lake env lean -o .lake/build/lib/lean/h1_wire_tail_t56.olean`,
+  writes RC_TAIL_STAGE + TAILDONE to stage_tail.log (START 23:19:32 EST).
+- full32 watcher re-armed as bg-m8xvbzr8 (stage_full32_watcher.sh): waits TAILDONE
+  then stages 32x bridge_full32_c{0..31} + bridge_fold_full + dual_sum_v2 at con3,
+  per-file RC lines + FULL32DONE in stage_full32.log.
+- PATH FIX: watcher referenced $SCRATCH/gen/dual_sum_v2_t276.lean but the file lives
+  at $SCRATCH/dual_sum_v2_t276.lean -> copied into gen/ so the watcher's cp resolves.
+- LESSON: nohup+& inside a foreground terminal call dies with the call; watchers must
+  be launched as background tasks. (pid 5206 died instantly; bg-m8xvbzr8 is the live one.)
