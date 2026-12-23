@@ -9640,3 +9640,27 @@ tool-budget-exhausted turns - honest back-log marker.)
   (leaf hyps from reduction + h1_dual_mass + full32/FileB/dualsum imports -> H1 gate
   theorem); (3) reduction r-compile -> PR #336918 branch; (4) if tail heartbeat-fails:
   per-chunk split + all_cons combination (documented fallback).
+
+### Addendum 2 (2026-12-22 21:00 EST) - fileA2 -o FAILED (never compiled green); inject -o running; watchers paused for re-orchestration
+- stage_fileA2.log: "INTERNAL PANIC: out of memory" + "maximum recursion depth" at
+  15213:4 (f_a2_nd004, node 44451762570835) -> RC_FILEA2_STAGE=1 after ~26 min at
+  62.8 GB peak. CRITICAL: bare r2 ALSO failed (compile_log_fileA2_t52_r2.log =
+  bad_alloc RC=127) - cert_fileA2_t52.lean has NEVER compiled green (r1 bad_alloc,
+  r2 bad_alloc, r3 -o OOM+recursion). The 2M maxRecDepth/64M maxHeartbeats set_options
+  are already on every node theorem; nd000-nd002 (incl. high-degree nodes) elaborated
+  past - failure at nd004 is most likely OOM-SECONDARY (allocator failure aborts
+  elaboration mid-theorem -> spurious recursion error), but a clean retry under max
+  free RAM is the discriminator: still-fails-at-15213 => REAL per-node pathology =>
+  generator fix (split the offending node's theorem / restructure okNodeA2 recursion).
+- Chain status: fileA2 lean died ~20:38; inject -o STARTED 20:39:18 (pid 17720,
+  8.9 GB ramping; r3 bare took 53 min - expect peak ~60 GB, RC in ~40-50 min).
+  Serial job (bg-adgc9j9r) will write RC_INJECT_STAGE + ALLDONE.
+- WATCHERS PAUSED ON PURPOSE: stopped bg-7aj6kkjh (tail -o would fire on ALLDONE and
+  fail instantly - cert_fileA2_t52.olean missing) and killed detached pid 4136
+  (full32 staging would contend with the fileA2 retry for RAM). Manual order from
+  here: (1) inject -o RC; (2) fileA2 -o retry with chunk runner STOPPED (stop
+  bg-fwgpxw2b; runner self-heals via .done37.txt, restart after); (3) tail -o once
+  fileA2+inject oleans exist; (4) full32x32+FileB+dualsum staging con3; (5) gate gen.
+- LESSON banked: bare RC=0 != staged olean; and a -o failure log can MIX a real
+  allocation panic with a downstream spurious elaboration error - always retry under
+  max free RAM before believing the error line.
