@@ -9664,3 +9664,10 @@ tool-budget-exhausted turns - honest back-log marker.)
 - LESSON banked: bare RC=0 != staged olean; and a -o failure log can MIX a real
   allocation panic with a downstream spurious elaboration error - always retry under
   max free RAM before believing the error line.
+- EVIDENCE (post-addendum-2, data check): node degrees from cert_check_data_t276.json:
+  nd000=13973, nd001=6382, nd002=4580, nd003=4035, nd004=3256. nd000-nd003 ALL
+  elaborated past (single error line only, at 15213:4 = nd004, whose degree is SMALLER
+  than four already-passed nodes) => the "maximum recursion depth" at nd004 is
+  OOM-SECONDARY, not data-size pathology. Retry-with-whole-machine (runner stopped)
+  is the right next move; if nd004 fails again in isolation => inspect okNodeA2 proof
+  shape for that node specifically.
