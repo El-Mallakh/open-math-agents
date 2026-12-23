@@ -9708,3 +9708,36 @@ tool-budget-exhausted turns - honest back-log marker.)
   NEXT: on INJECT_OLEAN_OK + RC_FILEA2_RETRY2=0 -> tail -o stage -> full32x32 + FileB +
   dualsum -o -> gen_gate_assembly; if fileA2 fails solo at nd004 again -> maxRecDepth probe
   on that single theorem; resume wire runner (chunk staging) once RAM frees.
+
+## Turn t59 (2026-12-22 ~21:20 EST) - fileA2 root cause FOUND: unguarded a2c*b defs (nested list literals); patched + probe-validated; waiter will compile the fix
+- RE-DIAGNOSIS: original stage_fileA2.log failure is NOT the nd004/OOM story from t57/t58.
+  The single deterministic error is `cert_fileA2_t52.lean:15213:4: maximum recursion depth`
+  = the HEAD of `def a2c00b : List (Nat × List Nat × Nat)`. All 10 giant node theorems
+  (f_a2_rnd/nd000-004) already carry the option pair and elaborate clean.
+- MECHANISM: a2c*b defs (203 of them, 500 tuples each, 101,320 tuples / 137,416 indices total)
+  carry NESTED list literals - per-tuple index lists up to ~1200 elems. Elaborating a list
+  literal nests List.cons applications; depth blows past the default maxRecDepth 512.
+  Flat defs (489 yb*/cb* `List Nat` defs at 500 elems, yblocks/cblocks identifier lists) are
+  fine - confirmed empirically (no errors before 15213 in the original run).
+- PROBES (sandbox/probe_a2c00b, pure core, ~1-2GB each, safe beside inject at 23GB WS /
+  ~50GB free of 128): v1 as-is -> exact repro of 15213:4-class error; v3 maxRecDepth 10000
+  -> still fails; v2 maxRecDepth 2000000 ONLY -> passes recursion but `(deterministic) timeout
+  at LCNF simp` (heartbeat wall, default 200000); v4 = maxRecDepth 2000000 + maxHeartbeats
+  64000000 (the generator's own BUMP pair) -> RC=0 CLEAN, #check prints the type.
+- ACTION: backup cert_fileA2_t52.lean -> .bak_t59; inserted the BUMP pair before all 203
+  `def a2c` lines IN PLACE (maxRecDepth lines 416 -> 619; 620 theorems intact; line math
+  consistent). gen_fileA2_t52.py patched too (w(BUMP + ...) before both def emission sites,
+  with a LESSON comment) so any future regeneration is correct. The t58 waiter (bg-akega2n4)
+  compiles the SAME path post-inject, so it will pick the patched file up automatically.
+- LESSON (bank, extends the recursion-depth lesson): nested list literals inside a DEF
+  (tuple-of-lists data) hit default maxRecDepth 512 during ELABORATION - the BUMP option
+  pair is mandatory on the def itself, not only on consuming theorems; and raising
+  maxRecDepth alone just moves the failure to the heartbeat wall at LCNF simp - always
+  raise both together. Probe one def standalone before recompiling a 5.8MB file.
+- STATE: inject 17720 still compiling (CPU 5084 -> 5250s between checks, WS 23.2GB, only
+  lean process alive; ~50GB free). Waiter polls every 60s via powershell (t58-corrected).
+- NEXT: read stage_fileA2_retry.log for RC_FILEA2_RETRY2. If 0 -> tail -o stage ->
+  full32x32 + FileB + dualsum -o -> gen_gate_assembly. If nonzero -> NEW failure class
+  expected: kernel-level depth on the a2c rfl theorems (elaboration is now fixed); fallback
+  is 50-element sub-defs per chunk with per-subdef .all theorems + append-combine lemma.
+  Resume wire runner (chunk staging) once RAM frees.
