@@ -17,6 +17,13 @@
 - v3 masters (32x, .oma/scratch/bridge_full32_c*_t276.lean, UNTRACKED 128 MB):
   delete AFTER BATCH_ALL_DONE. Gate mirror: .oma/scratch/gate_kill_t57.lean
   (regenerate: python gen_gate_assembly_t57.py full; imports fixed t67).
+- t69 CLEANUP round 2 (commit 7b700212401): rm 17MB stray git-index temp
+  (.oma/batch-index.ipVXjd, untracked); git-rm superseded t276 probes
+  (probe_fold_100000 / probe_stress100k_data, 20MB), t37 lane manifests +
+  plancaches (14MB), stale unsloth-tmp NOTES subset (1.8MB - verified pure
+  subset: 342/342 headings present in archive). UPLOADED: stage_masters_v3.sh
+  + in-flight job logs snapshot (.oma/scratch/stage_logs_t69/; mirror FINAL
+  logs there when jobs complete).
 - t67 CLEANUP record: git-rm'd from worktree (all in git history):
   .oma/scratch/gen/ (612 MB), principia/ (19 MB), bridge_full_c0-c7 v1 masters
   (84 MB), t383_pratt_certs*.json; unsloth-tmp t25-sweep/ + lt2_main/gm_tree/
