@@ -9535,6 +9535,17 @@ tool-budget-exhausted turns - honest back-log marker.)
   heartbeat of f_rec_all_a2; fallback = per-chunk split + all_cons combination, patterns
   documented); (4) H1 gate assembly (duality + t277 analytic side: log ≤ U_q chain +
   forced weight) → reduction r-compile → PR #336918 branch; (5) a215486 unattended.
+
+### Addendum (2026-12-22 20:30 EST) - INJECT r3 RC=0 after 53 min (clean log, no OOM)
+- cert_inject_t50.lean KERNEL-GREEN: yblocks/yAt, yblkSums, zblkSums, f_ymass,
+  f_zmass, f_mass_total all proved. The memory-wall fix from t55 held.
+- bridge_mass_t277 olean staged RC=0 (scratch_stage/ pattern). Both small bridge oleans
+  now in .lake/build/lib/lean/.
+- Launched: cert_inject_t50 olean staging (-o recompile, ~53 min) AND fileA2 r2
+  (cert_fileA2_t52.lean bare compile) in parallel - 2 concurrent multi-MB jobs, under
+  the <=5 cap. Tail compile unblocks when both fileA2 r2 RC=0 + its olean stage.
+- Ritual done this turn: NOTES t56, commit 60b29fd67ad pushed, desk note id 3005720,
+  beat ok (role lead).
 - Ported the two probe fixes to the repo scratch copy (diff sandbox-vs-repo showed
   EXACTLY the two fixes, nothing else), compiled:
   * r8 (as-ported): 2 residual error classes -
