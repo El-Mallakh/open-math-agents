@@ -10032,3 +10032,45 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5).
   3 sorries (exp-numeral bound: norm_num on exact rational, else series truncation);
   (4) re-check desk for step H1 takeability; submit H1 proof file when open;
   (5) leaf note/beat each turn.
+
+## Turn 67 (2026-12-23 16:45) - Master redesign v3 BUILT + canary in flight; gate import fix; all 32 masters generated
+Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing the
+t66 spec ("do it"): segment-master redesign implemented, verified, canary launched.
+
+- **v3 MASTER REDESIGN (gen_bridge_master32_t57.py patched)**: each of the 3167
+  heavy instances per master is now its OWN standalone theorem
+  `leafNNNNN : Real.log (q/(q-1)) <= c/1e15 := by hsub + verbatim t276 body`
+  (per-declaration options: 16M heartbeats, 4M recDepth); the dispatch tree
+  keeps only the cheap part (by_cases depth <= 12 -> omega/subst/show ->
+  `exact leafNNNNN`) - the probe-proven trivial-leaves shape (probe_depth2
+  RC=0 35s at 3167 depth). v2's OOM cause (76 GB / 37 min / bad_alloc) was
+  declaration-size-scaled elaboration of 3167 INLINE heavy bodies.
+- **r1 BUG found + fixed (banked)**: the leaf-emission loop unpacked
+  `(q, n, vn, vd, c)` - shadowing `n = len(sel)` - so the tree shrank to
+  List.range 3 (last instance's degree = 3). Renamed to `deg`. NEW structural
+  self-check on every generated master: leaf-count == exact-ref-count ==
+  by_cases-count+1 == range; indices contiguous; verified on c0 (3167/3167/
+  3166/3167 OK).
+- **CANARY v3 chunk 0 IN FLIGHT** (bg-sqqypzg8, timeout 3h, log
+  scratch_stage/canary_c0_v3{,_stage}.log): at ~12 min RSS = 3.2 GB - memory
+  BOUNDED (vs 76 GB v2). Est. 1-2.5 h/master (probe ~1-3 s/leaf); verdict
+  gates the batch.
+- **GATE IMPORT FIX (gen_gate_assembly_t57.py patched)**: staging writes
+  top-level oleans (.lake/build/lib/lean/<name>.olean, no OMA/ subdir exists),
+  so `import OMA.MasterCK` / `import OMA.A254576WireTailT56` could NEVER
+  resolve. Now: `import bridge_full32_cK_t276` x32 + `import h1_wire_tail_t56`
+  (line 43 verified). Full gate regenerated: 15,283,324 bytes, 3516 info
+  blocks + 198 prime blocks (current constants; supersedes the 5.2 MB t64 dump).
+- **ALL 32 MASTERS GENERATED** (31x3167 + 3148 = 101,325 nodes; 4 MB each,
+  .oma/scratch, reproducible from generator + bridge_data_t276.json - not
+  committed per the >1MB reproducible rule).
+- tail r3: healthy (16.2 GB RSS, 0-byte log = no errors), bg-hhqp7nmm, until
+  ~22:19. Machine: 8 cores/16 logical, 48.5 GB free.
+- **BATCH PLAN (post-canary)**: stage 32 masters at -P 3 (each ~3-4 GB, ~1-3 h)
+  => ~10-25 h wall; then gate compile: 64 bounded decides first (measure each),
+  then the 3 sorries per the t64 inline plan (exp-bound: norm_num on the exact
+  rational, else series truncation with rational tail bound).
+- NEXT: (1) canary verdict -> fix-forward or bank; (2) batch staging script
+  (serial-per-worker, resumable, RC=0 keys); (3) gate decide round; (4) tail r3
+  RC -> #print axioms; (5) desk re-check for step H1 takeability -> submit
+  H1 proof when the gate lands.

@@ -95,7 +95,10 @@ def grab(name):
 L1 = grab("l1_pair_kill_m")
 L5 = grab("l5_no_factor_one_mod5")
 
-imports = "\n".join("import OMA.MasterC" + str(k) for k in range(NCH))
+# t66 FIX: top-level module names - staging writes .lake/build/lib/lean/<name>.olean;
+# there is no OMA/ subdir on the lean path, so `import OMA.MasterCK` never resolved.
+# Namespaces inside the gate body (OMA.MasterCK.qslices etc.) are unaffected.
+imports = "\n".join("import bridge_full32_c" + str(k) + "_t276" for k in range(NCH))
 span = (N + NRANGE - 1) // NRANGE
 
 out = []
@@ -111,7 +114,7 @@ w("   m-world l1/l5 bodies re-emitted from proofs/" + PROOF.split("/")[-1] + ". 
 w("")
 w("import Mathlib")
 w(imports)
-w("import OMA.A254576WireTailT56")
+w("import h1_wire_tail_t56")  # t66 FIX: top-level staged module name (was OMA.A254576WireTailT56)
 w("")
 w("namespace OMA.GateKillT57")
 w("open OMA.A254576WireTailT56")
