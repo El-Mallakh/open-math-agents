@@ -18,13 +18,17 @@
     scratch_stage/batch_split.done, ETA ~4.5-6 h. Calibration: probe400 RC=0
     4m05s / 7.1 GB peak / 22.8 MB olean; import probe RC=0 12.8 s (#check of
     a split master works - gate imports stay cheap per module).
-- v3 3167-leaf masters (32x, .oma/scratch/bridge_full32_c*_t276.lean, UNTRACKED
-  128 MB): SUPERSEDED by the 256-file split (scratch_stage/bridge_split_c*_s*).
-  Delete after the split batch lands green. Gate mirror: .oma/scratch/
-  gate_kill_t57.lean (regenerate: python gen_gate_assembly_t57.py full;
-  imports fixed t67; dispatch rewrite for split modules = NEXT work item:
-  k = r/3167, s = (r%3167)/400, loc = r%400; per-sub chunkmatch decides
-  (256 small lemmas replace the 32 big ones)).
+- Gate mirror: .oma/scratch/gate_kill_t57.lean (regenerate: python
+  gen_gate_assembly_t57.py full; imports fixed t67; dispatch rewrite for
+  split modules = NEXT work item: k = r/3167, s = (r%3167)/400, loc = r%400;
+  per-sub chunkmatch decides (256 small lemmas replace the 32 big ones)).
+- t71 CLEANUP round 3: v3 3167-leaf masters DELETED (superseded by the
+  split); stage junk removed (probe_master400 src+olean, canary c0 copy,
+  retired v3 watcher artifacts - logs mirrored to stage_logs_t69);
+  git-rm ~90 old-lane jsons (t3xx censuses, bandC, closed-lane verdicts) +
+  unsloth-tmp t3xx duplicates. scratch 265->106 MB. All in git history.
+  NOTE: the 256 bridge_split SOURCE files in scratch_stage (~140 MB) are
+  deletable AFTER the batch lands green (regenerable: gen split mode).
 - t69 CLEANUP round 2 (commit 7b700212401): rm 17MB stray git-index temp
   (.oma/batch-index.ipVXjd, untracked); git-rm superseded t276 probes
   (probe_fold_100000 / probe_stress100k_data, 20MB), t37 lane manifests +

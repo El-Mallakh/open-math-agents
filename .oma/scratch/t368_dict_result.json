@@ -1,8 +1,0 @@
-{
- "ID_DIFF_zero": true,
- "ID_SUM_zero": true,
- "xDiff": "-2*a**2 + 2*b**2",
- "yDiff": "-2*a**2*b + 2*a*b**2 + 2*a - 2*b",
- "xSum": "-2*a**2*b**2 + 2",
- "ySum": "2*a**2*b + 2*a*b**2 + 2*a + 2*b"
-}
