@@ -1,0 +1,5 @@
+[resume 12-20 20:29:18] === resume start (B' 30 only (29 already RC=0 at 11:01), then C, D, E) ===
+[resume 12-20 20:55:14] B' gen_t386_facp_30 RC=0 elapsed=1555s
+[resume 12-20 20:55:14] stage B' done: 32/32 RC=0
+[resume 12-20 20:59:34] stage C done: 0/36 RC=0
+[resume 12-20 20:59:34] parts incomplete - aborting before FacTableAll

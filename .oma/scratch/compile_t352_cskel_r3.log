@@ -1,0 +1,84 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t352_c_skeleton.lean:101:36: warning: Variable name `hX` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t352_c_skeleton.lean:223:69: error: Application type mismatch: The argument
+  h1
+has type
+  #Fa = 2
+but is expected to have type
+  #Fa = 4
+in the application
+  no_442 gp hX b a (Ne.symm hab) Fb Fa (fibsub b) (fibsub a) h2 h1
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t352_c_skeleton.lean:226:40: error: Application type mismatch: The argument
+  Ne.symm hac
+has type
+  c ≠ a
+but is expected to have type
+  b ≠ c
+in the application
+  no_433 gp hX b a c (Ne.symm hab) (Ne.symm hac)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t352_c_skeleton.lean:227:36: error: Application type mismatch: The argument
+  Ne.symm hac
+has type
+  c ≠ a
+but is expected to have type
+  b ≠ c
+in the application
+  fibdisj (Ne.symm hac)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t352_c_skeleton.lean:227:55: error: Application type mismatch: The argument
+  hbc
+has type
+  b ≠ c
+but is expected to have type
+  a ≠ c
+in the application
+  fibdisj hbc
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t352_c_skeleton.lean:228:40: error: Application type mismatch: The argument
+  hab
+has type
+  a ≠ b
+but is expected to have type
+  c ≠ b
+in the application
+  no_433 gp hX c a b (Ne.symm hac) hab
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t352_c_skeleton.lean:229:36: error: Application type mismatch: The argument
+  hab
+has type
+  a ≠ b
+but is expected to have type
+  c ≠ b
+in the application
+  fibdisj hab
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t352_c_skeleton.lean:229:50: error: Application type mismatch: The argument
+  Ne.symm hbc
+has type
+  c ≠ b
+but is expected to have type
+  a ≠ b
+in the application
+  fibdisj (Ne.symm hbc)
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t352_c_skeleton.lean:234:5: warning: Variable name `hbad` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hbad
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OMA.C827.four_distinct_radii' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ class_le_four,
+ no_433,
+ no_442]
+'OMA.C827.bad_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.C827.census3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.C827.c_bad_shape' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ class_le_four,
+ no_433,
+ no_442]

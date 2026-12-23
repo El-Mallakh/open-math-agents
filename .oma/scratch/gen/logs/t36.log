@@ -1,0 +1,4 @@
+[t36 12-21 16:16:24] === start guarded bigcert (t35 reduction consumer) ===
+[t36 12-21 17:46:25] done RC=124
+[t36b 12-21 17:46:36] === start guarded bigcert r2 (4h window) ===
+[t36b 12-21 21:46:37] done RC=124

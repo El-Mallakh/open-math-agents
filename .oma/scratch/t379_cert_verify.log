@@ -1,0 +1,17 @@
+POSITIVE CONTROL OK: leaf solve recovers w=43, equation exact, residue filter passes
+SKELETON SET MATCH: 676 skeletons re-enumerated independently
+  SOUND-DEAD reclass: omega=11 T=[5, 7, 13, 19, 23] m=6 level=4
+  SOUND-DEAD reclass: omega=12 T=[5, 7, 13, 17] m=8 level=6
+  SOUND-DEAD reclass: omega=12 T=[5, 7, 13, 19] m=8 level=5
+  SOUND-DEAD reclass: omega=12 T=[5, 7, 13, 19, 37] m=7 level=5
+  SOUND-DEAD reclass: omega=12 T=[5, 7, 13, 23, 37] m=7 level=4
+  SOUND-DEAD reclass: omega=12 T=[5, 7, 17, 19, 23] m=7 level=5
+  SOUND-DEAD reclass: omega=13 T=[5, 7, 13] m=10 level=3
+  SOUND-DEAD reclass: omega=13 T=[5, 7, 13, 23] m=9 level=7
+  SOUND-DEAD reclass: omega=13 T=[5, 7, 13, 37] m=9 level=4
+  SOUND-DEAD reclass: omega=13 T=[5, 7, 17, 19] m=9 level=5
+  SOUND-DEAD reclass: omega=13 T=[5, 7, 17, 23] m=9 level=4
+  SOUND-DEAD reclass: omega=13 T=[5, 7, 17, 19, 37] m=8 level=6
+  SOUND-DEAD reclass: omega=13 T=[5, 7, 17, 23, 37] m=8 level=5
+VERIFY: death_pair=623 cap_dead=5 sound_dead_reclass=13 dfs=35 (nodes=559077) m3_brute_solutions=0 TOTAL_SOLUTIONS=0
+ALL CHECKS PASSED in 909.7s -- BAND-C k=2 (m>=3) CERTIFICATE VERIFIED

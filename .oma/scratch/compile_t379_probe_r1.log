@@ -1,0 +1,115 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:5:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:5:67: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dvd ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:5:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 2
+numerals are polymorphic in Lean, but the numeral `2` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:5:80: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dvd ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:6:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℕ ℕ ?m.24
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:5:84: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul Nat ℕ ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:7:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℕ ℕ ?m.35
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:7:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dvd ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:7:29: error(lean.unknownIdentifier): Unknown identifier `dvd_mul_of_dvd_left`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:8:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dvd ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:8:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul Nat ℕ ?m.53
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:8:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub ℕ Nat ?m.54
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:8:39: error(lean.unknownIdentifier): Unknown identifier `dvd_mul_of_dvd_left`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:9:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dvd ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:9:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul Nat ℕ ?m.77
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:9:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub ℕ Nat ?m.78
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:10:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:10:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dvd ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:10:22: error(lean.unknownIdentifier): Unknown identifier `dvd_add_right`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:11:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:11:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:11:39: error: Expected type must not contain metavariables
+  0 < ?m.104
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:17:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul Nat ℕ ?m.26
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:17:50: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub ℕ Nat Nat
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:18:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 85085
+numerals are polymorphic in Lean, but the numeral `85085` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:18:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 46080
+numerals are polymorphic in Lean, but the numeral `46080` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:18:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 5
+numerals are polymorphic in Lean, but the numeral `5` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

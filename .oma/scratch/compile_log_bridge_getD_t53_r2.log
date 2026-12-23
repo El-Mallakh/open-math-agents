@@ -1,0 +1,2 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_getD_t53.lean:24:27: error(lean.unknownIdentifier): Unknown constant `List.getD_append`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_getD_t53.lean:26:27: error(lean.unknownIdentifier): Unknown constant `List.getD_append_right`

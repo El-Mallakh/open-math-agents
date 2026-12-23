@@ -1,0 +1,49 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:131:2: error: Invalid alternative name `nil`: Expected `zero` or `succ`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:132:2: error: Invalid alternative name `cons`: Expected `zero` or `succ`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:130:2: error: Alternative `zero` has not been provided
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:130:2: error: Alternative `succ` has not been provided
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:183:4: error: Type mismatch: After simplification, term
+  hm
+ has type
+  (Option.map (fun x => ↑x) ynat[e]?).getD 0 = ↑(ynat[e]?.getD 0)
+but is expected to have type
+  (List.flatMap (fun a => [↑a]) ynat)[e]?.getD 0 = ↑(ynat[e]?.getD 0)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:188:64: error: unsolved goals
+q : ℕ
+⊢ List.map (Prod.fst ∘ fun e => (e, ↑(yAt e))) (nodeIdx q) = nodeIdx q
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:213:23: error: Tactic `decide` failed for proposition
+  W 0 ≤ (List.map Prod.snd (inc 0)).sum + kap 0
+because its `Decidable` instance
+  (W 0).instDecidableLe ((List.map Prod.snd (inc 0)).sum + kap 0)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLe`, reduction got stuck at the `Decidable` instance
+  match ((List.map Prod.snd (inc 0)).sum + kap 0).blt (W 0), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:213:23: error: Tactic `decide` failed for proposition
+  W 1 ≤ (List.map Prod.snd (inc 1)).sum + kap 1
+because its `Decidable` instance
+  (W 1).instDecidableLe ((List.map Prod.snd (inc 1)).sum + kap 1)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLe`, reduction got stuck at the `Decidable` instance
+  match ((List.map Prod.snd (inc 1)).sum + kap 1).blt (W 1), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:213:23: error: Tactic `decide` failed for proposition
+  W 2 ≤ (List.map Prod.snd (inc 2)).sum + kap 2
+because its `Decidable` instance
+  (W 2).instDecidableLe ((List.map Prod.snd (inc 2)).sum + kap 2)
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, and `Rat.instDecidableLe`, reduction got stuck at the `Decidable` instance
+  match ((List.map Prod.snd (inc 2)).sum + kap 2).blt (W 2), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯

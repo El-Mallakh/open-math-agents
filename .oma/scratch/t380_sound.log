@@ -1,0 +1,59 @@
+  control leaf recovered: ([2], 43, 47)
+POSITIVE CONTROL OK: m=3 planted [41, 43, 47], C=16741 D2=17950 caps=[42, 43], found 1 sol(s)
+  control leaf recovered: ([3], 47, 53)
+POSITIVE CONTROL OK: m=4 planted [41, 43, 47, 53], C=14897 D2=16280 caps=[44, 46, 48], found 1 sol(s)
+cap_dead OK: omega=10 T=[5, 7, 13, 17, 19] m=5 dead_level(certgen)=1 sound-dead levels=[0, 1, 2, 3]
+cap_dead OK: omega=11 T=[5, 7, 13, 17, 37] m=6 dead_level(certgen)=1 sound-dead levels=[0, 1, 2, 3, 4]
+cap_dead OK: omega=12 T=[5, 7, 13, 23] m=8 dead_level(certgen)=1 sound-dead levels=[0, 1, 2, 3, 4, 5, 6]
+cap_dead OK: omega=13 T=[5, 7, 19, 23] m=9 dead_level(certgen)=1 sound-dead levels=[0, 1, 2, 3, 4, 5, 6, 7]
+cap_dead OK: omega=13 T=[5, 7, 19, 23, 37] m=8 dead_level(certgen)=1 sound-dead levels=[0, 3, 4, 5, 6]
+  dfs ok: omega=10 T=[5, 7, 13, 17, 19, 23] m=4 caps=[51, 56, 69] nodes=10 0.0s
+  dfs ok: omega=10 T=[5, 7, 13, 17, 19, 37] m=4 caps=[41, 42, 43] nodes=2 0.0s
+  dfs ok: omega=10 T=[5, 7, 13, 17, 19, 23, 37] m=3 caps=[60, 80] nodes=6 0.0s
+  dfs ok: omega=11 T=[5, 7, 13, 17, 19] m=6 caps=[48, 50, 53, 57, 61] nodes=10 0.0s
+  dfs ok: omega=11 T=[5, 7, 13, 17, 23] m=6 caps=[44, 46, 47, 48, 47] nodes=5 0.0s
+SOUND-DEAD: omega=11 T=[5, 7, 13, 19, 23] m=6 level=4
+  dfs ok: omega=11 T=[5, 7, 13, 17, 19, 23] m=5 caps=[64, 75, 104, 287] nodes=127 0.0s
+  dfs ok: omega=11 T=[5, 7, 13, 17, 19, 37] m=5 caps=[52, 56, 65, 82] nodes=20 0.0s
+  dfs ok: omega=11 T=[5, 7, 13, 17, 23, 37] m=5 caps=[47, 49, 53, 59] nodes=9 0.0s
+  dfs ok: omega=11 T=[5, 7, 13, 19, 23, 37] m=5 caps=[44, 45, 47, 49] nodes=5 0.0s
+  dfs ok: omega=11 T=[5, 7, 13, 17, 19, 23, 37] m=4 caps=[80, 121, 1914] nodes=88 0.0s
+SOUND-DEAD: omega=12 T=[5, 7, 13, 17] m=8 level=6
+SOUND-DEAD: omega=12 T=[5, 7, 13, 19] m=8 level=5
+  dfs ok: omega=12 T=[5, 7, 13, 17, 19] m=7 caps=[56, 61, 67, 76, 91, 130] nodes=120 0.0s
+  dfs ok: omega=12 T=[5, 7, 13, 17, 23] m=7 caps=[52, 55, 59, 64, 70, 79] nodes=29 0.0s
+  dfs ok: omega=12 T=[5, 7, 13, 17, 37] m=7 caps=[46, 47, 49, 50, 50, 47] nodes=7 0.0s
+  dfs ok: omega=12 T=[5, 7, 13, 19, 23] m=7 caps=[49, 52, 55, 58, 61, 63] nodes=14 0.0s
+SOUND-DEAD: omega=12 T=[5, 7, 13, 19, 37] m=7 level=5
+SOUND-DEAD: omega=12 T=[5, 7, 13, 23, 37] m=7 level=4
+SOUND-DEAD: omega=12 T=[5, 7, 17, 19, 23] m=7 level=5
+  dfs ok: omega=12 T=[5, 7, 13, 17, 19, 23] m=6 caps=[77, 95, 139, 431, 1000000] nodes=2444 0.0s
+  dfs ok: omega=12 T=[5, 7, 13, 17, 19, 37] m=6 caps=[62, 71, 86, 124, 404] nodes=300 0.0s
+  dfs ok: omega=12 T=[5, 7, 13, 17, 23, 37] m=6 caps=[56, 62, 71, 88, 136] nodes=90 0.0s
+  dfs ok: omega=12 T=[5, 7, 13, 19, 23, 37] m=6 caps=[53, 57, 63, 73, 94] nodes=37 0.0s
+  dfs ok: omega=12 T=[5, 7, 17, 19, 23, 37] m=6 caps=[45, 46, 48, 49, 48] nodes=5 0.0s
+  dfs ok: omega=12 T=[5, 7, 13, 17, 19, 23, 37] m=5 caps=[100, 161, 2871, 1000000] nodes=2447 0.1s
+SOUND-DEAD: omega=13 T=[5, 7, 13] m=10 level=3
+  dfs ok: omega=13 T=[5, 7, 13, 17] m=9 caps=[50, 51, 53, 55, 56, 56, 56, 52] nodes=11 0.0s
+  dfs ok: omega=13 T=[5, 7, 13, 19] m=9 caps=[48, 49, 51, 52, 52, 51, 49, 44] nodes=8 0.0s
+SOUND-DEAD: omega=13 T=[5, 7, 13, 23] m=9 level=7
+SOUND-DEAD: omega=13 T=[5, 7, 13, 37] m=9 level=4
+SOUND-DEAD: omega=13 T=[5, 7, 17, 19] m=9 level=5
+SOUND-DEAD: omega=13 T=[5, 7, 17, 23] m=9 level=4
+  dfs ok: omega=13 T=[5, 7, 13, 17, 19] m=8 caps=[64, 71, 81, 96, 122, 195, 1000000] nodes=2089 0.0s
+  dfs ok: omega=13 T=[5, 7, 13, 17, 23] m=8 caps=[59, 64, 71, 80, 94, 119, 239] nodes=449 0.0s
+  dfs ok: omega=13 T=[5, 7, 13, 17, 37] m=8 caps=[52, 55, 59, 62, 66, 70, 78] nodes=28 0.0s
+  dfs ok: omega=13 T=[5, 7, 13, 19, 23] m=8 caps=[57, 60, 66, 72, 81, 94, 133] nodes=154 0.0s
+  dfs ok: omega=13 T=[5, 7, 13, 19, 37] m=8 caps=[50, 52, 55, 58, 60, 61, 62] nodes=14 0.0s
+  dfs ok: omega=13 T=[5, 7, 13, 23, 37] m=8 caps=[47, 49, 50, 51, 52, 50, 47] nodes=8 0.0s
+  dfs ok: omega=13 T=[5, 7, 17, 19, 23] m=8 caps=[49, 51, 54, 56, 57, 58, 57] nodes=11 0.0s
+SOUND-DEAD: omega=13 T=[5, 7, 17, 19, 37] m=8 level=6
+SOUND-DEAD: omega=13 T=[5, 7, 17, 23, 37] m=8 level=5
+  dfs ok: omega=13 T=[5, 7, 13, 17, 19, 23] m=7 caps=[90, 114, 174, 575, 1000000, 1000000] nodes=136133 159.9s
+  dfs ok: omega=13 T=[5, 7, 13, 17, 19, 37] m=7 caps=[73, 85, 108, 165, 606, 1000000] nodes=6124 0.1s
+  dfs ok: omega=13 T=[5, 7, 13, 17, 23, 37] m=7 caps=[66, 75, 89, 118, 205, 1000000] nodes=1524 0.0s
+  dfs ok: omega=13 T=[5, 7, 13, 19, 23, 37] m=7 caps=[62, 69, 79, 98, 141, 496] nodes=606 0.0s
+  dfs ok: omega=13 T=[5, 7, 17, 19, 23, 37] m=7 caps=[52, 56, 60, 66, 73, 84] nodes=36 0.0s
+  dfs ok: omega=13 T=[5, 7, 13, 17, 19, 23, 37] m=6 caps=[120, 202, 3828, 1000000, 1000000] nodes=406107 272.6s
+DONE: dfs=48 -> sound_dead=13, dfs_survivors=35, nodes=559077, 432.7s
+WROTE bandC_k2_soundcaps.json

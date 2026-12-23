@@ -1,0 +1,25 @@
+=== SMOKE (clamped counts) ===
+  (4,3380195,1824768): 10 want 10 OK
+  (4,5437705,2985984): 2 want 2 OK
+  (6,146965,82944): 10 want 10 OK
+  (9,7735,4608): 11 want 11 OK
+  (5,7356895,4105728): 5 want 5 OK
+=== m=7 C=3380195 D=1824768: nodes=136133 (json=136133) 234.8s leaf_solutions=0 maxwidth=499995
+  level_nodes: {0: 1, 1: 12, 2: 85, 3: 603, 4: 5083, 5: 130349}
+  level_width: {0: 50, 1: 410, 2: 2945, 3: 27177, 4: 1032733, 5: 6957247456}
+  scan_leaves(nonempty window): 126509  gap_leaves: 8278
+  gap cross-check vs census: mine=8278 census=8278 equal=True
+  cut states at level 3: 581
+  subtree width: total=6958307366 max=6405758852 mean=11976433 | nodes total=136013 max=32565 | gaps total=8278 max=8090
+  per-state maxw top5: [493184, 494697, 494878, 496852, 499995]
+  (checkpoint)
+=== m=6 C=125067215 D=65691648: nodes=406107 (json=406107) 419.7s leaf_solutions=0 maxwidth=499994
+  level_nodes: {0: 1, 1: 18, 2: 232, 3: 4223, 4: 401633}
+  level_width: {0: 80, 1: 1198, 2: 24640, 3: 3452218, 4: 11487344771}
+  scan_leaves(nonempty window): 398419  gap_leaves: 5965
+  gap cross-check vs census: mine=5965 census=5965 equal=True
+  cut states at level 3: 4180
+  subtree width: total=11490796989 max=2927290536 mean=2748994 | nodes total=405813 max=16584 | gaps total=5965 max=2201
+  per-state maxw top5: [499739, 499788, 499872, 499966, 499994]
+  (checkpoint)
+DONE

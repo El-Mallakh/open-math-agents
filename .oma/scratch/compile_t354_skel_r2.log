@@ -1,0 +1,11 @@
+'OMA.C827.four_distinct_radii' depends on axioms: [propext, Classical.choice, Quot.sound, class_le_four, no_433, no_442]
+'OMA.C827.bad_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.C827.census3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.C827.c_bad_shape' depends on axioms: [propext, Classical.choice, Quot.sound, class_le_four, no_433, no_442]
+'OMA.C827.oldGP_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.C827.no_four_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.C827.no_two_distinct_triples_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.C827.pair_radius_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.C827.fiber_pair_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.C827.fiber_card_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC=0

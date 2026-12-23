@@ -1,0 +1,46 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_getD_t53.lean:17:38: error: Function expected at
+  List.mem_cons_self
+but this term has type
+  ?m.61 ∈ ?m.61 :: ?m.62
+
+Note: Expected a function because this term is being applied to the argument
+  b
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_getD_t53.lean:20:4: error: unsolved goals
+case pos
+d : Nat
+b : List Nat
+t : List (List Nat)
+ih :
+  ∀ (i : Nat),
+    (∀ (b : List Nat), b ∈ t → b.length = 500) →
+      (List.foldr (fun a b => a ++ b) [] t).getD i d = (t.getD (i / 500) []).getD (i % 500) d
+i : Nat
+hl : ∀ (b_1 : List Nat), b_1 ∈ b :: t → b_1.length = 500
+hb : b.length = 500
+ht : ∀ (x : List Nat), x ∈ t → x.length = 500
+hi : i < b.length
+h1 : i / 500 = 0
+h2 : i % 500 = i
+⊢ (b ++ List.foldr (fun a b => a ++ b) [] t)[i]?.getD d = b[i]?.getD d
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_getD_t53.lean:30:14: error(lean.unknownIdentifier): Unknown constant `List.getD_append_eq_right`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_getD_t53.lean:34:36: error: Function expected at
+  ih ?m.313 ht
+but this term has type
+  (List.foldr (fun a b => a ++ b) [] t).getD ?m.313 d = (t.getD (?m.313 / 500) []).getD (?m.313 % 500) d
+
+Note: Expected a function because this term is being applied to the argument
+  h1
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_getD_t53.lean:24:31: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.getD, h1, h2, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/bridge_getD_t53.lean:24:35: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.getD, h1, h2, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

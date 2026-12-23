@@ -1,0 +1,20 @@
+trunk_t37_s11.lean:11:13: warning: This simp argument is unused:
+  Bool.or_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decide_eq_true_eq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+trunk_t37_s11.lean:19:4: error: `simp` made no progress
+trunk_t37_s11.lean:30:78: error: Application type mismatch: The argument
+  hcut_s11
+has type
+  ∀ (f i prev P Q : ℕ) (b : ℕ),
+    (cutSkel_s11 f i prev P Q = do
+        let a ← some b
+        pure ↑a) →
+      (bandCRecDiv 6 146965 82944 f i prev P Q).1 = ↑b
+but is expected to have type
+  ∀ (f i prev P Q : ℕ) (b : Bool), cutSkel_s11 f i prev P Q = some b → (bandCRecDiv 6 146965 82944 f i prev P Q).1 = b
+in the application
+  bandC_elimDiv_via_chunks 6 146965 82944 ?m.13 ?m.14 cutSkel_s11 hcut_s11

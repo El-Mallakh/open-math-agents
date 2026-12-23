@@ -1,0 +1,30 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:175:21: warning: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:223:2: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:230:22: error: Type mismatch
+  List.map yAt (nodeIdx q)
+has type
+  List ℕ
+but is expected to have type
+  ℕ
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:227:57: error: unsolved goals
+case hnat
+S : List ℕ
+hS : ∀ q ∈ S, q < 3
+q : ℕ
+hq : q ∈ S
+hq3 : q < 3
+⊢ sorry
+
+S : List ℕ
+hS : ∀ q ∈ S, q < 3
+q : ℕ
+hq : q ∈ S
+hq3 : q < 3
+hnat : sorry
+⊢ W q ≤ (List.map Prod.snd (inc q)).sum + kap q
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:230:49: error: unexpected token '+'; expected command

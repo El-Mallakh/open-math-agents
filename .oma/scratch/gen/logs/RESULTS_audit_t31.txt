@@ -1,0 +1,2 @@
+audit_count RC=1 elapsed=19s bytes=185
+AUDIT ABORT stage1 RC=1

@@ -1,0 +1,54 @@
+  deepen (7,3380195,1824768) state i=3 prev=47 width=4.254e+07
+  deepen (7,3380195,1824768) state i=3 prev=53 width=6.406e+09
+  deepen (7,3380195,1824768) state i=3 prev=59 width=2.170e+08
+  deepen (7,3380195,1824768) state i=3 prev=53 width=5.018e+07
+  deepen (7,3380195,1824768) state i=3 prev=61 width=3.601e+07
+  deepen (7,3380195,1824768) state i=3 prev=61 width=1.427e+08
+  trunk terminals: 40200, unlisted: 0 (speed-only check)
+  s1: 40200 cut states -> 101 chunks (max width/chunk 1.983e+08, max states/chunk 400)
+  emitted 101 chunk files + trunk (tag s1) in 635.4s
+  deepen (6,125067215,65691648) state i=3 prev=967 width=2.927e+09
+  deepen (6,125067215,65691648) state i=3 prev=971 width=1.680e+09
+  deepen (6,125067215,65691648) state i=3 prev=977 width=9.262e+08
+  deepen (6,125067215,65691648) state i=3 prev=983 width=5.962e+08
+  deepen (6,125067215,65691648) state i=3 prev=991 width=3.799e+08
+  deepen (6,125067215,65691648) state i=3 prev=997 width=2.910e+08
+  deepen (6,125067215,65691648) state i=3 prev=1009 width=1.903e+08
+  deepen (6,125067215,65691648) state i=3 prev=1013 width=1.670e+08
+  deepen (6,125067215,65691648) state i=3 prev=1019 width=1.400e+08
+  deepen (6,125067215,65691648) state i=3 prev=1021 width=1.330e+08
+  deepen (6,125067215,65691648) state i=3 prev=1031 width=1.058e+08
+  deepen (6,125067215,65691648) state i=3 prev=1033 width=1.010e+08
+  deepen (6,125067215,65691648) state i=3 prev=1039 width=9.153e+07
+  deepen (6,125067215,65691648) state i=3 prev=1049 width=7.435e+07
+  deepen (6,125067215,65691648) state i=3 prev=1051 width=7.162e+07
+  deepen (6,125067215,65691648) state i=3 prev=1061 width=6.075e+07
+  deepen (6,125067215,65691648) state i=3 prev=1063 width=5.974e+07
+  deepen (6,125067215,65691648) state i=3 prev=1069 width=5.597e+07
+  deepen (6,125067215,65691648) state i=3 prev=1087 width=4.378e+07
+  deepen (6,125067215,65691648) state i=3 prev=1091 width=4.090e+07
+  deepen (6,125067215,65691648) state i=3 prev=1093 width=4.066e+07
+  deepen (6,125067215,65691648) state i=3 prev=1097 width=3.871e+07
+  deepen (6,125067215,65691648) state i=3 prev=1103 width=3.585e+07
+  deepen (6,125067215,65691648) state i=3 prev=1109 width=3.357e+07
+  deepen (6,125067215,65691648) state i=3 prev=1117 width=3.228e+07
+  deepen (6,125067215,65691648) state i=3 prev=1123 width=3.021e+07
+  deepen (6,125067215,65691648) state i=3 prev=1129 width=2.770e+07
+  deepen (6,125067215,65691648) state i=3 prev=1151 width=2.394e+07
+  deepen (6,125067215,65691648) state i=3 prev=1153 width=2.365e+07
+  deepen (6,125067215,65691648) state i=3 prev=1163 width=2.260e+07
+  deepen (6,125067215,65691648) state i=3 prev=1171 width=2.075e+07
+  deepen (6,125067215,65691648) state i=3 prev=331 width=2.650e+08
+  deepen (6,125067215,65691648) state i=3 prev=337 width=6.589e+07
+  deepen (6,125067215,65691648) state i=3 prev=347 width=2.249e+07
+  deepen (6,125067215,65691648) state i=3 prev=137 width=3.043e+07
+  deepen (6,125067215,65691648) state i=3 prev=127 width=3.531e+07
+  deepen (6,125067215,65691648) state i=3 prev=107 width=3.243e+07
+  deepen (6,125067215,65691648) state i=3 prev=97 width=5.639e+08
+  deepen (6,125067215,65691648) state i=3 prev=239 width=3.291e+08
+  deepen (6,125067215,65691648) state i=3 prev=241 width=1.075e+08
+  deepen (6,125067215,65691648) state i=3 prev=151 width=2.536e+08
+  trunk terminals: 136902, unlisted: 0 (speed-only check)
+  s2: 136902 cut states -> 346 chunks (max width/chunk 2.000e+08, max states/chunk 400)
+  emitted 346 chunk files + trunk (tag s2) in 995.6s
+MANIFEST_DONE

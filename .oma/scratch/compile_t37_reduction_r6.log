@@ -1,0 +1,22 @@
+t37_split_reduction_t37.lean:156:26: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+t37_split_reduction_t37.lean:159:18: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+t37_split_reduction_t37.lean:160:18: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+t37_split_reduction_t37.lean:158:18: warning: Unused tactic linter: `apply bandCRecCut_listAux` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+t37_split_reduction_t37.lean:159:18: warning: Unused tactic linter: `intro x _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+t37_split_reduction_t37.lean:160:18: warning: Unused tactic linter: `exact ih (i + 1) x (P * x) (Q * (x - 1))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

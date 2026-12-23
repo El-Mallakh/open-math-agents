@@ -1,0 +1,66 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:49:43: error: Tactic `rfl` failed: The left-hand side
+  incChunk0.all okInc
+is not definitionally equal to the right-hand side
+  true
+
+⊢ incChunk0.all okInc = true
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:53:31: error(lean.invalidField): Invalid field `snd`: The environment does not contain `List.snd`, so it is not possible to project the field `snd` from an expression
+  []
+of type `List ?m.9`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:53:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership ?m.4 (ℕ × List (ℕ × ℕ))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:55:47: error: Tactic `rfl` failed: The left-hand side
+  incChunk0.all okInc
+is not definitionally equal to the right-hand side
+  true
+
+q✝ : ℕ
+hq✝ : q✝ < incChunk0.length
+q : ℕ × ℕ
+hq : sorry
+⊢ incChunk0.all okInc = true
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:56:35: error: Application type mismatch: The argument
+  q
+has type
+  ℕ × ℕ
+but is expected to have type
+  ℕ
+in the application
+  incChunk0.getD q
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:57:34: error(lean.unknownIdentifier): Unknown constant `List.getD_mem`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:76:24: error(lean.unknownIdentifier): Unknown constant `Bool.and_iff.mp`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:77:42: error(lean.unknownIdentifier): Unknown constant `Bool.and_iff.mp`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:78:29: error: Application type mismatch: The argument
+  hab
+has type
+  a < b
+but is expected to have type
+  ∀ a' ∈ b :: t, a < a'
+in the application
+  List.Pairwise.cons hab
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:73:2: error: Type mismatch
+  List.Pairwise.nil
+has type
+  List.Pairwise ?m.21 []
+but is expected to have type
+  List.Pairwise (fun x1 x2 => x1 < x2) [head✝]
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:81:44: error: Type mismatch
+  fun x x_1 h => Nat.ne_of_lt h
+has type
+  ∀ (x : a✝ < b✝) (x_1 : ?m.24 x), ?m.25 x x_1 < ?m.26 x x_1 → ?m.25 x x_1 ≠ ?m.26 x x_1
+but is expected to have type
+  a✝ < b✝ → a✝ ≠ b✝
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:88:4: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:93:10: error: typeclass instance problem is stuck
+  CharZero ?m.15
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and second type arguments to `CharZero` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more in

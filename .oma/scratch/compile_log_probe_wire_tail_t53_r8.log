@@ -1,0 +1,23 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:175:21: warning: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:220:69: error: unsolved goals
+q : ℕ
+⊢ List.map (Prod.snd ∘ fun e => (e, ↑(yAt e))) (nodeIdx q) = List.map (fun e => ↑(yAt e)) (nodeIdx q)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:229:26: error: Invalid argument name `R` for function `Nat.cast_le`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `α`: R̵α̲
+  • `m`: R̵m̲
+  • `n`: R̵n̲
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_tail_t53.lean:224:57: error: unsolved goals
+S : List ℕ
+hS : ∀ q ∈ S, q < 3
+q : ℕ
+hq : q ∈ S
+hq3 : q < 3
+hnat : cAt q ≤ (List.map yAt (nodeIdx q)).sum + zAt q
+⊢ W q ≤ (List.map Prod.snd (inc q)).sum + kap q

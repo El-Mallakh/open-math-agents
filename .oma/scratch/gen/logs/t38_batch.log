@@ -1,0 +1,6 @@
+T37 chunk batch: total=447 done=0 remaining=447
+CHUNKS37_DONE
+    447 RC=1
+done_count=0 / total=447
+TRUNKS_GATED: 447 chunks not yet green (rerun this script to resume)
+T37_BATCH_DONE

@@ -1,0 +1,6 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_t379.lean:12:21: error: Type mismatch
+  (dvd_add_right ?m.122).mp ?m.125
+has type
+  @Dvd.dvd ?m.117 semigroupDvd ?m.119 ?m.121
+but is expected to have type
+  @Dvd.dvd ℕ Nat.instDvd p 1

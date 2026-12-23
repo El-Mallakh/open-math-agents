@@ -1,0 +1,23 @@
+FULL mode: 31131 root primes
+round 1: done=31131 ok=31131 pending=28864 elapsed=60s
+round 2: done=59995 ok=59995 pending=16805 elapsed=73s
+round 3: done=76800 ok=76800 pending=7230 elapsed=76s
+round 4: done=84030 ok=84030 pending=2500 elapsed=77s
+round 5: done=86530 ok=86530 pending=712 elapsed=78s
+round 6: done=87242 ok=87242 pending=178 elapsed=79s
+round 7: done=87420 ok=87420 pending=38 elapsed=80s
+round 8: done=87458 ok=87458 pending=6 elapsed=81s
+round 9: done=87464 ok=87464 pending=1 elapsed=82s
+round 10: done=87465 ok=87465 pending=0 elapsed=82s
+{
+ "roots": 31131,
+ "closure": 87465,
+ "rounds": 10,
+ "cert_ok": 87465,
+ "failures": [],
+ "missing_sub_certs": [],
+ "verify_failures": [],
+ "elapsed_s": 85.7,
+ "max_bits": 123
+}
+wrote C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\t383_pratt_certs.json

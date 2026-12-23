@@ -1,0 +1,10 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/probe_wire_t51.lean:125:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(s + kz)
+in the target expression
+  ↑c ≤ ↑s + ↑kz
+
+c s kz : ℕ
+h : c ≤ s + kz
+h2 : ↑c ≤ ↑s + ↑kz
+e : ↑(s + kz) = ↑s + ↑kz
+⊢ ↑c ≤ ↑s + ↑kz

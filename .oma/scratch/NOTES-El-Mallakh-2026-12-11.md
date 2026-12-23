@@ -9947,3 +9947,53 @@ tool-budget-exhausted turns - honest back-log marker.)
   plan; (2) exp-bound tactic: first try norm_num on the exact rational, else
   truncation bound; (3) wire kill_all_small as the all-small branch of
   rigid_kill_m -> H1 leaf -> r-compile -> PR.
+
+## Turn 65 (2026-12-23 01:20) - Overnight verdicts: canary OOM, tail cascade fixed, watcher xargs bug, mathlib cache corruption
+Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). No new kernel
+successes overnight; three failure classes diagnosed and banked, one file fixed.
+
+- **Canary r2 verdict: FAILED (OOM).** canary_c1_t57.lean (full 3167-leaf
+  by_cases dispatch master, 4.6 MB) ran 37m39s, climbed past 76 GB RSS on a
+  128 GB box (free RAM hit 0.4 GB), died `std::bad_alloc`, RC=127
+  (scratch_stage/canary_c1_r2.log). The probe ladder passed only because the
+  probes were small; ONE tactic tree with 3167 leaves + per-leaf norm_num
+  subproofs is pathological in elaborator memory.
+  - LESSON: the 32 masters need a lighter body - split each chunk's dispatch
+    into per-500-block segment theorems (each a small by_cases tree) + one
+    shallow assembly lemma, matching the banked chunking lesson (data-size
+    scaling applies to TACTIC DEPTH too, not just kernel recursion). Do NOT
+    re-stage 32 x 4.6 MB tree masters as-is; they will each OOM.
+- **Tail r2: parse fix landed but r2 ran a STALE copy (race with the watcher)
+  and hit the real blocker anyway.** Root error: LCNF compiler deterministic
+  timeout (200k heartbeats) on `def a2indivT56` (5 records, ~14k-element list
+  literals) -> the def is marked noncomputable -> cascade: rc00, recChunks,
+  recAt, nodeIdx, inc, W, kap all `lean.dependsOnNoncomputable` (7 errors),
+  plus 3x max-recursion-depth in the proof region and 1 rewrite-miss / 1
+  unsolved-goals. RC=139.
+  - FIX APPLIED (repo + /c/fc copies): file-level `set_option maxHeartbeats
+    400000000` + `set_option maxRecDepth 2000000` right after the imports
+    (per-def `... in` options only covered sortedLt; the giant literal defs
+    ran at defaults). The `⟩` anonymous-constructor fix from t64 is in both
+    copies (r2 log still showed 'unexpected token at' because the watcher had
+    staged the pre-fix file at 00:15).
+  - NEXT for tail r3: recompile the fixed file as the SOLE heavy job; expect
+    the LCNF errors gone; then attack the 3 recursion-depth errors (proof
+    region) by chunking the 285-case rcases the same way.
+- **full32 watcher: xargs word-split bug.** `xargs -P 3 -L 1 bash -c 'stage_one
+  "$0" "$1"'` splits paths on spaces -> all 34 cp's got '/c/Users/George/
+  Documents/Unsloth' + the remainder -> 34x CPCOPY_FAIL, FULL32DONE written
+  with zero staging. Script fixed to a quoted while-read loop. Re-run only
+  AFTER the master redesign (pointless to stage OOM-bound masters).
+- **Decide probe t65: corrupted mathlib package olean.** RC=1 at 00:02:
+  `failed to read file ...\.lake\packages\mathlib\.lake\build\lib\lean\
+  Mathlib\Combinatorics\SimpleGraph\CycleGraph.olean.private`. Probable
+  collateral of the OOM storm (interrupted write). NOTE: tail r2 at 00:15-00:20
+  imported Mathlib fine -> corruption is module-specific (CycleGraph not in the
+  tail's closure). Repair before the next decide probe: `lake exe cache get`
+  (restore pinned v4.33.1 artifacts) or delete + re-cache that package build.
+- **Memory-wall accounting:** 128 GB total; ONE heavy job at a time now.
+  Heavy-job order when RAM is free: tail r3 (fixed) -> decide probe (after
+  cache repair) -> redesigned masters.
+- NEXT: (1) master body redesign (segment theorems + shallow assembly), then
+  re-stage 32; (2) tail r3 on fixed file; (3) `lake exe cache get`, re-run
+  probe_decide_t65; (4) gate compile per t64 inline plan once masters land.

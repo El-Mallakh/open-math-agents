@@ -1,0 +1,37 @@
+chunk_t37_s11_0000.lean:4:2: error: Type mismatch
+  (1, 4, 53, 4391633, 4018560)
+has type
+  ℕ × ℕ × ℕ × ℕ × ℕ
+but is expected to have type
+  List (ℕ × ℕ × ℕ × ℕ × ℕ)
+chunk_t37_s11_0000.lean:5:2: error: unexpected token ','; expected command
+chunk_t37_s11_0000.lean:22:51: error: Application type mismatch: The argument
+  s.2.2.2
+has type
+  ℕ × ℕ
+but is expected to have type
+  ℕ
+in the application
+  bandCRecDivG 6 146965 82944 s.1 s.2.1 s.2.2.1 s.2.2.2
+chunk_t37_s11_0000.lean:23:13: warning: declaration uses `sorry`
+chunk_t37_s11_0000.lean:23:37: warning: This simp argument is unused:
+  List.mem_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tab_chunk_t37_s11_0000, List.not_mem_nil, or_false] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+chunk_t37_s11_0000.lean:23:52: warning: This simp argument is unused:
+  List.not_mem_nil
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tab_chunk_t37_s11_0000, List.mem_cons, or_false] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+chunk_t37_s11_0000.lean:23:70: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tab_chunk_t37_s11_0000, List.mem_cons, List.not_mem_nil] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

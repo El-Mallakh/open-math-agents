@@ -1,0 +1,66 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t359_spread_kill.lean:209:66: error: Invalid projection: Index `3` is invalid for this structure; it must be between 1 and 2
+
+Note: The expression
+  hT1
+has type
+  sqdist c1 p0 = R ∧ sqdist c1 p1 = R ∧ sqdist c1 p3 = R
+which has only 2 fields
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t359_spread_kill.lean:210:62: error: Application type mismatch: The argument
+  hT1.right
+has type
+  sqdist c1 p1 = R ∧ sqdist c1 p3 = R
+but is expected to have type
+  sqdist c1 p1 = R
+in the application
+  ⟨hT1.left, hT1.right⟩
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t359_spread_kill.lean:217:66: error: Invalid projection: Index `3` is invalid for this structure; it must be between 1 and 2
+
+Note: The expression
+  hT2
+has type
+  sqdist c2 p0 = R ∧ sqdist c2 p2 = R ∧ sqdist c2 p3 = R
+which has only 2 fields
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t359_spread_kill.lean:218:62: error: Application type mismatch: The argument
+  hT2.right
+has type
+  sqdist c2 p2 = R ∧ sqdist c2 p3 = R
+but is expected to have type
+  sqdist c2 p2 = R
+in the application
+  ⟨hT2.left, hT2.right⟩
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t359_spread_kill.lean:225:31: error: Application type mismatch: The argument
+  hT1.right
+has type
+  sqdist c1 p1 = R ∧ sqdist c1 p3 = R
+but is expected to have type
+  sqdist c1 p1 = R
+in the application
+  And.intro hT1.right
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t359_spread_kill.lean:225:62: error: Invalid projection: Index `3` is invalid for this structure; it must be between 1 and 2
+
+Note: The expression
+  hT1
+has type
+  sqdist c1 p0 = R ∧ sqdist c1 p1 = R ∧ sqdist c1 p3 = R
+which has only 2 fields
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t359_spread_kill.lean:225:49: error: Type mismatch
+  hT2.right
+has type
+  sqdist c2 p2 = R ∧ sqdist c2 p3 = R
+but is expected to have type
+  sqdist c2 p2 = R
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t359_spread_kill.lean:226:45: error: Invalid projection: Index `3` is invalid for this structure; it must be between 1 and 2
+
+Note: The expression
+  hT1
+has type
+  sqdist c1 p0 = R ∧ sqdist c1 p1 = R ∧ sqdist c1 p3 = R
+which has only 2 fields
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t359_spread_kill.lean:226:60: error: Invalid projection: Index `3` is invalid for this structure; it must be between 1 and 2
+
+Note: The expression
+  hT2
+has type
+  sqdist c2 p0 = R ∧ sqdist c2 p2 = R ∧ sqdist c2 p3 = R
+which has only 2 fields
+'OMA.T359.no_spread_A_fiber' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

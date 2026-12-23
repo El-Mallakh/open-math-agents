@@ -1,0 +1,65 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_t384_kit.lean:139:54: error: Application type mismatch: The argument
+  hres
+has type
+  a ^ k % p = v
+but is expected to have type
+  a ^ k % p = 0
+in the application
+  dvd_of_mod_eq_zero hres
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_t384_kit.lean:155:56: error: Type mismatch
+  div_add_mod ?m.422 ?m.423
+has type
+  ?m.423 * (?m.422 / ?m.423) + ?m.422 % ?m.423 = ?m.422
+but is expected to have type
+  a ^ k / p * p + a ^ k % p = a ^ k
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_t384_kit.lean:170:2: error: unsolved goals
+case refine_2.inl
+q : ℕ
+hq : q ∣ 8846882400486017455380964652337821473 - 1
+hq' : Nat.Prime q
+hfac : q ∣ 2 ^ 5 * 3 * 3226492703761 * 28561981528004408409187
+h : q ∣ 2 ^ 5 * 3 * 3226492703761
+⊢ (5 ^ ((8846882400486017455380964652337821473 - 1) / q) - 1).Coprime 8846882400486017455380964652337821473
+
+case refine_2.inr
+q : ℕ
+hq : q ∣ 8846882400486017455380964652337821473 - 1
+hq' : Nat.Prime q
+hfac : q ∣ 2 ^ 5 * 3 * 3226492703761 * 28561981528004408409187
+h : q ∣ 28561981528004408409187
+⊢ (5 ^ ((8846882400486017455380964652337821473 - 1) / q) - 1).Coprime 8846882400486017455380964652337821473
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_t384_kit.lean:175:6: error: unexpected identifier; expected command
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_t384_kit.lean:205:2: error: unsolved goals
+case refine_2.inl
+q : ℕ
+hq : q ∣ 2197840784473 - 1
+hq' : Nat.Prime q
+hfac : q ∣ 2 ^ 3 * 3 ^ 3 * 41 ^ 2 * 677 * 8941
+h : q ∣ 2 ^ 3 * 3 ^ 3 * 41 ^ 2 * 677
+⊢ (7 ^ ((2197840784473 - 1) / q) - 1).Coprime 2197840784473
+
+case refine_2.inr
+q : ℕ
+hq : q ∣ 2197840784473 - 1
+hq' : Nat.Prime q
+hfac : q ∣ 2 ^ 3 * 3 ^ 3 * 41 ^ 2 * 677 * 8941
+h : q ∣ 8941
+⊢ (7 ^ ((2197840784473 - 1) / q) - 1).Coprime 2197840784473
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_t384_kit.lean:210:6: error: unexpected identifier; expected command
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_t384_kit.lean:247:2: error: unsolved goals
+case refine_2.inl
+q : ℕ
+hq : q ∣ 5641 - 1
+hq' : Nat.Prime q
+hfac : q ∣ 2 ^ 3 * 3 * 5 * 47
+h : q ∣ 2 ^ 3 * 3 * 5
+⊢ (14 ^ ((5641 - 1) / q) - 1).Coprime 5641
+
+case refine_2.inr
+q : ℕ
+hq : q ∣ 5641 - 1
+hq' : Nat.Prime q
+hfac : q ∣ 2 ^ 3 * 3 * 5 * 47
+h : q ∣ 47
+⊢ (14 ^ ((5641 - 1) / q) - 1).Coprime 5641
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\.oma\scratch\probe_t384_kit.lean:252:6: error: unexpected identifier; expected command

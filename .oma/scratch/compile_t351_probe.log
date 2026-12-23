@@ -1,0 +1,32 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t351_kernel_probe.lean:29:24: error: Application type mismatch: The argument
+  Eq.symm e2
+has type
+  T2 = T1 ∩ T2
+but is expected to have type
+  T1 = ?m.111
+in the application
+  Eq.trans e1 (Eq.symm e2)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t351_kernel_probe.lean:36:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dist P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t351_kernel_probe.lean:40:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dist P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t351_kernel_probe.lean:40:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dist P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t351_kernel_probe.lean:42:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dist P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t351_kernel_probe.lean:54:50: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dist P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t351_kernel_probe.lean:56:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Dist P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

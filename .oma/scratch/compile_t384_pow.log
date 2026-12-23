@@ -1,0 +1,6 @@
+bandEnumPowAux_dvd : ∀ (acc : ℕ) (pe : List (ℕ × ℕ)) {d : ℕ},
+  d ∈ bandEnumPowAux acc pe → d ∣ acc * (List.map (fun x => x.1 ^ x.2) pe).prod
+bandEnumPow_complete : ∀ (pe : List (ℕ × ℕ)),
+  (∀ (q e : ℕ), (q, e) ∈ pe → Nat.Prime q) → ∀ (d : ℕ), d ∣ (List.map (fun x => x.1 ^ x.2) pe).prod → d ∈ bandEnumPow pe
+bandEnumPowAux_map_mul : ∀ (acc : ℕ) (rest : List (ℕ × ℕ)),
+  bandEnumPowAux acc rest = List.map (fun x => acc * x) (bandEnumPowAux 1 rest)
