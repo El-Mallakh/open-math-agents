@@ -66,14 +66,19 @@ def tree(sel, lo, w, ind, out):
     out.append(i + dot + " have hR" + str(t) + " : " + str(mid) + " " + LE + " i := by omega\n")
     tree(sel, mid, lo + w - mid, ind + 2, out)
 
-def chunk_file(k, sel, total_note):
+def chunk_file(k, sel, total_note, ns=None):
     n = len(sel)
+    # t69 split mode: ns overrides the namespace (OMA.SplitCKSj) so one logical
+    # chunk can be sharded into <=400-leaf sub-files (canary v3 OOM: 3167
+    # standalone leaves/file still accumulate ~57+ GB; probe400 = RC=0, 4m05s,
+    # 7.1 GB peak, 22.8 MB olean - the calibrated unit).
+    nsname = ns if ns is not None else "OMA.MasterC" + str(k)
     out = []
     out.append(lemma.rstrip("\n") + "\n\n")
     out.append("-- t57/v2 GENERATED (gen_bridge_master32_t57.py) chunk " + str(k) + "/" + str(N - 1) + ": "
                + str(n) + " instances (" + total_note + "). Named index-based master, balanced dispatch tree.\n"
                + "-- Bodies verbatim from gen_bridge_full32_t276.py (each RC=0 at t276).\n\n")
-    out.append("namespace OMA.MasterC" + str(k) + "\n\n")
+    out.append("namespace " + nsname + "\n\n")
     qs = ", ".join(str(p[0]) for p in sel)
     cs = ", ".join(str(p[4]) for p in sel)
     out.append("set_option maxRecDepth 4000000 in\n")
@@ -101,15 +106,42 @@ def chunk_file(k, sel, total_note):
     out.append("  simp only [List.mem_range] at hi\n")
     _ctr[0] = 0
     tree(sel, 0, n, 2, out)
-    out.append("\nend OMA.MasterC" + str(k) + "\n")
+    out.append("\nend " + nsname + "\n")
     return "".join(out)
 
 mode = sys.argv[1] if len(sys.argv) > 1 else "smoke"
-if mode == "smoke":
+if mode == "probe":
+    # t69: file-split sizing probe - canary v3 OOM'd at 3167 standalone leaves
+    # (environment accumulates per declaration); N calibrates leaves/file.
+    nn = int(sys.argv[2])
+    sel = primes[:nn]
+    txt = chunk_file(0, sel, "PROBE: first " + str(nn))
+    open(STAGE + "/probe_master" + str(nn) + "_t69.lean", "w", encoding="utf-8").write(txt)
+    print("wrote probe_master" + str(nn) + "_t69.lean", len(sel))
+elif mode == "smoke":
     sel = primes[:3]
     txt = chunk_file(0, sel, "SMOKE: 3 hardest")
     open(STAGE + "/master_probe2_t57.lean", "w", encoding="utf-8").write(txt)
     print("wrote master_probe2_t57.lean", len(sel))
+elif mode == "split":
+    # t69: shard every logical chunk into <=400-leaf sub-files, global order
+    # preserved: global index = k*per_chunk + j*blk + i (gate maps via plistAt).
+    blk = 400
+    per_chunk = (len(primes) + N - 1) // N
+    total_files = 0
+    for k in range(N):
+        base = k * per_chunk
+        chunk = primes[base:base + per_chunk]
+        nsub = (len(chunk) + blk - 1) // blk
+        for j in range(nsub):
+            sel = chunk[j * blk:(j + 1) * blk]
+            hard = sum(1 for p in sel if p[1] >= 5)
+            ns = "OMA.SplitC" + str(k) + "S" + str(j)
+            txt = chunk_file(k, sel, str(hard) + " hard, n>=5", ns=ns)
+            out = STAGE + "/bridge_split_c" + str(k) + "_s" + str(j) + "_t276.lean"
+            open(out, "w", encoding="utf-8").write(txt)
+            total_files += 1
+    print("split files:", total_files, "total nodes:", len(primes), "per_chunk:", per_chunk, "blk:", blk)
 elif mode == "full":
     only = int(sys.argv[2]) if len(sys.argv) > 2 else None
     per = (len(primes) + N - 1) // N

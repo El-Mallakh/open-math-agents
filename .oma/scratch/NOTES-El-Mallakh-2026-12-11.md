@@ -7,16 +7,24 @@
 - REDUCTION MERGED: PR lefttosolve2#336918 (H1 large-factor gate + H2 gated
   core, zero-sorry wire). Leaf closes when BOTH steps close. Step H1 registered
   on the desk; takeable when sync catches up (desk/next said not_found at t66).
-- IN FLIGHT (background tasks, resumable):
-  * tail r3: bg-hhqp7nmm -> scratch_stage/stage_tail3.log (gate prerequisite;
-    ~until 22:19). On RC=0: #print axioms check.
-  * canary v3 master c0: bg-sqqypzg8 -> scratch_stage/canary_c0_v3_stage.log
-    (v3 = standalone leaf theorems; RSS bounded 3.2 GB vs v2 76 GB OOM).
-  * batch watcher: bg-c86hejz7 -> stage_masters_v3.sh; auto-stages all 32
-    masters at -P 3 on canary RC=0; resumable via scratch_stage/masters_v3.done.
-- v3 masters (32x, .oma/scratch/bridge_full32_c*_t276.lean, UNTRACKED 128 MB):
-  delete AFTER BATCH_ALL_DONE. Gate mirror: .oma/scratch/gate_kill_t57.lean
-  (regenerate: python gen_gate_assembly_t57.py full; imports fixed t67).
+- IN FLIGHT (t70 update):
+  * tail r4: bg-5ty6nzm6 -> scratch_stage/stage_tail4{,_lean}.log (three fixes
+    in: angle-bracket close at the ZQchunks refine, all_getD rewritten
+    self-contained (v4.33.1 getD/get signature drift), cast_sum rewritten
+    (monadic do-display blocked the simp pattern)). Clean at 25 min - first
+    run past line 142. On RC=0: #print axioms check.
+  * split-master batch: bg-zs24p5pp -> batch_split.sh, 256 files (32 chunks x
+    8 subs of <=400 leaves, OMA.SplitCKSj namespaces), -P 4, resumable via
+    scratch_stage/batch_split.done, ETA ~4.5-6 h. Calibration: probe400 RC=0
+    4m05s / 7.1 GB peak / 22.8 MB olean; import probe RC=0 12.8 s (#check of
+    a split master works - gate imports stay cheap per module).
+- v3 3167-leaf masters (32x, .oma/scratch/bridge_full32_c*_t276.lean, UNTRACKED
+  128 MB): SUPERSEDED by the 256-file split (scratch_stage/bridge_split_c*_s*).
+  Delete after the split batch lands green. Gate mirror: .oma/scratch/
+  gate_kill_t57.lean (regenerate: python gen_gate_assembly_t57.py full;
+  imports fixed t67; dispatch rewrite for split modules = NEXT work item:
+  k = r/3167, s = (r%3167)/400, loc = r%400; per-sub chunkmatch decides
+  (256 small lemmas replace the 32 big ones)).
 - t69 CLEANUP round 2 (commit 7b700212401): rm 17MB stray git-index temp
   (.oma/batch-index.ipVXjd, untracked); git-rm superseded t276 probes
   (probe_fold_100000 / probe_stress100k_data, 20MB), t37 lane manifests +
@@ -802,3 +810,46 @@ t66 spec ("do it"): segment-master redesign implemented, verified, canary launch
   (serial-per-worker, resumable, RC=0 keys); (3) gate decide round; (4) tail r3
   RC -> #print axioms; (5) desk re-check for step H1 takeability -> submit
   H1 proof when the gate lands.
+
+## Turn 70 (2026-12-23 18:30) - Canary v3 FAILED (OOM again) -> split architecture calibrated + batched; tail r4 fixes in flight
+Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5).
+
+- **Canary v3 verdict: FAILED.** RC=127 std::bad_alloc at 27 min (16:58:55).
+  LESSON (banked): standalone-leaf theorems did NOT fix it - the elaborator
+  environment accumulates across declarations within a FILE; 3167 heavy
+  norm_num proof terms is too many per module regardless of split. The unit
+  of certification must shrink, not just the declaration shape.
+- **Calibration (both green)**: probe400 (400 leaves, v3 shape): RC=0 in
+  4m05s, peak RSS 7.1 GB, olean 22.8 MB. Import probe (import one split
+  module + #check its master): RC=0 in 12.8 s - per-module imports stay
+  cheap, so the gate's 256-import closure is viable.
+- **SPLIT ARCHITECTURE (built + batched)**: generator `split` mode shards each
+  logical 3167-chunk into 8 sub-files of <=400 leaves (256 files total,
+  101,325 nodes; namespaces OMA.SplitCKSj; global index = k*3167 + j*400 + i,
+  order-preserving for the gate's plistAt mapping). Batch: batch_split.sh,
+  -P 4, resumable (batch_split.done), per-file logs, ETA ~4.5-6 h
+  (bg-zs24p5pp). Memory budget: 4 x 7.1 GB + tail ~9 GB < 71 GB free. Disk:
+  256 x 22.8 MB olean ~ 5.8 GB (143 GB free). Old v3 3167-leaf masters
+  superseded (delete after green).
+- **Tail r4 (bg-5ty6nzm6)**: r3's RC=1 exposed the REAL proof errors that the
+  LCNF cascade had masked (the option fix let elaboration proceed past the
+  defs). Three fixes applied: (1) the ZQchunks refine's anonymous constructor
+  was never closed - the earlier angle-bracket fix had not landed in the
+  staged copy (r3 ran a stale file AGAIN; verified balance 1 open / 0 close
+  this time, fixed at source + restaged); (2) all_getD rewritten as a
+  self-contained induction (List.getD_eq_get / List.get_mem signature drift
+  in v4.33.1 - the Fin-ascriptions elaborated against List-typed expected
+  types); (3) cast_sum rewritten with a definitional rfl cons-unfold +
+  explicit sum_cons/Nat.cast_add rewrites (the map term elaborates through a
+  monadic do-display, so simp only [List.map_cons] never fired and rw [ih]
+  found no pattern). Verified: 202 rcases alternatives == 202-element m,
+  f_gchunk_len_000 (rc00) .. f_gchunk_len_202 all present. Clean at 25 min -
+  first tail run past line 142.
+- **OLD watcher retired**: bg-c86hejz7 correctly halted on CANARY_RC=127
+  ("batch halted, human needed" - the gate worked as designed).
+- NEXT: (1) monitor tail r4 -> on RC=0: #print axioms + wire into the gate;
+  (2) monitor split batch (expect ~256 green by ~midnight); (3) gate
+  generator dispatch rewrite for split modules (2-level k/s/loc + per-sub
+  chunkmatch decides); (4) gate compile: 64 bounded decides, then the 3
+  sorries (exp-bound norm_num attempt, truncation fallback); (5) step H1
+  takeability re-check -> submit.
