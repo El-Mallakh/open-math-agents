@@ -9810,3 +9810,16 @@ tool-budget-exhausted turns - honest back-log marker.)
 2. RC=1 -> read first error line; if it is ANOTHER unpatched rfl region, same fix (audit rule above);
    if a2c-family recursion again -> 50-element sub-def + append-combine fallback.
 3. Desk note + beat per ritual. Lease 6132c926 (oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2).
+
+## t63 (El-Mallakh, leaf oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2)
+- **MILESTONE: fileA2 certificate kernel-verified.** Recompile of bumped
+  scratch_stage/cert_fileA2_t52.lean (130,327 lines, 204 cb-region bump fixes)
+  finished RC_FILEA2_RETRY3=0 after 53.5 min wall (23:18:27 EST). Output olean:
+  C:\fc\formal-conjectures\.lake\build\lib\lean\cert_fileA2_t52.olean (771,680,072 bytes).
+  This was the single blocker for dualsum wiring; both input oleans now exist.
+- Pre-emptive audit while waiting (lesson: bump-patch audit rule): scripted scan of
+  cert_fileA2_t52.lean for unbumped heavy tactics (rfl/decide/native_decide/simp/
+  aesop/omega not preceded within 6 lines by an option bump). Result: 1,646 bump
+  marker lines, 0 unbumped hits for every tactic class. File is fully bump-safe.
+- Next: full32x32 witness runs -> FileB -> dualsum wiring -> leaf gate assembly +
+  warning-profile check -> PR.
