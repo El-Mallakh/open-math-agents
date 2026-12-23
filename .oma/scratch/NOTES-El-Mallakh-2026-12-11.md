@@ -9837,3 +9837,68 @@ tool-budget-exhausted turns - honest back-log marker.)
   at $SCRATCH/dual_sum_v2_t276.lean -> copied into gen/ so the watcher's cp resolves.
 - LESSON: nohup+& inside a foreground terminal call dies with the call; watchers must
   be launched as background tasks. (pid 5206 died instantly; bg-m8xvbzr8 is the live one.)
+
+### Addendum 3 (2026-12-22 23:40 EST) - CRITICAL DESIGN FIX: full32 anonymous examples -> NAMED index-based masters (tree-dispatch v2, all 32 regenerated, canary in flight)
+- TAIL STAGE LAUNCHED (bg-fx3drzva, 23:19:32): h1_wire_tail_t56.lean -o compile running,
+  writes RC_TAIL_STAGE + TAILDONE to scratch_stage/stage_tail.log. Imports verified against
+  the olean inventory first (bridge_mass_t277 + bridge_gen_t56 + cert_fileA2_t52 771MB +
+  cert_inject_t50 all present). full32 watcher re-armed (bg-m8xvbzr8) - waits TAILDONE then
+  stages 32 full32 + FileB + dualsum at con3. LESSON: nohup & inside a foreground terminal
+  call DIES with the call (pid 5206 killed instantly) - watchers must be background tasks.
+  ALSO: watcher referenced $SCRATCH/gen/dual_sum_v2_t276.lean but the file lives one level
+  up - copied into gen/ so the watcher's cp won't silently fail.
+- **CRITICAL FLAW FOUND (the reason gen_gate_assembly was not trivial)**: the 32
+  bridge_full32_c*_t276.lean files emit ANONYMOUS `example`s (one per admissible q).
+  Anonymous decls are NOT importable - the gate's `sum_S log(q/(q-1)) <= sum_S U_q/10^15`
+  step needs NAMED per-q theorems for ABSTRACT q in S (S = primeFactors(m)-derived,
+  abstract p). Staging the example files with -o would have produced useless oleans.
+- GATE TARGET PINNED (read reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean):
+  the leaf splits into H1 = LARGE-FACTOR GATE (hyp: leaf hyps + 97<=card + p-1 = 3*phi;
+  concl: exists q in (p-2).primeFactors, 1800000 <= q) and H2 = gated core; `main`
+  kernel-proven. OUR WORK = H1. Its route (file docstring): pair-kill independence +
+  certificate_duality bridge (t276/t277) + "t278 data injection (the remaining generator
+  work)" - i.e. exactly the master-ization below. Chain (t277 docstring, verified):
+  sum_S log <= sum_S U_q/10^15 (analytic masters) <= sum W (data) = (S.map W).sum <=
+  Y.sum+Z.sum = Btilde (h1_dual_mass, tail) < forced weight -> contradiction.
+  h1_dual_mass signature (tail line 964): (hSlt : V q in S, q < 101325) (hSnd) (hdisj) :
+  (S.map W).sum <= 855904197833751 - S = NODE INDICES (0..101324), W reads recAt getD.
+- PROBE LADDER (all banked, /c/fc scratch_stage): (1) probe_induct: `induction hp` on a
+  LITERAL list membership FAILS ("Index in target's type is not a variable"); rcases-rfl
+  substitution WORKS; (2) probe_induct2: List.Mem.tail has TWO binders (element + proof) -
+  `| tail h` binds the ELEMENT, the membership hyp is auto-named - use `| tail _ h`;
+  (3) probe_induct3 RC=0: the working pattern `cases hp with | head => <concrete body>
+  | tail _ h => cases h with ...`, final empty-membership closed by `cases h`;
+  (4) probe_depth: the pairs LIST DEF ITSELF needs set_option maxRecDepth (3167-element
+  List.cons literal exceeds default 512 - error at the def line, NOT the theorem);
+  (5) probe_depth2 RC=0 35s: 3167-level cases chain elaborates fine at maxRecDepth 4e6;
+  (6) master_probe (pairs form, real heavy bodies) RC=0 13s - BUT the cases-chain output
+  was 133 MB/chunk (quadratic indent: body column 6+2i x 3167 levels -> 4.3 GB total).
+- **V2 REDESIGN (gen_bridge_master32_t57.py, this turn's deliverable)**: balanced binary
+  dispatch tree, INDEX-BASED (the form the gate's sum_le_sum consumes directly - no pair
+  extraction, no membership bridge): per chunk k, `def qslices/cslices` (data) +
+  `def P i := Real.log (q/(q-1)) <= c/10^15` (q, c via getD) +
+  `theorem master : V i in List.range n, P i` proved by an explicit by_cases(i < mid)
+  tree, depth <= 12, FLAT indent (~12 levels x 2 cols); leaf: i = lo by omega -> subst ->
+  `show` (getD iota-reduces to literals; ((q:R)-1) NOT defeq to (m:R) on opaque R - the
+  leaf emits `have hsub : ((q:R)-1) = (m:R) := by norm_num; rw [hsub]` first) -> the
+  VERBATIM t276 body (hq/hL/hV/hle/calc - every body already kernel-RC=0 at t276).
+  master_probe2 RC=0 13s (3 hardest). ALL 32 chunks regenerated: 4.6 MB each (vs 2.8 MB
+  examples / 133 MB v1-chain), 101,325 instances, namespace OMA.MasterC{k}, theorem
+  OMA.MasterC{k}.master. Originals reproducible via gen_bridge_full32_t276.py + data.
+- CANARY IN FLIGHT (bg-747rw7vt, started 23:35:16): bare compile of chunk 1 (3167 easy
+  n=3 instances) alongside the tail job - free RAM 53.6 GB at launch; log
+  scratch_stage/canary_c1.log, RC_CANARY_C1 + CANARYDONE markers. Derisks the batch
+  before the watcher's con3 staging (est ~5-8 min/chunk; con3 => ~1h total after TAILDONE).
+- GATE ASSEMBLY DESIGN (next turn, once masters staged): gate file imports the 32 master
+  oleans + h1_wire_tail_t56 + dualsum; per abstract node index i < 101325: 32-range
+  by_cases dispatch (i in [3167k, 3167(k+1))) -> MasterC{k}.master (i - 3167k) (omega) ->
+  per-index log <= c_i/10^15; then sum_le_sum + the W/c consistency (tail recAt records -
+  same JSON lineage, t278-style injection) + h1_dual_mass + forced-weight parametric side
+  (log(12m/(5m+1)) >= ... > Btilde, m >= 323323 from omega >= 96 x smallest admissibles
+  7*11*13*17*19) + hdisj via l1_pair_kill_m/pairwise_no_dvd_pred (the one real wall).
+- NEXT QUEUE: (1) canary RC -> if 0, full32 batch is validated (watcher stages automatically
+  on TAILDONE); if !=0, error class -> generator fix round; (2) RC_TAIL_STAGE check -> if
+  heartbeat-fail: documented per-chunk split + all_cons fallback; (3) write
+  gen_gate_assembly_t57.py per the design above (masters staged => imports real);
+  (4) gate compile -> H1 leaf file -> reduction r-compile -> PR #336918 branch;
+  (5) a215486 lane unattended.
