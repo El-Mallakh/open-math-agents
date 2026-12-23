@@ -9686,3 +9686,25 @@ tool-budget-exhausted turns - honest back-log marker.)
 - NEXT: read stage_fileA2_retry.log; if RC=0 -> tail -o stage; else inspect okNodeA2 proof
   shape for nd004 (maxRecDepth probe on that single theorem). Then full32x32 + FileB +
   dualsum -o staging -> gen_gate_assembly.
+
+## Turn t58 (2026-12-22 ~20:55 EST) - t57 waiter chain BUGGED (kill -0 vs external Windows pid); fileA2 retry de-conflicted + corrected waiter bg-akega2n4
+- DISCOVERY: stage_fileA2_retry_t57.sh fired at 20:45:31 with "INJECT_PROC_GONE" while pid
+  17720 (inject -o) was ALIVE - Git Bash `kill -0 <pid>` fails for external Windows pids,
+  so the wait-loop exited instantly. Consequences: (a) wire runner pid 459 + chunk lean
+  children killed early (180 chunk oleans banked, resumable), (b) fileA2 -o launched at
+  20:45:46 CONCURRENTLY with inject instead of solo - exactly the RAM-contention condition
+  that caused the original OOM.
+- ACTION: killed the premature fileA2 run (lean pid 9476; its timeout wrapper logged
+  RC_FILEA2_RETRY=127 at 20:47:30 - intentional kill, NOT a compile verdict). inject 17720
+  untouched, still compiling: CPU 5084s, WS ~20.5 GB at +9 min, ~54 GB free RAM.
+- FIX: stage_fileA2_retry_t58.sh (bg-akega2n4) - polls `powershell Get-Process -Id 17720`
+  every 60s (works for external pids, unlike kill -0), then checks cert_inject_t50.olean,
+  then fileA2 -o SOLO (timeout 7200), appending to scratch_stage/stage_fileA2_retry.log
+  with marker RC_FILEA2_RETRY2.
+- LESSON (bank): in Git Bash, `kill -0`/`kill` only work on pids bash itself spawned.
+  For external Windows pids use `powershell Get-Process -Id <pid>` exit status, or
+  `tasklist //FI "PID eq <pid>"`. Any wait-on-pid shell loop here must use one of those.
+- STATE: inject -o running (started 20:39:18; bare fileA2 precedent ~53 min, -o slower).
+  NEXT: on INJECT_OLEAN_OK + RC_FILEA2_RETRY2=0 -> tail -o stage -> full32x32 + FileB +
+  dualsum -o -> gen_gate_assembly; if fileA2 fails solo at nd004 again -> maxRecDepth probe
+  on that single theorem; resume wire runner (chunk staging) once RAM frees.
