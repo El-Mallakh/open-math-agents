@@ -1,0 +1,243 @@
+scratch_stage/h1_wire_tail_t56.lean:116:59: error: Invalid `⟨...⟩` notation: The expected type `List ?m.13` has more than one constructor
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+scratch_stage/h1_wire_tail_t56.lean:118:46: error: Application type mismatch: The argument
+  List.get_mem ?m.21
+has type
+  ∀ (n : Fin (List.length ?m.21)), List.get ?m.21 n ∈ ?m.21
+but is expected to have type
+  l.get ⟨j, hj⟩ ∈ l
+in the application
+  all_true_of_mem p l h (l.get ⟨j, hj⟩) (List.get_mem ?m.21)
+scratch_stage/h1_wire_tail_t56.lean:142:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (List.map (fun x => x) do
+      let a ← t
+      pure ↑a).sum
+in the target expression
+  (List.map (fun x => x) do
+        let a ← a :: t
+        pure ↑a).sum =
+    ↑(a + t.sum)
+
+case cons
+a : ℕ
+t : List ℕ
+ih :
+  (List.map (fun x => x) do
+        let a ← t
+        pure ↑a).sum =
+    ↑t.sum
+⊢ (List.map (fun x => x) do
+        let a ← a :: t
+        pure ↑a).sum =
+    ↑(a + t.sum)
+scratch_stage/h1_wire_tail_t56.lean:141:15: warning: This simp argument is unused:
+  List.map_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.sum_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch_stage/h1_wire_tail_t56.lean:808:77: error: unexpected token 'at'; expected '⟩'
+scratch_stage/h1_wire_tail_t56.lean:806:7306: error: Function expected at
+  ?m.325
+but this term has type
+  ?m.324
+
+Note: Expected a function because this term is being applied to the argument
+  ·
+scratch_stage/h1_wire_tail_t56.lean:805:79: error: unsolved goals
+⊢ ∀
+    b ∈
+      let y :=
+        let y :=
+          let y :=
+            let y :=
+              let y :=
+                [gchunk A254576FileA2T52.a2c195, gchunk A254576FileA2T52.a2c196, gchunk A254576FileA2T52.a2c197,
+                  gchunk A254576FileA2T52.a2c198, gchunk A254576FileA2T52.a2c199, gchunk A254576FileA2T52.a2c200,
+                  gchunk A254576FileA2T52.a2c201];
+              gchunk A254576FileA2T52.a2c189 ::
+                gchunk A254576FileA2T52.a2c190 ::
+                  gchunk A254576FileA2T52.a2c191 ::
+                    gchunk A254576FileA2T52.a2c192 ::
+                      gchunk A254576FileA2T52.a2c193 :: gchunk A254576FileA2T52.a2c194 :: y;
+            let y :=
+              gchunk A254576FileA2T52.a2c182 ::
+                gchunk A254576FileA2T52.a2c183 ::
+                  gchunk A254576FileA2T52.a2c184 ::
+                    gchunk A254576FileA2T52.a2c185 ::
+                      gchunk A254576FileA2T52.a2c186 ::
+                        gchunk A254576FileA2T52.a2c187 :: gchunk A254576FileA2T52.a2c188 :: y;
+            gchunk A254576FileA2T52.a2c176 ::
+              gchunk A254576FileA2T52.a2c177 ::
+                gchunk A254576FileA2T52.a2c178 ::
+                  gchunk A254576FileA2T52.a2c179 ::
+                    gchunk A254576FileA2T52.a2c180 :: gchunk A254576FileA2T52.a2c181 :: y;
+          let y :=
+            let y :=
+              gchunk A254576FileA2T52.a2c169 ::
+                gchunk A254576FileA2T52.a2c170 ::
+                  gchunk A254576FileA2T52.a2c171 ::
+                    gchunk A254576FileA2T52.a2c172 ::
+                      gchunk A254576FileA2T52.a2c173 ::
+                        gchunk A254576FileA2T52.a2c174 :: gchunk A254576FileA2T52.a2c175 :: y;
+            gchunk A254576FileA2T52.a2c163 ::
+              gchunk A254576FileA2T52.a2c164 ::
+                gchunk A254576FileA2T52.a2c165 ::
+                  gchunk A254576FileA2T52.a2c166 ::
+                    gchunk A254576FileA2T52.a2c167 :: gchunk A254576FileA2T52.a2c168 :: y;
+          let y :=
+            gchunk A254576FileA2T52.a2c157 ::
+              gchunk A254576FileA2T52.a2c158 ::
+                gchunk A254576FileA2T52.a2c159 ::
+                  gchunk A254576FileA2T52.a2c160 ::
+                    gchunk A254576FileA2T52.a2c161 :: gchunk A254576FileA2T52.a2c162 :: y;
+          gchunk A254576FileA2T52.a2c151 ::
+            gchunk A254576FileA2T52.a2c152 ::
+              gchunk A254576FileA2T52.a2c153 ::
+                gchunk A254576FileA2T52.a2c154 :: gchunk A254576FileA2T52.a2c155 :: gchunk A254576FileA2T52.a2c156 :: y;
+        let y :=
+          let y :=
+            let y :=
+              gchunk A254576FileA2T52.a2c144 ::
+                gchunk A254576FileA2T52.a2c145 ::
+                  gchunk A254576FileA2T52.a2c146 ::
+                    gchunk A254576FileA2T52.a2c147 ::
+                      gchunk A254576FileA2T52.a2c148 ::
+                        gchunk A254576FileA2T52.a2c149 :: gchunk A254576FileA2T52.a2c150 :: y;
+            gchunk A254576FileA2T52.a2c138 ::
+              gchunk A254576FileA2T52.a2c139 ::
+                gchunk A254576FileA2T52.a2c140 ::
+                  gchunk A254576FileA2T52.a2c141 ::
+                    gchunk A254576FileA2T52.a2c142 :: gchunk A254576FileA2T52.a2c143 :: y;
+          let y :=
+            gchunk A254576FileA2T52.a2c132 ::
+              gchunk A254576FileA2T52.a2c133 ::
+                gchunk A254576FileA2T52.a2c134 ::
+                  gchunk A254576FileA2T52.a2c135 ::
+                    gchunk A254576FileA2T52.a2c136 :: gchunk A254576FileA2T52.a2c137 :: y;
+          gchunk A254576FileA2T52.a2c126 ::
+            gchunk A254576FileA2T52.a2c127 ::
+              gchunk A254576FileA2T52.a2c128 ::
+                gchunk A254576FileA2T52.a2c129 :: gchunk A254576FileA2T52.a2c130 :: gchunk A254576FileA2T52.a2c131 :: y;
+        let y :=
+          let y :=
+            gchunk A254576FileA2T52.a2c119 ::
+              gchunk A254576FileA2T52.a2c120 ::
+                gchunk A254576FileA2T52.a2c121 ::
+                  gchunk A254576FileA2T52.a2c122 ::
+                    gchunk A254576FileA2T52.a2c123 ::
+                      gchunk A254576FileA2T52.a2c124 :: gchunk A254576FileA2T52.a2c125 :: y;
+          gchunk A254576FileA2T52.a2c113 ::
+            gchunk A254576FileA2T52.a2c114 ::
+              gchunk A254576FileA2T52.a2c115 ::
+                gchunk A254576FileA2T52.a2c116 :: gchunk A254576FileA2T52.a2c117 :: gchunk A254576FileA2T52.a2c118 :: y;
+        let y :=
+          gchunk A254576FileA2T52.a2c107 ::
+            gchunk A254576FileA2T52.a2c108 ::
+              gchunk A254576FileA2T52.a2c109 ::
+                gchunk A254576FileA2T52.a2c110 :: gchunk A254576FileA2T52.a2c111 :: gchunk A254576FileA2T52.a2c112 :: y;
+        gchunk A254576FileA2T52.a2c101 ::
+          gchunk A254576FileA2T52.a2c102 ::
+            gchunk A254576FileA2T52.a2c103 ::
+              gchunk A254576FileA2T52.a2c104 :: gchunk A254576FileA2T52.a2c105 :: gchunk A254576FileA2T52.a2c106 :: y;
+      let y :=
+        let y :=
+          let y :=
+            let y :=
+              gchunk A254576FileA2T52.a2c094 ::
+                gchunk A254576FileA2T52.a2c095 ::
+                  gchunk A254576FileA2T52.a2c096 ::
+                    gchunk A254576FileA2T52.a2c097 ::
+                      gchunk A254576FileA2T52.a2c098 ::
+                        gchunk A254576FileA2T52.a2c099 :: gchunk A254576FileA2T52.a2c100 :: y;
+            gchunk A254576FileA2T52.a2c088 ::
+              gchunk A254576FileA2T52.a2c089 ::
+                gchunk A254576FileA2T52.a2c090 ::
+                  gchunk A254576FileA2T52.a2c091 ::
+                    gchunk A254576FileA2T52.a2c092 :: gchunk A254576FileA2T52.a2c093 :: y;
+          let y :=
+            gchunk A254576FileA2T52.a2c081 ::
+              gchunk A254576FileA2T52.a2c082 ::
+                gchunk A254576FileA2T52.a2c083 ::
+                  gchunk A254576FileA2T52.a2c084 ::
+                    gchunk A254576FileA2T52.a2c085 ::
+                      gchunk A254576FileA2T52.a2c086 :: gchunk A254576FileA2T52.a2c087 :: y;
+          gchunk A254576FileA2T52.a2c075 ::
+            gchunk A254576FileA2T52.a2c076 ::
+              gchunk A254576FileA2T52.a2c077 ::
+                gchunk A254576FileA2T52.a2c078 :: gchunk A254576FileA2T52.a2c079 :: gchunk A254576FileA2T52.a2c080 :: y;
+        let y :=
+          let y :=
+            gchunk A254576FileA2T52.a2c068 ::
+              gchunk A254576FileAINTERNAL PANIC: out of memory
+2T52.a2c069 ::
+                gchunk A254576FileA2T52.a2c070 ::
+                  gchunk A254576FileA2T52.a2c071 ::
+                    gchunk A254576FileA2T52.a2c072 ::
+                      gchunk A254576FileA2T52.a2c073 :: gchunk A254576FileA2T52.a2c074 :: y;
+          gchunk A254576FileA2T52.a2c062 ::
+            gchunk A254576FileA2T52.a2c063 ::
+              gchunk A254576FileA2T52.a2c064 ::
+                gchunk A254576FileA2T52.a2c065 :: gchunk A254576FileA2T52.a2c066 :: gchunk A254576FileA2T52.a2c067 :: y;
+        let y :=
+          gchunk A254576FileA2T52.a2c056 ::
+            gchunk A254576FileA2T52.a2c057 ::
+              gchunk A254576FileA2T52.a2c058 ::
+                gchunk A254576FileA2T52.a2c059 :: gchunk A254576FileA2T52.a2c060 :: gchunk A254576FileA2T52.a2c061 :: y;
+        gchunk A254576FileA2T52.a2c050 ::
+          gchunk A254576FileA2T52.a2c051 ::
+            gchunk A254576FileA2T52.a2c052 ::
+              gchunk A254576FileA2T52.a2c053 :: gchunk A254576FileA2T52.a2c054 :: gchunk A254576FileA2T52.a2c055 :: y;
+      let y :=
+        let y :=
+          let y :=
+            gchunk A254576FileA2T52.a2c043 ::
+              gchunk A254576FileA2T52.a2c044 ::
+                gchunk A254576FileA2T52.a2c045 ::
+                  gchunk A254576FileA2T52.a2c046 ::
+                    gchunk A254576FileA2T52.a2c047 ::
+                      gchunk A254576FileA2T52.a2c048 :: gchunk A254576FileA2T52.a2c049 :: y;
+          gchunk A254576FileA2T52.a2c037 ::
+            gchunk A254576FileA2T52.a2c038 ::
+              gchunk A254576FileA2T52.a2c039 ::
+                gchunk A254576FileA2T52.a2c040 :: gchunk A254576FileA2T52.a2c041 :: gchunk A254576FileA2T52.a2c042 :: y;
+        let y :=
+          gchunk A254576FileA2T52.a2c031 ::
+            gchunk A254576FileA2T52.a2c032 ::
+              gchunk A254576FileA2T52.a2c033 ::
+                gchunk A254576FileA2T52.a2c034 :: gchunk A254576FileA2T52.a2c035 :: gchunk A254576FileA2T52.a2c036 :: y;
+        gchunk A254576FileA2T52.a2c025 ::
+          gchunk A254576FileA2T52.a2c026 ::
+            gchunk A254576FileA2T52.a2c027 ::
+              gchunk A254576FileA2T52.a2c028 :: gchunk A254576FileA2T52.a2c029 :: gchunk A254576FileA2T52.a2c030 :: y;
+      let y :=
+        let y :=
+          gchunk A254576FileA2T52.a2c018 ::
+            gchunk A254576FileA2T52.a2c019 ::
+              gchunk A254576FileA2T52.a2c020 ::
+                gchunk A254576FileA2T52.a2c021 ::
+                  gchunk A254576FileA2T52.a2c022 ::
+                    gchunk A254576FileA2T52.a2c023 :: gchunk A254576FileA2T52.a2c024 :: y;
+        gchunk A254576FileA2T52.a2c012 ::
+          gchunk A254576FileA2T52.a2c013 ::
+            gchunk A254576FileA2T52.a2c014 ::
+              gchunk A254576FileA2T52.a2c015 :: gchunk A254576FileA2T52.a2c016 :: gchunk A254576FileA2T52.a2c017 :: y;
+      let y :=
+        gchunk A254576FileA2T52.a2c006 ::
+          gchunk A254576FileA2T52.a2c007 ::
+            gchunk A254576FileA2T52.a2c008 ::
+              gchunk A254576FileA2T52.a2c009 :: gchunk A254576FileA2T52.a2c010 :: gchunk A254576FileA2T52.a2c011 :: y;
+      gchunk rc00 ::
+        gchunk A254576FileA2T52.a2c001 ::
+          gchunk A254576FileA2T52.a2c002 ::
+            gchunk A254576FileA2T52.a2c003 :: gchunk A254576FileA2T52.a2c004 :: gchunk A254576FileA2T52.a2c005 :: y,
+    b.length = 500
+scratch_stage/h1_wire_tail_t56.lean:817:30: warning: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_cons, List.not_mem_nil, or_false] at hb
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
