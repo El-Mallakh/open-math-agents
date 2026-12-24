@@ -2,7 +2,40 @@
 # Pre-t48 history (old lanes: bandC / a215486 t37 / early a254576):
 #   archive/NOTES-pre-t48-2026-12-11.md (verbatim). This file = t48 onward.
 
-## CURRENT STATE (t73, 2026-12-23 ~19:50 EST)
+## CURRENT STATE (t74, 2026-12-23 ~19:45 EST)
+- t74 STATUS TURN (no new work items; owner standing orders logged below).
+  * Batch FINAL: 256/256 green (c29_s0 retry rc=0 19:32; .done complete).
+  * tail r5 in flight since ~19:32 (bg-ph4z3wg9): log 0 bytes at +8 min,
+    lean ~11.8 GB - past r4's error point, elaborating clean so far. r4 took
+    ~2 h, so expect similar. On RC=0: #print axioms + warning-profile check.
+  * Gate readiness verified: gate_kill_t57.lean's 258 imports resolve to 256
+    split oleans (all present) + Mathlib (toolchain) + h1_wire_tail_t56 (the
+    ONLY missing olean - exactly what r5 builds). Gate compile can start the
+    moment tail lands.
+  * Desk: main_index_unavailable since ~19:35 (server-side; pending-PR check
+    fine, total 0 open rejections). retake_loop.sh (bg-gw8q4zv2, 90 s x 60)
+    re-takes lease + posts desk_note_t73.md + beats on recovery -> log
+    scratch_stage/retake_loop.log.
+  * Step H1 registered on the API (statement served); takeability waits on
+    desk sync AND the compiled gate (H1 proof = gate) anyway.
+- OWNER STANDING ORDERS (t74): (1) no NEW problems until everything due on
+  GitHub is submitted; (2) hygiene - every created file gets purpose + delete
+  window stated; (3) finish last turn's incomplete items first; (4) reduction
+  proofs allowed when needed; (5) previously-contributed problems OK, no new;
+  (6) refuse P=N / crypto-cracking offers; (7) end turns updating this notes
+  file; (8) end-of-turn update table; (9) PR poll max once per turn.
+- FILE HYGIENE LEDGER (t74 sweep; purpose / delete-when):
+  * scratch_stage/retry_c29.sh, stage_tail5.sh - one-shot job wrappers;
+    DELETE once their jobs are logged here.
+  * scratch_stage/retake_loop.sh + retake_loop.log - lease re-take loop;
+    DELETE after the loop exits (posted note) and t75 notes it.
+  * scratch_stage/splitlog_*_retry.log, stage_tail5_lean.log - job logs;
+    KEEP until absorbed into NOTES, then delete (evidence rule satisfied).
+  * unsloth-tmp/desk_note_t73.md - DELETE after retake loop posts it.
+  * probe_dispatch{,2}_t72.lean + compile_*_r{1,2,3}.log - protocol evidence
+    (r1 error logs banked in t72 NOTES): KEEP, revisit at leaf assembly.
+
+## PRIOR STATE (t73, 2026-12-23 ~19:50 EST)
 - t73 CLEANUP round 3 (this commit): batch results in - 255/256 green, sole
   failure c29_s0 = transient OOM at -P 4 ("INTERNAL PANIC: out of memory",
   1-line log); SOLO RETRY rc=0 19:32 -> **256/256 GREEN**, .done complete.
