@@ -171,6 +171,30 @@
     PR poll (once): 0 open rejections.
     Ledger updates: probe_rankof_t76.lean + probe_intervalcases_t76.lean -
     DELETE now (emission landed; logs stay in history).
+  * t76 KILL_ALL_SMALL DESIGN LOCKED (22:45) - the hdisj structure DECODED
+    from the certificate data (Python, full pass over all 101,325 records):
+    - node lists: 169,642 refs, 84,821 DISTINCT nodes, every node in EXACTLY
+      2 records (max multiplicity 2), zero within-list dups, node range
+      0..142,855 (the 142857 bound in the tail = node namespace, not edges).
+    - 84,821 shared nodes <-> 84,821 distinct record PAIRS, exactly 1 node per
+      pair (BIJECTION); **100% of pairs satisfy plist(r1) | plist(r2)-1 or
+      reverse (0 exceptions)** - the node structure IS the primes' divisibility
+      graph (each record's nodeIdx = its divisibility neighbours).
+    - hdisj proof plan: k in nodeIdx r1 \u2229 nodeIdx r2 -> M-table facts ->
+      divisible(r1,r2) -> q1 | q2-1 (or rev) -> l1_pair_kill_m (both orders).
+    - TWO audits needed (both .all-bool bundle patterns, probe-proven shapes):
+      (A) M-table: k < 142857: M[k] = sentinel OR divisible(M[k]) - ~142,857
+          cases x chunked-lookup+mod ~ minutes;
+      (B') membership capture: r < 101325: k in nodeIdx r -> M[k] != sentinel
+          AND r in M[k] endpoints - 169,642 cases ~ minutes.
+      M = generated chunked node->pair table (emitter from the SAME record
+      sources the tail uses: a2indivT56 ++ a2c00b ++ a2c001..a2c202, rank
+      order verified == recChunks). (B') + pair-valued M forces co-occurrence
+      <= 2 automatically. Bridges + kill_all_small assembly follow the t65
+      6-step plan; forced-weight side probe-verified (t65 probe_forcedconst).
+    - NEXT CODE: M emitter + audit bundles (A)/(B') + gate kill_all_small
+      emission. This is the LAST proof work; everything else is staged.
+    - r8: still climbing (32+ GB), 0 errors.
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile
