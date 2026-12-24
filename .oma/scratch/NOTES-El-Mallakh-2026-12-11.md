@@ -136,6 +136,16 @@
     batch-ready: the moment the 32 bundle oleans + tail olean exist, gate
     compile starts with no further code changes. r8: 19.9 GB, slow climb in
     the heavy phase (same trajectory shape as r6 pre-contention), 0 errors.
+  * t76 MONITOR TURN (22:20): r8 24.4 GB, ~1 GB/min climb, 84 GB free, log
+    parked at the 69,632-byte warning point, 0 errors - trajectory intact
+    (r6's death was contention; r8 solo has ~110 GB headroom). WARNING
+    PROFILE BASELINE prepped from r7 (same file): tail7_warning_profile_
+    normalized.txt = 385 warnings / 3 classes (201 "never executed" + 183
+    unused-tactic f_gchunk_len + 1 unused simp arg) - r8's normalized profile
+    must match on completion (protocol check). Audit chain (bg-bfqncqex) +
+    batch scripts verified intact. PR poll (once): 0 open rejections.
+    Ledger: tail7_warning_profile_normalized.txt (scratch_stage) - DELETE
+    after r8's profile check passes (or 24h if r8 stalls).
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile
