@@ -105,6 +105,25 @@
     r8 IN FLIGHT (chained fired 21:58, sole job, log clean).
     - ledger: probe_bool4096_t76.lean + probe_bridge_t76.lean = design-lock
       evidence; DELETE both .lean after the bundle generator lands (logs stay).
+  * t76 AUDIT PIPELINE STAGED (22:40): (1) audit_base_t76.lean BUILT RC=0 26s
+    (shared defs: plistAt/infoAt/rankOf from the table shards + compB/corrB +
+    probe-validated bridges + all_range_eq_true via List.all_eq_true - the
+    Mathlib name EXISTS in v4.33.1; olean staged). (2) gen_audit_bundles_t76.py
+    emitted 32 bundle modules (880 lemmas = 440 comp + 440 corr spans of 4096
+    over [7,1.8e6), last span 1849; 28/module, last 12). (3) CANARY RC=0 3m07s
+    for 2 lemmas (~93s/lemma - matches estimate). (4) batch_audit.sh (-P 4,
+    resumable, ETA ~6h wall) CHAINED behind r8 via chain_audit_after_r8.sh
+    (bg-bfqncqex, fires on TAIL8_DONE). (5) r8 HEALTHY: 17.9 GB, reached the
+    69,632-byte warning point (same as r6/r7), 0 errors, ~45 min in.
+    Pipeline: r8 (~1.5h) -> audit batch (~6h) -> gate generator comp/corr
+    patch (import 32 bundles + audit_base; rankOf_valid via all_range_eq_true
+    + compB_true/corrB_true; span s=(q-7)/4096) -> gate compile -> sorries ->
+    H1 submit.
+    - ledger: gen_audit_bundles_t76.py one-shot, DELETE after 32 oleans exist;
+      audit_base_t76.lean source KEEP (same window as table sources, until H1
+      submission); batch_audit.* + auditlog_* DELETE after green + absorbed;
+      chain_audit_after_r8.sh DELETE after fired; probe_bundlecanary_t76.lean
+      DELETE after the gate patch lands (log stays in history).
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile
