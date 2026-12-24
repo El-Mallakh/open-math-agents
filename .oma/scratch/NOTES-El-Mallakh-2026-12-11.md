@@ -5,7 +5,8 @@
 ## CURRENT STATE (t73, 2026-12-23 ~19:50 EST)
 - t73 CLEANUP round 3 (this commit): batch results in - 255/256 green, sole
   failure c29_s0 = transient OOM at -P 4 ("INTERNAL PANIC: out of memory",
-  1-line log), solo retry running (retry_c29.sh -> batch_split.log). tail r4
+  1-line log); SOLO RETRY rc=0 19:32 -> **256/256 GREEN**, .done complete.
+  tail r4
   FAILED on a real bug: all_getD cons branch had `intro h' tj` binding the
   Nat binder as `tj`, so `cases j'` hit unknown-identifier then OOM'd in
   error-recovery. Fixed (`intro h'` / `intro j' hj` / `simpa using hj`),
@@ -20,6 +21,11 @@
   probe logs (evidence), 256 split .lean sources + gate_kill stage copy
   (gate compile needs them; revisit after gate olean lands). desk_note_t72.md
   committed. Remaining bulk is all load-bearing until the gate compiles.
+- LEASE: 12-note cap hit at t73 note -> released (ok), re-take blocked by
+  server-side main_index_unavailable (4 attempts ~5 min). retake_loop.sh
+  (bg-gw8q4zv2 -> scratch_stage/retake_loop.log) retries every 90s x60, then
+  writes .oma/leases/<id>, POSTs desk_note_t73.md, beats. NOTE+BEAT for t73
+  lands automatically on recovery.
 
 ## PRIOR STATE (t68, 2026-12-23 ~17:10 EST)
 - Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2, lease b67815e5-a3f1-4bf3-83dc-e21cf6c40aa0.
