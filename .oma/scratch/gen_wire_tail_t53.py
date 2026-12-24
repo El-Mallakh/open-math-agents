@@ -220,18 +220,29 @@ theorem all_getD {α : Type} (p : α → Bool) (l : List α) (j : Nat) (d : α)
     induction l' with
     | nil => intro _ j' hj'; exact absurd hj' (by simp)
     | cons a t ih =>
-      intro h'
-      intro j' hj
+      intro h' j' hj
+      have h2 : (p a && t.all p) = true := by
+        rw [← List.all_cons]
+        exact h'
+      have hta : t.all p = true := by
+        cases hpa : p a
+        · rw [hpa] at h2
+          simp at h2
+        · rw [hpa] at h2
+          simpa using h2
       cases j' with
       | zero =>
         have e : (a :: t).getD 0 d = a := by simp
         rw [e]
-        exact (List.all_cons.mp h').1
+        cases hpa : p a
+        · rw [hpa] at h2
+          simp at h2
+        · rfl
       | succ j =>
         have hjt : j < t.length := by simpa using hj
         have e : (a :: t).getD (j + 1) d = t.getD j d := by simp
         rw [e]
-        exact ih (List.all_cons.mp h').2 hjt
+        exact ih hta j hjt
   exact key l h j hj
 
 theorem cast_getD_nonneg (l : List Nat) :

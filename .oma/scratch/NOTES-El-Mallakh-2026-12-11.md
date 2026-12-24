@@ -2,12 +2,20 @@
 # Pre-t48 history (old lanes: bandC / a215486 t37 / early a254576):
 #   archive/NOTES-pre-t48-2026-12-11.md (verbatim). This file = t48 onward.
 
-## CURRENT STATE (t74, 2026-12-23 ~19:45 EST)
-- t74 STATUS TURN (no new work items; owner standing orders logged below).
+## CURRENT STATE (t74, 2026-12-23 ~20:05 EST)
+- t74 STATUS TURN + tail bugfix round (owner standing orders logged below).
   * Batch FINAL: 256/256 green (c29_s0 retry rc=0 19:32; .done complete).
-  * tail r5 in flight since ~19:32 (bg-ph4z3wg9): log 0 bytes at +8 min,
-    lean ~11.8 GB - past r4's error point, elaborating clean so far. r4 took
-    ~2 h, so expect similar. On RC=0: #print axioms + warning-profile check.
+  * tail r5 DIED (~19:50, rc=1): past the intro bug but the rewritten
+    all_getD used `List.all_cons.mp` - LESSON: in v4.33.1 List.all_cons is an
+    EQ ((a::t).all p = (p a && t.all p)), NOT an Iff, so .mp breaks; also
+    `p a && t.all p = true` needs parens (precedence elaborated a decide
+    coercion), `cases hpa : p a` yields FALSE branch first, `simp at h2`
+    closes False-hypothesis goals outright ("No goals" after), and ih takes
+    the index: `ih hta j hjt`. Probe ladder r1->r4 (probe_allgetd_t74.lean,
+    compile_probe_allgetd_t74_r{1..4,final}.log): final RC=0 zero warnings.
+    File + generator patched with the probe-verified body; r5 killed (lean
+    8700), **tail r6 IN FLIGHT** (bg-u74fqjkb -> stage_tail6_lean.log,
+    3h timeout). On RC=0: #print axioms + warning-profile check.
   * Gate readiness verified: gate_kill_t57.lean's 258 imports resolve to 256
     split oleans (all present) + Mathlib (toolchain) + h1_wire_tail_t56 (the
     ONLY missing olean - exactly what r5 builds). Gate compile can start the
@@ -25,12 +33,15 @@
   (6) refuse P=N / crypto-cracking offers; (7) end turns updating this notes
   file; (8) end-of-turn update table; (9) PR poll max once per turn.
 - FILE HYGIENE LEDGER (t74 sweep; purpose / delete-when):
-  * scratch_stage/retry_c29.sh, stage_tail5.sh - one-shot job wrappers;
-    DELETE once their jobs are logged here.
+  * scratch_stage/stage_tail6.sh - one-shot job wrapper; DELETE once r6 is
+    logged here (retry_c29.sh + stage_tail5.sh already deleted this turn).
   * scratch_stage/retake_loop.sh + retake_loop.log - lease re-take loop;
     DELETE after the loop exits (posted note) and t75 notes it.
-  * scratch_stage/splitlog_*_retry.log, stage_tail5_lean.log - job logs;
+  * scratch_stage/splitlog_*_retry.log, stage_tail6_lean.log - job logs;
     KEEP until absorbed into NOTES, then delete (evidence rule satisfied).
+  * probe_allgetd_t74.lean + compile_probe_allgetd_t74_*.log - v4.33.1
+    all_cons lessons + final clean body; KEEP as evidence (r1 errors banked
+    above), the .lean body is now banked in NOTES + generator.
   * unsloth-tmp/desk_note_t73.md - DELETE after retake loop posts it.
   * probe_dispatch{,2}_t72.lean + compile_*_r{1,2,3}.log - protocol evidence
     (r1 error logs banked in t72 NOTES): KEEP, revisit at leaf assembly.
