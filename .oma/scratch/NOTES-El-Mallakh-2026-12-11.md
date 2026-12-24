@@ -20,10 +20,10 @@
     split oleans (all present) + Mathlib (toolchain) + h1_wire_tail_t56 (the
     ONLY missing olean - exactly what r5 builds). Gate compile can start the
     moment tail lands.
-  * Desk: main_index_unavailable since ~19:35 (server-side; pending-PR check
-    fine, total 0 open rejections). retake_loop.sh (bg-gw8q4zv2, 90 s x 60)
-    re-takes lease + posts desk_note_t73.md + beats on recovery -> log
-    scratch_stage/retake_loop.log.
+  * Desk: main_index_unavailable ~19:35-19:44 (server-side); retake loop
+    SUCCEEDED 19:44:24 - new lease bdbc037a-344c-40ee-aebf-d9dcf6dcd662,
+    t73 note posted (id 3045344), t74 note posted (id 3045383), beats ok.
+    PR poll (once, per standing order): 0 open rejections, nothing due.
   * Step H1 registered on the API (statement served); takeability waits on
     desk sync AND the compiled gate (H1 proof = gate) anyway.
 - OWNER STANDING ORDERS (t74): (1) no NEW problems until everything due on
@@ -35,8 +35,9 @@
 - FILE HYGIENE LEDGER (t74 sweep; purpose / delete-when):
   * scratch_stage/stage_tail6.sh - one-shot job wrapper; DELETE once r6 is
     logged here (retry_c29.sh + stage_tail5.sh already deleted this turn).
-  * scratch_stage/retake_loop.sh + retake_loop.log - lease re-take loop;
-    DELETE after the loop exits (posted note) and t75 notes it.
+  * retake_loop.sh + retake_loop.log + desk_note_t73.md - loop SUCCEEDED
+    19:44 (lease bdbc037a-344c-40ee-aebf-d9dcf6dcd662, t73 note id 3045344,
+    beat ok); all three DELETED this turn per ledger.
   * scratch_stage/splitlog_*_retry.log, stage_tail6_lean.log - job logs;
     KEEP until absorbed into NOTES, then delete (evidence rule satisfied).
   * probe_allgetd_t74.lean + compile_probe_allgetd_t74_*.log - v4.33.1
