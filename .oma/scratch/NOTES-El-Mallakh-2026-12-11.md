@@ -39,6 +39,23 @@
     now compiling clean, c4 rc=0); chain_tail7_after_tables.sh (bg-vexzywff)
     launches tail r7 (SAME file - r6 died externally, not a code error) once
     CHAIN_TABLES_DONE appears -> stage_tail7_lean.log, 4h timeout.
+  * t76 CLOSE-OUT (20:55): table shards 9/9 GREEN (CHAIN_TABLES_DONE 20:54:09,
+    ~1-2 min/shard at -P 2 - the sharding fix fully works). chain fired: tail
+    r7 AUTO-LAUNCHED (lean sole job, ~10 GB at start, log clean). GATE
+    REGENERATED with table imports: gen_gate_assembly_t57.py patched (9 table
+    imports replace the inline pc/ic literals; plistAt reads
+    OMA.TablePrimesT75.blocks; infoChunks = 8-way ++ chain of
+    OMA.TableInfoT75C*.blocks; infoAt/rankOf unchanged) -> gate_kill_t57.lean
+    is now 441,328 bytes (was 15.7 MB, 35x smaller); self-check: 9 table +
+    256 split + 1 tail imports, 0 inline literals, 256+256 lineage decides,
+    16+16 comp/corr, master_dispatch, 2 sorries - all intact. Mirrored to
+    .oma/scratch. Ledger applied: emit_table_shards_t75.py + 4 probe .lean
+    files DELETED (conditions met; logs stay in git history). batch_tables
+    artifacts + chain_tables script: delete next turn once r7's outcome is
+    logged (chain_tail7_after_tables.sh still referenced by the running
+    watcher). NEXT: r7 (~2h, sole job now) -> #print axioms + warning-profile
+    -> comp/corr cost probe on imported tables (ONE 112,500-case decide; >5min
+    -> re-chunk spans) -> gate compile -> 2 sorries -> H1 submit.
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile

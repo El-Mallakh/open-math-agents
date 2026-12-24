@@ -127,27 +127,28 @@ w("   m-world l1/l5 bodies re-emitted from proofs/" + PROOF.split("/")[-1] + ". 
 w("")
 w("import Mathlib")
 w(imports)
+# t76 TABLE SHARDS: the 15MB inline table literals were a >10min parse wall
+# (3-probe verdict: defs-only with zero decides also timed out); now 9
+# importable modules (shard test RC=0 1m43s per 440 blocks), emitted by
+# emit_table_shards_t75.py. Data identical (emitter read these very lines).
+for s in range(8):
+    w("import table_info_t75_c" + str(s))
+w("import table_primes_t75")
 w("import h1_wire_tail_t56")  # t66 FIX: top-level staged module name (was OMA.A254576WireTailT56)
 w("")
 w("namespace OMA.GateKillT57")
 w("open OMA.A254576WireTailT56")
 w("")
-w("/-- chunked admissible-prime list (" + str(len(pchunks)) + " blocks of <= " + str(PBLK) + "). -/")
-for bi, b in enumerate(pchunks):
-    w("def pc" + str(bi).zfill(4) + " : List " + NAT + " := [" + ",".join(map(str, b)) + "]")
-w("")
-w("def primesChunks : List (List " + NAT + ") := [" +
-  ",".join("pc" + str(bi).zfill(4) for bi in range(len(pchunks))) + "]")
-w("")
+w("/-- chunked admissible-prime list: imported shard module (" + str(len(pchunks)) + " blocks of <= " + str(PBLK) + "). -/")
 w("def plistAt (r : " + NAT + ") : " + NAT + " :=")
-w("  ((primesChunks.getD (r / " + str(PBLK) + ") []).getD (r % " + str(PBLK) + ") 0)")
+w("  ((OMA.TablePrimesT75.blocks.getD (r / " + str(PBLK) + ") []).getD (r % " + str(PBLK) + ") 0)")
 w("")
 w("/-- info table chunks (offset " + str(KOV) + "): e < " + str(KOV) + " = node index (e = " + str(KOV) + "-(r+1)); e = " + str(KOV) + " is q % 5 = 1; e = " + str(KOV) + "+k, k >= 2, is composite spf k. -/")
-for bi, b in enumerate(ichunks):
-    w("def ic" + str(bi).zfill(4) + " : List " + NAT + " := [" + ",".join(map(str, b)) + "]")
-w("")
-w("def infoChunks : List (List " + NAT + ") := [" +
-  ",".join("ic" + str(bi).zfill(4) for bi in range(len(ichunks))) + "]")
+w("/-- assembled from the 8 imported table shards (t76). -/")
+w("def infoChunks : List (List " + NAT + ") :=")
+w("  OMA.TableInfoT75C0.blocks ++ OMA.TableInfoT75C1.blocks ++ OMA.TableInfoT75C2.blocks ++")
+w("  OMA.TableInfoT75C3.blocks ++ OMA.TableInfoT75C4.blocks ++ OMA.TableInfoT75C5.blocks ++")
+w("  OMA.TableInfoT75C6.blocks ++ OMA.TableInfoT75C7.blocks")
 w("")
 w("def infoAt (q : " + NAT + ") : " + NAT + " :=")
 w("  ((infoChunks.getD ((q - 7) / " + str(BLK) + ") []).getD ((q - 7) % " + str(BLK) + ") 7)")
