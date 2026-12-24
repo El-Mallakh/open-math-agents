@@ -29,6 +29,16 @@
     axioms + warning-profile; (4) gate compile; (5) 2 sorries; (6) H1 submit.
   * tail r6: 69 KB log = warnings only, 0 errors, lean 42 GB - healthy deep
     in elaboration (~1h in; r4-scale ~2h expected).
+  * MEMORY-WALL KILL (t76 add): tail r6 DIED 20:41:38 rc=1 - log warnings-only,
+    NO error output, lean PID vanished at 72 GB. Cause: MY table batch launched
+    20:34 while tail climbed 42->72 GB; box hit 0.45 GB free -> olean.private
+    read failures (the table batch's rc=1s) + tail killed by the pressure.
+    LESSON (refines t65): olean read failures = swap-thrash symptom, NOT cache
+    corruption; and NEVER launch any batch while a heavy job is >50 GB - chain
+    instead. chain_tables_after_tail.sh fired correctly on TAIL6_DONE (tables
+    now compiling clean, c4 rc=0); chain_tail7_after_tables.sh (bg-vexzywff)
+    launches tail r7 (SAME file - r6 died externally, not a code error) once
+    CHAIN_TABLES_DONE appears -> stage_tail7_lean.log, 4h timeout.
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile
@@ -37,6 +47,9 @@
     9 oleans exist and the gate imports them.
   * scratch_stage/batch_tables_t75.sh + .done + .log + tablelog_*.log - job
     artifacts; DELETE after absorbed into NOTES (this section) + all green.
+  * scratch_stage/chain_tables_after_tail.sh + chain_tail7_after_tables.sh -
+    one-shot chaining watchers (memory-wall serialization); DELETE after r7's
+    outcome is logged in NOTES.
   * probe_gatecomp{,2,3}_t75.lean + probe_tableshard_t75.lean + their r1 logs
     - the 3-probe evidence ladder; lessons banked here; DELETE the .lean files
     after the shard fix is in the gate (logs stay in git history).
