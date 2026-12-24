@@ -56,6 +56,34 @@
     watcher). NEXT: r7 (~2h, sole job now) -> #print axioms + warning-profile
     -> comp/corr cost probe on imported tables (ONE 112,500-case decide; >5min
     -> re-chunk spans) -> gate compile -> 2 sorries -> H1 submit.
+  * t76 PROBE VERDICTS + R7 CASUALTY (21:35): comp/corr cost ladder on the
+    imported tables (logs compile_probe_{compspan,allform,span*,bool}_t76*.log):
+    - instance-form bounded-forall (current gate shape): 4096+16384 file DIED
+      bad_alloc @18min; single 112500 DIED bad_alloc (r1, 30.7 GB peak).
+    - .all Bool-fold form, inner decide: 4096 RC=0 3m10s (~46ms/case);
+      16384 TIMEOUT 600s (linear extrapolation ~13min); 112500 DIED bad_alloc
+      @7min. => single mega-spans infeasible in BOTH forms; per-case cost
+      ~46ms is the wall (decide-instance evaluation dominates).
+    - bool-arith form (compB/corrB = pure Nat cmp+mod, NO inner decide):
+      probe in flight (bg-yty295hf, sole job) - verdict decides the design:
+      fast -> keep Prop-form spans via bridge; slow -> small-span .all bundles
+      (-P 4, ~30h kernel / ~8h wall) OR per-case cost hunt.
+    - GATE PARSE BUG fixed on the way: two consecutive /-- docstrings before
+      def infoChunks = orphan-docstring parse error (same family as the t57
+      docstring-before-set_option lesson) -> generator now emits plain --
+      comments; gate regenerated 441,294 bytes, double-docstring assert added
+      to the probe extractor.
+    - TAIL R7 KILLED 21:18:50 rc=127 bad_alloc - MY probe contention (3-4
+      concurrent leans while r7 climbed), NOT a code error. LESSON (twice
+      now): probes ride ALONGSIDE a heavy job only while its RSS <20 GB AND
+      the probe is single; better - chain probes behind the heavy job. r8
+      chained via chain_tail8.sh (bg-b7p5cbhe): fires when lean.exe count hits
+      0 (after the bool probe), 4h timeout -> stage_tail8_lean.log.
+    - FILES (ledger): probe_compspan_t76.lean, probe_allform_t76.lean,
+      probe_span{4096,16384}_t76.lean, probe_bool_t76.lean + logs = probe
+      evidence; DELETE the .lean files once the comp/corr design is locked
+      in NOTES, logs stay in git history. chain_tail8.sh: delete after r8
+      outcome logged.
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile

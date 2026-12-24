@@ -143,8 +143,9 @@ w("/-- chunked admissible-prime list: imported shard module (" + str(len(pchunks
 w("def plistAt (r : " + NAT + ") : " + NAT + " :=")
 w("  ((OMA.TablePrimesT75.blocks.getD (r / " + str(PBLK) + ") []).getD (r % " + str(PBLK) + ") 0)")
 w("")
-w("/-- info table chunks (offset " + str(KOV) + "): e < " + str(KOV) + " = node index (e = " + str(KOV) + "-(r+1)); e = " + str(KOV) + " is q % 5 = 1; e = " + str(KOV) + "+k, k >= 2, is composite spf k. -/")
-w("/-- assembled from the 8 imported table shards (t76). -/")
+# plain -- comments in the OUTPUT: two consecutive /-- docstrings = orphan parse bug
+w("-- info table chunks (offset " + str(KOV) + "): e < " + str(KOV) + " = node index; e = " + str(KOV) + " is q % 5 = 1;")
+w("-- e = " + str(KOV) + "+k, k >= 2, is composite spf k. Assembled from the 8 imported shards (t76).")
 w("def infoChunks : List (List " + NAT + ") :=")
 w("  OMA.TableInfoT75C0.blocks ++ OMA.TableInfoT75C1.blocks ++ OMA.TableInfoT75C2.blocks ++")
 w("  OMA.TableInfoT75C3.blocks ++ OMA.TableInfoT75C4.blocks ++ OMA.TableInfoT75C5.blocks ++")

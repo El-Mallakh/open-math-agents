@@ -282,8 +282,8 @@ open OMA.A254576WireTailT56
 def plistAt (r : ℕ) : ℕ :=
   ((OMA.TablePrimesT75.blocks.getD (r / 512) []).getD (r % 512) 0)
 
-/-- info table chunks (offset 2000000): e < 2000000 = node index (e = 2000000-(r+1)); e = 2000000 is q % 5 = 1; e = 2000000+k, k >= 2, is composite spf k. -/
-/-- assembled from the 8 imported table shards (t76). -/
+-- info table chunks (offset 2000000): e < 2000000 = node index; e = 2000000 is q % 5 = 1;
+-- e = 2000000+k, k >= 2, is composite spf k. Assembled from the 8 imported shards (t76).
 def infoChunks : List (List ℕ) :=
   OMA.TableInfoT75C0.blocks ++ OMA.TableInfoT75C1.blocks ++ OMA.TableInfoT75C2.blocks ++
   OMA.TableInfoT75C3.blocks ++ OMA.TableInfoT75C4.blocks ++ OMA.TableInfoT75C5.blocks ++
