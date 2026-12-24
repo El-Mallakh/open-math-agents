@@ -215,9 +215,24 @@ theorem all_true_of_mem {α : Type} (p : α → Bool) :
 
 theorem all_getD {α : Type} (p : α → Bool) (l : List α) (j : Nat) (d : α)
     (h : l.all p = true) (hj : j < l.length) : p (l.getD j d) = true := by
-  have h1 : l.getD j d = l.get ⟨j, hj⟩ := List.getD_eq_get ⟨j, hj⟩
-  rw [h1]
-  exact all_true_of_mem p l h (l.get ⟨j, hj⟩) (List.get_mem _)
+  have key : ∀ (l' : List α), l'.all p = true → ∀ (j' : Nat), j' < l'.length → p (l'.getD j' d) = true := by
+    intro l'
+    induction l' with
+    | nil => intro _ j' hj'; exact absurd hj' (by simp)
+    | cons a t ih =>
+      intro h'
+      intro j' hj
+      cases j' with
+      | zero =>
+        have e : (a :: t).getD 0 d = a := by simp
+        rw [e]
+        exact (List.all_cons.mp h').1
+      | succ j =>
+        have hjt : j < t.length := by simpa using hj
+        have e : (a :: t).getD (j + 1) d = t.getD j d := by simp
+        rw [e]
+        exact ih (List.all_cons.mp h').2 hjt
+  exact key l h j hj
 
 theorem cast_getD_nonneg (l : List Nat) :
     ∀ (j : Nat), j < l.length → 0 ≤ (l.map (fun x => (x : ℚ))).getD j 0 := by

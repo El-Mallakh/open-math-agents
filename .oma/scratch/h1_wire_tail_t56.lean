@@ -121,14 +121,15 @@ theorem all_getD {α : Type} (p : α → Bool) (l : List α) (j : Nat) (d : α)
     induction l' with
     | nil => intro _ j' hj'; exact absurd hj' (by simp)
     | cons a t ih =>
-      intro h' tj
+      intro h'
+      intro j' hj
       cases j' with
       | zero =>
         have e : (a :: t).getD 0 d = a := by simp
         rw [e]
         exact (List.all_cons.mp h').1
       | succ j =>
-        have hjt : j < t.length := by simpa using tj
+        have hjt : j < t.length := by simpa using hj
         have e : (a :: t).getD (j + 1) d = t.getD j d := by simp
         rw [e]
         exact ih (List.all_cons.mp h').2 hjt

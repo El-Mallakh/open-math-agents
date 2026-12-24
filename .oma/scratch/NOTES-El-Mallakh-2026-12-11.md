@@ -2,13 +2,33 @@
 # Pre-t48 history (old lanes: bandC / a215486 t37 / early a254576):
 #   archive/NOTES-pre-t48-2026-12-11.md (verbatim). This file = t48 onward.
 
-## CURRENT STATE (t68, 2026-12-23 ~17:10 EST)
+## CURRENT STATE (t73, 2026-12-23 ~19:50 EST)
+- t73 CLEANUP round 3 (this commit): batch results in - 255/256 green, sole
+  failure c29_s0 = transient OOM at -P 4 ("INTERNAL PANIC: out of memory",
+  1-line log), solo retry running (retry_c29.sh -> batch_split.log). tail r4
+  FAILED on a real bug: all_getD cons branch had `intro h' tj` binding the
+  Nat binder as `tj`, so `cases j'` hit unknown-identifier then OOM'd in
+  error-recovery. Fixed (`intro h'` / `intro j' hj` / `simpa using hj`),
+  generator gen_wire_tail_t53.py patched to match, tail r5 launched
+  (stage_tail5.sh -> stage_tail5_lean.log). Cleanup: scratch_stage 164M->153M
+  (255 green splitlogs deleted, c29 failure+retry kept; cert_inject_t50 /
+  cert_fileA2_t52 stage copies rm'd - identical to repo copies; canary/full32
+  watcher logs rm'd, superseded by batch log); git-rm unsloth-tmp/
+  gate_kill_t57.lean (15MB triple-mirror, byte-identical to canonical
+  .oma/scratch copy + stage copy; restore: git checkout HEAD~1 -- path).
+  Kept deliberately: recovery-2026-12-15/, erdos827_root/, archive/, all
+  probe logs (evidence), 256 split .lean sources + gate_kill stage copy
+  (gate compile needs them; revisit after gate olean lands). desk_note_t72.md
+  committed. Remaining bulk is all load-bearing until the gate compiles.
+
+## PRIOR STATE (t68, 2026-12-23 ~17:10 EST)
 - Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2, lease b67815e5-a3f1-4bf3-83dc-e21cf6c40aa0.
 - REDUCTION MERGED: PR lefttosolve2#336918 (H1 large-factor gate + H2 gated
   core, zero-sorry wire). Leaf closes when BOTH steps close. Step H1 registered
   on the desk; takeable when sync catches up (desk/next said not_found at t66).
 - IN FLIGHT (t70 update):
-  * tail r4: bg-5ty6nzm6 -> scratch_stage/stage_tail4{,_lean}.log (three fixes
+  * tail r4: SUPERSEDED - failed on all_getD intro bug (see t73 above);
+    r5 in flight. Original record: bg-5ty6nzm6 -> stage_tail4{,_lean}.log (three fixes
     in: angle-bracket close at the ZQchunks refine, all_getD rewritten
     self-contained (v4.33.1 getD/get signature drift), cast_sum rewritten
     (monadic do-display blocked the simp pattern)). Clean at 25 min - first
