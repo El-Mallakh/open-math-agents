@@ -322,15 +322,18 @@ w("")
 
 # ---- ZQchunks layout existential (generalized bridge hypothesis) ----
 mlist = ", ".join(f"gchunk {qual[j]}" for j in range(202))
-alts = " | ".join(f"exact f_gchunk_len_{j:03d}" for j in range(202))
+bullets = "".join(f"    · exact f_gchunk_len_{j:03d}\n" for j in range(202))
+# t76: per-goal bullets replace the 202-alternative first-chain - the r6/r7/r8
+# OOM hotspot (each failed `exact` attempt unified two distinct gchunk a2cXXX
+# 500-record lists; 202 goals x O(200) attempts = INTERNAL PANIC out of memory).
 rfls = " | ".join(["rfl"] * 202)
 w("theorem f_zq_layout :\n"
   "    ∃ m s, ZQchunks = m ++ [s] ∧ (∀ b ∈ m, b.length = 500) ∧ s.length ≤ 500 := by\n"
-  f"  refine ⟨[{mlist}], gchunk {qual[202]}, rfl, ?_, ?_\n"
+  f"  refine ⟨[{mlist}], gchunk {qual[202]}, rfl, ?_, ?_⟩\n"
   "  · intro b hb\n"
   "    simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hb\n"
   f"    rcases hb with {rfls}\n"
-  f"    all_goals first | {alts}\n"
+  + bullets +
   "  · have := f_gchunk_len_202; omega\n")
 
 # ---- yblocks layout existential (uniform 500 blocks) ----
@@ -338,7 +341,7 @@ ymlist = ", ".join(f"{FA}.yb{i:03d}" for i in range(285))
 yrfls = " | ".join(["rfl"] * 285)
 w("theorem f_yblocks_layout :\n"
   f"    ∃ m s, {FA}.yblocks = m ++ [s] ∧ (∀ b ∈ m, b.length = 500) ∧ s.length ≤ 500 := by\n"
-  f"  refine ⟨[{ymlist}], {FA}.yb285, rfl, ?_, ?_\n"
+  f"  refine ⟨[{ymlist}], {FA}.yb285, rfl, ?_, ?_⟩\n"
   "  · intro b hb\n"
   "    simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hb\n"
   f"    rcases hb with {yrfls}\n"

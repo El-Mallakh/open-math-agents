@@ -195,6 +195,37 @@
     - NEXT CODE: M emitter + audit bundles (A)/(B') + gate kill_all_small
       emission. This is the LAST proof work; everything else is staged.
     - r8: still climbing (32+ GB), 0 errors.
+  * t76 R8 AUTOPSY + OOM HOTSPOT KILLED + r9 (23:30): r8 DIED 22:51:30 rc=1 -
+    log grew to 73,532 bytes with **INTERNAL PANIC: out of memory** mid-f_gchunk
+    region (r6/r7 same signature - NOT contention for r8: solo, ~70 GB free).
+    ROOT CAUSE FOUND: f_zq_layout's `all_goals first | exact f_gchunk_len_000 |
+    ... | exact f_gchunk_len_201` - a 202-alternative backtracking chain; each
+    FAILED exact attempt unified two DISTINCT gchunk a2cXXX expressions (500-
+    record lists) -> 202 goals x O(200) heavy unifications = the memory wall.
+    183 of 202 alternatives were dead (linter said so). FIX: 202 per-goal
+    bullets `· exact f_gchunk_len_NNN` (each syntactically identical -> instant,
+    zero backtracking). Patched: file line 841 + generator (also fixed the
+    generator's MISSING `⟩` on both refine lines - regeneration hazard - and
+    the implicit-concat syntax error the bullets insertion first caused).
+  * t76 BATCH KILL + RESTART PLAN: audit batch b2 OOM'd (INTERNAL PANIC) +
+    b3 segfaulted (rc=139) at 23:06 under PURE -P 4 contention (synchronized
+    decide spikes - same-second deaths); b0/b1/b6/b7 killed mid-module for the
+    memory wall (4 orphan leans cleaned, lean count 0 before r9).
+    RESTART: batch_audit2.sh (-P 2, ~60 GB peak safe) chained via
+    chain_audit2_after_r9.sh (bg-tyqnnepg) on TAIL9_DONE. ~12h at -P 2.
+  * t76 M-TABLE BUILT: emit_mtable_t76.py -> mtable_t76_a/b.lean (2 shards,
+    142,857 entries: 84,821 pairs + 58,036 sentinels) BOTH RC=0 ~1.5min;
+    audit_base rebuilt RC=0 15.6s with SENT/mtableChunks (280 ordered entries -
+    a hand-typed mb0218/mb0220 slip + two bracket corruptions caught by the
+    programmatic verifier and a clean re-splice)/mAt/divisible/divB. Emitter
+    DELETED per ledger. mcap_base (captureB, needs tail nodeIdx) + mdiv/mcap
+    bundles: after r9.
+  * r9 IN FLIGHT (bg-pmqtftp4, 4h timeout, stage_tail9_lean.log): first check
+    9.9 GB, log clean. Pipeline: r9 -> TAIL9_DONE -> batch restart (-P 2) ->
+    mdiv/mcap bundles -> kill_all_small assembly -> gate compile -> H1 submit.
+    Ledger: stage_tail9.sh / batch_audit2.sh / chain_audit2_after_r9.sh -
+    DELETE after their jobs are logged; mtable_t76_a/b.lean sources KEEP
+    (table-source window, until H1 submission).
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile
