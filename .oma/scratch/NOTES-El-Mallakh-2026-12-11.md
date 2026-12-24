@@ -16,6 +16,16 @@
     File + generator patched with the probe-verified body; r5 killed (lean
     8700), **tail r6 IN FLIGHT** (bg-u74fqjkb -> stage_tail6_lean.log,
     3h timeout). On RC=0: #print axioms + warning-profile check.
+  * GATE LINEAGE PRE-CHECK (t74 add, Python, no kernel): .oma/scratch/
+    precheck_lineage_t74.py - ALL CLEAR on all three layers: (1) W table
+    parsed from Lean sources (a2indivT56 + a2c00b + a2c001..a2c202, recChunks
+    order) = 101,325 records, 0 parse failures; (2) W[r] == c[r]
+    (bridge_data primes[r][4]) globally: 0 mismatches; (3) all 256 generated
+    split files' qslices/cslices reassemble to the global (q,c) lists in
+    (k,j,i) order: 0 mismatches, 101,325/101,325 nodes. => the gate's 512
+    lineage decides are DATA-TRUE; the kernel only verifies list plumbing.
+    Re-run green after save; ledger: DELETE after the gate compile passes its
+    512 decides (or re-run after any regeneration of splits/tail data).
   * Gate readiness verified: gate_kill_t57.lean's 258 imports resolve to 256
     split oleans (all present) + Mathlib (toolchain) + h1_wire_tail_t56 (the
     ONLY missing olean - exactly what r5 builds). Gate compile can start the
