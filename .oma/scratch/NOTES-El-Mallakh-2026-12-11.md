@@ -146,6 +146,19 @@
     batch scripts verified intact. PR poll (once): 0 open rejections.
     Ledger: tail7_warning_profile_normalized.txt (scratch_stage) - DELETE
     after r8's profile check passes (or 24h if r8 stalls).
+  * t76 RANKOF_VALID CHAIN PROBED GREEN (22:26): probe_rankof_t76.lean RC=0
+    3m07s FIRST TRY - the full consumption chain validated on one span (s=7):
+    bundle .all lemma -> all_range_eq_true -> omega bridge (a+(q-a)=q) ->
+    compB_true case kills (h5 kills 1-mod-5; hq.eq_one_or_self_of_dvd + omega
+    kills the composite spf branch) -> corrB q = true -> corrB_true -> the
+    exact And goal (rankOf q < NQ AND plistAt (rankOf q) = q). The LAST
+    untested link of the proof chain is now tested; the 440-branch
+    rankOf_valid emission in the gate generator is mechanical (master_dispatch
+    chain pattern). kill_all_small's 6-step plan (t65) still pending its
+    compile round after the gate. r8: 28.6 GB, ~0.8 GB/min, 0 errors.
+    PR poll (once): 0 open rejections (fresh asOf).
+    Ledger: probe_rankof_t76.lean - DELETE after the 440-branch emission
+    lands in the gate generator (log stays in history).
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile
