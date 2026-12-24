@@ -84,6 +84,27 @@
       evidence; DELETE the .lean files once the comp/corr design is locked
       in NOTES, logs stay in git history. chain_tail8.sh: delete after r8
       outcome logged.
+  * t76 DESIGN LOCK (22:10): bool-arith verdict IN - probe_bool_t76 (4096+16384+
+    112500) TIMED OUT 25m; isolated 4096-only bool probe RC=0 in 3m14s vs
+    3m10s for the decide-in-all form -> **bool predicates buy NOTHING**; the
+    ~24ms/case floor is the per-case kernel machinery (consistent with the
+    lineage decides' 25-37ms/case), not the decide instance. BRIDGE probe
+    GREEN (probe_bridge_t76 r3, RC=0 12.9s): compB_true/corrB_true shapes
+    validated (simpa [compB, hlt, hmod] + Nat.dvd_of_mod_eq_zero; && folds
+    LEFT-assoc - match the have-shape accordingly; let-bound e vs infoAt q
+    needs the explicit statement form).
+    => LOCKED DESIGN: 4096-case .all-bool spans (compB/corrB), 440+440 = 880
+    lemmas, bundled 27-28 lemmas per module x 32 modules, -P 4 resumable batch
+    (split-batch pattern), ~24h kernel / ~6h wall, CHAINED AFTER r8 (memory
+    wall: r8 peaks ~72GB, bundles ~3GB each x 4 = 12GB - too close). Gate
+    generator patch (next): comp/corr sections become imports of the 32
+    bundle modules + the two bridge lemmas; rankOf_valid consumes via
+    List.all_eq_true-style bridge + compB_true/corrB_true. total audit =
+    3.6M cases x ~24ms ~= 24h kernel - the irreducible sieve-audit cost;
+    X=1.8e6 is fixed by the merged reduction, surface cannot shrink.
+    r8 IN FLIGHT (chained fired 21:58, sole job, log clean).
+    - ledger: probe_bool4096_t76.lean + probe_bridge_t76.lean = design-lock
+      evidence; DELETE both .lean after the bundle generator lands (logs stay).
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile
