@@ -241,6 +241,66 @@
     - the 3-probe evidence ladder; lessons banked here; DELETE the .lean files
     after the shard fix is in the gate (logs stay in git history).
 
+  * t77 SESSION-LOSS RECOVERY + PIPELINE RELAUNCH (13:00): the t76 background
+    chain DIED ~01:05 with the studio session. Forensics from disk artifacts:
+    the restart batch ran b0 (log 00:31 -> olean 01:04 RC=0) + b1 (parallel,
+    olean 01:04 RC=0), STARTED b2/b3 at 01:04 (auditlog stamps), then every
+    process died (6 zero-byte auditlogs, no RC lines). The t76 memory summary
+    "b0/b1/b6/b7 complete" was WRONG - actual complete = b0/b1 only (b6/b7
+    were first-attempt mid-module kills at 23:06). LOST in the wipe (gone from
+    disk AND git): stage_tail9.sh, batch_audit2.sh, chain_audit2_after_r9.sh,
+    build_batch.py, emit_mtable_t76.py, mtable_t76_a/b.lean SOURCES (olean
+    INTACT: a=129.7 MB / b=128.0 MB @ 22:46/22:47; audit_base compiled against
+    them 23:18 RC=0; regen path = re-emit from certificate data if ever needed).
+    SURVIVED + verified this turn: tail source carries the 202-bullet OOM fix
+    (staged == scratch, 279,674 B, 202x `exact f_gchunk_len_`, 0 `first |`
+    chains), 256 bridge_split oleans (Dec 23 18:15), all 32 bundle sources,
+    audit_base (staged == scratch), gate_kill_t57.lean (792,485 B; 291 imports
+    = Mathlib + 256 split + 32 bundles + audit_base + tail; sorry lines = 1 -
+    rankOf_valid is no longer a sorry, kill_all_small is the SOLE remaining one).
+  * t77 RELAUNCH: run_tail9_bundles_t77.sh + run_bundle_t77.sh - serial chain:
+    stage 1 tail SOLO (critical path + most fragile; r6/r7/r8 OOM history;
+    ~66 GB free at launch, 128 GB box), stage 2 bundles b2..b31 @ -P 2 (~45
+    min/module -> ~11 h; tail-independent, run regardless of stage-1 RC).
+    LESSON: the first launch (nohup + disown from a normal terminal call) was
+    killed by process-tree teardown when the call exited - lean died at +50 s
+    with a 0-byte log and no RC line. The tool's background:true task manager
+    is the ONLY launcher that survives across turns on this box; relaunched as
+    bg-k5ugp2c7, verified alive at +75 s (lean 236 MB, climbing, log 0 B =
+    still importing/elaborating - normal).
+  * t77 PR POLL (once): #299090 MERGED, #296670 MERGED, #299670 MERGED,
+    #299498 OPEN/queued (head 7a675d13ce5, non-draft, 0 comments; check-runs
+    endpoint returned empty this poll - it was check-SUCCESS in the merger
+    queue as of t76). Rule 1: everything fileable IS filed; nothing new
+    submittable (gate has its 1 sorry); credit on the 3 merges is automatic.
+  * t77 HYGIENE: deleted 12 zero-byte stale audit logs in scratch_stage
+    (auditlog_b{0,1,2,3,6,7}.log + auditlog_audit_bundle_t76_b{0,1,2,3,6,7}.log
+    - first-attempt 23:06 and restart 00:31/01:04 stamps, outcomes digested
+    above); removed the sandbox-side .oma/scratch script duplicates (LESSON:
+    edit_file/python cwd = .../Math-problems-863f7f93/sandbox, NOT the repo -
+    scripts written with relative .oma/scratch paths land in the sandbox mirror;
+    write them with the repo absolute path or cp+rm like this turn). NEW FILES
+    (purpose / delete-when): run_tail9_bundles_t77.sh + run_bundle_t77.sh -
+    pipeline scripts, DELETE after both stages are logged here; stage_tail9_
+    lean.log / stage_tail9_rc_t77.log / chain_t77.log / auditlog_bN_t77.log
+    x30 / bundle_rcs_t77.log / TAIL9_DONE / BATCH2_DONE - job artifacts,
+    DELETE after absorbed into NOTES.
+  * t77 REDUCTION ANSWER (standing question: "can a reduction proof be done
+    with the work already done?"): YES - and it IS the current backbone. The
+    t76 LOCKED design reduces the universal sieve claim over [7, 1.8e6) to two
+    .all-bool audit families (M-table divisibility 142,857 cases + membership
+    capture 169,642 cases), data-side Python-verified (84,821 node<->pair
+    bijection, 100% divisibility, 0 exceptions); the 32 bundles ARE this
+    reduction machine-checked in chunks, and kill_all_small assembles the two
+    audits + bridges into the final contradiction (t65 6-step plan). No new
+    mathematics needed - the remainder is mechanical (compile + assembly).
+  * t77 NEXT: (1) tail r9' (bg-k5ugp2c7, 6h timeout) -> RC=0: #print axioms +
+    warning-profile check + keep olean; failure: autopsy (f_gchunk region
+    should fly past now with the bullets fix); (2) bundles b2..b31 (~11 h,
+    watch bundle_rcs_t77.log); (3) mcap_base (needs tail nodeIdx) + mdiv/mcap
+    bundles; (4) kill_all_small 6-step assembly (design LOCKED t76); (5) gate
+    compile (1 sorry -> 0); (6) step H1 takeability re-check -> submit.
+
 ## PRIOR STATE (t74, 2026-12-23 ~20:05 EST)
 - t74 STATUS TURN + tail bugfix round (owner standing orders logged below).
   * Batch FINAL: 256/256 green (c29_s0 retry rc=0 19:32; .done complete).
