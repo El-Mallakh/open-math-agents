@@ -159,6 +159,18 @@
     PR poll (once): 0 open rejections (fresh asOf).
     Ledger: probe_rankof_t76.lean - DELETE after the 440-branch emission
     lands in the gate generator (log stays in history).
+  * t76 rankOf_valid IS NOW A PROOF (22:31): generator emits the flat
+    interval_cases structure (probe_intervalcases_t76 RC=0 13s: the expression
+    (q-7)/4096 + omega bound yields 440 same-depth goals) + the probe-validated
+    leaf block x440. Bundle index math (cb = s//28, rb = (440+s)//28, 28/module)
+    verified against the ACTUAL bundle sources for s in {0,7,27,28,29,438,439}
+    - all referenced lemma names exist in the right modules (cross-check ALL
+    OK; an early spot-check 'failure' was my test's wrong expectation, not the
+    generator). Gate regenerated: 768,351 bytes; **sorries now 1**
+    (kill_all_small only). Mirrored. r8: 31.7 GB climbing, 0 errors.
+    PR poll (once): 0 open rejections.
+    Ledger updates: probe_rankof_t76.lean + probe_intervalcases_t76.lean -
+    DELETE now (emission landed; logs stay in history).
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile

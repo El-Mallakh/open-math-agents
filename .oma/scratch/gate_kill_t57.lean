@@ -3378,13 +3378,8369 @@ theorem wmatch_c31_s7 : ∀ i < 348,
 /-- THE validity bundle for admissible primes of the range. -/
 theorem rankOf_valid (q : ℕ) (hq : q.Prime) (h7 : 7 ≤ q)
     (hX : q < 1800000) (h5 : q % 5 ≠ 1) :
-    rankOf q < 101325 ∧ plistAt (rankOf q) = q := by sorry
-  -- compile round (t76 bundle path): s := (q-7)/4096; bundle lemma
-  -- comp_s7+4096*s via all_range_eq_true (j = (q-7)%4096) -> compB q = true
-  -- -> compB_true: the 1-mod-5 branch dies on h5, the composite branch on hq
-  -- (spf | q, 2<=spf<q contradicts prime); e < 2000000 -> corrB q = true via the
-  -- corr_s span -> corrB_true gives rankOf q < 101325 AND plistAt (rankOf q) = q
-  -- (rankOf q = 2000000 - e - 1 by def).
+    rankOf q < 101325 ∧ plistAt (rankOf q) = q := by
+  have hb : (q - 7) / 4096 < 440 := by omega
+  interval_cases (q - 7) / 4096
+  · -- span 0 (a = 7, n = 4096)
+    have hj : q - 7 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s7 (q - 7) hj
+      have hq' : 7 + (q - 7) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.corr_s7 (q - 7) hj
+      have hq' : 7 + (q - 7) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 1 (a = 4103, n = 4096)
+    have hj : q - 4103 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s4103 (q - 4103) hj
+      have hq' : 4103 + (q - 4103) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.corr_s4103 (q - 4103) hj
+      have hq' : 4103 + (q - 4103) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 2 (a = 8199, n = 4096)
+    have hj : q - 8199 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s8199 (q - 8199) hj
+      have hq' : 8199 + (q - 8199) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.corr_s8199 (q - 8199) hj
+      have hq' : 8199 + (q - 8199) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 3 (a = 12295, n = 4096)
+    have hj : q - 12295 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s12295 (q - 12295) hj
+      have hq' : 12295 + (q - 12295) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.corr_s12295 (q - 12295) hj
+      have hq' : 12295 + (q - 12295) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 4 (a = 16391, n = 4096)
+    have hj : q - 16391 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s16391 (q - 16391) hj
+      have hq' : 16391 + (q - 16391) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.corr_s16391 (q - 16391) hj
+      have hq' : 16391 + (q - 16391) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 5 (a = 20487, n = 4096)
+    have hj : q - 20487 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s20487 (q - 20487) hj
+      have hq' : 20487 + (q - 20487) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.corr_s20487 (q - 20487) hj
+      have hq' : 20487 + (q - 20487) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 6 (a = 24583, n = 4096)
+    have hj : q - 24583 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s24583 (q - 24583) hj
+      have hq' : 24583 + (q - 24583) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.corr_s24583 (q - 24583) hj
+      have hq' : 24583 + (q - 24583) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 7 (a = 28679, n = 4096)
+    have hj : q - 28679 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s28679 (q - 28679) hj
+      have hq' : 28679 + (q - 28679) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.corr_s28679 (q - 28679) hj
+      have hq' : 28679 + (q - 28679) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 8 (a = 32775, n = 4096)
+    have hj : q - 32775 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s32775 (q - 32775) hj
+      have hq' : 32775 + (q - 32775) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s32775 (q - 32775) hj
+      have hq' : 32775 + (q - 32775) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 9 (a = 36871, n = 4096)
+    have hj : q - 36871 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s36871 (q - 36871) hj
+      have hq' : 36871 + (q - 36871) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s36871 (q - 36871) hj
+      have hq' : 36871 + (q - 36871) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 10 (a = 40967, n = 4096)
+    have hj : q - 40967 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s40967 (q - 40967) hj
+      have hq' : 40967 + (q - 40967) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s40967 (q - 40967) hj
+      have hq' : 40967 + (q - 40967) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 11 (a = 45063, n = 4096)
+    have hj : q - 45063 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s45063 (q - 45063) hj
+      have hq' : 45063 + (q - 45063) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s45063 (q - 45063) hj
+      have hq' : 45063 + (q - 45063) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 12 (a = 49159, n = 4096)
+    have hj : q - 49159 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s49159 (q - 49159) hj
+      have hq' : 49159 + (q - 49159) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s49159 (q - 49159) hj
+      have hq' : 49159 + (q - 49159) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 13 (a = 53255, n = 4096)
+    have hj : q - 53255 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s53255 (q - 53255) hj
+      have hq' : 53255 + (q - 53255) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s53255 (q - 53255) hj
+      have hq' : 53255 + (q - 53255) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 14 (a = 57351, n = 4096)
+    have hj : q - 57351 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s57351 (q - 57351) hj
+      have hq' : 57351 + (q - 57351) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s57351 (q - 57351) hj
+      have hq' : 57351 + (q - 57351) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 15 (a = 61447, n = 4096)
+    have hj : q - 61447 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s61447 (q - 61447) hj
+      have hq' : 61447 + (q - 61447) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s61447 (q - 61447) hj
+      have hq' : 61447 + (q - 61447) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 16 (a = 65543, n = 4096)
+    have hj : q - 65543 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s65543 (q - 65543) hj
+      have hq' : 65543 + (q - 65543) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s65543 (q - 65543) hj
+      have hq' : 65543 + (q - 65543) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 17 (a = 69639, n = 4096)
+    have hj : q - 69639 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s69639 (q - 69639) hj
+      have hq' : 69639 + (q - 69639) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s69639 (q - 69639) hj
+      have hq' : 69639 + (q - 69639) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 18 (a = 73735, n = 4096)
+    have hj : q - 73735 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s73735 (q - 73735) hj
+      have hq' : 73735 + (q - 73735) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s73735 (q - 73735) hj
+      have hq' : 73735 + (q - 73735) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 19 (a = 77831, n = 4096)
+    have hj : q - 77831 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s77831 (q - 77831) hj
+      have hq' : 77831 + (q - 77831) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s77831 (q - 77831) hj
+      have hq' : 77831 + (q - 77831) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 20 (a = 81927, n = 4096)
+    have hj : q - 81927 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s81927 (q - 81927) hj
+      have hq' : 81927 + (q - 81927) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s81927 (q - 81927) hj
+      have hq' : 81927 + (q - 81927) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 21 (a = 86023, n = 4096)
+    have hj : q - 86023 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s86023 (q - 86023) hj
+      have hq' : 86023 + (q - 86023) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s86023 (q - 86023) hj
+      have hq' : 86023 + (q - 86023) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 22 (a = 90119, n = 4096)
+    have hj : q - 90119 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s90119 (q - 90119) hj
+      have hq' : 90119 + (q - 90119) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s90119 (q - 90119) hj
+      have hq' : 90119 + (q - 90119) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 23 (a = 94215, n = 4096)
+    have hj : q - 94215 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s94215 (q - 94215) hj
+      have hq' : 94215 + (q - 94215) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s94215 (q - 94215) hj
+      have hq' : 94215 + (q - 94215) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 24 (a = 98311, n = 4096)
+    have hj : q - 98311 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s98311 (q - 98311) hj
+      have hq' : 98311 + (q - 98311) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s98311 (q - 98311) hj
+      have hq' : 98311 + (q - 98311) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 25 (a = 102407, n = 4096)
+    have hj : q - 102407 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s102407 (q - 102407) hj
+      have hq' : 102407 + (q - 102407) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s102407 (q - 102407) hj
+      have hq' : 102407 + (q - 102407) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 26 (a = 106503, n = 4096)
+    have hj : q - 106503 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s106503 (q - 106503) hj
+      have hq' : 106503 + (q - 106503) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s106503 (q - 106503) hj
+      have hq' : 106503 + (q - 106503) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 27 (a = 110599, n = 4096)
+    have hj : q - 110599 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B0.comp_s110599 (q - 110599) hj
+      have hq' : 110599 + (q - 110599) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s110599 (q - 110599) hj
+      have hq' : 110599 + (q - 110599) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 28 (a = 114695, n = 4096)
+    have hj : q - 114695 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s114695 (q - 114695) hj
+      have hq' : 114695 + (q - 114695) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s114695 (q - 114695) hj
+      have hq' : 114695 + (q - 114695) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 29 (a = 118791, n = 4096)
+    have hj : q - 118791 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s118791 (q - 118791) hj
+      have hq' : 118791 + (q - 118791) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s118791 (q - 118791) hj
+      have hq' : 118791 + (q - 118791) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 30 (a = 122887, n = 4096)
+    have hj : q - 122887 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s122887 (q - 122887) hj
+      have hq' : 122887 + (q - 122887) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s122887 (q - 122887) hj
+      have hq' : 122887 + (q - 122887) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 31 (a = 126983, n = 4096)
+    have hj : q - 126983 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s126983 (q - 126983) hj
+      have hq' : 126983 + (q - 126983) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s126983 (q - 126983) hj
+      have hq' : 126983 + (q - 126983) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 32 (a = 131079, n = 4096)
+    have hj : q - 131079 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s131079 (q - 131079) hj
+      have hq' : 131079 + (q - 131079) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s131079 (q - 131079) hj
+      have hq' : 131079 + (q - 131079) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 33 (a = 135175, n = 4096)
+    have hj : q - 135175 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s135175 (q - 135175) hj
+      have hq' : 135175 + (q - 135175) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s135175 (q - 135175) hj
+      have hq' : 135175 + (q - 135175) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 34 (a = 139271, n = 4096)
+    have hj : q - 139271 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s139271 (q - 139271) hj
+      have hq' : 139271 + (q - 139271) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s139271 (q - 139271) hj
+      have hq' : 139271 + (q - 139271) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 35 (a = 143367, n = 4096)
+    have hj : q - 143367 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s143367 (q - 143367) hj
+      have hq' : 143367 + (q - 143367) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B16.corr_s143367 (q - 143367) hj
+      have hq' : 143367 + (q - 143367) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 36 (a = 147463, n = 4096)
+    have hj : q - 147463 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s147463 (q - 147463) hj
+      have hq' : 147463 + (q - 147463) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s147463 (q - 147463) hj
+      have hq' : 147463 + (q - 147463) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 37 (a = 151559, n = 4096)
+    have hj : q - 151559 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s151559 (q - 151559) hj
+      have hq' : 151559 + (q - 151559) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s151559 (q - 151559) hj
+      have hq' : 151559 + (q - 151559) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 38 (a = 155655, n = 4096)
+    have hj : q - 155655 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s155655 (q - 155655) hj
+      have hq' : 155655 + (q - 155655) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s155655 (q - 155655) hj
+      have hq' : 155655 + (q - 155655) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 39 (a = 159751, n = 4096)
+    have hj : q - 159751 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s159751 (q - 159751) hj
+      have hq' : 159751 + (q - 159751) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s159751 (q - 159751) hj
+      have hq' : 159751 + (q - 159751) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 40 (a = 163847, n = 4096)
+    have hj : q - 163847 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s163847 (q - 163847) hj
+      have hq' : 163847 + (q - 163847) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s163847 (q - 163847) hj
+      have hq' : 163847 + (q - 163847) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 41 (a = 167943, n = 4096)
+    have hj : q - 167943 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s167943 (q - 167943) hj
+      have hq' : 167943 + (q - 167943) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s167943 (q - 167943) hj
+      have hq' : 167943 + (q - 167943) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 42 (a = 172039, n = 4096)
+    have hj : q - 172039 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s172039 (q - 172039) hj
+      have hq' : 172039 + (q - 172039) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s172039 (q - 172039) hj
+      have hq' : 172039 + (q - 172039) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 43 (a = 176135, n = 4096)
+    have hj : q - 176135 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s176135 (q - 176135) hj
+      have hq' : 176135 + (q - 176135) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s176135 (q - 176135) hj
+      have hq' : 176135 + (q - 176135) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 44 (a = 180231, n = 4096)
+    have hj : q - 180231 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s180231 (q - 180231) hj
+      have hq' : 180231 + (q - 180231) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s180231 (q - 180231) hj
+      have hq' : 180231 + (q - 180231) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 45 (a = 184327, n = 4096)
+    have hj : q - 184327 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s184327 (q - 184327) hj
+      have hq' : 184327 + (q - 184327) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s184327 (q - 184327) hj
+      have hq' : 184327 + (q - 184327) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 46 (a = 188423, n = 4096)
+    have hj : q - 188423 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s188423 (q - 188423) hj
+      have hq' : 188423 + (q - 188423) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s188423 (q - 188423) hj
+      have hq' : 188423 + (q - 188423) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 47 (a = 192519, n = 4096)
+    have hj : q - 192519 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s192519 (q - 192519) hj
+      have hq' : 192519 + (q - 192519) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s192519 (q - 192519) hj
+      have hq' : 192519 + (q - 192519) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 48 (a = 196615, n = 4096)
+    have hj : q - 196615 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s196615 (q - 196615) hj
+      have hq' : 196615 + (q - 196615) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s196615 (q - 196615) hj
+      have hq' : 196615 + (q - 196615) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 49 (a = 200711, n = 4096)
+    have hj : q - 200711 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s200711 (q - 200711) hj
+      have hq' : 200711 + (q - 200711) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s200711 (q - 200711) hj
+      have hq' : 200711 + (q - 200711) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 50 (a = 204807, n = 4096)
+    have hj : q - 204807 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s204807 (q - 204807) hj
+      have hq' : 204807 + (q - 204807) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s204807 (q - 204807) hj
+      have hq' : 204807 + (q - 204807) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 51 (a = 208903, n = 4096)
+    have hj : q - 208903 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s208903 (q - 208903) hj
+      have hq' : 208903 + (q - 208903) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s208903 (q - 208903) hj
+      have hq' : 208903 + (q - 208903) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 52 (a = 212999, n = 4096)
+    have hj : q - 212999 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s212999 (q - 212999) hj
+      have hq' : 212999 + (q - 212999) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s212999 (q - 212999) hj
+      have hq' : 212999 + (q - 212999) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 53 (a = 217095, n = 4096)
+    have hj : q - 217095 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s217095 (q - 217095) hj
+      have hq' : 217095 + (q - 217095) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s217095 (q - 217095) hj
+      have hq' : 217095 + (q - 217095) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 54 (a = 221191, n = 4096)
+    have hj : q - 221191 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s221191 (q - 221191) hj
+      have hq' : 221191 + (q - 221191) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s221191 (q - 221191) hj
+      have hq' : 221191 + (q - 221191) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 55 (a = 225287, n = 4096)
+    have hj : q - 225287 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B1.comp_s225287 (q - 225287) hj
+      have hq' : 225287 + (q - 225287) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s225287 (q - 225287) hj
+      have hq' : 225287 + (q - 225287) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 56 (a = 229383, n = 4096)
+    have hj : q - 229383 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s229383 (q - 229383) hj
+      have hq' : 229383 + (q - 229383) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s229383 (q - 229383) hj
+      have hq' : 229383 + (q - 229383) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 57 (a = 233479, n = 4096)
+    have hj : q - 233479 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s233479 (q - 233479) hj
+      have hq' : 233479 + (q - 233479) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s233479 (q - 233479) hj
+      have hq' : 233479 + (q - 233479) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 58 (a = 237575, n = 4096)
+    have hj : q - 237575 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s237575 (q - 237575) hj
+      have hq' : 237575 + (q - 237575) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s237575 (q - 237575) hj
+      have hq' : 237575 + (q - 237575) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 59 (a = 241671, n = 4096)
+    have hj : q - 241671 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s241671 (q - 241671) hj
+      have hq' : 241671 + (q - 241671) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s241671 (q - 241671) hj
+      have hq' : 241671 + (q - 241671) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 60 (a = 245767, n = 4096)
+    have hj : q - 245767 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s245767 (q - 245767) hj
+      have hq' : 245767 + (q - 245767) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s245767 (q - 245767) hj
+      have hq' : 245767 + (q - 245767) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 61 (a = 249863, n = 4096)
+    have hj : q - 249863 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s249863 (q - 249863) hj
+      have hq' : 249863 + (q - 249863) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s249863 (q - 249863) hj
+      have hq' : 249863 + (q - 249863) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 62 (a = 253959, n = 4096)
+    have hj : q - 253959 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s253959 (q - 253959) hj
+      have hq' : 253959 + (q - 253959) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s253959 (q - 253959) hj
+      have hq' : 253959 + (q - 253959) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 63 (a = 258055, n = 4096)
+    have hj : q - 258055 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s258055 (q - 258055) hj
+      have hq' : 258055 + (q - 258055) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B17.corr_s258055 (q - 258055) hj
+      have hq' : 258055 + (q - 258055) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 64 (a = 262151, n = 4096)
+    have hj : q - 262151 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s262151 (q - 262151) hj
+      have hq' : 262151 + (q - 262151) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s262151 (q - 262151) hj
+      have hq' : 262151 + (q - 262151) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 65 (a = 266247, n = 4096)
+    have hj : q - 266247 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s266247 (q - 266247) hj
+      have hq' : 266247 + (q - 266247) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s266247 (q - 266247) hj
+      have hq' : 266247 + (q - 266247) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 66 (a = 270343, n = 4096)
+    have hj : q - 270343 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s270343 (q - 270343) hj
+      have hq' : 270343 + (q - 270343) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s270343 (q - 270343) hj
+      have hq' : 270343 + (q - 270343) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 67 (a = 274439, n = 4096)
+    have hj : q - 274439 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s274439 (q - 274439) hj
+      have hq' : 274439 + (q - 274439) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s274439 (q - 274439) hj
+      have hq' : 274439 + (q - 274439) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 68 (a = 278535, n = 4096)
+    have hj : q - 278535 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s278535 (q - 278535) hj
+      have hq' : 278535 + (q - 278535) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s278535 (q - 278535) hj
+      have hq' : 278535 + (q - 278535) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 69 (a = 282631, n = 4096)
+    have hj : q - 282631 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s282631 (q - 282631) hj
+      have hq' : 282631 + (q - 282631) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s282631 (q - 282631) hj
+      have hq' : 282631 + (q - 282631) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 70 (a = 286727, n = 4096)
+    have hj : q - 286727 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s286727 (q - 286727) hj
+      have hq' : 286727 + (q - 286727) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s286727 (q - 286727) hj
+      have hq' : 286727 + (q - 286727) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 71 (a = 290823, n = 4096)
+    have hj : q - 290823 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s290823 (q - 290823) hj
+      have hq' : 290823 + (q - 290823) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s290823 (q - 290823) hj
+      have hq' : 290823 + (q - 290823) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 72 (a = 294919, n = 4096)
+    have hj : q - 294919 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s294919 (q - 294919) hj
+      have hq' : 294919 + (q - 294919) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s294919 (q - 294919) hj
+      have hq' : 294919 + (q - 294919) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 73 (a = 299015, n = 4096)
+    have hj : q - 299015 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s299015 (q - 299015) hj
+      have hq' : 299015 + (q - 299015) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s299015 (q - 299015) hj
+      have hq' : 299015 + (q - 299015) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 74 (a = 303111, n = 4096)
+    have hj : q - 303111 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s303111 (q - 303111) hj
+      have hq' : 303111 + (q - 303111) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s303111 (q - 303111) hj
+      have hq' : 303111 + (q - 303111) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 75 (a = 307207, n = 4096)
+    have hj : q - 307207 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s307207 (q - 307207) hj
+      have hq' : 307207 + (q - 307207) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s307207 (q - 307207) hj
+      have hq' : 307207 + (q - 307207) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 76 (a = 311303, n = 4096)
+    have hj : q - 311303 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s311303 (q - 311303) hj
+      have hq' : 311303 + (q - 311303) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s311303 (q - 311303) hj
+      have hq' : 311303 + (q - 311303) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 77 (a = 315399, n = 4096)
+    have hj : q - 315399 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s315399 (q - 315399) hj
+      have hq' : 315399 + (q - 315399) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s315399 (q - 315399) hj
+      have hq' : 315399 + (q - 315399) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 78 (a = 319495, n = 4096)
+    have hj : q - 319495 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s319495 (q - 319495) hj
+      have hq' : 319495 + (q - 319495) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s319495 (q - 319495) hj
+      have hq' : 319495 + (q - 319495) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 79 (a = 323591, n = 4096)
+    have hj : q - 323591 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s323591 (q - 323591) hj
+      have hq' : 323591 + (q - 323591) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s323591 (q - 323591) hj
+      have hq' : 323591 + (q - 323591) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 80 (a = 327687, n = 4096)
+    have hj : q - 327687 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s327687 (q - 327687) hj
+      have hq' : 327687 + (q - 327687) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s327687 (q - 327687) hj
+      have hq' : 327687 + (q - 327687) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 81 (a = 331783, n = 4096)
+    have hj : q - 331783 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s331783 (q - 331783) hj
+      have hq' : 331783 + (q - 331783) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s331783 (q - 331783) hj
+      have hq' : 331783 + (q - 331783) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 82 (a = 335879, n = 4096)
+    have hj : q - 335879 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s335879 (q - 335879) hj
+      have hq' : 335879 + (q - 335879) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s335879 (q - 335879) hj
+      have hq' : 335879 + (q - 335879) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 83 (a = 339975, n = 4096)
+    have hj : q - 339975 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B2.comp_s339975 (q - 339975) hj
+      have hq' : 339975 + (q - 339975) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s339975 (q - 339975) hj
+      have hq' : 339975 + (q - 339975) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 84 (a = 344071, n = 4096)
+    have hj : q - 344071 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s344071 (q - 344071) hj
+      have hq' : 344071 + (q - 344071) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s344071 (q - 344071) hj
+      have hq' : 344071 + (q - 344071) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 85 (a = 348167, n = 4096)
+    have hj : q - 348167 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s348167 (q - 348167) hj
+      have hq' : 348167 + (q - 348167) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s348167 (q - 348167) hj
+      have hq' : 348167 + (q - 348167) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 86 (a = 352263, n = 4096)
+    have hj : q - 352263 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s352263 (q - 352263) hj
+      have hq' : 352263 + (q - 352263) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s352263 (q - 352263) hj
+      have hq' : 352263 + (q - 352263) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 87 (a = 356359, n = 4096)
+    have hj : q - 356359 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s356359 (q - 356359) hj
+      have hq' : 356359 + (q - 356359) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s356359 (q - 356359) hj
+      have hq' : 356359 + (q - 356359) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 88 (a = 360455, n = 4096)
+    have hj : q - 360455 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s360455 (q - 360455) hj
+      have hq' : 360455 + (q - 360455) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s360455 (q - 360455) hj
+      have hq' : 360455 + (q - 360455) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 89 (a = 364551, n = 4096)
+    have hj : q - 364551 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s364551 (q - 364551) hj
+      have hq' : 364551 + (q - 364551) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s364551 (q - 364551) hj
+      have hq' : 364551 + (q - 364551) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 90 (a = 368647, n = 4096)
+    have hj : q - 368647 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s368647 (q - 368647) hj
+      have hq' : 368647 + (q - 368647) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s368647 (q - 368647) hj
+      have hq' : 368647 + (q - 368647) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 91 (a = 372743, n = 4096)
+    have hj : q - 372743 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s372743 (q - 372743) hj
+      have hq' : 372743 + (q - 372743) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B18.corr_s372743 (q - 372743) hj
+      have hq' : 372743 + (q - 372743) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 92 (a = 376839, n = 4096)
+    have hj : q - 376839 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s376839 (q - 376839) hj
+      have hq' : 376839 + (q - 376839) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s376839 (q - 376839) hj
+      have hq' : 376839 + (q - 376839) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 93 (a = 380935, n = 4096)
+    have hj : q - 380935 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s380935 (q - 380935) hj
+      have hq' : 380935 + (q - 380935) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s380935 (q - 380935) hj
+      have hq' : 380935 + (q - 380935) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 94 (a = 385031, n = 4096)
+    have hj : q - 385031 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s385031 (q - 385031) hj
+      have hq' : 385031 + (q - 385031) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s385031 (q - 385031) hj
+      have hq' : 385031 + (q - 385031) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 95 (a = 389127, n = 4096)
+    have hj : q - 389127 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s389127 (q - 389127) hj
+      have hq' : 389127 + (q - 389127) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s389127 (q - 389127) hj
+      have hq' : 389127 + (q - 389127) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 96 (a = 393223, n = 4096)
+    have hj : q - 393223 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s393223 (q - 393223) hj
+      have hq' : 393223 + (q - 393223) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s393223 (q - 393223) hj
+      have hq' : 393223 + (q - 393223) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 97 (a = 397319, n = 4096)
+    have hj : q - 397319 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s397319 (q - 397319) hj
+      have hq' : 397319 + (q - 397319) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s397319 (q - 397319) hj
+      have hq' : 397319 + (q - 397319) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 98 (a = 401415, n = 4096)
+    have hj : q - 401415 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s401415 (q - 401415) hj
+      have hq' : 401415 + (q - 401415) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s401415 (q - 401415) hj
+      have hq' : 401415 + (q - 401415) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 99 (a = 405511, n = 4096)
+    have hj : q - 405511 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s405511 (q - 405511) hj
+      have hq' : 405511 + (q - 405511) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s405511 (q - 405511) hj
+      have hq' : 405511 + (q - 405511) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 100 (a = 409607, n = 4096)
+    have hj : q - 409607 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s409607 (q - 409607) hj
+      have hq' : 409607 + (q - 409607) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s409607 (q - 409607) hj
+      have hq' : 409607 + (q - 409607) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 101 (a = 413703, n = 4096)
+    have hj : q - 413703 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s413703 (q - 413703) hj
+      have hq' : 413703 + (q - 413703) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s413703 (q - 413703) hj
+      have hq' : 413703 + (q - 413703) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 102 (a = 417799, n = 4096)
+    have hj : q - 417799 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s417799 (q - 417799) hj
+      have hq' : 417799 + (q - 417799) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s417799 (q - 417799) hj
+      have hq' : 417799 + (q - 417799) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 103 (a = 421895, n = 4096)
+    have hj : q - 421895 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s421895 (q - 421895) hj
+      have hq' : 421895 + (q - 421895) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s421895 (q - 421895) hj
+      have hq' : 421895 + (q - 421895) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 104 (a = 425991, n = 4096)
+    have hj : q - 425991 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s425991 (q - 425991) hj
+      have hq' : 425991 + (q - 425991) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s425991 (q - 425991) hj
+      have hq' : 425991 + (q - 425991) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 105 (a = 430087, n = 4096)
+    have hj : q - 430087 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s430087 (q - 430087) hj
+      have hq' : 430087 + (q - 430087) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s430087 (q - 430087) hj
+      have hq' : 430087 + (q - 430087) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 106 (a = 434183, n = 4096)
+    have hj : q - 434183 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s434183 (q - 434183) hj
+      have hq' : 434183 + (q - 434183) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s434183 (q - 434183) hj
+      have hq' : 434183 + (q - 434183) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 107 (a = 438279, n = 4096)
+    have hj : q - 438279 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s438279 (q - 438279) hj
+      have hq' : 438279 + (q - 438279) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s438279 (q - 438279) hj
+      have hq' : 438279 + (q - 438279) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 108 (a = 442375, n = 4096)
+    have hj : q - 442375 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s442375 (q - 442375) hj
+      have hq' : 442375 + (q - 442375) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s442375 (q - 442375) hj
+      have hq' : 442375 + (q - 442375) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 109 (a = 446471, n = 4096)
+    have hj : q - 446471 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s446471 (q - 446471) hj
+      have hq' : 446471 + (q - 446471) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s446471 (q - 446471) hj
+      have hq' : 446471 + (q - 446471) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 110 (a = 450567, n = 4096)
+    have hj : q - 450567 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s450567 (q - 450567) hj
+      have hq' : 450567 + (q - 450567) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s450567 (q - 450567) hj
+      have hq' : 450567 + (q - 450567) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 111 (a = 454663, n = 4096)
+    have hj : q - 454663 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B3.comp_s454663 (q - 454663) hj
+      have hq' : 454663 + (q - 454663) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s454663 (q - 454663) hj
+      have hq' : 454663 + (q - 454663) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 112 (a = 458759, n = 4096)
+    have hj : q - 458759 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s458759 (q - 458759) hj
+      have hq' : 458759 + (q - 458759) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s458759 (q - 458759) hj
+      have hq' : 458759 + (q - 458759) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 113 (a = 462855, n = 4096)
+    have hj : q - 462855 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s462855 (q - 462855) hj
+      have hq' : 462855 + (q - 462855) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s462855 (q - 462855) hj
+      have hq' : 462855 + (q - 462855) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 114 (a = 466951, n = 4096)
+    have hj : q - 466951 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s466951 (q - 466951) hj
+      have hq' : 466951 + (q - 466951) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s466951 (q - 466951) hj
+      have hq' : 466951 + (q - 466951) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 115 (a = 471047, n = 4096)
+    have hj : q - 471047 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s471047 (q - 471047) hj
+      have hq' : 471047 + (q - 471047) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s471047 (q - 471047) hj
+      have hq' : 471047 + (q - 471047) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 116 (a = 475143, n = 4096)
+    have hj : q - 475143 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s475143 (q - 475143) hj
+      have hq' : 475143 + (q - 475143) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s475143 (q - 475143) hj
+      have hq' : 475143 + (q - 475143) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 117 (a = 479239, n = 4096)
+    have hj : q - 479239 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s479239 (q - 479239) hj
+      have hq' : 479239 + (q - 479239) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s479239 (q - 479239) hj
+      have hq' : 479239 + (q - 479239) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 118 (a = 483335, n = 4096)
+    have hj : q - 483335 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s483335 (q - 483335) hj
+      have hq' : 483335 + (q - 483335) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s483335 (q - 483335) hj
+      have hq' : 483335 + (q - 483335) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 119 (a = 487431, n = 4096)
+    have hj : q - 487431 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s487431 (q - 487431) hj
+      have hq' : 487431 + (q - 487431) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B19.corr_s487431 (q - 487431) hj
+      have hq' : 487431 + (q - 487431) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 120 (a = 491527, n = 4096)
+    have hj : q - 491527 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s491527 (q - 491527) hj
+      have hq' : 491527 + (q - 491527) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s491527 (q - 491527) hj
+      have hq' : 491527 + (q - 491527) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 121 (a = 495623, n = 4096)
+    have hj : q - 495623 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s495623 (q - 495623) hj
+      have hq' : 495623 + (q - 495623) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s495623 (q - 495623) hj
+      have hq' : 495623 + (q - 495623) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 122 (a = 499719, n = 4096)
+    have hj : q - 499719 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s499719 (q - 499719) hj
+      have hq' : 499719 + (q - 499719) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s499719 (q - 499719) hj
+      have hq' : 499719 + (q - 499719) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 123 (a = 503815, n = 4096)
+    have hj : q - 503815 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s503815 (q - 503815) hj
+      have hq' : 503815 + (q - 503815) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s503815 (q - 503815) hj
+      have hq' : 503815 + (q - 503815) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 124 (a = 507911, n = 4096)
+    have hj : q - 507911 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s507911 (q - 507911) hj
+      have hq' : 507911 + (q - 507911) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s507911 (q - 507911) hj
+      have hq' : 507911 + (q - 507911) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 125 (a = 512007, n = 4096)
+    have hj : q - 512007 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s512007 (q - 512007) hj
+      have hq' : 512007 + (q - 512007) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s512007 (q - 512007) hj
+      have hq' : 512007 + (q - 512007) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 126 (a = 516103, n = 4096)
+    have hj : q - 516103 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s516103 (q - 516103) hj
+      have hq' : 516103 + (q - 516103) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s516103 (q - 516103) hj
+      have hq' : 516103 + (q - 516103) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 127 (a = 520199, n = 4096)
+    have hj : q - 520199 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s520199 (q - 520199) hj
+      have hq' : 520199 + (q - 520199) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s520199 (q - 520199) hj
+      have hq' : 520199 + (q - 520199) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 128 (a = 524295, n = 4096)
+    have hj : q - 524295 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s524295 (q - 524295) hj
+      have hq' : 524295 + (q - 524295) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s524295 (q - 524295) hj
+      have hq' : 524295 + (q - 524295) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 129 (a = 528391, n = 4096)
+    have hj : q - 528391 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s528391 (q - 528391) hj
+      have hq' : 528391 + (q - 528391) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s528391 (q - 528391) hj
+      have hq' : 528391 + (q - 528391) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 130 (a = 532487, n = 4096)
+    have hj : q - 532487 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s532487 (q - 532487) hj
+      have hq' : 532487 + (q - 532487) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s532487 (q - 532487) hj
+      have hq' : 532487 + (q - 532487) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 131 (a = 536583, n = 4096)
+    have hj : q - 536583 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s536583 (q - 536583) hj
+      have hq' : 536583 + (q - 536583) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s536583 (q - 536583) hj
+      have hq' : 536583 + (q - 536583) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 132 (a = 540679, n = 4096)
+    have hj : q - 540679 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s540679 (q - 540679) hj
+      have hq' : 540679 + (q - 540679) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s540679 (q - 540679) hj
+      have hq' : 540679 + (q - 540679) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 133 (a = 544775, n = 4096)
+    have hj : q - 544775 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s544775 (q - 544775) hj
+      have hq' : 544775 + (q - 544775) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s544775 (q - 544775) hj
+      have hq' : 544775 + (q - 544775) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 134 (a = 548871, n = 4096)
+    have hj : q - 548871 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s548871 (q - 548871) hj
+      have hq' : 548871 + (q - 548871) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s548871 (q - 548871) hj
+      have hq' : 548871 + (q - 548871) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 135 (a = 552967, n = 4096)
+    have hj : q - 552967 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s552967 (q - 552967) hj
+      have hq' : 552967 + (q - 552967) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s552967 (q - 552967) hj
+      have hq' : 552967 + (q - 552967) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 136 (a = 557063, n = 4096)
+    have hj : q - 557063 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s557063 (q - 557063) hj
+      have hq' : 557063 + (q - 557063) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s557063 (q - 557063) hj
+      have hq' : 557063 + (q - 557063) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 137 (a = 561159, n = 4096)
+    have hj : q - 561159 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s561159 (q - 561159) hj
+      have hq' : 561159 + (q - 561159) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s561159 (q - 561159) hj
+      have hq' : 561159 + (q - 561159) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 138 (a = 565255, n = 4096)
+    have hj : q - 565255 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s565255 (q - 565255) hj
+      have hq' : 565255 + (q - 565255) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s565255 (q - 565255) hj
+      have hq' : 565255 + (q - 565255) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 139 (a = 569351, n = 4096)
+    have hj : q - 569351 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B4.comp_s569351 (q - 569351) hj
+      have hq' : 569351 + (q - 569351) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s569351 (q - 569351) hj
+      have hq' : 569351 + (q - 569351) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 140 (a = 573447, n = 4096)
+    have hj : q - 573447 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s573447 (q - 573447) hj
+      have hq' : 573447 + (q - 573447) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s573447 (q - 573447) hj
+      have hq' : 573447 + (q - 573447) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 141 (a = 577543, n = 4096)
+    have hj : q - 577543 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s577543 (q - 577543) hj
+      have hq' : 577543 + (q - 577543) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s577543 (q - 577543) hj
+      have hq' : 577543 + (q - 577543) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 142 (a = 581639, n = 4096)
+    have hj : q - 581639 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s581639 (q - 581639) hj
+      have hq' : 581639 + (q - 581639) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s581639 (q - 581639) hj
+      have hq' : 581639 + (q - 581639) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 143 (a = 585735, n = 4096)
+    have hj : q - 585735 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s585735 (q - 585735) hj
+      have hq' : 585735 + (q - 585735) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s585735 (q - 585735) hj
+      have hq' : 585735 + (q - 585735) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 144 (a = 589831, n = 4096)
+    have hj : q - 589831 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s589831 (q - 589831) hj
+      have hq' : 589831 + (q - 589831) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s589831 (q - 589831) hj
+      have hq' : 589831 + (q - 589831) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 145 (a = 593927, n = 4096)
+    have hj : q - 593927 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s593927 (q - 593927) hj
+      have hq' : 593927 + (q - 593927) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s593927 (q - 593927) hj
+      have hq' : 593927 + (q - 593927) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 146 (a = 598023, n = 4096)
+    have hj : q - 598023 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s598023 (q - 598023) hj
+      have hq' : 598023 + (q - 598023) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s598023 (q - 598023) hj
+      have hq' : 598023 + (q - 598023) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 147 (a = 602119, n = 4096)
+    have hj : q - 602119 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s602119 (q - 602119) hj
+      have hq' : 602119 + (q - 602119) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B20.corr_s602119 (q - 602119) hj
+      have hq' : 602119 + (q - 602119) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 148 (a = 606215, n = 4096)
+    have hj : q - 606215 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s606215 (q - 606215) hj
+      have hq' : 606215 + (q - 606215) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s606215 (q - 606215) hj
+      have hq' : 606215 + (q - 606215) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 149 (a = 610311, n = 4096)
+    have hj : q - 610311 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s610311 (q - 610311) hj
+      have hq' : 610311 + (q - 610311) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s610311 (q - 610311) hj
+      have hq' : 610311 + (q - 610311) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 150 (a = 614407, n = 4096)
+    have hj : q - 614407 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s614407 (q - 614407) hj
+      have hq' : 614407 + (q - 614407) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s614407 (q - 614407) hj
+      have hq' : 614407 + (q - 614407) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 151 (a = 618503, n = 4096)
+    have hj : q - 618503 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s618503 (q - 618503) hj
+      have hq' : 618503 + (q - 618503) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s618503 (q - 618503) hj
+      have hq' : 618503 + (q - 618503) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 152 (a = 622599, n = 4096)
+    have hj : q - 622599 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s622599 (q - 622599) hj
+      have hq' : 622599 + (q - 622599) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s622599 (q - 622599) hj
+      have hq' : 622599 + (q - 622599) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 153 (a = 626695, n = 4096)
+    have hj : q - 626695 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s626695 (q - 626695) hj
+      have hq' : 626695 + (q - 626695) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s626695 (q - 626695) hj
+      have hq' : 626695 + (q - 626695) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 154 (a = 630791, n = 4096)
+    have hj : q - 630791 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s630791 (q - 630791) hj
+      have hq' : 630791 + (q - 630791) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s630791 (q - 630791) hj
+      have hq' : 630791 + (q - 630791) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 155 (a = 634887, n = 4096)
+    have hj : q - 634887 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s634887 (q - 634887) hj
+      have hq' : 634887 + (q - 634887) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s634887 (q - 634887) hj
+      have hq' : 634887 + (q - 634887) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 156 (a = 638983, n = 4096)
+    have hj : q - 638983 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s638983 (q - 638983) hj
+      have hq' : 638983 + (q - 638983) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s638983 (q - 638983) hj
+      have hq' : 638983 + (q - 638983) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 157 (a = 643079, n = 4096)
+    have hj : q - 643079 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s643079 (q - 643079) hj
+      have hq' : 643079 + (q - 643079) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s643079 (q - 643079) hj
+      have hq' : 643079 + (q - 643079) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 158 (a = 647175, n = 4096)
+    have hj : q - 647175 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s647175 (q - 647175) hj
+      have hq' : 647175 + (q - 647175) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s647175 (q - 647175) hj
+      have hq' : 647175 + (q - 647175) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 159 (a = 651271, n = 4096)
+    have hj : q - 651271 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s651271 (q - 651271) hj
+      have hq' : 651271 + (q - 651271) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s651271 (q - 651271) hj
+      have hq' : 651271 + (q - 651271) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 160 (a = 655367, n = 4096)
+    have hj : q - 655367 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s655367 (q - 655367) hj
+      have hq' : 655367 + (q - 655367) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s655367 (q - 655367) hj
+      have hq' : 655367 + (q - 655367) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 161 (a = 659463, n = 4096)
+    have hj : q - 659463 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s659463 (q - 659463) hj
+      have hq' : 659463 + (q - 659463) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s659463 (q - 659463) hj
+      have hq' : 659463 + (q - 659463) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 162 (a = 663559, n = 4096)
+    have hj : q - 663559 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s663559 (q - 663559) hj
+      have hq' : 663559 + (q - 663559) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s663559 (q - 663559) hj
+      have hq' : 663559 + (q - 663559) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 163 (a = 667655, n = 4096)
+    have hj : q - 667655 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s667655 (q - 667655) hj
+      have hq' : 667655 + (q - 667655) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s667655 (q - 667655) hj
+      have hq' : 667655 + (q - 667655) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 164 (a = 671751, n = 4096)
+    have hj : q - 671751 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s671751 (q - 671751) hj
+      have hq' : 671751 + (q - 671751) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s671751 (q - 671751) hj
+      have hq' : 671751 + (q - 671751) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 165 (a = 675847, n = 4096)
+    have hj : q - 675847 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s675847 (q - 675847) hj
+      have hq' : 675847 + (q - 675847) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s675847 (q - 675847) hj
+      have hq' : 675847 + (q - 675847) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 166 (a = 679943, n = 4096)
+    have hj : q - 679943 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s679943 (q - 679943) hj
+      have hq' : 679943 + (q - 679943) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s679943 (q - 679943) hj
+      have hq' : 679943 + (q - 679943) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 167 (a = 684039, n = 4096)
+    have hj : q - 684039 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B5.comp_s684039 (q - 684039) hj
+      have hq' : 684039 + (q - 684039) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s684039 (q - 684039) hj
+      have hq' : 684039 + (q - 684039) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 168 (a = 688135, n = 4096)
+    have hj : q - 688135 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s688135 (q - 688135) hj
+      have hq' : 688135 + (q - 688135) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s688135 (q - 688135) hj
+      have hq' : 688135 + (q - 688135) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 169 (a = 692231, n = 4096)
+    have hj : q - 692231 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s692231 (q - 692231) hj
+      have hq' : 692231 + (q - 692231) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s692231 (q - 692231) hj
+      have hq' : 692231 + (q - 692231) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 170 (a = 696327, n = 4096)
+    have hj : q - 696327 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s696327 (q - 696327) hj
+      have hq' : 696327 + (q - 696327) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s696327 (q - 696327) hj
+      have hq' : 696327 + (q - 696327) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 171 (a = 700423, n = 4096)
+    have hj : q - 700423 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s700423 (q - 700423) hj
+      have hq' : 700423 + (q - 700423) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s700423 (q - 700423) hj
+      have hq' : 700423 + (q - 700423) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 172 (a = 704519, n = 4096)
+    have hj : q - 704519 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s704519 (q - 704519) hj
+      have hq' : 704519 + (q - 704519) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s704519 (q - 704519) hj
+      have hq' : 704519 + (q - 704519) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 173 (a = 708615, n = 4096)
+    have hj : q - 708615 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s708615 (q - 708615) hj
+      have hq' : 708615 + (q - 708615) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s708615 (q - 708615) hj
+      have hq' : 708615 + (q - 708615) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 174 (a = 712711, n = 4096)
+    have hj : q - 712711 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s712711 (q - 712711) hj
+      have hq' : 712711 + (q - 712711) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s712711 (q - 712711) hj
+      have hq' : 712711 + (q - 712711) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 175 (a = 716807, n = 4096)
+    have hj : q - 716807 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s716807 (q - 716807) hj
+      have hq' : 716807 + (q - 716807) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B21.corr_s716807 (q - 716807) hj
+      have hq' : 716807 + (q - 716807) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 176 (a = 720903, n = 4096)
+    have hj : q - 720903 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s720903 (q - 720903) hj
+      have hq' : 720903 + (q - 720903) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s720903 (q - 720903) hj
+      have hq' : 720903 + (q - 720903) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 177 (a = 724999, n = 4096)
+    have hj : q - 724999 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s724999 (q - 724999) hj
+      have hq' : 724999 + (q - 724999) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s724999 (q - 724999) hj
+      have hq' : 724999 + (q - 724999) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 178 (a = 729095, n = 4096)
+    have hj : q - 729095 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s729095 (q - 729095) hj
+      have hq' : 729095 + (q - 729095) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s729095 (q - 729095) hj
+      have hq' : 729095 + (q - 729095) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 179 (a = 733191, n = 4096)
+    have hj : q - 733191 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s733191 (q - 733191) hj
+      have hq' : 733191 + (q - 733191) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s733191 (q - 733191) hj
+      have hq' : 733191 + (q - 733191) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 180 (a = 737287, n = 4096)
+    have hj : q - 737287 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s737287 (q - 737287) hj
+      have hq' : 737287 + (q - 737287) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s737287 (q - 737287) hj
+      have hq' : 737287 + (q - 737287) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 181 (a = 741383, n = 4096)
+    have hj : q - 741383 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s741383 (q - 741383) hj
+      have hq' : 741383 + (q - 741383) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s741383 (q - 741383) hj
+      have hq' : 741383 + (q - 741383) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 182 (a = 745479, n = 4096)
+    have hj : q - 745479 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s745479 (q - 745479) hj
+      have hq' : 745479 + (q - 745479) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s745479 (q - 745479) hj
+      have hq' : 745479 + (q - 745479) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 183 (a = 749575, n = 4096)
+    have hj : q - 749575 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s749575 (q - 749575) hj
+      have hq' : 749575 + (q - 749575) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s749575 (q - 749575) hj
+      have hq' : 749575 + (q - 749575) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 184 (a = 753671, n = 4096)
+    have hj : q - 753671 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s753671 (q - 753671) hj
+      have hq' : 753671 + (q - 753671) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s753671 (q - 753671) hj
+      have hq' : 753671 + (q - 753671) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 185 (a = 757767, n = 4096)
+    have hj : q - 757767 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s757767 (q - 757767) hj
+      have hq' : 757767 + (q - 757767) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s757767 (q - 757767) hj
+      have hq' : 757767 + (q - 757767) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 186 (a = 761863, n = 4096)
+    have hj : q - 761863 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s761863 (q - 761863) hj
+      have hq' : 761863 + (q - 761863) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s761863 (q - 761863) hj
+      have hq' : 761863 + (q - 761863) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 187 (a = 765959, n = 4096)
+    have hj : q - 765959 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s765959 (q - 765959) hj
+      have hq' : 765959 + (q - 765959) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s765959 (q - 765959) hj
+      have hq' : 765959 + (q - 765959) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 188 (a = 770055, n = 4096)
+    have hj : q - 770055 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s770055 (q - 770055) hj
+      have hq' : 770055 + (q - 770055) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s770055 (q - 770055) hj
+      have hq' : 770055 + (q - 770055) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 189 (a = 774151, n = 4096)
+    have hj : q - 774151 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s774151 (q - 774151) hj
+      have hq' : 774151 + (q - 774151) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s774151 (q - 774151) hj
+      have hq' : 774151 + (q - 774151) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 190 (a = 778247, n = 4096)
+    have hj : q - 778247 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s778247 (q - 778247) hj
+      have hq' : 778247 + (q - 778247) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s778247 (q - 778247) hj
+      have hq' : 778247 + (q - 778247) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 191 (a = 782343, n = 4096)
+    have hj : q - 782343 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s782343 (q - 782343) hj
+      have hq' : 782343 + (q - 782343) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s782343 (q - 782343) hj
+      have hq' : 782343 + (q - 782343) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 192 (a = 786439, n = 4096)
+    have hj : q - 786439 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s786439 (q - 786439) hj
+      have hq' : 786439 + (q - 786439) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s786439 (q - 786439) hj
+      have hq' : 786439 + (q - 786439) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 193 (a = 790535, n = 4096)
+    have hj : q - 790535 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s790535 (q - 790535) hj
+      have hq' : 790535 + (q - 790535) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s790535 (q - 790535) hj
+      have hq' : 790535 + (q - 790535) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 194 (a = 794631, n = 4096)
+    have hj : q - 794631 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s794631 (q - 794631) hj
+      have hq' : 794631 + (q - 794631) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s794631 (q - 794631) hj
+      have hq' : 794631 + (q - 794631) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 195 (a = 798727, n = 4096)
+    have hj : q - 798727 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B6.comp_s798727 (q - 798727) hj
+      have hq' : 798727 + (q - 798727) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s798727 (q - 798727) hj
+      have hq' : 798727 + (q - 798727) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 196 (a = 802823, n = 4096)
+    have hj : q - 802823 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s802823 (q - 802823) hj
+      have hq' : 802823 + (q - 802823) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s802823 (q - 802823) hj
+      have hq' : 802823 + (q - 802823) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 197 (a = 806919, n = 4096)
+    have hj : q - 806919 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s806919 (q - 806919) hj
+      have hq' : 806919 + (q - 806919) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s806919 (q - 806919) hj
+      have hq' : 806919 + (q - 806919) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 198 (a = 811015, n = 4096)
+    have hj : q - 811015 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s811015 (q - 811015) hj
+      have hq' : 811015 + (q - 811015) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s811015 (q - 811015) hj
+      have hq' : 811015 + (q - 811015) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 199 (a = 815111, n = 4096)
+    have hj : q - 815111 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s815111 (q - 815111) hj
+      have hq' : 815111 + (q - 815111) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s815111 (q - 815111) hj
+      have hq' : 815111 + (q - 815111) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 200 (a = 819207, n = 4096)
+    have hj : q - 819207 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s819207 (q - 819207) hj
+      have hq' : 819207 + (q - 819207) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s819207 (q - 819207) hj
+      have hq' : 819207 + (q - 819207) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 201 (a = 823303, n = 4096)
+    have hj : q - 823303 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s823303 (q - 823303) hj
+      have hq' : 823303 + (q - 823303) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s823303 (q - 823303) hj
+      have hq' : 823303 + (q - 823303) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 202 (a = 827399, n = 4096)
+    have hj : q - 827399 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s827399 (q - 827399) hj
+      have hq' : 827399 + (q - 827399) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s827399 (q - 827399) hj
+      have hq' : 827399 + (q - 827399) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 203 (a = 831495, n = 4096)
+    have hj : q - 831495 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s831495 (q - 831495) hj
+      have hq' : 831495 + (q - 831495) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B22.corr_s831495 (q - 831495) hj
+      have hq' : 831495 + (q - 831495) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 204 (a = 835591, n = 4096)
+    have hj : q - 835591 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s835591 (q - 835591) hj
+      have hq' : 835591 + (q - 835591) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s835591 (q - 835591) hj
+      have hq' : 835591 + (q - 835591) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 205 (a = 839687, n = 4096)
+    have hj : q - 839687 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s839687 (q - 839687) hj
+      have hq' : 839687 + (q - 839687) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s839687 (q - 839687) hj
+      have hq' : 839687 + (q - 839687) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 206 (a = 843783, n = 4096)
+    have hj : q - 843783 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s843783 (q - 843783) hj
+      have hq' : 843783 + (q - 843783) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s843783 (q - 843783) hj
+      have hq' : 843783 + (q - 843783) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 207 (a = 847879, n = 4096)
+    have hj : q - 847879 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s847879 (q - 847879) hj
+      have hq' : 847879 + (q - 847879) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s847879 (q - 847879) hj
+      have hq' : 847879 + (q - 847879) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 208 (a = 851975, n = 4096)
+    have hj : q - 851975 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s851975 (q - 851975) hj
+      have hq' : 851975 + (q - 851975) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s851975 (q - 851975) hj
+      have hq' : 851975 + (q - 851975) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 209 (a = 856071, n = 4096)
+    have hj : q - 856071 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s856071 (q - 856071) hj
+      have hq' : 856071 + (q - 856071) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s856071 (q - 856071) hj
+      have hq' : 856071 + (q - 856071) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 210 (a = 860167, n = 4096)
+    have hj : q - 860167 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s860167 (q - 860167) hj
+      have hq' : 860167 + (q - 860167) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s860167 (q - 860167) hj
+      have hq' : 860167 + (q - 860167) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 211 (a = 864263, n = 4096)
+    have hj : q - 864263 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s864263 (q - 864263) hj
+      have hq' : 864263 + (q - 864263) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s864263 (q - 864263) hj
+      have hq' : 864263 + (q - 864263) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 212 (a = 868359, n = 4096)
+    have hj : q - 868359 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s868359 (q - 868359) hj
+      have hq' : 868359 + (q - 868359) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s868359 (q - 868359) hj
+      have hq' : 868359 + (q - 868359) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 213 (a = 872455, n = 4096)
+    have hj : q - 872455 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s872455 (q - 872455) hj
+      have hq' : 872455 + (q - 872455) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s872455 (q - 872455) hj
+      have hq' : 872455 + (q - 872455) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 214 (a = 876551, n = 4096)
+    have hj : q - 876551 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s876551 (q - 876551) hj
+      have hq' : 876551 + (q - 876551) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s876551 (q - 876551) hj
+      have hq' : 876551 + (q - 876551) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 215 (a = 880647, n = 4096)
+    have hj : q - 880647 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s880647 (q - 880647) hj
+      have hq' : 880647 + (q - 880647) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s880647 (q - 880647) hj
+      have hq' : 880647 + (q - 880647) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 216 (a = 884743, n = 4096)
+    have hj : q - 884743 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s884743 (q - 884743) hj
+      have hq' : 884743 + (q - 884743) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s884743 (q - 884743) hj
+      have hq' : 884743 + (q - 884743) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 217 (a = 888839, n = 4096)
+    have hj : q - 888839 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s888839 (q - 888839) hj
+      have hq' : 888839 + (q - 888839) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s888839 (q - 888839) hj
+      have hq' : 888839 + (q - 888839) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 218 (a = 892935, n = 4096)
+    have hj : q - 892935 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s892935 (q - 892935) hj
+      have hq' : 892935 + (q - 892935) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s892935 (q - 892935) hj
+      have hq' : 892935 + (q - 892935) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 219 (a = 897031, n = 4096)
+    have hj : q - 897031 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s897031 (q - 897031) hj
+      have hq' : 897031 + (q - 897031) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s897031 (q - 897031) hj
+      have hq' : 897031 + (q - 897031) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 220 (a = 901127, n = 4096)
+    have hj : q - 901127 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s901127 (q - 901127) hj
+      have hq' : 901127 + (q - 901127) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s901127 (q - 901127) hj
+      have hq' : 901127 + (q - 901127) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 221 (a = 905223, n = 4096)
+    have hj : q - 905223 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s905223 (q - 905223) hj
+      have hq' : 905223 + (q - 905223) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s905223 (q - 905223) hj
+      have hq' : 905223 + (q - 905223) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 222 (a = 909319, n = 4096)
+    have hj : q - 909319 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s909319 (q - 909319) hj
+      have hq' : 909319 + (q - 909319) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s909319 (q - 909319) hj
+      have hq' : 909319 + (q - 909319) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 223 (a = 913415, n = 4096)
+    have hj : q - 913415 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B7.comp_s913415 (q - 913415) hj
+      have hq' : 913415 + (q - 913415) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s913415 (q - 913415) hj
+      have hq' : 913415 + (q - 913415) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 224 (a = 917511, n = 4096)
+    have hj : q - 917511 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s917511 (q - 917511) hj
+      have hq' : 917511 + (q - 917511) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s917511 (q - 917511) hj
+      have hq' : 917511 + (q - 917511) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 225 (a = 921607, n = 4096)
+    have hj : q - 921607 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s921607 (q - 921607) hj
+      have hq' : 921607 + (q - 921607) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s921607 (q - 921607) hj
+      have hq' : 921607 + (q - 921607) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 226 (a = 925703, n = 4096)
+    have hj : q - 925703 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s925703 (q - 925703) hj
+      have hq' : 925703 + (q - 925703) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s925703 (q - 925703) hj
+      have hq' : 925703 + (q - 925703) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 227 (a = 929799, n = 4096)
+    have hj : q - 929799 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s929799 (q - 929799) hj
+      have hq' : 929799 + (q - 929799) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s929799 (q - 929799) hj
+      have hq' : 929799 + (q - 929799) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 228 (a = 933895, n = 4096)
+    have hj : q - 933895 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s933895 (q - 933895) hj
+      have hq' : 933895 + (q - 933895) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s933895 (q - 933895) hj
+      have hq' : 933895 + (q - 933895) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 229 (a = 937991, n = 4096)
+    have hj : q - 937991 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s937991 (q - 937991) hj
+      have hq' : 937991 + (q - 937991) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s937991 (q - 937991) hj
+      have hq' : 937991 + (q - 937991) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 230 (a = 942087, n = 4096)
+    have hj : q - 942087 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s942087 (q - 942087) hj
+      have hq' : 942087 + (q - 942087) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s942087 (q - 942087) hj
+      have hq' : 942087 + (q - 942087) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 231 (a = 946183, n = 4096)
+    have hj : q - 946183 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s946183 (q - 946183) hj
+      have hq' : 946183 + (q - 946183) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B23.corr_s946183 (q - 946183) hj
+      have hq' : 946183 + (q - 946183) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 232 (a = 950279, n = 4096)
+    have hj : q - 950279 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s950279 (q - 950279) hj
+      have hq' : 950279 + (q - 950279) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s950279 (q - 950279) hj
+      have hq' : 950279 + (q - 950279) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 233 (a = 954375, n = 4096)
+    have hj : q - 954375 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s954375 (q - 954375) hj
+      have hq' : 954375 + (q - 954375) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s954375 (q - 954375) hj
+      have hq' : 954375 + (q - 954375) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 234 (a = 958471, n = 4096)
+    have hj : q - 958471 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s958471 (q - 958471) hj
+      have hq' : 958471 + (q - 958471) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s958471 (q - 958471) hj
+      have hq' : 958471 + (q - 958471) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 235 (a = 962567, n = 4096)
+    have hj : q - 962567 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s962567 (q - 962567) hj
+      have hq' : 962567 + (q - 962567) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s962567 (q - 962567) hj
+      have hq' : 962567 + (q - 962567) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 236 (a = 966663, n = 4096)
+    have hj : q - 966663 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s966663 (q - 966663) hj
+      have hq' : 966663 + (q - 966663) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s966663 (q - 966663) hj
+      have hq' : 966663 + (q - 966663) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 237 (a = 970759, n = 4096)
+    have hj : q - 970759 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s970759 (q - 970759) hj
+      have hq' : 970759 + (q - 970759) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s970759 (q - 970759) hj
+      have hq' : 970759 + (q - 970759) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 238 (a = 974855, n = 4096)
+    have hj : q - 974855 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s974855 (q - 974855) hj
+      have hq' : 974855 + (q - 974855) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s974855 (q - 974855) hj
+      have hq' : 974855 + (q - 974855) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 239 (a = 978951, n = 4096)
+    have hj : q - 978951 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s978951 (q - 978951) hj
+      have hq' : 978951 + (q - 978951) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s978951 (q - 978951) hj
+      have hq' : 978951 + (q - 978951) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 240 (a = 983047, n = 4096)
+    have hj : q - 983047 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s983047 (q - 983047) hj
+      have hq' : 983047 + (q - 983047) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s983047 (q - 983047) hj
+      have hq' : 983047 + (q - 983047) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 241 (a = 987143, n = 4096)
+    have hj : q - 987143 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s987143 (q - 987143) hj
+      have hq' : 987143 + (q - 987143) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s987143 (q - 987143) hj
+      have hq' : 987143 + (q - 987143) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 242 (a = 991239, n = 4096)
+    have hj : q - 991239 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s991239 (q - 991239) hj
+      have hq' : 991239 + (q - 991239) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s991239 (q - 991239) hj
+      have hq' : 991239 + (q - 991239) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 243 (a = 995335, n = 4096)
+    have hj : q - 995335 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s995335 (q - 995335) hj
+      have hq' : 995335 + (q - 995335) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s995335 (q - 995335) hj
+      have hq' : 995335 + (q - 995335) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 244 (a = 999431, n = 4096)
+    have hj : q - 999431 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s999431 (q - 999431) hj
+      have hq' : 999431 + (q - 999431) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s999431 (q - 999431) hj
+      have hq' : 999431 + (q - 999431) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 245 (a = 1003527, n = 4096)
+    have hj : q - 1003527 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s1003527 (q - 1003527) hj
+      have hq' : 1003527 + (q - 1003527) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1003527 (q - 1003527) hj
+      have hq' : 1003527 + (q - 1003527) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 246 (a = 1007623, n = 4096)
+    have hj : q - 1007623 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s1007623 (q - 1007623) hj
+      have hq' : 1007623 + (q - 1007623) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1007623 (q - 1007623) hj
+      have hq' : 1007623 + (q - 1007623) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 247 (a = 1011719, n = 4096)
+    have hj : q - 1011719 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s1011719 (q - 1011719) hj
+      have hq' : 1011719 + (q - 1011719) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1011719 (q - 1011719) hj
+      have hq' : 1011719 + (q - 1011719) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 248 (a = 1015815, n = 4096)
+    have hj : q - 1015815 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s1015815 (q - 1015815) hj
+      have hq' : 1015815 + (q - 1015815) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1015815 (q - 1015815) hj
+      have hq' : 1015815 + (q - 1015815) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 249 (a = 1019911, n = 4096)
+    have hj : q - 1019911 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s1019911 (q - 1019911) hj
+      have hq' : 1019911 + (q - 1019911) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1019911 (q - 1019911) hj
+      have hq' : 1019911 + (q - 1019911) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 250 (a = 1024007, n = 4096)
+    have hj : q - 1024007 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s1024007 (q - 1024007) hj
+      have hq' : 1024007 + (q - 1024007) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1024007 (q - 1024007) hj
+      have hq' : 1024007 + (q - 1024007) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 251 (a = 1028103, n = 4096)
+    have hj : q - 1028103 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B8.comp_s1028103 (q - 1028103) hj
+      have hq' : 1028103 + (q - 1028103) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1028103 (q - 1028103) hj
+      have hq' : 1028103 + (q - 1028103) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 252 (a = 1032199, n = 4096)
+    have hj : q - 1032199 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1032199 (q - 1032199) hj
+      have hq' : 1032199 + (q - 1032199) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1032199 (q - 1032199) hj
+      have hq' : 1032199 + (q - 1032199) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 253 (a = 1036295, n = 4096)
+    have hj : q - 1036295 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1036295 (q - 1036295) hj
+      have hq' : 1036295 + (q - 1036295) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1036295 (q - 1036295) hj
+      have hq' : 1036295 + (q - 1036295) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 254 (a = 1040391, n = 4096)
+    have hj : q - 1040391 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1040391 (q - 1040391) hj
+      have hq' : 1040391 + (q - 1040391) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1040391 (q - 1040391) hj
+      have hq' : 1040391 + (q - 1040391) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 255 (a = 1044487, n = 4096)
+    have hj : q - 1044487 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1044487 (q - 1044487) hj
+      have hq' : 1044487 + (q - 1044487) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1044487 (q - 1044487) hj
+      have hq' : 1044487 + (q - 1044487) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 256 (a = 1048583, n = 4096)
+    have hj : q - 1048583 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1048583 (q - 1048583) hj
+      have hq' : 1048583 + (q - 1048583) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1048583 (q - 1048583) hj
+      have hq' : 1048583 + (q - 1048583) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 257 (a = 1052679, n = 4096)
+    have hj : q - 1052679 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1052679 (q - 1052679) hj
+      have hq' : 1052679 + (q - 1052679) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1052679 (q - 1052679) hj
+      have hq' : 1052679 + (q - 1052679) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 258 (a = 1056775, n = 4096)
+    have hj : q - 1056775 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1056775 (q - 1056775) hj
+      have hq' : 1056775 + (q - 1056775) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1056775 (q - 1056775) hj
+      have hq' : 1056775 + (q - 1056775) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 259 (a = 1060871, n = 4096)
+    have hj : q - 1060871 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1060871 (q - 1060871) hj
+      have hq' : 1060871 + (q - 1060871) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B24.corr_s1060871 (q - 1060871) hj
+      have hq' : 1060871 + (q - 1060871) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 260 (a = 1064967, n = 4096)
+    have hj : q - 1064967 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1064967 (q - 1064967) hj
+      have hq' : 1064967 + (q - 1064967) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1064967 (q - 1064967) hj
+      have hq' : 1064967 + (q - 1064967) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 261 (a = 1069063, n = 4096)
+    have hj : q - 1069063 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1069063 (q - 1069063) hj
+      have hq' : 1069063 + (q - 1069063) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1069063 (q - 1069063) hj
+      have hq' : 1069063 + (q - 1069063) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 262 (a = 1073159, n = 4096)
+    have hj : q - 1073159 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1073159 (q - 1073159) hj
+      have hq' : 1073159 + (q - 1073159) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1073159 (q - 1073159) hj
+      have hq' : 1073159 + (q - 1073159) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 263 (a = 1077255, n = 4096)
+    have hj : q - 1077255 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1077255 (q - 1077255) hj
+      have hq' : 1077255 + (q - 1077255) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1077255 (q - 1077255) hj
+      have hq' : 1077255 + (q - 1077255) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 264 (a = 1081351, n = 4096)
+    have hj : q - 1081351 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1081351 (q - 1081351) hj
+      have hq' : 1081351 + (q - 1081351) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1081351 (q - 1081351) hj
+      have hq' : 1081351 + (q - 1081351) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 265 (a = 1085447, n = 4096)
+    have hj : q - 1085447 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1085447 (q - 1085447) hj
+      have hq' : 1085447 + (q - 1085447) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1085447 (q - 1085447) hj
+      have hq' : 1085447 + (q - 1085447) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 266 (a = 1089543, n = 4096)
+    have hj : q - 1089543 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1089543 (q - 1089543) hj
+      have hq' : 1089543 + (q - 1089543) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1089543 (q - 1089543) hj
+      have hq' : 1089543 + (q - 1089543) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 267 (a = 1093639, n = 4096)
+    have hj : q - 1093639 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1093639 (q - 1093639) hj
+      have hq' : 1093639 + (q - 1093639) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1093639 (q - 1093639) hj
+      have hq' : 1093639 + (q - 1093639) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 268 (a = 1097735, n = 4096)
+    have hj : q - 1097735 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1097735 (q - 1097735) hj
+      have hq' : 1097735 + (q - 1097735) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1097735 (q - 1097735) hj
+      have hq' : 1097735 + (q - 1097735) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 269 (a = 1101831, n = 4096)
+    have hj : q - 1101831 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1101831 (q - 1101831) hj
+      have hq' : 1101831 + (q - 1101831) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1101831 (q - 1101831) hj
+      have hq' : 1101831 + (q - 1101831) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 270 (a = 1105927, n = 4096)
+    have hj : q - 1105927 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1105927 (q - 1105927) hj
+      have hq' : 1105927 + (q - 1105927) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1105927 (q - 1105927) hj
+      have hq' : 1105927 + (q - 1105927) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 271 (a = 1110023, n = 4096)
+    have hj : q - 1110023 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1110023 (q - 1110023) hj
+      have hq' : 1110023 + (q - 1110023) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1110023 (q - 1110023) hj
+      have hq' : 1110023 + (q - 1110023) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 272 (a = 1114119, n = 4096)
+    have hj : q - 1114119 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1114119 (q - 1114119) hj
+      have hq' : 1114119 + (q - 1114119) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1114119 (q - 1114119) hj
+      have hq' : 1114119 + (q - 1114119) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 273 (a = 1118215, n = 4096)
+    have hj : q - 1118215 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1118215 (q - 1118215) hj
+      have hq' : 1118215 + (q - 1118215) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1118215 (q - 1118215) hj
+      have hq' : 1118215 + (q - 1118215) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 274 (a = 1122311, n = 4096)
+    have hj : q - 1122311 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1122311 (q - 1122311) hj
+      have hq' : 1122311 + (q - 1122311) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1122311 (q - 1122311) hj
+      have hq' : 1122311 + (q - 1122311) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 275 (a = 1126407, n = 4096)
+    have hj : q - 1126407 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1126407 (q - 1126407) hj
+      have hq' : 1126407 + (q - 1126407) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1126407 (q - 1126407) hj
+      have hq' : 1126407 + (q - 1126407) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 276 (a = 1130503, n = 4096)
+    have hj : q - 1130503 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1130503 (q - 1130503) hj
+      have hq' : 1130503 + (q - 1130503) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1130503 (q - 1130503) hj
+      have hq' : 1130503 + (q - 1130503) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 277 (a = 1134599, n = 4096)
+    have hj : q - 1134599 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1134599 (q - 1134599) hj
+      have hq' : 1134599 + (q - 1134599) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1134599 (q - 1134599) hj
+      have hq' : 1134599 + (q - 1134599) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 278 (a = 1138695, n = 4096)
+    have hj : q - 1138695 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1138695 (q - 1138695) hj
+      have hq' : 1138695 + (q - 1138695) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1138695 (q - 1138695) hj
+      have hq' : 1138695 + (q - 1138695) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 279 (a = 1142791, n = 4096)
+    have hj : q - 1142791 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B9.comp_s1142791 (q - 1142791) hj
+      have hq' : 1142791 + (q - 1142791) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1142791 (q - 1142791) hj
+      have hq' : 1142791 + (q - 1142791) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 280 (a = 1146887, n = 4096)
+    have hj : q - 1146887 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1146887 (q - 1146887) hj
+      have hq' : 1146887 + (q - 1146887) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1146887 (q - 1146887) hj
+      have hq' : 1146887 + (q - 1146887) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 281 (a = 1150983, n = 4096)
+    have hj : q - 1150983 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1150983 (q - 1150983) hj
+      have hq' : 1150983 + (q - 1150983) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1150983 (q - 1150983) hj
+      have hq' : 1150983 + (q - 1150983) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 282 (a = 1155079, n = 4096)
+    have hj : q - 1155079 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1155079 (q - 1155079) hj
+      have hq' : 1155079 + (q - 1155079) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1155079 (q - 1155079) hj
+      have hq' : 1155079 + (q - 1155079) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 283 (a = 1159175, n = 4096)
+    have hj : q - 1159175 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1159175 (q - 1159175) hj
+      have hq' : 1159175 + (q - 1159175) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1159175 (q - 1159175) hj
+      have hq' : 1159175 + (q - 1159175) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 284 (a = 1163271, n = 4096)
+    have hj : q - 1163271 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1163271 (q - 1163271) hj
+      have hq' : 1163271 + (q - 1163271) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1163271 (q - 1163271) hj
+      have hq' : 1163271 + (q - 1163271) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 285 (a = 1167367, n = 4096)
+    have hj : q - 1167367 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1167367 (q - 1167367) hj
+      have hq' : 1167367 + (q - 1167367) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1167367 (q - 1167367) hj
+      have hq' : 1167367 + (q - 1167367) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 286 (a = 1171463, n = 4096)
+    have hj : q - 1171463 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1171463 (q - 1171463) hj
+      have hq' : 1171463 + (q - 1171463) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1171463 (q - 1171463) hj
+      have hq' : 1171463 + (q - 1171463) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 287 (a = 1175559, n = 4096)
+    have hj : q - 1175559 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1175559 (q - 1175559) hj
+      have hq' : 1175559 + (q - 1175559) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B25.corr_s1175559 (q - 1175559) hj
+      have hq' : 1175559 + (q - 1175559) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 288 (a = 1179655, n = 4096)
+    have hj : q - 1179655 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1179655 (q - 1179655) hj
+      have hq' : 1179655 + (q - 1179655) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1179655 (q - 1179655) hj
+      have hq' : 1179655 + (q - 1179655) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 289 (a = 1183751, n = 4096)
+    have hj : q - 1183751 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1183751 (q - 1183751) hj
+      have hq' : 1183751 + (q - 1183751) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1183751 (q - 1183751) hj
+      have hq' : 1183751 + (q - 1183751) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 290 (a = 1187847, n = 4096)
+    have hj : q - 1187847 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1187847 (q - 1187847) hj
+      have hq' : 1187847 + (q - 1187847) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1187847 (q - 1187847) hj
+      have hq' : 1187847 + (q - 1187847) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 291 (a = 1191943, n = 4096)
+    have hj : q - 1191943 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1191943 (q - 1191943) hj
+      have hq' : 1191943 + (q - 1191943) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1191943 (q - 1191943) hj
+      have hq' : 1191943 + (q - 1191943) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 292 (a = 1196039, n = 4096)
+    have hj : q - 1196039 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1196039 (q - 1196039) hj
+      have hq' : 1196039 + (q - 1196039) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1196039 (q - 1196039) hj
+      have hq' : 1196039 + (q - 1196039) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 293 (a = 1200135, n = 4096)
+    have hj : q - 1200135 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1200135 (q - 1200135) hj
+      have hq' : 1200135 + (q - 1200135) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1200135 (q - 1200135) hj
+      have hq' : 1200135 + (q - 1200135) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 294 (a = 1204231, n = 4096)
+    have hj : q - 1204231 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1204231 (q - 1204231) hj
+      have hq' : 1204231 + (q - 1204231) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1204231 (q - 1204231) hj
+      have hq' : 1204231 + (q - 1204231) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 295 (a = 1208327, n = 4096)
+    have hj : q - 1208327 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1208327 (q - 1208327) hj
+      have hq' : 1208327 + (q - 1208327) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1208327 (q - 1208327) hj
+      have hq' : 1208327 + (q - 1208327) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 296 (a = 1212423, n = 4096)
+    have hj : q - 1212423 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1212423 (q - 1212423) hj
+      have hq' : 1212423 + (q - 1212423) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1212423 (q - 1212423) hj
+      have hq' : 1212423 + (q - 1212423) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 297 (a = 1216519, n = 4096)
+    have hj : q - 1216519 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1216519 (q - 1216519) hj
+      have hq' : 1216519 + (q - 1216519) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1216519 (q - 1216519) hj
+      have hq' : 1216519 + (q - 1216519) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 298 (a = 1220615, n = 4096)
+    have hj : q - 1220615 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1220615 (q - 1220615) hj
+      have hq' : 1220615 + (q - 1220615) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1220615 (q - 1220615) hj
+      have hq' : 1220615 + (q - 1220615) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 299 (a = 1224711, n = 4096)
+    have hj : q - 1224711 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1224711 (q - 1224711) hj
+      have hq' : 1224711 + (q - 1224711) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1224711 (q - 1224711) hj
+      have hq' : 1224711 + (q - 1224711) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 300 (a = 1228807, n = 4096)
+    have hj : q - 1228807 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1228807 (q - 1228807) hj
+      have hq' : 1228807 + (q - 1228807) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1228807 (q - 1228807) hj
+      have hq' : 1228807 + (q - 1228807) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 301 (a = 1232903, n = 4096)
+    have hj : q - 1232903 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1232903 (q - 1232903) hj
+      have hq' : 1232903 + (q - 1232903) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1232903 (q - 1232903) hj
+      have hq' : 1232903 + (q - 1232903) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 302 (a = 1236999, n = 4096)
+    have hj : q - 1236999 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1236999 (q - 1236999) hj
+      have hq' : 1236999 + (q - 1236999) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1236999 (q - 1236999) hj
+      have hq' : 1236999 + (q - 1236999) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 303 (a = 1241095, n = 4096)
+    have hj : q - 1241095 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1241095 (q - 1241095) hj
+      have hq' : 1241095 + (q - 1241095) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1241095 (q - 1241095) hj
+      have hq' : 1241095 + (q - 1241095) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 304 (a = 1245191, n = 4096)
+    have hj : q - 1245191 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1245191 (q - 1245191) hj
+      have hq' : 1245191 + (q - 1245191) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1245191 (q - 1245191) hj
+      have hq' : 1245191 + (q - 1245191) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 305 (a = 1249287, n = 4096)
+    have hj : q - 1249287 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1249287 (q - 1249287) hj
+      have hq' : 1249287 + (q - 1249287) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1249287 (q - 1249287) hj
+      have hq' : 1249287 + (q - 1249287) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 306 (a = 1253383, n = 4096)
+    have hj : q - 1253383 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1253383 (q - 1253383) hj
+      have hq' : 1253383 + (q - 1253383) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1253383 (q - 1253383) hj
+      have hq' : 1253383 + (q - 1253383) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 307 (a = 1257479, n = 4096)
+    have hj : q - 1257479 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B10.comp_s1257479 (q - 1257479) hj
+      have hq' : 1257479 + (q - 1257479) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1257479 (q - 1257479) hj
+      have hq' : 1257479 + (q - 1257479) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 308 (a = 1261575, n = 4096)
+    have hj : q - 1261575 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1261575 (q - 1261575) hj
+      have hq' : 1261575 + (q - 1261575) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1261575 (q - 1261575) hj
+      have hq' : 1261575 + (q - 1261575) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 309 (a = 1265671, n = 4096)
+    have hj : q - 1265671 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1265671 (q - 1265671) hj
+      have hq' : 1265671 + (q - 1265671) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1265671 (q - 1265671) hj
+      have hq' : 1265671 + (q - 1265671) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 310 (a = 1269767, n = 4096)
+    have hj : q - 1269767 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1269767 (q - 1269767) hj
+      have hq' : 1269767 + (q - 1269767) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1269767 (q - 1269767) hj
+      have hq' : 1269767 + (q - 1269767) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 311 (a = 1273863, n = 4096)
+    have hj : q - 1273863 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1273863 (q - 1273863) hj
+      have hq' : 1273863 + (q - 1273863) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1273863 (q - 1273863) hj
+      have hq' : 1273863 + (q - 1273863) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 312 (a = 1277959, n = 4096)
+    have hj : q - 1277959 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1277959 (q - 1277959) hj
+      have hq' : 1277959 + (q - 1277959) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1277959 (q - 1277959) hj
+      have hq' : 1277959 + (q - 1277959) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 313 (a = 1282055, n = 4096)
+    have hj : q - 1282055 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1282055 (q - 1282055) hj
+      have hq' : 1282055 + (q - 1282055) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1282055 (q - 1282055) hj
+      have hq' : 1282055 + (q - 1282055) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 314 (a = 1286151, n = 4096)
+    have hj : q - 1286151 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1286151 (q - 1286151) hj
+      have hq' : 1286151 + (q - 1286151) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1286151 (q - 1286151) hj
+      have hq' : 1286151 + (q - 1286151) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 315 (a = 1290247, n = 4096)
+    have hj : q - 1290247 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1290247 (q - 1290247) hj
+      have hq' : 1290247 + (q - 1290247) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B26.corr_s1290247 (q - 1290247) hj
+      have hq' : 1290247 + (q - 1290247) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 316 (a = 1294343, n = 4096)
+    have hj : q - 1294343 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1294343 (q - 1294343) hj
+      have hq' : 1294343 + (q - 1294343) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1294343 (q - 1294343) hj
+      have hq' : 1294343 + (q - 1294343) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 317 (a = 1298439, n = 4096)
+    have hj : q - 1298439 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1298439 (q - 1298439) hj
+      have hq' : 1298439 + (q - 1298439) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1298439 (q - 1298439) hj
+      have hq' : 1298439 + (q - 1298439) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 318 (a = 1302535, n = 4096)
+    have hj : q - 1302535 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1302535 (q - 1302535) hj
+      have hq' : 1302535 + (q - 1302535) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1302535 (q - 1302535) hj
+      have hq' : 1302535 + (q - 1302535) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 319 (a = 1306631, n = 4096)
+    have hj : q - 1306631 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1306631 (q - 1306631) hj
+      have hq' : 1306631 + (q - 1306631) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1306631 (q - 1306631) hj
+      have hq' : 1306631 + (q - 1306631) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 320 (a = 1310727, n = 4096)
+    have hj : q - 1310727 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1310727 (q - 1310727) hj
+      have hq' : 1310727 + (q - 1310727) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1310727 (q - 1310727) hj
+      have hq' : 1310727 + (q - 1310727) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 321 (a = 1314823, n = 4096)
+    have hj : q - 1314823 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1314823 (q - 1314823) hj
+      have hq' : 1314823 + (q - 1314823) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1314823 (q - 1314823) hj
+      have hq' : 1314823 + (q - 1314823) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 322 (a = 1318919, n = 4096)
+    have hj : q - 1318919 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1318919 (q - 1318919) hj
+      have hq' : 1318919 + (q - 1318919) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1318919 (q - 1318919) hj
+      have hq' : 1318919 + (q - 1318919) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 323 (a = 1323015, n = 4096)
+    have hj : q - 1323015 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1323015 (q - 1323015) hj
+      have hq' : 1323015 + (q - 1323015) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1323015 (q - 1323015) hj
+      have hq' : 1323015 + (q - 1323015) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 324 (a = 1327111, n = 4096)
+    have hj : q - 1327111 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1327111 (q - 1327111) hj
+      have hq' : 1327111 + (q - 1327111) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1327111 (q - 1327111) hj
+      have hq' : 1327111 + (q - 1327111) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 325 (a = 1331207, n = 4096)
+    have hj : q - 1331207 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1331207 (q - 1331207) hj
+      have hq' : 1331207 + (q - 1331207) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1331207 (q - 1331207) hj
+      have hq' : 1331207 + (q - 1331207) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 326 (a = 1335303, n = 4096)
+    have hj : q - 1335303 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1335303 (q - 1335303) hj
+      have hq' : 1335303 + (q - 1335303) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1335303 (q - 1335303) hj
+      have hq' : 1335303 + (q - 1335303) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 327 (a = 1339399, n = 4096)
+    have hj : q - 1339399 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1339399 (q - 1339399) hj
+      have hq' : 1339399 + (q - 1339399) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1339399 (q - 1339399) hj
+      have hq' : 1339399 + (q - 1339399) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 328 (a = 1343495, n = 4096)
+    have hj : q - 1343495 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1343495 (q - 1343495) hj
+      have hq' : 1343495 + (q - 1343495) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1343495 (q - 1343495) hj
+      have hq' : 1343495 + (q - 1343495) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 329 (a = 1347591, n = 4096)
+    have hj : q - 1347591 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1347591 (q - 1347591) hj
+      have hq' : 1347591 + (q - 1347591) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1347591 (q - 1347591) hj
+      have hq' : 1347591 + (q - 1347591) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 330 (a = 1351687, n = 4096)
+    have hj : q - 1351687 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1351687 (q - 1351687) hj
+      have hq' : 1351687 + (q - 1351687) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1351687 (q - 1351687) hj
+      have hq' : 1351687 + (q - 1351687) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 331 (a = 1355783, n = 4096)
+    have hj : q - 1355783 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1355783 (q - 1355783) hj
+      have hq' : 1355783 + (q - 1355783) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1355783 (q - 1355783) hj
+      have hq' : 1355783 + (q - 1355783) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 332 (a = 1359879, n = 4096)
+    have hj : q - 1359879 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1359879 (q - 1359879) hj
+      have hq' : 1359879 + (q - 1359879) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1359879 (q - 1359879) hj
+      have hq' : 1359879 + (q - 1359879) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 333 (a = 1363975, n = 4096)
+    have hj : q - 1363975 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1363975 (q - 1363975) hj
+      have hq' : 1363975 + (q - 1363975) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1363975 (q - 1363975) hj
+      have hq' : 1363975 + (q - 1363975) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 334 (a = 1368071, n = 4096)
+    have hj : q - 1368071 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1368071 (q - 1368071) hj
+      have hq' : 1368071 + (q - 1368071) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1368071 (q - 1368071) hj
+      have hq' : 1368071 + (q - 1368071) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 335 (a = 1372167, n = 4096)
+    have hj : q - 1372167 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B11.comp_s1372167 (q - 1372167) hj
+      have hq' : 1372167 + (q - 1372167) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1372167 (q - 1372167) hj
+      have hq' : 1372167 + (q - 1372167) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 336 (a = 1376263, n = 4096)
+    have hj : q - 1376263 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1376263 (q - 1376263) hj
+      have hq' : 1376263 + (q - 1376263) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1376263 (q - 1376263) hj
+      have hq' : 1376263 + (q - 1376263) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 337 (a = 1380359, n = 4096)
+    have hj : q - 1380359 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1380359 (q - 1380359) hj
+      have hq' : 1380359 + (q - 1380359) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1380359 (q - 1380359) hj
+      have hq' : 1380359 + (q - 1380359) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 338 (a = 1384455, n = 4096)
+    have hj : q - 1384455 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1384455 (q - 1384455) hj
+      have hq' : 1384455 + (q - 1384455) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1384455 (q - 1384455) hj
+      have hq' : 1384455 + (q - 1384455) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 339 (a = 1388551, n = 4096)
+    have hj : q - 1388551 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1388551 (q - 1388551) hj
+      have hq' : 1388551 + (q - 1388551) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1388551 (q - 1388551) hj
+      have hq' : 1388551 + (q - 1388551) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 340 (a = 1392647, n = 4096)
+    have hj : q - 1392647 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1392647 (q - 1392647) hj
+      have hq' : 1392647 + (q - 1392647) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1392647 (q - 1392647) hj
+      have hq' : 1392647 + (q - 1392647) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 341 (a = 1396743, n = 4096)
+    have hj : q - 1396743 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1396743 (q - 1396743) hj
+      have hq' : 1396743 + (q - 1396743) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1396743 (q - 1396743) hj
+      have hq' : 1396743 + (q - 1396743) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 342 (a = 1400839, n = 4096)
+    have hj : q - 1400839 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1400839 (q - 1400839) hj
+      have hq' : 1400839 + (q - 1400839) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1400839 (q - 1400839) hj
+      have hq' : 1400839 + (q - 1400839) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 343 (a = 1404935, n = 4096)
+    have hj : q - 1404935 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1404935 (q - 1404935) hj
+      have hq' : 1404935 + (q - 1404935) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B27.corr_s1404935 (q - 1404935) hj
+      have hq' : 1404935 + (q - 1404935) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 344 (a = 1409031, n = 4096)
+    have hj : q - 1409031 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1409031 (q - 1409031) hj
+      have hq' : 1409031 + (q - 1409031) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1409031 (q - 1409031) hj
+      have hq' : 1409031 + (q - 1409031) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 345 (a = 1413127, n = 4096)
+    have hj : q - 1413127 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1413127 (q - 1413127) hj
+      have hq' : 1413127 + (q - 1413127) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1413127 (q - 1413127) hj
+      have hq' : 1413127 + (q - 1413127) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 346 (a = 1417223, n = 4096)
+    have hj : q - 1417223 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1417223 (q - 1417223) hj
+      have hq' : 1417223 + (q - 1417223) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1417223 (q - 1417223) hj
+      have hq' : 1417223 + (q - 1417223) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 347 (a = 1421319, n = 4096)
+    have hj : q - 1421319 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1421319 (q - 1421319) hj
+      have hq' : 1421319 + (q - 1421319) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1421319 (q - 1421319) hj
+      have hq' : 1421319 + (q - 1421319) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 348 (a = 1425415, n = 4096)
+    have hj : q - 1425415 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1425415 (q - 1425415) hj
+      have hq' : 1425415 + (q - 1425415) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1425415 (q - 1425415) hj
+      have hq' : 1425415 + (q - 1425415) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 349 (a = 1429511, n = 4096)
+    have hj : q - 1429511 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1429511 (q - 1429511) hj
+      have hq' : 1429511 + (q - 1429511) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1429511 (q - 1429511) hj
+      have hq' : 1429511 + (q - 1429511) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 350 (a = 1433607, n = 4096)
+    have hj : q - 1433607 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1433607 (q - 1433607) hj
+      have hq' : 1433607 + (q - 1433607) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1433607 (q - 1433607) hj
+      have hq' : 1433607 + (q - 1433607) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 351 (a = 1437703, n = 4096)
+    have hj : q - 1437703 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1437703 (q - 1437703) hj
+      have hq' : 1437703 + (q - 1437703) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1437703 (q - 1437703) hj
+      have hq' : 1437703 + (q - 1437703) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 352 (a = 1441799, n = 4096)
+    have hj : q - 1441799 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1441799 (q - 1441799) hj
+      have hq' : 1441799 + (q - 1441799) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1441799 (q - 1441799) hj
+      have hq' : 1441799 + (q - 1441799) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 353 (a = 1445895, n = 4096)
+    have hj : q - 1445895 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1445895 (q - 1445895) hj
+      have hq' : 1445895 + (q - 1445895) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1445895 (q - 1445895) hj
+      have hq' : 1445895 + (q - 1445895) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 354 (a = 1449991, n = 4096)
+    have hj : q - 1449991 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1449991 (q - 1449991) hj
+      have hq' : 1449991 + (q - 1449991) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1449991 (q - 1449991) hj
+      have hq' : 1449991 + (q - 1449991) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 355 (a = 1454087, n = 4096)
+    have hj : q - 1454087 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1454087 (q - 1454087) hj
+      have hq' : 1454087 + (q - 1454087) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1454087 (q - 1454087) hj
+      have hq' : 1454087 + (q - 1454087) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 356 (a = 1458183, n = 4096)
+    have hj : q - 1458183 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1458183 (q - 1458183) hj
+      have hq' : 1458183 + (q - 1458183) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1458183 (q - 1458183) hj
+      have hq' : 1458183 + (q - 1458183) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 357 (a = 1462279, n = 4096)
+    have hj : q - 1462279 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1462279 (q - 1462279) hj
+      have hq' : 1462279 + (q - 1462279) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1462279 (q - 1462279) hj
+      have hq' : 1462279 + (q - 1462279) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 358 (a = 1466375, n = 4096)
+    have hj : q - 1466375 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1466375 (q - 1466375) hj
+      have hq' : 1466375 + (q - 1466375) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1466375 (q - 1466375) hj
+      have hq' : 1466375 + (q - 1466375) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 359 (a = 1470471, n = 4096)
+    have hj : q - 1470471 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1470471 (q - 1470471) hj
+      have hq' : 1470471 + (q - 1470471) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1470471 (q - 1470471) hj
+      have hq' : 1470471 + (q - 1470471) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 360 (a = 1474567, n = 4096)
+    have hj : q - 1474567 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1474567 (q - 1474567) hj
+      have hq' : 1474567 + (q - 1474567) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1474567 (q - 1474567) hj
+      have hq' : 1474567 + (q - 1474567) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 361 (a = 1478663, n = 4096)
+    have hj : q - 1478663 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1478663 (q - 1478663) hj
+      have hq' : 1478663 + (q - 1478663) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1478663 (q - 1478663) hj
+      have hq' : 1478663 + (q - 1478663) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 362 (a = 1482759, n = 4096)
+    have hj : q - 1482759 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1482759 (q - 1482759) hj
+      have hq' : 1482759 + (q - 1482759) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1482759 (q - 1482759) hj
+      have hq' : 1482759 + (q - 1482759) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 363 (a = 1486855, n = 4096)
+    have hj : q - 1486855 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B12.comp_s1486855 (q - 1486855) hj
+      have hq' : 1486855 + (q - 1486855) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1486855 (q - 1486855) hj
+      have hq' : 1486855 + (q - 1486855) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 364 (a = 1490951, n = 4096)
+    have hj : q - 1490951 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1490951 (q - 1490951) hj
+      have hq' : 1490951 + (q - 1490951) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1490951 (q - 1490951) hj
+      have hq' : 1490951 + (q - 1490951) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 365 (a = 1495047, n = 4096)
+    have hj : q - 1495047 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1495047 (q - 1495047) hj
+      have hq' : 1495047 + (q - 1495047) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1495047 (q - 1495047) hj
+      have hq' : 1495047 + (q - 1495047) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 366 (a = 1499143, n = 4096)
+    have hj : q - 1499143 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1499143 (q - 1499143) hj
+      have hq' : 1499143 + (q - 1499143) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1499143 (q - 1499143) hj
+      have hq' : 1499143 + (q - 1499143) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 367 (a = 1503239, n = 4096)
+    have hj : q - 1503239 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1503239 (q - 1503239) hj
+      have hq' : 1503239 + (q - 1503239) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1503239 (q - 1503239) hj
+      have hq' : 1503239 + (q - 1503239) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 368 (a = 1507335, n = 4096)
+    have hj : q - 1507335 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1507335 (q - 1507335) hj
+      have hq' : 1507335 + (q - 1507335) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1507335 (q - 1507335) hj
+      have hq' : 1507335 + (q - 1507335) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 369 (a = 1511431, n = 4096)
+    have hj : q - 1511431 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1511431 (q - 1511431) hj
+      have hq' : 1511431 + (q - 1511431) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1511431 (q - 1511431) hj
+      have hq' : 1511431 + (q - 1511431) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 370 (a = 1515527, n = 4096)
+    have hj : q - 1515527 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1515527 (q - 1515527) hj
+      have hq' : 1515527 + (q - 1515527) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1515527 (q - 1515527) hj
+      have hq' : 1515527 + (q - 1515527) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 371 (a = 1519623, n = 4096)
+    have hj : q - 1519623 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1519623 (q - 1519623) hj
+      have hq' : 1519623 + (q - 1519623) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B28.corr_s1519623 (q - 1519623) hj
+      have hq' : 1519623 + (q - 1519623) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 372 (a = 1523719, n = 4096)
+    have hj : q - 1523719 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1523719 (q - 1523719) hj
+      have hq' : 1523719 + (q - 1523719) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1523719 (q - 1523719) hj
+      have hq' : 1523719 + (q - 1523719) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 373 (a = 1527815, n = 4096)
+    have hj : q - 1527815 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1527815 (q - 1527815) hj
+      have hq' : 1527815 + (q - 1527815) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1527815 (q - 1527815) hj
+      have hq' : 1527815 + (q - 1527815) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 374 (a = 1531911, n = 4096)
+    have hj : q - 1531911 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1531911 (q - 1531911) hj
+      have hq' : 1531911 + (q - 1531911) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1531911 (q - 1531911) hj
+      have hq' : 1531911 + (q - 1531911) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 375 (a = 1536007, n = 4096)
+    have hj : q - 1536007 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1536007 (q - 1536007) hj
+      have hq' : 1536007 + (q - 1536007) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1536007 (q - 1536007) hj
+      have hq' : 1536007 + (q - 1536007) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 376 (a = 1540103, n = 4096)
+    have hj : q - 1540103 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1540103 (q - 1540103) hj
+      have hq' : 1540103 + (q - 1540103) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1540103 (q - 1540103) hj
+      have hq' : 1540103 + (q - 1540103) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 377 (a = 1544199, n = 4096)
+    have hj : q - 1544199 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1544199 (q - 1544199) hj
+      have hq' : 1544199 + (q - 1544199) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1544199 (q - 1544199) hj
+      have hq' : 1544199 + (q - 1544199) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 378 (a = 1548295, n = 4096)
+    have hj : q - 1548295 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1548295 (q - 1548295) hj
+      have hq' : 1548295 + (q - 1548295) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1548295 (q - 1548295) hj
+      have hq' : 1548295 + (q - 1548295) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 379 (a = 1552391, n = 4096)
+    have hj : q - 1552391 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1552391 (q - 1552391) hj
+      have hq' : 1552391 + (q - 1552391) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1552391 (q - 1552391) hj
+      have hq' : 1552391 + (q - 1552391) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 380 (a = 1556487, n = 4096)
+    have hj : q - 1556487 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1556487 (q - 1556487) hj
+      have hq' : 1556487 + (q - 1556487) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1556487 (q - 1556487) hj
+      have hq' : 1556487 + (q - 1556487) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 381 (a = 1560583, n = 4096)
+    have hj : q - 1560583 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1560583 (q - 1560583) hj
+      have hq' : 1560583 + (q - 1560583) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1560583 (q - 1560583) hj
+      have hq' : 1560583 + (q - 1560583) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 382 (a = 1564679, n = 4096)
+    have hj : q - 1564679 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1564679 (q - 1564679) hj
+      have hq' : 1564679 + (q - 1564679) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1564679 (q - 1564679) hj
+      have hq' : 1564679 + (q - 1564679) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 383 (a = 1568775, n = 4096)
+    have hj : q - 1568775 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1568775 (q - 1568775) hj
+      have hq' : 1568775 + (q - 1568775) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1568775 (q - 1568775) hj
+      have hq' : 1568775 + (q - 1568775) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 384 (a = 1572871, n = 4096)
+    have hj : q - 1572871 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1572871 (q - 1572871) hj
+      have hq' : 1572871 + (q - 1572871) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1572871 (q - 1572871) hj
+      have hq' : 1572871 + (q - 1572871) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 385 (a = 1576967, n = 4096)
+    have hj : q - 1576967 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1576967 (q - 1576967) hj
+      have hq' : 1576967 + (q - 1576967) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1576967 (q - 1576967) hj
+      have hq' : 1576967 + (q - 1576967) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 386 (a = 1581063, n = 4096)
+    have hj : q - 1581063 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1581063 (q - 1581063) hj
+      have hq' : 1581063 + (q - 1581063) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1581063 (q - 1581063) hj
+      have hq' : 1581063 + (q - 1581063) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 387 (a = 1585159, n = 4096)
+    have hj : q - 1585159 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1585159 (q - 1585159) hj
+      have hq' : 1585159 + (q - 1585159) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1585159 (q - 1585159) hj
+      have hq' : 1585159 + (q - 1585159) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 388 (a = 1589255, n = 4096)
+    have hj : q - 1589255 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1589255 (q - 1589255) hj
+      have hq' : 1589255 + (q - 1589255) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1589255 (q - 1589255) hj
+      have hq' : 1589255 + (q - 1589255) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 389 (a = 1593351, n = 4096)
+    have hj : q - 1593351 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1593351 (q - 1593351) hj
+      have hq' : 1593351 + (q - 1593351) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1593351 (q - 1593351) hj
+      have hq' : 1593351 + (q - 1593351) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 390 (a = 1597447, n = 4096)
+    have hj : q - 1597447 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1597447 (q - 1597447) hj
+      have hq' : 1597447 + (q - 1597447) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1597447 (q - 1597447) hj
+      have hq' : 1597447 + (q - 1597447) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 391 (a = 1601543, n = 4096)
+    have hj : q - 1601543 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B13.comp_s1601543 (q - 1601543) hj
+      have hq' : 1601543 + (q - 1601543) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1601543 (q - 1601543) hj
+      have hq' : 1601543 + (q - 1601543) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 392 (a = 1605639, n = 4096)
+    have hj : q - 1605639 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1605639 (q - 1605639) hj
+      have hq' : 1605639 + (q - 1605639) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1605639 (q - 1605639) hj
+      have hq' : 1605639 + (q - 1605639) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 393 (a = 1609735, n = 4096)
+    have hj : q - 1609735 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1609735 (q - 1609735) hj
+      have hq' : 1609735 + (q - 1609735) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1609735 (q - 1609735) hj
+      have hq' : 1609735 + (q - 1609735) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 394 (a = 1613831, n = 4096)
+    have hj : q - 1613831 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1613831 (q - 1613831) hj
+      have hq' : 1613831 + (q - 1613831) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1613831 (q - 1613831) hj
+      have hq' : 1613831 + (q - 1613831) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 395 (a = 1617927, n = 4096)
+    have hj : q - 1617927 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1617927 (q - 1617927) hj
+      have hq' : 1617927 + (q - 1617927) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1617927 (q - 1617927) hj
+      have hq' : 1617927 + (q - 1617927) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 396 (a = 1622023, n = 4096)
+    have hj : q - 1622023 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1622023 (q - 1622023) hj
+      have hq' : 1622023 + (q - 1622023) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1622023 (q - 1622023) hj
+      have hq' : 1622023 + (q - 1622023) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 397 (a = 1626119, n = 4096)
+    have hj : q - 1626119 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1626119 (q - 1626119) hj
+      have hq' : 1626119 + (q - 1626119) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1626119 (q - 1626119) hj
+      have hq' : 1626119 + (q - 1626119) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 398 (a = 1630215, n = 4096)
+    have hj : q - 1630215 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1630215 (q - 1630215) hj
+      have hq' : 1630215 + (q - 1630215) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1630215 (q - 1630215) hj
+      have hq' : 1630215 + (q - 1630215) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 399 (a = 1634311, n = 4096)
+    have hj : q - 1634311 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1634311 (q - 1634311) hj
+      have hq' : 1634311 + (q - 1634311) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B29.corr_s1634311 (q - 1634311) hj
+      have hq' : 1634311 + (q - 1634311) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 400 (a = 1638407, n = 4096)
+    have hj : q - 1638407 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1638407 (q - 1638407) hj
+      have hq' : 1638407 + (q - 1638407) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1638407 (q - 1638407) hj
+      have hq' : 1638407 + (q - 1638407) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 401 (a = 1642503, n = 4096)
+    have hj : q - 1642503 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1642503 (q - 1642503) hj
+      have hq' : 1642503 + (q - 1642503) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1642503 (q - 1642503) hj
+      have hq' : 1642503 + (q - 1642503) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 402 (a = 1646599, n = 4096)
+    have hj : q - 1646599 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1646599 (q - 1646599) hj
+      have hq' : 1646599 + (q - 1646599) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1646599 (q - 1646599) hj
+      have hq' : 1646599 + (q - 1646599) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 403 (a = 1650695, n = 4096)
+    have hj : q - 1650695 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1650695 (q - 1650695) hj
+      have hq' : 1650695 + (q - 1650695) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1650695 (q - 1650695) hj
+      have hq' : 1650695 + (q - 1650695) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 404 (a = 1654791, n = 4096)
+    have hj : q - 1654791 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1654791 (q - 1654791) hj
+      have hq' : 1654791 + (q - 1654791) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1654791 (q - 1654791) hj
+      have hq' : 1654791 + (q - 1654791) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 405 (a = 1658887, n = 4096)
+    have hj : q - 1658887 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1658887 (q - 1658887) hj
+      have hq' : 1658887 + (q - 1658887) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1658887 (q - 1658887) hj
+      have hq' : 1658887 + (q - 1658887) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 406 (a = 1662983, n = 4096)
+    have hj : q - 1662983 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1662983 (q - 1662983) hj
+      have hq' : 1662983 + (q - 1662983) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1662983 (q - 1662983) hj
+      have hq' : 1662983 + (q - 1662983) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 407 (a = 1667079, n = 4096)
+    have hj : q - 1667079 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1667079 (q - 1667079) hj
+      have hq' : 1667079 + (q - 1667079) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1667079 (q - 1667079) hj
+      have hq' : 1667079 + (q - 1667079) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 408 (a = 1671175, n = 4096)
+    have hj : q - 1671175 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1671175 (q - 1671175) hj
+      have hq' : 1671175 + (q - 1671175) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1671175 (q - 1671175) hj
+      have hq' : 1671175 + (q - 1671175) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 409 (a = 1675271, n = 4096)
+    have hj : q - 1675271 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1675271 (q - 1675271) hj
+      have hq' : 1675271 + (q - 1675271) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1675271 (q - 1675271) hj
+      have hq' : 1675271 + (q - 1675271) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 410 (a = 1679367, n = 4096)
+    have hj : q - 1679367 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1679367 (q - 1679367) hj
+      have hq' : 1679367 + (q - 1679367) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1679367 (q - 1679367) hj
+      have hq' : 1679367 + (q - 1679367) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 411 (a = 1683463, n = 4096)
+    have hj : q - 1683463 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1683463 (q - 1683463) hj
+      have hq' : 1683463 + (q - 1683463) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1683463 (q - 1683463) hj
+      have hq' : 1683463 + (q - 1683463) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 412 (a = 1687559, n = 4096)
+    have hj : q - 1687559 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1687559 (q - 1687559) hj
+      have hq' : 1687559 + (q - 1687559) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1687559 (q - 1687559) hj
+      have hq' : 1687559 + (q - 1687559) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 413 (a = 1691655, n = 4096)
+    have hj : q - 1691655 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1691655 (q - 1691655) hj
+      have hq' : 1691655 + (q - 1691655) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1691655 (q - 1691655) hj
+      have hq' : 1691655 + (q - 1691655) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 414 (a = 1695751, n = 4096)
+    have hj : q - 1695751 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1695751 (q - 1695751) hj
+      have hq' : 1695751 + (q - 1695751) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1695751 (q - 1695751) hj
+      have hq' : 1695751 + (q - 1695751) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 415 (a = 1699847, n = 4096)
+    have hj : q - 1699847 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1699847 (q - 1699847) hj
+      have hq' : 1699847 + (q - 1699847) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1699847 (q - 1699847) hj
+      have hq' : 1699847 + (q - 1699847) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 416 (a = 1703943, n = 4096)
+    have hj : q - 1703943 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1703943 (q - 1703943) hj
+      have hq' : 1703943 + (q - 1703943) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1703943 (q - 1703943) hj
+      have hq' : 1703943 + (q - 1703943) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 417 (a = 1708039, n = 4096)
+    have hj : q - 1708039 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1708039 (q - 1708039) hj
+      have hq' : 1708039 + (q - 1708039) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1708039 (q - 1708039) hj
+      have hq' : 1708039 + (q - 1708039) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 418 (a = 1712135, n = 4096)
+    have hj : q - 1712135 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1712135 (q - 1712135) hj
+      have hq' : 1712135 + (q - 1712135) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1712135 (q - 1712135) hj
+      have hq' : 1712135 + (q - 1712135) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 419 (a = 1716231, n = 4096)
+    have hj : q - 1716231 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B14.comp_s1716231 (q - 1716231) hj
+      have hq' : 1716231 + (q - 1716231) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1716231 (q - 1716231) hj
+      have hq' : 1716231 + (q - 1716231) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 420 (a = 1720327, n = 4096)
+    have hj : q - 1720327 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1720327 (q - 1720327) hj
+      have hq' : 1720327 + (q - 1720327) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1720327 (q - 1720327) hj
+      have hq' : 1720327 + (q - 1720327) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 421 (a = 1724423, n = 4096)
+    have hj : q - 1724423 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1724423 (q - 1724423) hj
+      have hq' : 1724423 + (q - 1724423) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1724423 (q - 1724423) hj
+      have hq' : 1724423 + (q - 1724423) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 422 (a = 1728519, n = 4096)
+    have hj : q - 1728519 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1728519 (q - 1728519) hj
+      have hq' : 1728519 + (q - 1728519) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1728519 (q - 1728519) hj
+      have hq' : 1728519 + (q - 1728519) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 423 (a = 1732615, n = 4096)
+    have hj : q - 1732615 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1732615 (q - 1732615) hj
+      have hq' : 1732615 + (q - 1732615) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1732615 (q - 1732615) hj
+      have hq' : 1732615 + (q - 1732615) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 424 (a = 1736711, n = 4096)
+    have hj : q - 1736711 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1736711 (q - 1736711) hj
+      have hq' : 1736711 + (q - 1736711) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1736711 (q - 1736711) hj
+      have hq' : 1736711 + (q - 1736711) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 425 (a = 1740807, n = 4096)
+    have hj : q - 1740807 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1740807 (q - 1740807) hj
+      have hq' : 1740807 + (q - 1740807) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1740807 (q - 1740807) hj
+      have hq' : 1740807 + (q - 1740807) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 426 (a = 1744903, n = 4096)
+    have hj : q - 1744903 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1744903 (q - 1744903) hj
+      have hq' : 1744903 + (q - 1744903) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1744903 (q - 1744903) hj
+      have hq' : 1744903 + (q - 1744903) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 427 (a = 1748999, n = 4096)
+    have hj : q - 1748999 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1748999 (q - 1748999) hj
+      have hq' : 1748999 + (q - 1748999) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B30.corr_s1748999 (q - 1748999) hj
+      have hq' : 1748999 + (q - 1748999) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 428 (a = 1753095, n = 4096)
+    have hj : q - 1753095 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1753095 (q - 1753095) hj
+      have hq' : 1753095 + (q - 1753095) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1753095 (q - 1753095) hj
+      have hq' : 1753095 + (q - 1753095) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 429 (a = 1757191, n = 4096)
+    have hj : q - 1757191 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1757191 (q - 1757191) hj
+      have hq' : 1757191 + (q - 1757191) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1757191 (q - 1757191) hj
+      have hq' : 1757191 + (q - 1757191) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 430 (a = 1761287, n = 4096)
+    have hj : q - 1761287 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1761287 (q - 1761287) hj
+      have hq' : 1761287 + (q - 1761287) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1761287 (q - 1761287) hj
+      have hq' : 1761287 + (q - 1761287) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 431 (a = 1765383, n = 4096)
+    have hj : q - 1765383 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1765383 (q - 1765383) hj
+      have hq' : 1765383 + (q - 1765383) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1765383 (q - 1765383) hj
+      have hq' : 1765383 + (q - 1765383) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 432 (a = 1769479, n = 4096)
+    have hj : q - 1769479 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1769479 (q - 1769479) hj
+      have hq' : 1769479 + (q - 1769479) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1769479 (q - 1769479) hj
+      have hq' : 1769479 + (q - 1769479) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 433 (a = 1773575, n = 4096)
+    have hj : q - 1773575 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1773575 (q - 1773575) hj
+      have hq' : 1773575 + (q - 1773575) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1773575 (q - 1773575) hj
+      have hq' : 1773575 + (q - 1773575) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 434 (a = 1777671, n = 4096)
+    have hj : q - 1777671 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1777671 (q - 1777671) hj
+      have hq' : 1777671 + (q - 1777671) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1777671 (q - 1777671) hj
+      have hq' : 1777671 + (q - 1777671) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 435 (a = 1781767, n = 4096)
+    have hj : q - 1781767 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1781767 (q - 1781767) hj
+      have hq' : 1781767 + (q - 1781767) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1781767 (q - 1781767) hj
+      have hq' : 1781767 + (q - 1781767) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 436 (a = 1785863, n = 4096)
+    have hj : q - 1785863 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1785863 (q - 1785863) hj
+      have hq' : 1785863 + (q - 1785863) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1785863 (q - 1785863) hj
+      have hq' : 1785863 + (q - 1785863) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 437 (a = 1789959, n = 4096)
+    have hj : q - 1789959 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1789959 (q - 1789959) hj
+      have hq' : 1789959 + (q - 1789959) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1789959 (q - 1789959) hj
+      have hq' : 1789959 + (q - 1789959) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 438 (a = 1794055, n = 4096)
+    have hj : q - 1794055 < 4096 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1794055 (q - 1794055) hj
+      have hq' : 1794055 + (q - 1794055) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1794055 (q - 1794055) hj
+      have hq' : 1794055 + (q - 1794055) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
+  · -- span 439 (a = 1798151, n = 1849)
+    have hj : q - 1798151 < 1849 := by omega
+    have hcomp : compB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B15.comp_s1798151 (q - 1798151) hj
+      have hq' : 1798151 + (q - 1798151) = q := by omega
+      rw [← hq']
+      exact this
+    have hlt : infoAt q < 2000000 := by
+      rcases compB_true q hcomp with h | h | ⟨h2, hkq, hdvd⟩
+      · exact h
+      · exact absurd h h5
+      · have := hq.eq_one_or_self_of_dvd (infoAt q - 2000000) hdvd
+        omega
+    have hcorr : corrB q = true := by
+      have := all_range_eq_true OMA.AuditBundleT76B31.corr_s1798151 (q - 1798151) hj
+      have hq' : 1798151 + (q - 1798151) = q := by omega
+      rw [← hq']
+      exact this
+    exact corrB_true q hcorr hlt
 
 /-- dispatch: every rank r carries its certificate bound, via the 256 sub-masters. -/
 theorem master_dispatch : ∀ r < 101325,

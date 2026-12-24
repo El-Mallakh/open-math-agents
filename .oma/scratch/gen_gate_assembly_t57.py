@@ -167,16 +167,47 @@ for k, j, base, n in sub_ranges:
     w("    W (" + str(base) + " + i) = (" + ns + ".cslices.getD i 0 : " + "\u211A" + ") := by")
     w("  decide")
     w("")
+# t76: rankOf_valid is now a PROOF (no sorry). Structure: interval_cases on the
+# span expression (probe_intervalcases_t76 RC=0: flat 440 same-depth goals with
+# an omega-derived bound) + the probe-validated leaf block (probe_rankof_t76
+# RC=0: all_range_eq_true -> omega bridge -> compB_true case kills -> corrB_true).
+# Bundle indices replicate gen_audit_bundles_t76 chunking: comp span s is lemma
+# index s (bundle s//28), corr span s is index 440+s (bundle (440+s)//28),
+# 28 lemmas per module.
+SPAN = 4096
+TOTAL = X - LO
+NSPAN = (TOTAL + SPAN - 1) // SPAN
+PER_BUNDLE = 28
 w("/-- THE validity bundle for admissible primes of the range. -/")
 w("theorem rankOf_valid (q : " + NAT + ") (hq : q.Prime) (h7 : 7 " + RL + " q)")
 w("    (hX : q < " + str(X) + ") (h5 : q % 5 " + NE + " 1) :")
-w("    rankOf q < " + str(NQ) + " " + AND + " plistAt (rankOf q) = q := by sorry")
-w("  -- compile round (t76 bundle path): s := (q-" + str(LO) + ")/4096; bundle lemma")
-w("  -- comp_s" + str(LO) + "+4096*s via all_range_eq_true (j = (q-" + str(LO) + ")%4096) -> compB q = true")
-w("  -- -> compB_true: the 1-mod-5 branch dies on h5, the composite branch on hq")
-w("  -- (spf | q, 2<=spf<q contradicts prime); e < " + str(KOV) + " -> corrB q = true via the")
-w("  -- corr_s span -> corrB_true gives rankOf q < " + str(NQ) + " AND plistAt (rankOf q) = q")
-w("  -- (rankOf q = " + str(KOV) + " - e - 1 by def).")
+w("    rankOf q < " + str(NQ) + " " + AND + " plistAt (rankOf q) = q := by")
+w("  have hb : (q - " + str(LO) + ") / " + str(SPAN) + " < " + str(NSPAN) + " := by omega")
+w("  interval_cases (q - " + str(LO) + ") / " + str(SPAN))
+for s in range(NSPAN):
+    a = LO + s * SPAN
+    n = min(SPAN, TOTAL - s * SPAN)
+    cb = s // PER_BUNDLE
+    rb = (NSPAN + s) // PER_BUNDLE
+    w("  \u00b7 -- span " + str(s) + " (a = " + str(a) + ", n = " + str(n) + ")")
+    w("    have hj : q - " + str(a) + " < " + str(n) + " := by omega")
+    w("    have hcomp : compB q = true := by")
+    w("      have := all_range_eq_true OMA.AuditBundleT76B" + str(cb) + ".comp_s" + str(a) + " (q - " + str(a) + ") hj")
+    w("      have hq' : " + str(a) + " + (q - " + str(a) + ") = q := by omega")
+    w("      rw [\u2190 hq']")
+    w("      exact this")
+    w("    have hlt : infoAt q < " + str(KOV) + " := by")
+    w("      rcases compB_true q hcomp with h | h | \u27e8h2, hkq, hdvd\u27e9")
+    w("      \u00b7 exact h")
+    w("      \u00b7 exact absurd h h5")
+    w("      \u00b7 have := hq.eq_one_or_self_of_dvd (infoAt q - " + str(KOV) + ") hdvd")
+    w("        omega")
+    w("    have hcorr : corrB q = true := by")
+    w("      have := all_range_eq_true OMA.AuditBundleT76B" + str(rb) + ".corr_s" + str(a) + " (q - " + str(a) + ") hj")
+    w("      have hq' : " + str(a) + " + (q - " + str(a) + ") = q := by omega")
+    w("      rw [\u2190 hq']")
+    w("      exact this")
+    w("    exact corrB_true q hcorr hlt")
 w("")
 # t72: THE dispatch proof, generated. Shape probe-validated (probe_dispatch_t72 r3
 # RC=0): simp only [P, dfltN] at hm BEFORE rw (def-hiding), master-side rewrite
