@@ -2,7 +2,46 @@
 # Pre-t48 history (old lanes: bandC / a215486 t37 / early a254576):
 #   archive/NOTES-pre-t48-2026-12-11.md (verbatim). This file = t48 onward.
 
-## CURRENT STATE (t74, 2026-12-23 ~20:05 EST)
+## CURRENT STATE (t76, 2026-12-23 ~20:35 EST)
+- t76: GATE TABLE WALL FOUND + SHARDING FIX LAUNCHED (tail r6 still healthy).
+  * Probe ladder (all logs compile_probe_gatecomp{,2,3}_t75_r1.log):
+    (1) comp_0+corr_0 as generated (112,500-case bounded decides): TIMEOUT
+        900s, peak 30.7 GB. (2) single-case + two 512-block decides: TIMEOUT
+        600s. (3) DEFS-ONLY (zero decides): TIMEOUT 600s. VERDICT: the wall is
+    the 15 MB of inline table literals (198 pc + 3516 ic blocks, ~1.8M OfNat
+    numerals), NOT the decides - the generator inlined what the split
+    architecture had modularized. LESSON: never inline >~2 MB of list literals
+    in a module that gets re-parsed per probe; shard + import (split pattern).
+  * Shard test: 440 ic blocks standalone (1.8 MB): RC=0 in 1m43s - roughly
+    linear. FIX: 8 info shards (440/440/440/440/440/440/440/436) + 1 prime
+    module (198), emitted by .oma/scratch/emit_table_shards_t75.py as
+    OMA.TableInfoT75C{0..7} / OMA.TablePrimesT75 `def blocks` modules;
+    batch -P 2 resumable (batch_tables_t75.sh -> bg-5hn3yevu, ETA ~8-10 min,
+    logs tablelog_*.log + batch_tables_t75.done).
+  * STILL UNKNOWN after sharding: per-decide kernel cost of comp/corr on the
+    imported tables (probes 1-2 were parse-confounded). Next probe after
+    shards land: ONE 112,500-case decide on imported infoAt - if >5 min,
+    re-chunk the 16 spans into smaller blocks before the gate compile.
+  * NEXT (ordered): (1) shards green -> patch gen_gate_assembly_t57.py to
+    import the 9 modules (infoChunks/plistAt as ++ chains of *.blocks,
+    infoAt/rankOf stay in the gate) + regenerate; (2) comp/corr cost probe on
+    imported tables -> span re-chunk decision; (3) tail r6 RC=0 -> #print
+    axioms + warning-profile; (4) gate compile; (5) 2 sorries; (6) H1 submit.
+  * tail r6: 69 KB log = warnings only, 0 errors, lean 42 GB - healthy deep
+    in elaboration (~1h in; r4-scale ~2h expected).
+- FILE HYGIENE LEDGER additions (t76):
+  * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
+    - shard module sources; KEEP until gate regenerates+compiles (recompile
+    source), then same window as split sources (after H1 submission).
+  * .oma/scratch/emit_table_shards_t75.py - one-shot emitter; DELETE after the
+    9 oleans exist and the gate imports them.
+  * scratch_stage/batch_tables_t75.sh + .done + .log + tablelog_*.log - job
+    artifacts; DELETE after absorbed into NOTES (this section) + all green.
+  * probe_gatecomp{,2,3}_t75.lean + probe_tableshard_t75.lean + their r1 logs
+    - the 3-probe evidence ladder; lessons banked here; DELETE the .lean files
+    after the shard fix is in the gate (logs stay in git history).
+
+## PRIOR STATE (t74, 2026-12-23 ~20:05 EST)
 - t74 STATUS TURN + tail bugfix round (owner standing orders logged below).
   * Batch FINAL: 256/256 green (c29_s0 retry rc=0 19:32; .done complete).
   * tail r5 DIED (~19:50, rc=1): past the intro bug but the rewritten
