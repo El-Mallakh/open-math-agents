@@ -264,211 +264,44 @@ import bridge_split_c31_s4_t276
 import bridge_split_c31_s5_t276
 import bridge_split_c31_s6_t276
 import bridge_split_c31_s7_t276
-import table_info_t75_c0
-import table_info_t75_c1
-import table_info_t75_c2
-import table_info_t75_c3
-import table_info_t75_c4
-import table_info_t75_c5
-import table_info_t75_c6
-import table_info_t75_c7
-import table_primes_t75
+import audit_base_t76
+import audit_bundle_t76_b0
+import audit_bundle_t76_b1
+import audit_bundle_t76_b2
+import audit_bundle_t76_b3
+import audit_bundle_t76_b4
+import audit_bundle_t76_b5
+import audit_bundle_t76_b6
+import audit_bundle_t76_b7
+import audit_bundle_t76_b8
+import audit_bundle_t76_b9
+import audit_bundle_t76_b10
+import audit_bundle_t76_b11
+import audit_bundle_t76_b12
+import audit_bundle_t76_b13
+import audit_bundle_t76_b14
+import audit_bundle_t76_b15
+import audit_bundle_t76_b16
+import audit_bundle_t76_b17
+import audit_bundle_t76_b18
+import audit_bundle_t76_b19
+import audit_bundle_t76_b20
+import audit_bundle_t76_b21
+import audit_bundle_t76_b22
+import audit_bundle_t76_b23
+import audit_bundle_t76_b24
+import audit_bundle_t76_b25
+import audit_bundle_t76_b26
+import audit_bundle_t76_b27
+import audit_bundle_t76_b28
+import audit_bundle_t76_b29
+import audit_bundle_t76_b30
+import audit_bundle_t76_b31
 import h1_wire_tail_t56
 
 namespace OMA.GateKillT57
 open OMA.A254576WireTailT56
-
-/-- chunked admissible-prime list: imported shard module (198 blocks of <= 512). -/
-def plistAt (r : ℕ) : ℕ :=
-  ((OMA.TablePrimesT75.blocks.getD (r / 512) []).getD (r % 512) 0)
-
--- info table chunks (offset 2000000): e < 2000000 = node index; e = 2000000 is q % 5 = 1;
--- e = 2000000+k, k >= 2, is composite spf k. Assembled from the 8 imported shards (t76).
-def infoChunks : List (List ℕ) :=
-  OMA.TableInfoT75C0.blocks ++ OMA.TableInfoT75C1.blocks ++ OMA.TableInfoT75C2.blocks ++
-  OMA.TableInfoT75C3.blocks ++ OMA.TableInfoT75C4.blocks ++ OMA.TableInfoT75C5.blocks ++
-  OMA.TableInfoT75C6.blocks ++ OMA.TableInfoT75C7.blocks
-
-def infoAt (q : ℕ) : ℕ :=
-  ((infoChunks.getD ((q - 7) / 512) []).getD ((q - 7) % 512) 7)
-
-def rankOf (q : ℕ) : ℕ := 2000000 - infoAt q - 1
-
-/-- completeness on [7,112507): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_0 : ∀ j < 112500,
-    let e := infoAt (j + 7); e < 2000000 ∨ (j + 7) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 7 ∧ e - 2000000 ∣ j + 7) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_0 : ∀ j < 112500,
-    let e := infoAt (j + 7); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 7) := by
-  decide
-
-/-- completeness on [112507,225007): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_1 : ∀ j < 112500,
-    let e := infoAt (j + 112507); e < 2000000 ∨ (j + 112507) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 112507 ∧ e - 2000000 ∣ j + 112507) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_1 : ∀ j < 112500,
-    let e := infoAt (j + 112507); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 112507) := by
-  decide
-
-/-- completeness on [225007,337507): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_2 : ∀ j < 112500,
-    let e := infoAt (j + 225007); e < 2000000 ∨ (j + 225007) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 225007 ∧ e - 2000000 ∣ j + 225007) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_2 : ∀ j < 112500,
-    let e := infoAt (j + 225007); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 225007) := by
-  decide
-
-/-- completeness on [337507,450007): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_3 : ∀ j < 112500,
-    let e := infoAt (j + 337507); e < 2000000 ∨ (j + 337507) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 337507 ∧ e - 2000000 ∣ j + 337507) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_3 : ∀ j < 112500,
-    let e := infoAt (j + 337507); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 337507) := by
-  decide
-
-/-- completeness on [450007,562507): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_4 : ∀ j < 112500,
-    let e := infoAt (j + 450007); e < 2000000 ∨ (j + 450007) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 450007 ∧ e - 2000000 ∣ j + 450007) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_4 : ∀ j < 112500,
-    let e := infoAt (j + 450007); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 450007) := by
-  decide
-
-/-- completeness on [562507,675007): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_5 : ∀ j < 112500,
-    let e := infoAt (j + 562507); e < 2000000 ∨ (j + 562507) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 562507 ∧ e - 2000000 ∣ j + 562507) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_5 : ∀ j < 112500,
-    let e := infoAt (j + 562507); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 562507) := by
-  decide
-
-/-- completeness on [675007,787507): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_6 : ∀ j < 112500,
-    let e := infoAt (j + 675007); e < 2000000 ∨ (j + 675007) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 675007 ∧ e - 2000000 ∣ j + 675007) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_6 : ∀ j < 112500,
-    let e := infoAt (j + 675007); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 675007) := by
-  decide
-
-/-- completeness on [787507,900007): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_7 : ∀ j < 112500,
-    let e := infoAt (j + 787507); e < 2000000 ∨ (j + 787507) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 787507 ∧ e - 2000000 ∣ j + 787507) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_7 : ∀ j < 112500,
-    let e := infoAt (j + 787507); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 787507) := by
-  decide
-
-/-- completeness on [900007,1012507): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_8 : ∀ j < 112500,
-    let e := infoAt (j + 900007); e < 2000000 ∨ (j + 900007) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 900007 ∧ e - 2000000 ∣ j + 900007) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_8 : ∀ j < 112500,
-    let e := infoAt (j + 900007); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 900007) := by
-  decide
-
-/-- completeness on [1012507,1125007): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_9 : ∀ j < 112500,
-    let e := infoAt (j + 1012507); e < 2000000 ∨ (j + 1012507) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 1012507 ∧ e - 2000000 ∣ j + 1012507) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_9 : ∀ j < 112500,
-    let e := infoAt (j + 1012507); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 1012507) := by
-  decide
-
-/-- completeness on [1125007,1237507): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_10 : ∀ j < 112500,
-    let e := infoAt (j + 1125007); e < 2000000 ∨ (j + 1125007) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 1125007 ∧ e - 2000000 ∣ j + 1125007) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_10 : ∀ j < 112500,
-    let e := infoAt (j + 1125007); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 1125007) := by
-  decide
-
-/-- completeness on [1237507,1350007): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_11 : ∀ j < 112500,
-    let e := infoAt (j + 1237507); e < 2000000 ∨ (j + 1237507) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 1237507 ∧ e - 2000000 ∣ j + 1237507) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_11 : ∀ j < 112500,
-    let e := infoAt (j + 1237507); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 1237507) := by
-  decide
-
-/-- completeness on [1350007,1462507): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_12 : ∀ j < 112500,
-    let e := infoAt (j + 1350007); e < 2000000 ∨ (j + 1350007) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 1350007 ∧ e - 2000000 ∣ j + 1350007) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_12 : ∀ j < 112500,
-    let e := infoAt (j + 1350007); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 1350007) := by
-  decide
-
-/-- completeness on [1462507,1575007): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_13 : ∀ j < 112500,
-    let e := infoAt (j + 1462507); e < 2000000 ∨ (j + 1462507) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 1462507 ∧ e - 2000000 ∣ j + 1462507) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_13 : ∀ j < 112500,
-    let e := infoAt (j + 1462507); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 1462507) := by
-  decide
-
-/-- completeness on [1575007,1687507): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_14 : ∀ j < 112500,
-    let e := infoAt (j + 1575007); e < 2000000 ∨ (j + 1575007) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 1575007 ∧ e - 2000000 ∣ j + 1575007) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_14 : ∀ j < 112500,
-    let e := infoAt (j + 1575007); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 1575007) := by
-  decide
-
-/-- completeness on [1687507,1800000): in-list OR 1 mod 5 OR composite w/ spf. -/
-theorem comp_15 : ∀ j < 112493,
-    let e := infoAt (j + 1687507); e < 2000000 ∨ (j + 1687507) % 5 = 1
-      ∨ (2000002 ≤ e ∧ e - 2000000 < j + 1687507 ∧ e - 2000000 ∣ j + 1687507) := by
-  decide
-
-/-- table/list lineage on the same range: e < 2000000 gives the node index + prime. -/
-theorem corr_15 : ∀ j < 112493,
-    let e := infoAt (j + 1687507); e < 2000000 → (2000000 - e - 1 < 101325 ∧ plistAt (2000000 - e - 1) = j + 1687507) := by
-  decide
+open OMA.AuditBaseT76
 
 /-- sub-chunk 0/0 index lineage: local getD = plistAt of global rank. -/
 set_option maxRecDepth 200000 in
@@ -3546,8 +3379,11 @@ theorem wmatch_c31_s7 : ∀ i < 348,
 theorem rankOf_valid (q : ℕ) (hq : q.Prime) (h7 : 7 ≤ q)
     (hX : q < 1800000) (h5 : q % 5 ≠ 1) :
     rankOf q < 101325 ∧ plistAt (rankOf q) = q := by sorry
-  -- compile round: comp_r case split on (q-7)/span; the 1-mod-5 and spf branches
-  -- contradict hq (prime) / h5 via the e-clause; e < 2000000 -> corr_r gives both goals
+  -- compile round (t76 bundle path): s := (q-7)/4096; bundle lemma
+  -- comp_s7+4096*s via all_range_eq_true (j = (q-7)%4096) -> compB q = true
+  -- -> compB_true: the 1-mod-5 branch dies on h5, the composite branch on hq
+  -- (spf | q, 2<=spf<q contradicts prime); e < 2000000 -> corrB q = true via the
+  -- corr_s span -> corrB_true gives rankOf q < 101325 AND plistAt (rankOf q) = q
   -- (rankOf q = 2000000 - e - 1 by def).
 
 /-- dispatch: every rank r carries its certificate bound, via the 256 sub-masters. -/

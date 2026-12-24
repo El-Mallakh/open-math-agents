@@ -124,6 +124,18 @@
       submission); batch_audit.* + auditlog_* DELETE after green + absorbed;
       chain_audit_after_r8.sh DELETE after fired; probe_bundlecanary_t76.lean
       DELETE after the gate patch lands (log stays in history).
+  * t76 GATE ON BUNDLE PATH (22:55): gen_gate_assembly_t57.py patched - gate
+    now imports audit_base_t76 + audit_bundle_t76_b0..b31 (NOT the raw table
+    shards; audit_base carries plistAt/infoAt/rankOf + compB/corrB + bridges,
+    opened via `open OMA.AuditBaseT76`); the 16+16 instance-form comp/corr
+    emissions REMOVED (replaced by the 880 bundle lemmas, consumed at compile
+    round via all_range_eq_true + compB_true/corrB_true, s=(q-7)/4096 - plan
+    comment updated inline). Regenerated: 433,059 bytes; self-check ALL green
+    (290 imports = 1+32+256+1, 0 inline defs, 0 comp/corr theorems, 256+256
+    lineage, master_dispatch, 2 sorries). Mirrored. The gate is now FULLY
+    batch-ready: the moment the 32 bundle oleans + tail olean exist, gate
+    compile starts with no further code changes. r8: 19.9 GB, slow climb in
+    the heavy phase (same trajectory shape as r6 pre-contention), 0 errors.
 - FILE HYGIENE LEDGER additions (t76):
   * scratch_stage/table_info_t75_c*.lean + table_primes_t75.lean (9 x ~1.8 MB)
     - shard module sources; KEEP until gate regenerates+compiles (recompile

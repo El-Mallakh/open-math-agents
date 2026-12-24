@@ -5,8 +5,13 @@
 #       e < KOV  : e = KOV-(r+1), q is the r-th ADMISSIBLE prime (node index r)
 #       e = KOV  : q % 5 = 1
 #       e = KOV+k, k >= 2 : composite, k = smallest prime factor
-#   * comp_r (16 decide lemmas): e < KOV OR q%5=1 OR (KOV+2<=e AND e-KOV<q AND (e-KOV)|q).
-#   * corr_r  (16 decide lemmas): e < KOV -> r = KOV-e-1 < 101325 AND plistAt r = q,
+#   * comp/corr audit (t76 design lock): 880 .all-bool span lemmas (440+440,
+#     spans of 4096 over [7,1.8e6)) in audit_bundle_t76_b0..b31 (imported);
+#     compB/corrB predicates + bridges + plistAt/infoAt/rankOf in audit_base_t76.
+#     (instance-form bounded-forall decides die bad_alloc <=16384; ~24ms/case
+#     kernel floor in EVERY form - bool predicates measured identical.)
+#   * (old comp_r/corr_r: e < KOV OR q%5=1 OR spf-clause; e < KOV -> lineage -
+#     now carried by the bundles via compB_true/corrB_true bridges.)
 #     where plistAt reads the CHUNKED prime list (198 blocks of 512) - access
 #     ~710 list steps, no joins, no indexOf, no membership scans.
 #   * rankOf q := KOV - infoAt q - 1 (the node index, straight from the table).
@@ -127,52 +132,24 @@ w("   m-world l1/l5 bodies re-emitted from proofs/" + PROOF.split("/")[-1] + ". 
 w("")
 w("import Mathlib")
 w(imports)
-# t76 TABLE SHARDS: the 15MB inline table literals were a >10min parse wall
-# (3-probe verdict: defs-only with zero decides also timed out); now 9
-# importable modules (shard test RC=0 1m43s per 440 blocks), emitted by
-# emit_table_shards_t75.py. Data identical (emitter read these very lines).
-for s in range(8):
-    w("import table_info_t75_c" + str(s))
-w("import table_primes_t75")
+# t76 AUDIT BASE + BUNDLES: plistAt/infoAt/rankOf live in audit_base_t76 (shared
+# with the 32 sieve-audit bundle modules, which import audit_base and the table
+# shards transitively - the gate no longer imports the raw shards). The 880
+# .all-bool audit lemmas live in audit_bundle_t76_b0..b31 (t76 design lock).
+w("import audit_base_t76")
+for b in range(32):
+    w("import audit_bundle_t76_b" + str(b))
 w("import h1_wire_tail_t56")  # t66 FIX: top-level staged module name (was OMA.A254576WireTailT56)
 w("")
 w("namespace OMA.GateKillT57")
 w("open OMA.A254576WireTailT56")
+w("open OMA.AuditBaseT76")
 w("")
-w("/-- chunked admissible-prime list: imported shard module (" + str(len(pchunks)) + " blocks of <= " + str(PBLK) + "). -/")
-w("def plistAt (r : " + NAT + ") : " + NAT + " :=")
-w("  ((OMA.TablePrimesT75.blocks.getD (r / " + str(PBLK) + ") []).getD (r % " + str(PBLK) + ") 0)")
-w("")
-# plain -- comments in the OUTPUT: two consecutive /-- docstrings = orphan parse bug
-w("-- info table chunks (offset " + str(KOV) + "): e < " + str(KOV) + " = node index; e = " + str(KOV) + " is q % 5 = 1;")
-w("-- e = " + str(KOV) + "+k, k >= 2, is composite spf k. Assembled from the 8 imported shards (t76).")
-w("def infoChunks : List (List " + NAT + ") :=")
-w("  OMA.TableInfoT75C0.blocks ++ OMA.TableInfoT75C1.blocks ++ OMA.TableInfoT75C2.blocks ++")
-w("  OMA.TableInfoT75C3.blocks ++ OMA.TableInfoT75C4.blocks ++ OMA.TableInfoT75C5.blocks ++")
-w("  OMA.TableInfoT75C6.blocks ++ OMA.TableInfoT75C7.blocks")
-w("")
-w("def infoAt (q : " + NAT + ") : " + NAT + " :=")
-w("  ((infoChunks.getD ((q - 7) / " + str(BLK) + ") []).getD ((q - 7) % " + str(BLK) + ") 7)")
-w("")
-w("def rankOf (q : " + NAT + ") : " + NAT + " := " + str(KOV) + " - infoAt q - 1")
-w("")
-for r in range(NRANGE):
-    a, b = LO + r * span, min(LO + (r + 1) * span, X)
-    if a >= b:
-        continue
-    w("/-- completeness on [" + str(a) + "," + str(b) + "): in-list OR 1 mod 5 OR composite w/ spf. -/")
-    w("theorem comp_" + str(r) + " : " + FORALL + " j < " + str(b - a) + ",")
-    w("    let e := infoAt (j + " + str(a) + "); e < " + str(KOV) + " " + OR + " (j + " + str(a) + ") % 5 = 1")
-    w("      " + OR + " (" + str(KOV + 2) + " " + RL + " e " + AND + " e - " + str(KOV) + " < j + " + str(a)
-      + " " + AND + " e - " + str(KOV) + " " + DVD + " j + " + str(a) + ") := by")
-    w("  decide")
-    w("")
-    w("/-- table/list lineage on the same range: e < " + str(KOV) + " gives the node index + prime. -/")
-    w("theorem corr_" + str(r) + " : " + FORALL + " j < " + str(b - a) + ",")
-    w("    let e := infoAt (j + " + str(a) + "); e < " + str(KOV) + " " + IMP + " (" + str(KOV) + " - e - 1 < " + str(NQ) + " " + AND
-      + " plistAt (" + str(KOV) + " - e - 1) = j + " + str(a) + ") := by")
-    w("  decide")
-    w("")
+# t76: the 16+16 instance-form comp/corr decides are REPLACED by the 880
+# .all-bool span lemmas imported above:
+#   OMA.AuditBundleT76B{b}.comp_s{a} : (List.range n).all (fun j => compB (a + j)) = true
+#   OMA.AuditBundleT76B{b}.corr_s{a} : same for corrB   (a = 7 + 4096*s, n <= 4096)
+# Consumed at compile round via all_range_eq_true + compB_true/corrB_true.
 # t72: per-sub-file lineage decides (chunkmatch: certificate prime list; wmatch:
 # tail W-table vs certificate c-constant, as Rationals). maxRecDepth 200000
 # REQUIRED: probe_dispatch_t72 r1 - default 512 dies on getD 400 + plistAt getD 512.
@@ -194,8 +171,11 @@ w("/-- THE validity bundle for admissible primes of the range. -/")
 w("theorem rankOf_valid (q : " + NAT + ") (hq : q.Prime) (h7 : 7 " + RL + " q)")
 w("    (hX : q < " + str(X) + ") (h5 : q % 5 " + NE + " 1) :")
 w("    rankOf q < " + str(NQ) + " " + AND + " plistAt (rankOf q) = q := by sorry")
-w("  -- compile round: comp_r case split on (q-7)/span; the 1-mod-5 and spf branches")
-w("  -- contradict hq (prime) / h5 via the e-clause; e < " + str(KOV) + " -> corr_r gives both goals")
+w("  -- compile round (t76 bundle path): s := (q-" + str(LO) + ")/4096; bundle lemma")
+w("  -- comp_s" + str(LO) + "+4096*s via all_range_eq_true (j = (q-" + str(LO) + ")%4096) -> compB q = true")
+w("  -- -> compB_true: the 1-mod-5 branch dies on h5, the composite branch on hq")
+w("  -- (spf | q, 2<=spf<q contradicts prime); e < " + str(KOV) + " -> corrB q = true via the")
+w("  -- corr_s span -> corrB_true gives rankOf q < " + str(NQ) + " AND plistAt (rankOf q) = q")
 w("  -- (rankOf q = " + str(KOV) + " - e - 1 by def).")
 w("")
 # t72: THE dispatch proof, generated. Shape probe-validated (probe_dispatch_t72 r3
