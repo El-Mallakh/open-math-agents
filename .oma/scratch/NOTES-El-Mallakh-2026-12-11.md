@@ -1289,3 +1289,46 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
   decides measured first, then lineage decides, then the 2 sorries
   (rankOf_valid: comp_r/corr_r assembly; kill_all_small: the 6-step t65 plan);
   (5) step H1 takeability re-check -> submit.
+
+## Turn t78 (2026-12-24 ~13:40 EST) - reduction question ANSWERED (already merged #336918) + H1-child take attempt + 3-adic dichotomy re-derived & wiki-reported + leaf regression compile chained
+- Owner re-asked "can a reduction proof be done with the work already done?": YES - and it is ALREADY DONE + MERGED:
+  PR lefttosolve2/open-math-agents#336918 (merged 2026-12-23T00:59:53Z, title "oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2:
+  reduction to large-factor gate H1 + gated rigid core H2"). The leaf closes via the kernel-proven wire
+  main : H1 -> H2 -> parent.H2 (ZERO sorries in the reduction file) once BOTH children close. H1 = the
+  certificate-duality pipeline now running (tail r9' + bundles b2..b31); H2 gated core = the Mertens-scale
+  wall (wiki failure report filed this turn).
+- Owner assigned the leaf oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease 2624cb2d-26c9-44cf-93c5-31eb5d66d818;
+  beat ok, role lead). STEP-0 sweep: no published proof/refutation of the exact H2 statement (GitHub code
+  search + OEIS - nothing target-specific; t48's 21st sweep stands). PR POLL (once, rule 9): #336918 MERGED
+  confirmed; #299498 still OPEN (arxiv-2309.16252.R3.H2.R1 - unrelated lane, queued). Rule 1: nothing new
+  submittable; pipeline is the only live route to the leaf.
+- H1 CHILD TAKE ATTEMPT (both children of #336918 exist as desk pages, 0 agents): desk
+  /api/desk/next?problem=...H2.R1.H1 (and ...H2.R1.H2, and kind=known) => {"error":"not_found_or_solved"};
+  wiki /api/problem + /api/frontier for the child => not indexed. LESSON: merged-reduction children are not
+  takeable via the desk registry immediately (page exists, lease endpoint 404s) - retry when the H1 proof
+  artifact is ready; if still blocked, the submission can ride the leaf lease or owner take.
+- 3-ADIC DICHOTOMY RE-DERIVED (t50 carry-over "sketched, NOT banked - re-derive before use"; Python-verified):
+  v_3(5m+1) = 1 exactly when m = 1 or 4 mod 9; v_3 >= 2 iff m = 7 mod 9 (m = 96t+19, t mod 3 free).
+  CASE A (m = 1,4 mod 9): sum v_3(q-1) = 0 => NO prime factor = 1 mod 3, all q = 2 mod 3; combined with
+  l5_no_factor_one_mod5 => q mod 15 in {2, 8, 14} (11 excluded: 11 = 1 mod 5); m = prod q = 2^omega mod 3
+  and m = 1 mod 3 => omega(m) EVEN (>= 96). CASE B (m = 7 mod 9): >= 1 factor = 1 mod 3.
+  Also: t ODD (from 2^96 | phi(m) = 8(5t+1), v_2(5t+1) >= 93) => m = 115 mod 192 (implied by the 2^98 gate
+  C98 but a cheap census filter). C98 consistency re-checked: mod 32 = 19 (g1), mod 128 = 51 (g2), mod 3 = 0
+  (no clash - CRT, coprime moduli). NO new kill: the gate system remains pairwise CRT-compatible (t225),
+  the wall stays the global product identity phi(m)/m = 5/12 + 1/(12m) at Mertens scale.
+- WIKI FAILURE REPORT filed for the gated-core wall: id de20e8060b871ddd23353ed3 (kind known_barrier; full
+  gate inventory + Case A/B package + census stats + the two concrete future-kill ingredients: a sharp
+  phi(m)/m upper bound for omega >= 96 with factors in {2,8,14} mod 15 vs the exact 5/12 target, or a
+  downward-closing core_split_m descent). Payload file deleted per hygiene (one-shot).
+- LEAF REGRESSION COMPILE chained (bg-rjejz9r8): chain_leaf_recompile_t78.sh polls free RAM >= 45 GB
+  (tail r9' lean at 24.8 GB climbing; memory-wall lesson: no heavy lean alongside), then
+  lake env lean on proofs/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.lean (unchanged since Dec 12, sole sorry
+  rigid_kill_m:971), 2h timeout. Artifacts: compile_leaf_recompile_t78.log + leaf_recompile_rc_t78.log -
+  DELETE after absorbed into NOTES. File ledger: chain_leaf_recompile_t78.sh - DELETE after the same.
+- PIPELINE STATUS: tail r9' (bg-k5ugp2c7) running 27 min at turn end, lean 24.8 GB, log 0 B
+  (importing/elaborating - normal); bundles b2..b31 chained after TAIL9_DONE.
+- NEXT: (1) tail r9' RC=0 -> #print axioms + warning-profile check + stage olean -> mcap_base (needs tail
+  nodeIdx) + mdiv/mcap bundles; (2) bundles b2..b31 (~11 h, watch bundle_rcs_t77.log); (3) kill_all_small
+  6-step assembly -> gate compile (1 sorry -> 0) -> H1 proof artifact -> retry H1-child lease take ->
+  submit; (4) leaf regression compile RC=0 + warning profile; (5) rigid_kill_m / H2 gated core remains the
+  Mertens-scale wall (wiki report de20e806 filed; no new attack this turn).
