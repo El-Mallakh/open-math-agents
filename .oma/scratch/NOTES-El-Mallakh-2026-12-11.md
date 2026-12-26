@@ -1332,3 +1332,64 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
   6-step assembly -> gate compile (1 sorry -> 0) -> H1 proof artifact -> retry H1-child lease take ->
   submit; (4) leaf regression compile RC=0 + warning profile; (5) rigid_kill_m / H2 gated core remains the
   Mertens-scale wall (wiki report de20e806 filed; no new attack this turn).
+
+## Turn t79 (2026-12-26 ~09:50 EST) - REDUCTION #2 FILED: PR #377000 (3-adic case split of the rigid core) + tail r9' OOM autopsy + bundles relaunched + lease re-taken after 2-day gap
+- OWNER ASK: "can you write another reduction proof?" -> YES, filed: reductions/
+  oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R2.lean (208 lines) = reduction #2 of the
+  leaf (sibling of merged #336918): H1 = CASE A kill (m % 9 ∈ {1,4}: v_3(5m+1)=1,
+  no factor 1 mod 3, factors in {2,8,14} mod 15, omega even), H2 = CASE B kill
+  (m % 9 = 7: v_3 >= 2, one factor 1 mod 3). Wire H1 -> H2 -> parent.H2
+  kernel-proven: bridge_m_world_r2 + g1_residue_r2 copied verbatim from the leaf
+  file (t148 kernel-proven) + mod3_eq_r2 (l6 pattern, modulus 3) + mod9_split_r2.
+  PR https://github.com/lefttosolve2/open-math-agents/pull/377000 (branch
+  oma/a254576-h2-case-split-t79, commit 0fb5e32e560 on upstream/main 3a3d6573aae,
+  plumbing hash-object/write-tree/commit-tree per t49). HONEST STATUS in the PR
+  body: parallelizes the wall into two independent residue cases, does not
+  dissolve it (Case A = suggested first target, more constrained).
+- COMPILE EVIDENCE: r1 RC=1 - TWO heartbeat timeouts (whnf at the theorem line,
+  isDefEq at the h9 omega line): fat-context omega disease INSIDE THE WIRE
+  (Prime structure + Squarefree + totient atoms in ambient context). LESSON
+  (banked): T3A isolation applies to WIRE omegas too, not just gate lemmas - the
+  leaf's l6_m_mod_12 was standalone for exactly this reason. FIX: both omega
+  steps extracted to isolated lemmas; r2 RC=0 ZERO WARNINGS in 14 s (imports
+  cached). Lint: ok=true errors=[] type=reduction target=parent H2. LESSON:
+  `python -I tools/lint.py` crashes printing ∀ on a cp1252 console (UnicodeEncode-
+  Error) AND -I ignores PYTHONIOENCODING - use `python -X utf8 tools/lint.py`.
+- LEASE: 2-day gap -> beat returned {"stop":true,"status":"lease_too_old"} (the
+  t78 lease 2624cb2d could not renew). Re-took: e3450c35-aa03-4852-a00f-e763637236f7
+  (2 pts, same leaf). LESSON: beats lapse at 24 h - any turn gap > 1 day needs a
+  re-take before the desk-note POST.
+- TAIL r9' AUTOPSY (Dec 24 artifacts): RC=1 13:45:30, "INTERNAL PANIC: out of
+  memory" after 53 min SOLO (202-bullet fix verified in source; elaboration passed
+  line 1049 - only 2 benign unused-simp-arg warnings in the 679-byte log). 4th
+  tail failure (r5 rc=1, r6/r7/r8 OOM, r9' OOM). Diagnosis: the tail module
+  (h1_wire_tail_t56.lean, 279 KB) is still MONOLITHIC - the 256-split pattern
+  fixed bridge_split but the tail was never split; its memory climb exhausts the
+  Windows commit limit. NEXT TURN TOP ITEM: design the tail split (same chunked-
+  module pattern) before any retry - a blind rerun just burns 53 min.
+- BUNDLE B2/B3 DIAGNOSIS: RC=1 at 13:54 Dec 24 after ~9 min silent runs, 0-byte
+  logs - environmental (commit exhaustion while the OOM'd tail's memory had not
+  been freed), NOT structural. t79 probe: b2 starts clean (120 s silent
+  elaboration, no errors) -> CHAIN RELAUNCHED: bundles b2..b31 -P 2, task
+  bg-bc6qwdq8 (Dec 26 09:36), logs to auditlog_bN_t77.log + bundle_rcs_t77.log.
+- LEAF REGRESSION COMPILE (t78 watcher fired Dec 24 13:45:40, free=63 GB):
+  RC=0 - wire still kernel-proven; warnings: unused `hr` (line 404), push_neg
+  deprecated (795), sorry rigid_kill_m (966, expected). Watcher artifacts deleted
+  per ledger (absorbed here).
+- SESSION-LOSS NOTE: ALL t78 background tasks vanished (studio restart between
+  turns); disk artifacts survived. The tool-managed background relaunch of the
+  bundles is the standing pattern.
+- NETWORK FLAKY: `git fetch upstream main` hung 13 min ("expected 'acknowledgments'"
+  on first attempt; stopped bg-df5nyyrf) and `gh pr create` hit a TLS handshake
+  timeout once (retry succeeded). Base sanity: branch parent = 3a3d6573aae = the
+  t49 base; PR diff is merge-base-computed server-side (only the new file shows).
+- FILE HYGIENE LEDGER (t79): compile_red_h2r2_t79.log + compile_red_h2r2_t79_r2.log
+  (compile evidence; DELETE after absorbed into NOTES - this section IS the
+  absorption; keep r2 log until PR merge); unsloth-tmp/pr_body_t79.md (PR body
+  record; KEEP until merge); /tmp/idx_t79 plumbing index DELETED; t78 watcher
+  artifacts DELETED (above).
+- NEXT: (1) PR #377000 review/merge -> R2 children appear -> retry child take
+  (t78 was blocked: not_found_or_solved); (2) bundles b2..b31 running (watch
+  bundle_rcs_t77.log; ~11 h at -P 2); (3) TAIL SPLIT DESIGN (top item - 4 OOM
+  failures, monolithic 279 KB module); (4) mcap_base/mdiv/mcap + kill_all_small +
+  gate assembly downstream of the tail; (5) H1 artifact -> H1-child take -> submit.
