@@ -1443,3 +1443,36 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
   b2..b31 (~11 h, watch bundle_rcs_t77.log); (3) TAIL SPLIT DESIGN (top item);
   (4) mcap/mdiv/mcap + kill_all_small + gate -> H1 artifact -> H1-child take
   -> submit; (5) optional: a215486 s2 relaunch once the box frees up.
+
+## t81 (2026-12-26)
+- REDUCTION #4 SUBMITTED: PR #377385 (branch oma/a254576-h2-mod3-package-t81,
+  commit a2e2780b0cc, blob 00f47aec): structural mod-3 package refinement of
+  #377173 for step oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2. Two NEW kernel-proven
+  structural lemmas on the m-world wall 12*phi(m) = 5*m+1:
+  * caseA_factor_mod3_r4: m % 9 in {1,4} forces 3 ∤ phi(m) (v_3(5m+1)=1 vs
+    v_3(12)=1) hence EVERY prime factor is 2 mod 3; with the no-1-mod-5 gate
+    the support is pinned into {2,8,14} mod 15 (CRT) - sets up the
+    product-bound kill strategy in the H1p docstring.
+  * caseB_exists_factor_one_mod3_r4: m % 9 = 7 gives 9 ∣ 5m+1 = 12*phi(m)
+    hence 3 ∣ phi(m) hence SOME factor is 1 mod 3 (structural witness).
+  Strengthened hypotheses H1p/H2p carry both facts; the wire derives them
+  in situ from kernel-proven copies (9 verbatim, programmatic extraction from
+  R3, _r3 -> _r4 rename, credits preserved). Compile RC=0 zero warnings.
+- LESSONS BANKED (t81): (1) omega fat-context poison reaches q-only goals -
+  equation atoms + totient div terms break preprocessing even when the goal
+  mentions only q; fix = isolated standalone key (mod3_witness_key_r4), the
+  T3A pattern AGAIN (t79/t220/t81); (2) pinned Mathlib: Nat.Prime.dvd_finset_prod
+  is GONE - use (Nat.prime_iff.mp hp).dvd_finsetProd_iff; (3) eq_one_or_self_of_dvd
+  takes the factor EXPLICITLY: hp.eq_one_or_self_of_dvd m h.
+- a254576 H2-step reduction chain: R1 (banked), R2 = PR #377000, R3 = PR
+  #377173, R4 = PR #377385 - all OPEN, 0 reviews as of t81 poll (once, rule 9).
+- PIPELINE: bundles b2..b31 still running (2 leans ~22GB, first completions
+  past due - check next turn); tail-split design remains top open item.
+- FILE HYGIENE (t81): reductions/...H2.R4.lean = submission (stays, in git
+  history + PR branch); unsloth-tmp/pr_body_t81.md (+ sandbox copy) keep
+  until merge then delete; compile_red_h2r4_t81.log = absorbed into this
+  entry, delete.
+- NEXT: (1) PR reviews/merges -> children appear -> retry child take;
+  (2) monitor bundles; (3) tail-split design (top priority);
+  (4) mcap/mdiv/mcap + kill_all_small + gate -> H1 artifact -> H1-child take;
+  (5) optional a215486 s2 relaunch after machine frees.
