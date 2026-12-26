@@ -1393,3 +1393,53 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
   bundle_rcs_t77.log; ~11 h at -P 2); (3) TAIL SPLIT DESIGN (top item - 4 OOM
   failures, monolithic 279 KB module); (4) mcap_base/mdiv/mcap + kill_all_small +
   gate assembly downstream of the tail; (5) H1 artifact -> H1-child take -> submit.
+
+## Turn t80 (2026-12-26 ~10:15 EST) - REDUCTION #3 FILED: PR #377173 (gate-package case split, refinement of #377000) + a215486 upload lane confirmed dead + bundles in flight
+- OWNER ASK: "another reduction proof + upload it" -> filed: reductions/
+  oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R3.lean (386 lines) = reduction #3 of
+  the leaf: SAME Case A/B 3-adic split as #377000, but each hypothesis now
+  carries the two load-bearing SHAPING GATES explicitly (no prime factor
+  = 1 mod 5; pairwise L1 independence p not | q-1) - child agents get the
+  final Diophantine step with zero re-derivation. Wire H1 -> H2 -> parent.H2
+  kernel-proven. PR https://github.com/lefttosolve2/open-math-agents/pull/377173
+  (branch oma/a254576-h2-gate-package-t80, commit b24f0a014a2 on upstream/main).
+- BUILD METHOD (banked): the 9 helper lemmas were extracted PROGRAMMATICALLY
+  from the leaf file + R2 file by declaration name (regex header walk-back over
+  docstrings, forward to next col-0 line), renamed _r3, and internal call sites
+  re-suffixed by word-boundary regex - ZERO hand transcription. Self-checks:
+  all decls present, no sorry, no #-commands, header/namespace clean, stale-name
+  scan (code lines only; docstring/credit mentions of original names are
+  intentional). lint ok=true errors=[] (2 hypotheses). Compile RC=0 ZERO
+  warnings in 17 s (imports cached; r1-pattern risk was nil - the T3A lesson
+  was already applied in the wire: mod3_eq_r3/mod9_split_r3 isolated).
+- R3 DESIGN ANALYSIS (why gate-package, not something else): the core_split_m
+  D'=1 descent branch was worked out - it forces the cofactor R = m/r to satisfy
+  the SAME equation 12*phi(R) = 5R+1 with relaxed gates (omega >= 95, no mod-96)
+  - re-confirming the "chain-closure upward-only" stall; the descent branch is
+  NOT easier, so it was rejected as a split. Also rejected: omega-parity split
+  (orthogonal to the 3-adic structure, weak), size splits (K*=1110 size-side
+  already complete), g2_full inclusion (heavy ~200-line stack; the child can
+  re-derive it and the kill itself does not need the exact 2^98 residue).
+  HONEST STATUS in the PR body: #377173 re-presents the wall with less
+  re-derivation friction; it does not dissolve it. Case A still the suggested
+  first target. Whichever case closes first routes the leaf wire.
+- a215486 UPLOAD LANE: confirmed DEAD this turn - trunk_t37_s2.olean absent,
+  no WIRE_T37_DONE, gen/RESULTS37.txt gone (gen/ 612 MB wiped in the t67
+  cleanup). The pending "kit-axiom verify + reduction upload" needs the s2
+  pipeline RE-RUN (346 chunks, multi-day) - queued as optional, NOT relaunched
+  (the box is holding the bundle chain -P 2; memory-wall lesson).
+- PIPELINE: bundles b2..b31 in flight (bg-bc6qwdq8, started 09:36 EST; two
+  leans ~20-21 GB each at 10:10, no RC lines yet - first completions expected
+  ~10:21+). Tail r9' still needs the SPLIT DESIGN (4 OOM failures; monolithic
+  279 KB module) - standing top item.
+- PR POLL (once, rule 9): #377000 OPEN, 0 reviews (filed t79 ~25 min before
+  this poll); #377173 created after the poll. Nothing else pending (rule 1).
+- FILE HYGIENE LEDGER (t80): r3_blocks_t80.pkl (sandbox extraction artifact -
+  DELETE); compile_red_h2r3_t80.log (evidence - DELETE after absorbed here);
+  unsloth-tmp/pr_body_t80.md (KEEP until merge); reductions/...R3.lean (the
+  submission - stays; PR branch is the upload).
+- NEXT: (1) #377000 + #377173 review/merge -> R2/R3 children appear on the
+  desk -> retry child takes (t78/t79: not takeable pre-merge); (2) bundles
+  b2..b31 (~11 h, watch bundle_rcs_t77.log); (3) TAIL SPLIT DESIGN (top item);
+  (4) mcap/mdiv/mcap + kill_all_small + gate -> H1 artifact -> H1-child take
+  -> submit; (5) optional: a215486 s2 relaunch once the box frees up.
