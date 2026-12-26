@@ -1476,3 +1476,39 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
   (2) monitor bundles; (3) tail-split design (top priority);
   (4) mcap/mdiv/mcap + kill_all_small + gate -> H1 artifact -> H1-child take;
   (5) optional a215486 s2 relaunch after machine frees.
+
+## t82 (2026-12-26)
+- REDUCTION #5 SUBMITTED: PR #377459 (branch oma/a254576-h2-mod15-pin-t82,
+  fork El-Mallakh -> upstream lefttosolve2, base main, commit afe90ab9459
+  on top of R4's a2e2780b0cc): mod-15 CRT pinning of both cases, refining
+  #377385. Found and CLOSED an honest gap: R4's docstring claim "{2,8,14}
+  mod 15" implicitly needed 5-/-m too (gate q%5!=1 alone leaves {2,5,8,14}
+  - python pre-check confirmed). New kernel-proven lemmas:
+  * factor_mod5_ne_zero_r5: 5-/-m forces q % 5 != 0 on prime factors.
+  * caseA_support_mod15_r5 (headline): Case A + equation forces EVERY prime
+    factor into {2,8,14} mod 15 (CRT of R4 mod-3 fact + gate + new fact).
+  * caseA_factor_ne_two_r5: m odd excludes p=2 (census admissible set exact).
+  * caseB_witness_mod15_r5: Case B witness pinned into {4,7,13} mod 15.
+  * mod15_key_A_r5 / mod15_key_B_r5: isolated T3A standalone keys.
+  12 kernel-proven copies extracted programmatically from R4 (_r4->_r5,
+  credit lines, zero hand-transcription); H1q/H2q carry the pins, wire
+  derives all in situ. 597 lines, no sorry/axiom/native_decide.
+- COMPILE: r1 RC=1 single error class (4 instances): "-/-" notation inside a
+  /-- docstring - the "-/" substring CLOSES the docstring early. LESSON
+  (banked): never write -/- in docstrings; use the symbol. r2 RC=0 zero
+  warnings, 0-byte log.
+- GIT LESSON (banked): `git push` here goes to origin = FORK
+  El-Mallakh/open-math-agents (upstream = lefttosolve2 is a separate
+  remote); `gh pr create` head MUST be "El-Mallakh:<branch>" or GraphQL
+  says "Head ref must be a branch". Also: checkout -b from the R4 remote
+  branch aborted on the untracked local R4 file (identical content,
+  verified) - `checkout -f` was safe.
+- a254576 H2-step chain: R2 #377000, R3 #377173, R4 #377385, R5 #377459 -
+  all OPEN, 0 reviews (t82 poll, once, rule 9).
+- FILE HYGIENE (t82): reductions/...H2.R5.lean = submission (stays, on PR
+  branch + handoff commit 2d48905a57e); unsloth-tmp/pr_body_t82.md keep
+  until merge then delete; r4_chunks.json / r5_copies.lean.txt / compile
+  r1+r2 logs DELETED (absorbed into this entry).
+- NEXT: (1) PR reviews/merges -> children -> retry child take; (2) bundle
+  pipeline check (b2..b31); (3) tail-split design (top priority);
+  (4) mcap/mdiv/mcap + kill_all_small + gate -> H1 artifact -> child take.
