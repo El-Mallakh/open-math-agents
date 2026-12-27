@@ -1649,3 +1649,57 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
   check -> R6+R7+R8+R9 stacked PR (base = R5 branch); (2) check merged
   R2/R3 for takeable children (rule 9 poll); (3) desk note + beat on
   lease f2558320-8240-4fec-801b-9d5618961c81.
+
+## t87 (2026-12-27) - reduction #10 (R10) drafted: the mod-9 affine bijection - the 2^98-pin forces t mod 9 from m mod 9 (zero-cost, per case)
+- R10: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R10.lean (1,365 lines,
+  53 declarations, zero sorry/axiom/native_decide, docstring balance 53/53
+  incl. /-!, namespace balance 1/1, no CRLF, zero stale H1r9/H2r9 refs,
+  generated programmatically from R9 with _r9->_r10 / H1r9->H1r10 /
+  _H2_R9->_H2_R10 renames + fresh R10 header + credit preservation).
+- CONTENT: with m = 2^98 * t + pin (t = m / 2^98, pin = (2^100 - 1) / 5),
+    2^98 % 9 = 4 and pin % 9 = 3, the map t mod 9 |-> m mod 9 is the
+    affine bijection x |-> 4x + 3 on Z/9 (full table enumeration-verified).
+  Hence each m % 9 case pins t % 9 EXACTLY:
+    m % 9 = 1 <-> t % 9 = 4 (case A), m % 9 = 4 <-> t % 9 = 7 (case A),
+    m % 9 = 7 <-> t % 9 = 1 (case B - NEW free pin for the H2 child).
+  Consistency: image residues {1,4,7} are exactly the residues 1 mod 3,
+  matching the equation-forced t % 3 = 1. New lemmas: pin9_mod_r10,
+  pinP_mod9_r10 (both norm_num), mod9_compat_A_r10 / _A2_ / _B_ (the
+  three implications). H1r10 gains 2 append-only premises, H2r10 gains 1;
+  the wire derives all three IN SITU (hdecomp via Nat.div_add_mod +
+  hpins + omega; then congrArg-mod-9 + add_mod/mul_mod + omega) and the
+  3 call sites are extended - the child pays nothing.
+- WHY THIS REDUCTION: R7+R8+R9 closed the 2-adic ladder; R10 is its 3-adic
+  counterpart at the m % 9 case split - it converts the case hypothesis
+  into a pin on t = m / 2^98 (the quantity the whole 2-adic analysis
+  parameterizes by), strictly strengthening the child at zero cost.
+  s-level inverse facts (t = 4s: t%9=4 -> s%9=1, t%9=7 -> s%9=4,
+  t%9=1 -> s%9=7) verified in Python, BANKED for a future R11, not wired.
+- PYTHON PRE-CHECKS (t87): 4,039 checks, 0 failures - pin % 9 = 3,
+  2^98 % 9 = 4, m = 2^98*t+pin => m % 9 = (4*(t%9)+3) % 9 for t in
+  [0,4000), full Z/9 bijection table, t%3=1 consistency, s-level inverse
+  map, case-A gate sanity. The probe FIRST FAILED on q = 2 in the
+  q = 2 mod 3 list - q = 2 is excluded by caseA_factor_ne_two_r9 (and
+  2!| q-1 there); caught before any kernel work (protocol earned again).
+- KERNEL PROBE ROUNDS (t87): r1 core-only - ALL NINE omega steps clean
+  (both directions of the 3 key implications + 3 s-level). r2: `decide`
+  is NOT core-available and TIMES OUT on 2^98/2^100-scale literals even
+  conceptually - LESSON: literal evals need norm_num (R9's r0_ident
+  pattern); core-only probes support omega ONLY. r3/r4: LESSON -
+  `rw [Nat.add_mod, Nat.mul_mod]` hits the FIRST matching occurrence:
+  state goals with the big mod-expression on the LEFT (congrArg .symm)
+  or target with `rw [...] at hc`. r5 miniprobe (exact R10 patterns,
+  Mathlib): STILL ELABORATING at turn end - machine CPU-saturated by the
+  r3 R8 compile (22.5k CPU-sec, ~6 cores; lean processes verified
+  CPU-BUSY not wedged). R10 full compile CHAINED behind R9 (waiter
+  script r10_chain_compile_t87.sh, task bg-s7qwy7zy, 45-min cap once
+  started; single-window rule). HONEST STATUS: R10 pattern verdict
+  pending on miniprobe/compile; the only novel kernel content is the
+  4-line compat proof (norm_num literal + rw chain + flat omega), and
+  the flat omega direction was probe-clean in r1.
+- NEXT: (1) read miniprobe (bg-tdxm5chq) + r3 + R9-chain outcomes;
+  (2) on R10 compile errors: the suspect is the nested-mod omega -
+  fallback design banked (interval_cases on t % 9 < 9 + per-case
+  closed numerals, all tactics trivially fast); (3) warning-profile
+  check + stacked PR once R8/R9/R10 all compile; (4) R11 candidate:
+  wire the s-level inverse facts into the zero-t branch.
