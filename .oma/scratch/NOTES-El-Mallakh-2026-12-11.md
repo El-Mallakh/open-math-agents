@@ -1546,3 +1546,44 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
 - NEXT: (1) bisect R6 compile (A alone, 45-min cap); (2) R7 compile after
   R6; (3) stacked PR; (4) desk note POST + beat on lease e3450c35; (5) check
   merged R2/R3 for takeable children.
+
+## t85 (2026-12-27) - reduction #8 (R8) drafted: even-t 2-mod-4 collapse; compile r2 timeout, r3 (90-min cap) running
+- R8: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R8.lean (1,070 lines,
+  42 declarations, zero sorry, all refs resolved, self-checks clean). Closes
+  the first open half of R7's 2-adic parameterization: t = 2 mod 4 collapses
+  via wall-in-t = 12*phi(m) = 2^99*u (u odd) -> omega in {96, 97}; omega=97:
+  3w = u odd -> every prime factor q = 3 mod 4 (odd-t shape one factor
+  deeper); omega=96: 3w = 2u -> w even -> exceptional-prime witness q = 1
+  mod 4 exists (mirror of Case B's 1-mod-3 witness). T3A isolated keys pin
+  the witness by CRT: Case A -> q%60 in {17,29,53}; Case B -> {13,37,49}
+  (enumeration-verified in Python, zero failures). Free facts banked:
+  t = 10 mod 12; four_dvd_five_t_r8 (t = 0 mod 4 -> 4 | 5t+4) = R9 seed.
+- WIRE: H1r8/H2r8 are append-only strengthenings of H1r7/H2r7; main derives
+  everything in situ - zero cost to the child. 34 kernel-proven lemmas
+  extracted PROGRAMMATICALLY from R7 (credits preserved; t315 lesson 4).
+- EXTRACTION LESSONS (r1 parse-fail, kept as
+  unsloth-tmp/compile_red_h2r8_t85_r1_parsefail.log): (a) forward scans must
+  stop at "/--" - single-line "/-- ... -/" docstrings are both openers and
+  closers; (b) credit comments sit behind a BLANK line from the docstring -
+  backward scans need a one-blank peek or Source lines are lost; (c) awk
+  header-balance check must count "/-!" too (41 "/--" vs 42 decls was a
+  false alarm from the "/-!" module header closer).
+- COMPILE STATUS: r2 = 2700s cap, RC=124, ZERO output bytes (no elaboration
+  error - consistent with t84's degraded import cache: bare `import Mathlib`
+  cold was 3m20s vs 17s warm, lean pegged 3.4GB). Base module
+  R_oeis_a254576_R1_H1_R1_H2_R1_H1_R1.olean IS cached in .lake/build, so the
+  clock is inside our file's elaboration. r3 running with 5400s cap
+  (single lean window, user rule); log compile_red_h2r8_t85_r3.log.
+- PR POLL (t85, once, rule 9): R2 #377000 MERGED, R3 #377173 MERGED, R4
+  #377385 open, R5 #377459 open; 0 reviews on the open ones. Children of
+  merged R2/R3 not yet checked for takeability.
+- FILE HYGIENE (t85): reductions/...R8.lean = draft, committed here, stays
+  until compile passes then goes to a PR branch. unsloth-tmp/r8_copies_t85
+  .lean.txt + r8_import_probe_t85.lean = absorbed into the draft, DELETE
+  after this commit pushes. compile_red_h2r8_t85_r1_parsefail.log + _r2.log
+  = absorbed into this entry, DELETE after push; _r3.log KEEP until compile
+  lands.
+- NEXT: (1) r3 outcome -> on clean compile: warning-profile check, then R6+
+  R7+R8 stacked PR; on timeout: bisect R8 the R6 way (partA/partB split);
+  (2) check merged R2/R3 for takeable children; (3) desk note POST + beat
+  on lease e3450c35-aa03-4852-a00f-e763637236f7.
