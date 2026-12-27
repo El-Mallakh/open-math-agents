@@ -1,0 +1,930 @@
+import OMAReductions.R_oeis_a254576_R1_H1_R1_H2_R1_H1_R1
+import Mathlib
+
+/-!
+# Reduction #7 of step oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2: the 2^98-residue
+# parameterization m = r0 + t*2^98 - t = 1 mod 3, and the odd-t collapse
+# omega(m) = 96 with every prime factor 3 mod 4
+
+Credit: @El-Mallakh.
+
+REFINEMENT of reduction #6 (t83, this branch): R6 pinned m modulo 2^98
+exactly, m % 2^98 = r0 := (2^100 - 1)/5. R7 parameterizes
+    m = r0 + t * 2^98,      t := m / 2^98
+and derives TWO new arithmetic facts about t from the wall alone:
+
+  (1) t >= 1  (t_ne_zero_r7): m = r0 would force 12*phi(r0) = 2^100, but
+      3 | 12*phi while 2^100 % 3 = 1.
+  (2) t = 1 mod 3  (t_mod3_r7): the wall rewrites as
+          12 * phi(m) = 2^98 * (5*t + 4)      (wall_in_t_r7)
+      so 3 | 2^98 * (5*t+4); 3 is prime and 3 not-dvd 2^98, so 3 | 5*t+4.
+
+Then the odd-t branch collapses COMPLETELY (odd_t_structure_r7): if t is
+odd then 5*t + 4 is odd, while the R6 ladder gives phi(m) = 2^omega(m) * w
+with w = prod (q-1)/2. Comparing 2-adic content of
+12 * 2^omega * w = 2^98 * (5*t+4) in pure Nat:
+  - omega >= 97 would make 2^99 | 2^98 * odd: impossible. Hence omega = 96
+    EXACTLY (given the standing 96 <= omega hypothesis).
+  - then 3 * w = 5*t + 4 is odd (mul_left_cancel), so w is odd, so every
+    (q-1)/2 is odd, i.e. every prime factor satisfies q = 3 mod 4.
+
+CRT with the standing mod-15 gates (kernel: mod60_key_A_r7 /
+mod60_key_B_r7 + caseA_factor_mod60_r7 / caseB_witness_mod60_r7) pins
+every Case A prime into q % 60 in {23, 47, 59} and the Case B witness
+into q % 60 in {7, 19, 43}.
+
+The wire supplies (1), (2) and the odd-t implication to H1r7 / H2r7
+IN SITU (theorems above), so the strengthened hypotheses still imply
+the parent's H2 with NO new open content - the child pays nothing.
+
+HONEST STATUS: same wall as #377000 / #377173 / #377385 / #377459 / R6 -
+no kill. R7 adds: the t-parameterization of the solution set, two free
+congruence facts on t, and a genuine STRUCTURAL collapse in the odd-t
+branch (omega exactly 96, all q = 3 mod 4, mod-60 pinning).
+
+Python pre-checks (t83, all passed before any kernel work):
+  5*r0 + 1 = 2^100 exact; (4 + 5*t) % 3 = 0 iff t % 3 = 1 (t = 0..19);
+  mod-60 keys verified by enumeration: a < 60, a % 4 = 3, a % 15 in
+  {2,8,14} gives a in {23,47,59}; a % 15 in {4,7,13} gives {7,19,43};
+  m1 = r0 + 2^98 = 570442770102703230673516442419 partial factorization
+  7 * 21341 * 11305199651 * 337769972052787 (wall does NOT hold at m1 -
+  structural sanity only, no counterexample).
+-/
+
+namespace OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H1_R1_H2_R7
+
+-- ===================== kernel-proven copies from R4 (credits above each) =====================
+
+-- Source: proofs/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.lean (phi_eq_prod_pred, @El-Mallakh, kernel-proven; squarefree Euler-product pattern, t315 lesson 4).
+
+/-- Bridge: for squarefree q != 0, phi(q) = prod over prime factors of (p - 1). -/
+lemma phi_eq_prod_pred_r7 (q : ℕ) (hq0 : q ≠ 0) (hsq : Squarefree q) :
+    q.totient = ∏ p ∈ q.primeFactors, (p - 1) := by
+  have h1 := Nat.totient_mul_prod_primeFactors q
+  rw [Nat.prod_primeFactors_of_squarefree hsq] at h1
+  have h2 : q.totient * q = (∏ p ∈ q.primeFactors, (p - 1)) * q := by
+    rw [Nat.mul_comm (∏ p ∈ q.primeFactors, (p - 1)) q]; exact h1
+  exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hq0) h2
+
+
+-- Source: proofs/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.lean (mworld_giuga_mod, @El-Mallakh, kernel-proven).
+
+
+/-- m-world Giuga rigidity, residue form: under 12*phi(m) = 5*m+1 (m squarefree,
+    m != 0), every prime factor p of m satisfies
+        12 * prod_{r in primeFactors.erase p} (r - 1) ≡ -1 (mod p),
+    i.e. the product is ≡ p-1 mod p. (Equivalently 12*phi(m/p) ≡ -1 mod p,
+    since phi(m/p) = prod over the erase; census gate l2_fails in
+    y2struct_t146.py checks exactly this.) Per the draft lesson the congruence
+    is AUTOMATIC given the equation; the rigidity it feeds is l1_pair_kill_m. -/
+lemma mworld_giuga_mod_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1) (p : ℕ) (hp : p ∈ m.primeFactors) :
+    (12 * ∏ p' ∈ m.primeFactors.erase p, (p' - 1)) % p = p - 1 := by
+  have hprod : ∏ p' ∈ m.primeFactors, (p' - 1)
+      = (p - 1) * ∏ p' ∈ m.primeFactors.erase p, (p' - 1) :=
+    (Finset.mul_prod_erase m.primeFactors (fun p' => p' - 1) hp).symm
+  have hphi : m.totient = (p - 1) * ∏ p' ∈ m.primeFactors.erase p, (p' - 1) := by
+    rw [phi_eq_prod_pred_r7 m hm0 hsq, hprod]
+  rw [hphi] at heq
+  set P := ∏ p' ∈ m.primeFactors.erase p, (p' - 1) with hPdef
+  have hle2 : 2 ≤ p := (Nat.prime_of_mem_primeFactors hp).two_le
+  have hdist : 12 * ((p - 1) * P) = 12 * p * P - 12 * P := by
+    calc 12 * ((p - 1) * P) = (12 * (p - 1)) * P := by ring
+      _ = (12 * p - 12) * P := by rw [show 12 * (p - 1) = 12 * p - 12 by omega]
+      _ = 12 * p * P - 12 * P := by rw [Nat.sub_mul]
+  have hpm : p ∣ m := Nat.dvd_of_mem_primeFactors hp
+  have h5m : p ∣ 5 * m := by
+    obtain ⟨k, hk⟩ := hpm
+    use 5 * k
+    rw [hk]
+    ring
+  have e2 : 12 * p * P = 5 * m + 1 + 12 * P := by omega
+  have h6 : p ∣ 5 * m + 1 + 12 * P := by
+    rw [← e2]
+    exact ⟨12 * P, by ring⟩
+  have h7 : p ∣ 1 + 12 * P := by
+    obtain ⟨a, ha⟩ := h6
+    obtain ⟨b, hb⟩ := h5m
+    use a - b
+    have e : p * a = p * b + (1 + 12 * P) := by omega
+    have hle : p * b ≤ p * a := by omega
+    have hab : b ≤ a :=
+      Nat.le_of_mul_le_mul_left hle (Nat.Prime.pos (Nat.prime_of_mem_primeFactors hp))
+    have e2 : p * (a - b) + p * b = p * a := by
+      rw [← Nat.mul_add, Nat.sub_add_cancel hab]
+    omega
+  obtain ⟨t, ht⟩ := h7
+  have ht1 : 1 ≤ t := by
+    by_contra hcon
+    have ht0 : t = 0 := by omega
+    rw [ht0] at ht
+    omega
+  have hdist2 : p * (t - 1) = p * t - p := by
+    have e : (t - 1) * p = t * p - 1 * p := Nat.sub_mul t 1 p
+    rw [Nat.one_mul] at e
+    have e3 : p * (t - 1) = (t - 1) * p := Nat.mul_comm p (t - 1)
+    have e4 : p * t = t * p := Nat.mul_comm p t
+    rw [e3, e, e4]
+  have hkey : 12 * P = p * (t - 1) + (p - 1) := by
+    have e3 : p * (t - 1) + p = p * t := by
+      have e5 : t - 1 + 1 = t := by omega
+      calc p * (t - 1) + p = p * (t - 1) + p * 1 := by rw [Nat.mul_one]
+        _ = p * (t - 1 + 1) := by rw [← Nat.mul_add]
+        _ = p * t := by rw [e5]
+    omega
+  have hz : (p * (t - 1)) % p = 0 := Nat.mod_eq_zero_of_dvd ⟨t - 1, by ring⟩
+  have hmod : (p - 1) % p = p - 1 := Nat.mod_eq_of_lt (by omega)
+  rw [hkey]
+  calc (p * (t - 1) + (p - 1)) % p
+      = ((p * (t - 1)) % p + (p - 1) % p) % p := by rw [Nat.add_mod]
+    _ = (0 + (p - 1) % p) % p := by rw [hz]
+    _ = (p - 1) % p := by rw [Nat.zero_add, Nat.mod_mod]
+    _ = p - 1 := hmod
+
+
+-- Source: proofs/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.lean (l1_pair_kill_m, @El-Mallakh, kernel-proven t148; also OMA.A254576Cap98.pairwise_no_dvd_pred).
+
+/-- L1 (pair-divisibility kill, m-world): distinct q,q' ∣ m with q ∣ q'-1
+    contradict (*). Mechanism identical to the merged n-world
+    `pairwise_no_dvd_pred`, constants adapted to 12*phi(m) = 5*m+1:
+    q ∣ q'-1 ∣ prod-erase => q ∣ 12*prod-erase, but the Giuga residue form
+    forces 12*prod-erase ≡ q-1 ≢ 0 (mod q) since q ≥ 2. Corollary (census
+    gate): NO prime factor of m divides phi(m); supports must be
+    pair-divisibility-free. -/
+theorem l1_pair_kill_m_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1) (p q : ℕ)
+    (hp : p ∈ m.primeFactors) (hq : q ∈ m.primeFactors) (hne : p ≠ q)
+    (hdvd : p ∣ q - 1) : False := by
+  have hq' : q ∈ m.primeFactors.erase p := Finset.mem_erase.mpr ⟨Ne.symm hne, hq⟩
+  have h1 : (q - 1) ∣ ∏ p' ∈ m.primeFactors.erase p, (p' - 1) :=
+    Finset.dvd_prod_of_mem (fun p' => p' - 1) hq'
+  have h2 : p ∣ ∏ p' ∈ m.primeFactors.erase p, (p' - 1) := Nat.dvd_trans hdvd h1
+  have h3 : p ∣ 12 * ∏ p' ∈ m.primeFactors.erase p, (p' - 1) := by
+    obtain ⟨k, hk⟩ := h2
+    use 12 * k
+    rw [hk]
+    ring
+  have h4 := mworld_giuga_mod_r7 m hm0 hsq heq p hp
+  rw [Nat.dvd_iff_mod_eq_zero] at h3
+  have h5 : 2 ≤ p := (Nat.prime_of_mem_primeFactors hp).two_le
+  omega
+
+
+-- Source: proofs/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.lean (l5_mod5_m, @El-Mallakh, kernel-proven).
+
+
+/-- L5 (mod-5 profile): under (*), phi(m) ≡ 3 (mod 5)  (12 ≡ 2, 2*3 = 6 ≡ 1). -/
+theorem l5_mod5_m_r7 (m : ℕ) (heq : 12 * m.totient = 5 * m + 1) : m.totient % 5 = 3 := by
+  have h2 : (12 * (m.totient % 5)) % 5 = 1 := by
+    have e1 : 12 * m.totient = 5 * (12 * (m.totient / 5)) + 12 * (m.totient % 5) := by
+      have e2 : m.totient = 5 * (m.totient / 5) + m.totient % 5 := by omega
+      omega
+    have h1 : (12 * m.totient) % 5 = 1 := by
+      rw [heq]
+      omega
+    rw [e1] at h1
+    have hz : (5 * (12 * (m.totient / 5))) % 5 = 0 :=
+      Nat.mod_eq_zero_of_dvd ⟨12 * (m.totient / 5), by ring⟩
+    rw [Nat.add_mod, hz, Nat.zero_add, Nat.mod_mod] at h1
+    exact h1
+  have key (r : ℕ) (hr : r < 5) (h : (12 * r) % 5 = 1) : r = 3 := by omega
+  exact key (m.totient % 5) (Nat.mod_lt _ (by decide)) h2
+
+
+-- Source: proofs/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.lean (l5_no_factor_one_mod5, @El-Mallakh, kernel-proven).
+
+/-- L5 corollary: no prime factor of m is 1 mod 5 under (*) - this DERIVES the
+    module docstring's admissibility constraint "not 1 mod 5" from the equation. -/
+theorem l5_no_factor_one_mod5_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1) (q : ℕ) (hq : q ∈ m.primeFactors)
+    (hq1 : q % 5 = 1) : False := by
+  have hq2 : 2 ≤ q := (Nat.prime_of_mem_primeFactors hq).two_le
+  have h1 : (q - 1) ∣ ∏ p' ∈ m.primeFactors, (p' - 1) :=
+    Finset.dvd_prod_of_mem (fun p' => p' - 1) hq
+  have h5 : 5 ∣ q - 1 := by
+    rw [Nat.dvd_iff_mod_eq_zero]
+    omega
+  have h6 : 5 ∣ ∏ p' ∈ m.primeFactors, (p' - 1) := Nat.dvd_trans h5 h1
+  rw [← phi_eq_prod_pred_r7 m hm0 hsq] at h6
+  have h7 := l5_mod5_m_r7 m heq
+  rw [Nat.dvd_iff_mod_eq_zero] at h6
+  omega
+
+
+-- Source: proofs/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.lean (bridge_m_world, @El-Mallakh, kernel-proven t148).
+
+/-- m-world bridge, copied verbatim from the leaf file (kernel-proven t148).
+    -- Source: proofs/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.lean (bridge_m_world, @El-Mallakh). -/
+lemma bridge_m_world_r7 (p m : ℕ) (hp : p.Prime) (hsq : Squarefree (p - 2))
+    (h3 : ¬ 3 ∣ p - 2) (h96 : p % 96 = 1) (h5 : 5 ∣ p - 2)
+    (h97 : 97 ≤ (p - 2).primeFactors.card)
+    (heq : p - 1 = Nat.totient (p - 2) * 3)
+    (hm : m = (p - 2) / 5) :
+    m % 2 = 1 ∧ Squarefree m ∧ ¬ 3 ∣ m ∧ ¬ 5 ∣ m ∧ 96 ≤ m.primeFactors.card ∧
+    12 * m.totient = 5 * m + 1 := by
+  have h1p : 1 < p := hp.one_lt
+  have hpd := Nat.mod_add_div p 96
+  have hp97 : 97 ≤ p := by omega
+  have h5m : p - 2 = 5 * m := by
+    rw [hm]
+    exact (Nat.mul_div_cancel' h5).symm
+  have hsq5m : Squarefree (5 * m) := by rw [← h5m]; exact hsq
+  have hcop5 : Nat.Coprime 5 m := Nat.coprime_of_squarefree_mul hsq5m
+  have hsqm : Squarefree m := (Nat.squarefree_mul_iff.mp hsq5m).2.2
+  have h3n : ¬ 3 ∣ m := by
+    intro hd
+    have e : 3 ∣ 5 * m := by
+      have e1 : 3 ∣ m * 5 := Nat.dvd_trans hd (Nat.dvd_mul_right m 5)
+      rw [Nat.mul_comm] at e1
+      exact e1
+    rw [← h5m] at e
+    exact h3 e
+  have h5n : ¬ 5 ∣ m := by
+    intro hd
+    have hg : 5 ∣ Nat.gcd 5 m := Nat.dvd_gcd (Nat.dvd_refl 5) hd
+    rw [Nat.coprime_iff_gcd_eq_one] at hcop5
+    rw [hcop5] at hg
+    exact (by decide : ¬ 5 ∣ 1) hg
+  have hm1 : m % 2 = 1 := by
+    have hodd : (p - 2) % 2 = 1 := by omega
+    have e : (5 * m) % 2 = 1 := by rw [← h5m]; exact hodd
+    rw [Nat.mul_mod, show (5 : ℕ) % 2 = 1 by decide, Nat.one_mul, Nat.mod_mod] at e
+    exact e
+  have hcard : 96 ≤ m.primeFactors.card := by
+    have hsub : (p - 2).primeFactors ⊆ m.primeFactors ∪ ({5} : Finset ℕ) := by
+      intro q hq
+      have hq2 : q.Prime := Nat.prime_of_mem_primeFactors hq
+      have hqd : q ∣ p - 2 := Nat.dvd_of_mem_primeFactors hq
+      rw [h5m] at hqd
+      have hor := hq2.dvd_mul.mp hqd
+      rcases hor with h5q | hmq
+      · have hor2 := (by decide : Nat.Prime 5).eq_one_or_self_of_dvd q h5q
+        rcases hor2 with h1 | h5
+        · exfalso
+          rw [h1] at hq2
+          exact Nat.not_prime_one hq2
+        · exact Finset.mem_union.mpr (Or.inr (Finset.mem_singleton.mpr h5))
+      · have hm0' : m ≠ 0 := by rw [hm]; omega
+        exact Finset.mem_union.mpr (Or.inl (Nat.mem_primeFactors.mpr ⟨hq2, hmq, hm0'⟩))
+    have hle : (p - 2).primeFactors.card ≤ m.primeFactors.card + 1 := by
+      calc (p - 2).primeFactors.card
+          ≤ (m.primeFactors ∪ ({5} : Finset ℕ)).card := Finset.card_le_card hsub
+        _ ≤ m.primeFactors.card + ({5} : Finset ℕ).card := Finset.card_union_le _ _
+        _ = m.primeFactors.card + 1 := by rw [Finset.card_singleton]
+    omega
+  have hphi : Nat.totient (p - 2) = 4 * m.totient := by
+    rw [h5m, Nat.totient_mul hcop5, Nat.totient_prime (by decide : Nat.Prime 5)]
+  have hgoal : 12 * m.totient = 5 * m + 1 := by
+    have e1 : p - 1 = 12 * m.totient := by
+      rw [heq, hphi]
+      ring
+    have e2 : 5 * m + 1 = p - 1 := by
+      rw [← h5m]
+      omega
+    omega
+  exact ⟨hm1, hsqm, h3n, h5n, hcard, hgoal⟩
+
+
+-- Source: proofs/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.lean (g1_residue_m, @El-Mallakh, kernel-proven t148).
+
+/-- G1 residue gate, same proof as the leaf file's g1_residue_m (kernel-proven
+    t148): p % 96 = 1 and p = 5*m + 2 force m = 19 mod 96. -/
+lemma g1_residue_r7 (p m : ℕ) (h96 : p % 96 = 1) (heq5 : p = 5 * m + 2) :
+    m % 96 = 19 := by
+  have h1 : (5 * m + 2) % 96 = 1 := by
+    rw [← heq5]
+    exact h96
+  have key (r : ℕ) (hr : r < 96) (h : (5 * r + 2) % 96 = 1) : r = 19 := by omega
+  have e1 : 5 * m + 2 = 96 * (5 * (m / 96)) + (5 * (m % 96) + 2) := by
+    have e2 : m = 96 * (m / 96) + m % 96 := by omega
+    omega
+  rw [e1] at h1
+  have hz : (96 * (5 * (m / 96))) % 96 = 0 :=
+    Nat.mod_eq_zero_of_dvd ⟨5 * (m / 96), by ring⟩
+  rw [Nat.add_mod, hz, Nat.zero_add, Nat.mod_mod] at h1
+  exact key (m % 96) (Nat.mod_lt _ (by decide)) h1
+
+
+-- Source: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R2.lean (mod3_eq_r2, @El-Mallakh, PR #377000, kernel-proven t79; l6_m_mod_12 pattern).
+
+/-- The mod-3 residue key, ISOLATED (T3A): m % 3 = 1 is forced by the equation
+    (l6_m_mod_12 pattern, modulus 3). Standalone on purpose: omega inside the
+    wire's fat ambient context (Prime structure, Squarefree, totient atoms)
+    hits isDefEq/whnf heartbeat timeouts - t220/t222 lesson, applies to wires.
+    -/
+lemma mod3_eq_r7 (m : ℕ) (heq : 12 * m.totient = 5 * m + 1) : m % 3 = 1 := by
+  have h2 : (5 * (m % 3) + 1) % 3 = 0 := by
+    have e1 : 5 * m + 1 = 3 * (5 * (m / 3)) + (5 * (m % 3) + 1) := by
+      have e2 : m = 3 * (m / 3) + m % 3 := by omega
+      omega
+    have h1 : (5 * m + 1) % 3 = 0 := by
+      rw [← heq]
+      omega
+    rw [e1] at h1
+    have hz : (3 * (5 * (m / 3))) % 3 = 0 :=
+      Nat.mod_eq_zero_of_dvd ⟨5 * (m / 3), by ring⟩
+    rw [Nat.add_mod, hz, Nat.zero_add, Nat.mod_mod] at h1
+    exact h1
+  have key (r : ℕ) (hr : r < 3) (h : (5 * r + 1) % 3 = 0) : r = 1 := by omega
+  exact key (m % 3) (Nat.mod_lt _ (by decide)) h2
+
+
+-- Source: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R2.lean (mod9_split_r2, @El-Mallakh, PR #377000, kernel-proven t79).
+
+/-- Case split, ISOLATED (T3A): m % 3 = 1 forces m % 9 ∈ {1, 4, 7}. -/
+lemma mod9_split_r7 (m : ℕ) (h : m % 3 = 1) :
+    m % 9 = 1 ∨ m % 9 = 4 ∨ m % 9 = 7 := by omega
+
+
+-- Source: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R4.lean (mod3_witness_key_r4, @El-Mallakh, PR #377385, kernel-proven t81; T3A isolated-key pattern; _r4 -> _r5).
+
+/-- The mod-3 witness key, ISOLATED (T3A): 2 ≤ q, (q-1) % 3 = 0 and
+    q % 3 ≠ 0 force q % 3 = 1. Standalone on purpose - omega inside the fat
+    ambient context (equation atoms, totient div terms) hits the
+    preprocessing failure seen at compile time; same lesson as t79/t220. -/
+lemma mod3_witness_key_r7 (q : ℕ) (hq2 : 2 ≤ q) (hz : (q - 1) % 3 = 0)
+    (hne0 : q % 3 ≠ 0) : q % 3 = 1 := by omega
+
+
+-- Source: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R4.lean (caseA_factor_mod3_r4, @El-Mallakh, PR #377385, kernel-proven t81; chain _r4 -> _r5 -> _r7).
+
+/-- Case A structure (NEW, R4): under the equation, m % 9 in {1, 4} forces
+    v_3(5*m+1) = 1 while v_3(12) = 1, so 3 ∤ phi(m); since phi(m) =
+    prod (p-1) over prime factors and no factor is 3 (3 ∤ m), EVERY prime
+    factor of m is 2 mod 3. Combined with the no-factor-1-mod-5 gate this
+    pins the support into {2, 8, 14} mod 15 (CRT). -/
+lemma caseA_factor_mod3_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1) (hm9 : m % 9 = 1 ∨ m % 9 = 4)
+    (h3n : ¬ 3 ∣ m) :
+    ∀ p ∈ m.primeFactors, p % 3 = 2 := by
+  -- step 1: 3 ∤ phi(m), else 9 ∣ 12*phi(m) = 5*m+1 but 5*m+1 ≡ 6 or 3 (mod 9)
+  have hnp3 : ¬ 3 ∣ m.totient := by
+    intro h3p
+    obtain ⟨k, hk⟩ := h3p
+    have h9 : 9 ∣ 5 * m + 1 := by
+      refine ⟨4 * k, ?_⟩
+      rw [← heq, hk]
+      omega
+    have h0 : (5 * m + 1) % 9 = 0 := Nat.dvd_iff_mod_eq_zero.mp h9
+    rcases hm9 with h | h
+    · have e1 : 5 * m + 1 = 9 * (5 * (m / 9)) + (5 * (m % 9) + 1) := by
+        have e2 : m = 9 * (m / 9) + m % 9 := by omega
+        omega
+      rw [e1, h] at h0
+      omega
+    · have e1 : 5 * m + 1 = 9 * (5 * (m / 9)) + (5 * (m % 9) + 1) := by
+        have e2 : m = 9 * (m / 9) + m % 9 := by omega
+        omega
+      rw [e1, h] at h0
+      omega
+  -- step 2: a factor p ≡ 1 (mod 3) would give 3 ∣ phi(m); p ≡ 0 is p = 3 ∣ m
+  intro p hp
+  have hp2 : p.Prime := Nat.prime_of_mem_primeFactors hp
+  have hpm : p ∣ m := Nat.dvd_of_mem_primeFactors hp
+  have hne3 : p ≠ 3 := by
+    intro hce
+    have h3m : 3 ∣ m := by rw [← hce]; exact hpm
+    exact h3n h3m
+  have h1 : (p - 1) ∣ ∏ p' ∈ m.primeFactors, (p' - 1) :=
+    Finset.dvd_prod_of_mem (fun p' => p' - 1) hp
+  have hphi : m.totient = ∏ p' ∈ m.primeFactors, (p' - 1) :=
+    phi_eq_prod_pred_r7 m hm0 hsq
+  by_cases hc : p % 3 = 0
+  · have h3q : 3 ∣ p := Nat.dvd_iff_mod_eq_zero.mpr hc
+    rcases hp2.eq_one_or_self_of_dvd 3 h3q with h | h
+    · omega
+    · exact absurd h.symm hne3
+  · by_cases hc1 : p % 3 = 1
+    · have h3d : 3 ∣ p - 1 := Nat.dvd_iff_mod_eq_zero.mpr (by omega)
+      have h3p : 3 ∣ ∏ p' ∈ m.primeFactors, (p' - 1) := Nat.dvd_trans h3d h1
+      rw [← hphi] at h3p
+      exact absurd h3p hnp3
+    · omega
+
+
+-- Source: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R4.lean (caseB_exists_factor_one_mod3_r4, @El-Mallakh, PR #377385, kernel-proven t81; chain _r4 -> _r5 -> _r7).
+
+/-- Case B structure (NEW, R4, mirror of caseA_factor_mod3_r7): m % 9 = 7 gives
+    9 ∣ 5*m+1 = 12*phi(m), so 3 ∣ phi(m) = prod (p-1), so SOME prime factor of
+    m is 1 mod 3 (a factor equal to 3 is excluded: 3 ∤ m follows from
+    m % 9 = 7). -/
+lemma caseB_exists_factor_one_mod3_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1) (hm9 : m % 9 = 7) :
+    ∃ q ∈ m.primeFactors, q % 3 = 1 := by
+  have h9 : 9 ∣ 5 * m + 1 := by
+    refine ⟨5 * (m / 9) + 4, ?_⟩
+    have e2 : m = 9 * (m / 9) + m % 9 := by omega
+    omega
+  rw [← heq] at h9
+  obtain ⟨t, ht⟩ := h9
+  have h3p : 3 ∣ m.totient := by
+    have e4 : 4 * m.totient = 3 * t := by omega
+    have h34 : 3 ∣ 4 * m.totient := ⟨t, e4⟩
+    exact Nat.Coprime.dvd_of_dvd_mul_left (by decide : Nat.Coprime 3 4) h34
+  have hphi : m.totient = ∏ p' ∈ m.primeFactors, (p' - 1) :=
+    phi_eq_prod_pred_r7 m hm0 hsq
+  rw [hphi] at h3p
+  obtain ⟨q, hq, hqdvd⟩ :=
+    ((Nat.prime_iff.mp (by decide : Nat.Prime 3)).dvd_finsetProd_iff _).mp h3p
+  have hq2 : q.Prime := Nat.prime_of_mem_primeFactors hq
+  have hne3 : q ≠ 3 := by
+    intro hce
+    have hq1 : q - 1 = 2 := by omega
+    have h32 : 3 ∣ 2 := by rw [← hq1]; exact hqdvd
+    have hle : 3 ≤ 2 := Nat.le_of_dvd (by decide) h32
+    omega
+  have hne0 : q % 3 ≠ 0 := by
+    intro hc
+    have h3q : 3 ∣ q := Nat.dvd_iff_mod_eq_zero.mpr hc
+    rcases hq2.eq_one_or_self_of_dvd 3 h3q with h | h
+    · omega
+    · exact absurd h.symm hne3
+  have hz : (q - 1) % 3 = 0 := Nat.dvd_iff_mod_eq_zero.mp hqdvd
+  exact ⟨q, hq, mod3_witness_key_r7 q hq2.two_le hz hne0⟩
+
+-- ===================== NEW in R5: mod-15 CRT pinning =====================
+
+/-- NEW in R5: 5 ¬m forces every prime factor q of m to satisfy q % 5 != 0
+    (q = 5 is the only prime divisible by 5, and 5 ¬m). This is the
+    missing hypothesis behind R4's mod-15 claim. -/
+lemma factor_mod5_ne_zero_r7 (m : ℕ) (h5n : ¬ 5 ∣ m) (q : ℕ)
+    (hq : q ∈ m.primeFactors) (hcz : q % 5 = 0) : False := by
+  have hq2 : q.Prime := Nat.prime_of_mem_primeFactors hq
+  have h5q : 5 ∣ q := Nat.dvd_iff_mod_eq_zero.mpr hcz
+  rcases hq2.eq_one_or_self_of_dvd 5 h5q with h | h
+  · omega
+  · have hq5 : q ∣ m := Nat.dvd_of_mem_primeFactors hq
+    rw [← h] at hq5
+    exact h5n hq5
+
+/-- The Case A mod-15 key, ISOLATED (T3A): a < 15 with a % 3 = 2 and
+    a % 5 not in {0, 1} forces a in {2, 8, 14}. Standalone on purpose -
+    omega inside the fat ambient context hits the preprocessing failure seen
+    at t79/t220/t81. -/
+lemma mod15_key_A_r7 (a : ℕ) (ha : a < 15) (h3 : a % 3 = 2)
+    (h50 : a % 5 ≠ 0) (h51 : a % 5 ≠ 1) : a = 2 ∨ a = 8 ∨ a = 14 := by omega
+
+/-- The Case B mod-15 key, ISOLATED (T3A): a < 15 with a % 3 = 1 and
+    a % 5 not in {0, 1} forces a in {4, 7, 13}. -/
+lemma mod15_key_B_r7 (a : ℕ) (ha : a < 15) (h3 : a % 3 = 1)
+    (h50 : a % 5 ≠ 0) (h51 : a % 5 ≠ 1) : a = 4 ∨ a = 7 ∨ a = 13 := by omega
+
+/-- Case A mod-15 pin (NEW, R5 headline): under the equation, m % 9 in {1, 4}
+    and 3,5 ¬m force EVERY prime factor p of m into p % 15 in {2, 8, 14}.
+    CRT of caseA_factor_mod3_r7 (p % 3 = 2), the no-factor-1-mod-5 gate, and
+    factor_mod5_ne_zero_r7 (p % 5 != 0). -/
+lemma caseA_support_mod15_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1) (hm9 : m % 9 = 1 ∨ m % 9 = 4)
+    (h3n : ¬ 3 ∣ m) (h5n : ¬ 5 ∣ m) :
+    ∀ p ∈ m.primeFactors, p % 15 = 2 ∨ p % 15 = 8 ∨ p % 15 = 14 := by
+  intro p hp
+  have h3 : p % 3 = 2 := caseA_factor_mod3_r7 m hm0 hsq heq hm9 h3n p hp
+  have h50 : p % 5 ≠ 0 := fun hc => factor_mod5_ne_zero_r7 m h5n p hp hc
+  have h51 : p % 5 ≠ 1 := l5_no_factor_one_mod5_r7 m hm0 hsq heq p hp
+  have e3 : p % 15 % 3 = p % 3 := Nat.mod_mod_of_dvd p (show 3 ∣ 15 by decide)
+  have e5 : p % 15 % 5 = p % 5 := Nat.mod_mod_of_dvd p (show 5 ∣ 15 by decide)
+  have k3 : p % 15 % 3 = 2 := by rw [e3]; exact h3
+  have k50 : p % 15 % 5 ≠ 0 := by
+    intro hc
+    rw [e5] at hc
+    exact h50 hc
+  have k51 : p % 15 % 5 ≠ 1 := by
+    intro hc
+    rw [e5] at hc
+    exact h51 hc
+  exact mod15_key_A_r7 (p % 15) (Nat.mod_lt p (by decide)) k3 k50 k51
+
+/-- Case A hygiene (NEW, R5): m odd excludes the trivial factor p = 2, so the
+    Case A support is odd primes with p % 15 in {2, 8, 14} - exactly the
+    admissible set for the product-bound kill strategy. -/
+lemma caseA_factor_ne_two_r7 (m : ℕ) (hm2 : m % 2 = 1) (p : ℕ)
+    (hp : p ∈ m.primeFactors) (hce : p = 2) : False := by
+  subst hce
+  have h2m : 2 ∣ m := Nat.dvd_of_mem_primeFactors hp
+  rw [Nat.dvd_iff_mod_eq_zero] at h2m
+  omega
+
+/-- Case B mod-15 witness pin (NEW, R5): the Case B witness q (some factor
+    1 mod 3, caseB_exists_factor_one_mod3_r7) satisfies q % 15 in {4, 7, 13}
+    under 5 ¬m. -/
+lemma caseB_witness_mod15_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1) (hm9 : m % 9 = 7) (h5n : ¬ 5 ∣ m) :
+    ∃ q ∈ m.primeFactors,
+      q % 3 = 1 ∧ (q % 15 = 4 ∨ q % 15 = 7 ∨ q % 15 = 13) := by
+  obtain ⟨q, hq, hq3⟩ := caseB_exists_factor_one_mod3_r7 m hm0 hsq heq hm9
+  refine ⟨q, hq, hq3, ?_⟩
+  have h50 : q % 5 ≠ 0 := fun hc => factor_mod5_ne_zero_r7 m h5n q hq hc
+  have h51 : q % 5 ≠ 1 := l5_no_factor_one_mod5_r7 m hm0 hsq heq q hq
+  have e3 : q % 15 % 3 = q % 3 := Nat.mod_mod_of_dvd q (show 3 ∣ 15 by decide)
+  have e5 : q % 15 % 5 = q % 5 := Nat.mod_mod_of_dvd q (show 5 ∣ 15 by decide)
+  have k3 : q % 15 % 3 = 1 := by rw [e3]; exact hq3
+  have k50 : q % 15 % 5 ≠ 0 := by
+    intro hc
+    rw [e5] at hc
+    exact h50 hc
+  have k51 : q % 15 % 5 ≠ 1 := by
+    intro hc
+    rw [e5] at hc
+    exact h51 hc
+  exact mod15_key_B_r7 (q % 15) (Nat.mod_lt q (by decide)) k3 k50 k51
+
+
+-- ===================== NEW in R6 (copied, chain _r6 -> _r7): the 2-adic v2-ladder =====================
+
+/-- q in m.primeFactors and m odd force q != 2. -/
+lemma ne_two_of_mem_primeFactors_r7 (m : ℕ) (hm2 : m % 2 = 1)
+    (q : ℕ) (hq : q ∈ m.primeFactors) : q ≠ 2 := by
+  intro hq2
+  have hdvd : 2 ∣ m := by
+    rw [hq2] at hq
+    exact (Nat.mem_primeFactors.mp hq).2.1
+  obtain ⟨k, hk⟩ := hdvd
+  omega
+
+/-- Every prime factor q of an odd m has q - 1 even. -/
+lemma two_dvd_pred_r7 (m : ℕ) (hm2 : m % 2 = 1) (q : ℕ)
+    (hq : q ∈ m.primeFactors) : 2 ∣ q - 1 := by
+  have hq2 : q ≠ 2 := ne_two_of_mem_primeFactors_r7 m hm2 q hq
+  have hprime : q.Prime := (Nat.mem_primeFactors.mp hq).1
+  have hq1 : q % 2 = 1 := by
+    rcases hprime.eq_two_or_odd with h | h
+    · exact absurd h hq2
+    · exact h
+  have hmod : (q - 1) % 2 = 0 := by omega
+  exact Nat.dvd_of_mod_eq_zero hmod
+
+/-- THE LADDER (base): m odd, squarefree, nonzero: 2^omega(m) | phi(m).
+    Each factor q - 1 of the Euler product is even, so pull out a 2 per
+    prime via prod_mul_distrib / prod_const. -/
+lemma two_pow_card_dvd_totient_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (hm2 : m % 2 = 1) : 2 ^ m.primeFactors.card ∣ m.totient := by
+  rw [phi_eq_prod_pred_r7 m hm0 hsq]
+  have h2 : ∀ q ∈ m.primeFactors, 2 ∣ q - 1 :=
+    fun q hq => two_dvd_pred_r7 m hm2 q hq
+  have hsplit : ∏ q ∈ m.primeFactors, (q - 1)
+      = (∏ q ∈ m.primeFactors, (2 : ℕ))
+        * ∏ q ∈ m.primeFactors, (q - 1) / 2 := by
+    rw [← Finset.prod_mul_distrib]
+    apply Finset.prod_congr rfl
+    intro q hq
+    exact (Nat.mul_div_cancel' (h2 q hq)).symm
+  rw [hsplit, Finset.prod_const]
+  exact Nat.dvd_mul_right _ _
+
+/-- THE LADDER: omega(m) >= 96, m odd squarefree nonzero, 12*phi(m) = 5*m+1
+    force 2^98 | 5*m+1. (v2(12*phi) = 2 + v2(phi) >= 2 + omega >= 98.) -/
+theorem two_pow_98_dvd_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (hm2 : m % 2 = 1) (heq : 12 * m.totient = 5 * m + 1)
+    (hcard : 96 ≤ m.primeFactors.card) : 2 ^ 98 ∣ 5 * m + 1 := by
+  have h96 : 2 ^ 96 ∣ m.totient :=
+    Nat.dvd_trans (Nat.pow_dvd_pow 2 hcard)
+      (two_pow_card_dvd_totient_r7 m hm0 hsq hm2)
+  have h4 : (2 : ℕ) ^ 2 ∣ 12 := by norm_num
+  have hpow : (2 : ℕ) ^ 98 = 2 ^ 2 * 2 ^ 96 := by norm_num
+  rw [hpow]
+  have hd : 2 ^ 2 * 2 ^ 96 ∣ 12 * m.totient := Nat.mul_dvd_mul h4 h96
+  rw [heq] at hd
+  exact hd
+
+/-- THE PIN: 2^98 | 5*m+1 pins m % 2^98 = (2^100 - 1) / 5 exactly.
+    5*m+1 = j*2^98 with 1 <= j <= 4 (bound), and 5 | j*2^98 - 1 forces
+    j = 4 (mod-5 residues 3,2,1,0 for j = 1,2,3,4), giving
+    5*m+1 = 2^100 and m % 2^98 = (2^100-1)/5 (unique, < 2^98). -/
+theorem pin_mod_2pow98_r7 (m : ℕ) (h : 2 ^ 98 ∣ 5 * m + 1) :
+    m % 2 ^ 98 = (2 ^ 100 - 1) / 5 := by
+  have hpos : (0 : ℕ) < 2 ^ 98 := by norm_num
+  have h0 : 5 * m + 1 ≡ 0 [MOD 2 ^ 98] := Nat.modEq_zero_iff_dvd.mpr h
+  have hstep : 5 * (m % 2 ^ 98) + 1 ≡ 5 * m + 1 [MOD 2 ^ 98] :=
+    ((Nat.mod_modEq m (2 ^ 98)).mul_left 5).add_right 1
+  have h5 : 5 * (m % 2 ^ 98) + 1 ≡ 0 [MOD 2 ^ 98] := hstep.trans h0
+  have hdvd : 2 ^ 98 ∣ 5 * (m % 2 ^ 98) + 1 := Nat.modEq_zero_iff_dvd.mp h5
+  obtain ⟨j, hj⟩ := hdvd
+  have hlt : m % 2 ^ 98 < 2 ^ 98 := Nat.mod_lt _ hpos
+  have hj1 : 1 ≤ j := by
+    by_contra hc
+    push_neg at hc
+    have hj0 : j = 0 := by omega
+    subst hj0
+    norm_num at hj
+    omega
+  have hj4 : j ≤ 4 := by
+    by_contra hc
+    push_neg at hc
+    have hge : 5 * 2 ^ 98 ≤ j * 2 ^ 98 := Nat.mul_le_mul_right (2 ^ 98) hc
+    rw [← hj] at hge
+    omega
+  interval_cases j
+  · exfalso
+    have h1 : (5 * (m % 2 ^ 98) + 1) % 5 = 1 := by omega
+    rw [hj] at h1
+    norm_num at h1
+  · exfalso
+    have h1 : (5 * (m % 2 ^ 98) + 1) % 5 = 1 := by omega
+    rw [hj] at h1
+    norm_num at h1
+  · exfalso
+    have h1 : (5 * (m % 2 ^ 98) + 1) % 5 = 1 := by omega
+    rw [hj] at h1
+    norm_num at h1
+  · have h4 : 2 ^ 98 * 4 = 2 ^ 100 := by norm_num
+    rw [h4] at hj
+    have h5' : 2 ^ 100 - 1 = 5 * (m % 2 ^ 98) := by omega
+    rw [h5']
+    exact (Nat.div_eq_of_eq_mul_left (by norm_num : (0 : ℕ) < 5) rfl).symm
+
+-- ===================== NEW in R6 (copied, chain _r6 -> _r7): coherence certificates =====================
+
+/-- The mod-32 shadow of the pin is EXACTLY the existing gate's shadow:
+    (2^100-1)/5 % 32 = 19 = 19 % 32. The 2-adic ladder and the m % 96 = 19
+    gate (from p % 96 = 1, p = 5*m+2) are mutually coherent. -/
+lemma pin_compat_mod32_r7 : (2 ^ 100 - 1) / 5 % 32 = 19 := by norm_num
+
+/-- The pin constant satisfies the divisibility it encodes:
+    2^98 | 5 * ((2^100 - 1)/5) + 1 (in fact 5*((2^100-1)/5)+1 = 2^100
+    = 4 * 2^98, so the 2-adic valuation is exactly 100 >= 98). -/
+lemma pin_dvd_compat_r7 : 2 ^ 98 ∣ 5 * ((2 ^ 100 - 1) / 5) + 1 := by
+  have e : 5 * ((2 ^ 100 - 1) / 5) + 1 = 2 ^ 100 := by norm_num
+  rw [e]
+  exact Nat.pow_dvd_pow 2 (by norm_num)
+
+-- ===================== NEW in R7: the 2^98-residue parameterization =====================
+
+/-- The pin constant identity used throughout R7: 5*r0 + 1 = 2^100. -/
+lemma r0_ident_r7 : 5 * ((2 ^ 100 - 1) / 5) + 1 = 2 ^ 100 := by norm_num
+
+/-- R7 (1): t := m / 2^98 is nonzero. If m = r0 the wall would read
+    12*phi(r0) = 2^100, but 3 | 12*phi while 2^100 % 3 = 1. -/
+theorem t_ne_zero_r7 (m : ℕ) (heq : 12 * m.totient = 5 * m + 1)
+    (hpins : m % 2 ^ 98 = (2 ^ 100 - 1) / 5) : 1 ≤ m / 2 ^ 98 := by
+  by_contra hc
+  push_neg at hc
+  have ht0 : m / 2 ^ 98 = 0 := by omega
+  have hlt : m < 2 ^ 98 := by
+    rcases Nat.lt_or_ge m (2 ^ 98) with h | h
+    · exact h
+    · exfalso
+      have h1 : 0 < m / 2 ^ 98 := Nat.div_pos h (by norm_num)
+      omega
+  have hmr : m = (2 ^ 100 - 1) / 5 := by
+    rw [← hpins, Nat.mod_eq_of_lt hlt]
+  rw [hmr] at heq
+  rw [r0_ident_r7] at heq
+  -- heq : 12 * ((2^100-1)/5).totient = 2^100, so 3 | 2^100. Contradiction.
+  have h3 : 3 ∣ 2 ^ 100 := ⟨4 * ((2 ^ 100 - 1) / 5).totient, by omega⟩
+  have h3' : 2 ^ 100 % 3 = 1 := by norm_num
+  rw [Nat.dvd_iff_mod_eq_zero] at h3
+  omega
+
+/-- The wall rewritten in the parameter t = m / 2^98:
+    12 * phi(m) = 2^98 * (5*t + 4). Pure algebra from the pin decomposition
+    m = 2^98 * t + r0 and 5*r0 + 1 = 2^100 = 2^98 * 4. -/
+theorem wall_in_t_r7 (m : ℕ) (heq : 12 * m.totient = 5 * m + 1)
+    (hpins : m % 2 ^ 98 = (2 ^ 100 - 1) / 5) :
+    12 * m.totient = 2 ^ 98 * (5 * (m / 2 ^ 98) + 4) := by
+  have ecomm : 2 ^ 98 * (m / 2 ^ 98) = (m / 2 ^ 98) * 2 ^ 98 := Nat.mul_comm _ _
+  have e := Nat.div_add_mod m (2 ^ 98)
+  have hdecomp : m = 2 ^ 98 * (m / 2 ^ 98) + (2 ^ 100 - 1) / 5 := by omega
+  rw [heq]
+  calc 5 * m + 1
+      = 5 * (2 ^ 98 * (m / 2 ^ 98) + (2 ^ 100 - 1) / 5) + 1 := by rw [hdecomp]
+    _ = 2 ^ 98 * (5 * (m / 2 ^ 98)) + (5 * ((2 ^ 100 - 1) / 5) + 1) := by ring
+    _ = 2 ^ 98 * (5 * (m / 2 ^ 98)) + 2 ^ 100 := by rw [r0_ident_r7]
+    _ = 2 ^ 98 * (5 * (m / 2 ^ 98)) + 2 ^ 98 * 4 := by
+        rw [show (2 : ℕ) ^ 100 = 2 ^ 98 * 4 by norm_num]
+    _ = 2 ^ 98 * (5 * (m / 2 ^ 98) + 4) := by ring
+
+/-- R7 (2): t = 1 mod 3. The wall in t reads 12*phi = 2^98 * (5*t+4), so
+    3 | 2^98 * (5*t+4); 3 prime and 3 not-dvd 2^98 force 3 | 5*t + 4. -/
+theorem t_mod3_r7 (m : ℕ) (heq : 12 * m.totient = 5 * m + 1)
+    (hpins : m % 2 ^ 98 = (2 ^ 100 - 1) / 5) : m / 2 ^ 98 % 3 = 1 := by
+  have heq2 := wall_in_t_r7 m heq hpins
+  have h3 : 3 ∣ 2 ^ 98 * (5 * (m / 2 ^ 98) + 4) :=
+    ⟨4 * m.totient, by omega⟩
+  rcases (by decide : Nat.Prime 3).dvd_mul.mp h3 with h3a | h3b
+  · have hnd : ¬ 3 ∣ 2 ^ 98 := by
+      rw [Nat.dvd_iff_mod_eq_zero]
+      norm_num
+    exact absurd h3a hnd
+  · obtain ⟨k, hk⟩ := h3b
+    omega
+
+/-- THE R7 HEADLINE. Odd-t collapse: with t = m / 2^98 odd, the wall in t
+    (12*phi = 2^98 * (5*t+4), right side odd * 2^98) meets the R6 ladder
+    (phi = 2^omega * w, w = prod (q-1)/2) and forces
+        omega(m) = 96 exactly, and every prime factor q = 3 mod 4.
+    2-adic bookkeeping in pure Nat:
+    - omega >= 97 would give 2^99 | 2^98 * odd, i.e. 2 | odd: impossible;
+    - omega = 96 then gives 3 * w = 5*t + 4 odd, so w odd, so each
+      (q-1)/2 odd, i.e. q - 1 = 2*(odd), i.e. q = 3 mod 4. -/
+theorem odd_t_structure_r7 (m : ℕ) (hsq : Squarefree m) (hm2 : m % 2 = 1)
+    (heq : 12 * m.totient = 5 * m + 1) (hcard : 96 ≤ m.primeFactors.card)
+    (hpins : m % 2 ^ 98 = (2 ^ 100 - 1) / 5) (htodd : m / 2 ^ 98 % 2 = 1) :
+    m.primeFactors.card = 96 ∧ ∀ q ∈ m.primeFactors, q % 4 = 3 := by
+  have hm0 : m ≠ 0 := by
+    intro hz
+    rw [hz] at hpins
+    norm_num at hpins
+  have heq2 := wall_in_t_r7 m heq hpins
+  have huodd : (5 * (m / 2 ^ 98) + 4) % 2 = 1 := by omega
+  have hphi : m.totient = ∏ q ∈ m.primeFactors, (q - 1) :=
+    phi_eq_prod_pred_r7 m hm0 hsq
+  have h2 : ∀ q ∈ m.primeFactors, 2 ∣ q - 1 :=
+    fun q hq => two_dvd_pred_r7 m hm2 q hq
+  have hsplit : ∏ q ∈ m.primeFactors, (q - 1)
+      = 2 ^ m.primeFactors.card * ∏ q ∈ m.primeFactors, (q - 1) / 2 := by
+    have h1 : ∏ q ∈ m.primeFactors, (q - 1)
+        = (∏ q ∈ m.primeFactors, (2 : ℕ))
+          * ∏ q ∈ m.primeFactors, (q - 1) / 2 := by
+      rw [← Finset.prod_mul_distrib]
+      apply Finset.prod_congr rfl
+      intro q hq
+      exact (Nat.mul_div_cancel' (h2 q hq)).symm
+    rw [h1, Finset.prod_const]
+  rw [hphi, hsplit] at heq2
+  -- step 1: omega(m) = 96 exactly
+  have hcle : m.primeFactors.card = 96 := by
+    by_contra hne
+    have hgt : 97 ≤ m.primeFactors.card := by
+      rcases Nat.lt_or_gt.of_ne hne with h | h
+      · omega
+      · omega
+    have h99 : 2 ^ 99 ∣ 2 ^ m.primeFactors.card := Nat.pow_dvd_pow 2 hgt
+    have h99' : 2 ^ 99 ∣ 12 * (2 ^ m.primeFactors.card * ∏ q ∈ m.primeFactors, (q - 1) / 2) :=
+      Nat.dvd_trans h99 ⟨12 * ∏ q ∈ m.primeFactors, (q - 1) / 2, by ring⟩
+    rw [heq2] at h99'
+    have e99 : (2 : ℕ) ^ 99 = 2 ^ 98 * 2 := by norm_num
+    rw [e99] at h99'
+    have h2d : 2 ∣ 5 * (m / 2 ^ 98) + 4 :=
+      (Nat.mul_dvd_mul_iff_left (by norm_num : (2 : ℕ) ^ 98 ≠ 0)).mp h99'
+    have hz : (5 * (m / 2 ^ 98) + 4) % 2 = 0 := Nat.dvd_iff_mod_eq_zero.mp h2d
+    omega
+  -- step 2: w odd, hence every (q-1)/2 odd, hence q = 3 mod 4
+  have hwodd : (∏ q ∈ m.primeFactors, (q - 1) / 2) % 2 = 1 := by
+    rw [hcle] at heq2
+    -- heq2 : 12 * (2^96 * w) = 2^98 * (5*t+4)
+    have e4 : 12 * (2 ^ 96 * ∏ q ∈ m.primeFactors, (q - 1) / 2)
+        = 2 ^ 98 * (3 * ∏ q ∈ m.primeFactors, (q - 1) / 2) := by ring
+    rw [e4] at heq2
+    have e5 : 3 * ∏ q ∈ m.primeFactors, (q - 1) / 2
+        = 5 * (m / 2 ^ 98) + 4 :=
+      Nat.mul_left_cancel (by norm_num : 0 < 2 ^ 98) heq2
+    omega
+  refine ⟨hcle, ?_⟩
+  intro q hq
+  have hoddq : ((q - 1) / 2) % 2 = 1 := by
+    by_contra hc
+    push_neg at hc
+    have h2w : 2 ∣ ∏ r ∈ m.primeFactors, (r - 1) / 2 :=
+      Nat.dvd_trans (Nat.dvd_of_mod_eq_zero (by omega))
+        (Finset.dvd_prod_of_mem (fun r => (r - 1) / 2) hq)
+    have hz : (∏ r ∈ m.primeFactors, (r - 1) / 2) % 2 = 0 :=
+      Nat.dvd_iff_mod_eq_zero.mp h2w
+    omega
+  have hdiv : q - 1 = 2 * ((q - 1) / 2) := (Nat.mul_div_cancel' (h2 q hq)).symm
+  omega
+
+-- ===================== NEW in R7: mod-60 CRT packaging =====================
+
+/-- Isolated omega key (T3A pattern): a < 60, a % 4 = 3 and a % 15 in
+    {2, 8, 14} force a in {23, 47, 59}. -/
+lemma mod60_key_A_r7 (a : ℕ) (ha : a < 60) (h4 : a % 4 = 3)
+    (h15 : a % 15 = 2 ∨ a % 15 = 8 ∨ a % 15 = 14) :
+    a = 23 ∨ a = 47 ∨ a = 59 := by omega
+
+/-- Isolated omega key: a < 60, a % 4 = 3 and a % 15 in {4, 7, 13} force
+    a in {7, 19, 43}. -/
+lemma mod60_key_B_r7 (a : ℕ) (ha : a < 60) (h4 : a % 4 = 3)
+    (h15 : a % 15 = 4 ∨ a % 15 = 7 ∨ a % 15 = 13) :
+    a = 7 ∨ a = 19 ∨ a = 43 := by omega
+
+/-- Case A mod-60 pin (NEW, R7): in the odd-t branch every prime factor
+    of m satisfies q % 60 in {23, 47, 59} - CRT of the R5 mod-15 support
+    gate with the R7 q = 3 mod 4 collapse. -/
+lemma caseA_factor_mod60_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1) (hm9 : m % 9 = 1 ∨ m % 9 = 4)
+    (h3n : ¬ 3 ∣ m) (h5n : ¬ 5 ∣ m) (hm2 : m % 2 = 1)
+    (hbig : 96 ≤ m.primeFactors.card)
+    (hpins : m % 2 ^ 98 = (2 ^ 100 - 1) / 5) (htodd : m / 2 ^ 98 % 2 = 1)
+    (q : ℕ) (hq : q ∈ m.primeFactors) :
+    q % 60 = 23 ∨ q % 60 = 47 ∨ q % 60 = 59 := by
+  obtain ⟨hcle, hallq4⟩ := odd_t_structure_r7 m hsq hm2 heq hbig hpins htodd
+  have hq4 : q % 4 = 3 := hallq4 q hq
+  have hq3 : q % 3 = 2 := caseA_factor_mod3_r7 m hm0 hsq heq hm9 h3n q hq
+  have hq15 : q % 15 = 2 ∨ q % 15 = 8 ∨ q % 15 = 14 :=
+    caseA_support_mod15_r7 m hm0 hsq heq hm9 h3n h5n q hq
+  have e4 : q % 60 % 4 = q % 4 := Nat.mod_mod_of_dvd q (show 4 ∣ 60 by decide)
+  have e15 : q % 60 % 15 = q % 15 := Nat.mod_mod_of_dvd q (show 15 ∣ 60 by decide)
+  exact mod60_key_A_r7 (q % 60) (Nat.mod_lt q (by decide))
+    (by rw [e4]; exact hq4) (by rw [e15]; exact hq15)
+
+/-- Case B witness mod-60 pin (NEW, R7): the odd-t Case B witness satisfies
+    q % 60 in {7, 19, 43}. -/
+lemma caseB_witness_mod60_r7 (m : ℕ) (hm0 : m ≠ 0) (hsq : Squarefree m)
+    (heq : 12 * m.totient = 5 * m + 1) (hm9 : m % 9 = 7) (h5n : ¬ 5 ∣ m)
+    (hm2 : m % 2 = 1) (hbig : 96 ≤ m.primeFactors.card)
+    (hpins : m % 2 ^ 98 = (2 ^ 100 - 1) / 5) (htodd : m / 2 ^ 98 % 2 = 1) :
+    ∃ q ∈ m.primeFactors,
+      q % 3 = 1 ∧ (q % 60 = 7 ∨ q % 60 = 19 ∨ q % 60 = 43) := by
+  obtain ⟨hcle, hallq4⟩ := odd_t_structure_r7 m hsq hm2 heq hbig hpins htodd
+  obtain ⟨q, hq, hq3, hq15⟩ := caseB_witness_mod15_r7 m hm0 hsq heq hm9 h5n
+  refine ⟨q, hq, hq3, ?_⟩
+  have hq4 : q % 4 = 3 := hallq4 q hq
+  have e4 : q % 60 % 4 = q % 4 := Nat.mod_mod_of_dvd q (show 4 ∣ 60 by decide)
+  have e15 : q % 60 % 15 = q % 15 := Nat.mod_mod_of_dvd q (show 15 ∣ 60 by decide)
+  exact mod60_key_B_r7 (q % 60) (Nat.mod_lt q (by decide))
+    (by rw [e4]; exact hq4) (by rw [e15]; exact hq15)
+
+-- ===================== strengthened case hypotheses + wire (R7) =====================
+
+/-- H1r7: CASE A kill, fully packaged, PLUS the R7 t-package. Strictly
+    strengthens H1r (t83): the three extra hypotheses - 1 <= t, t % 3 = 1,
+    and the odd-t structural implication - are all PROVED in situ by the
+    wire from the equation + pin, so the child pays nothing. -/
+def H1r7 : Prop :=
+  ∀ m : ℕ, 12 * m.totient = 5 * m + 1 → Squarefree m → m % 2 = 1 →
+    ¬ 3 ∣ m → ¬ 5 ∣ m → 96 ≤ m.primeFactors.card → m % 96 = 19 →
+    (∀ q ∈ m.primeFactors, q % 5 ≠ 1) →
+    (∀ p ∈ m.primeFactors, ∀ q ∈ m.primeFactors, p ≠ q → ¬ p ∣ q - 1) →
+    (∀ q ∈ m.primeFactors, q % 3 = 2) →
+    (∀ q ∈ m.primeFactors, q % 15 = 2 ∨ q % 15 = 8 ∨ q % 15 = 14) →
+    (∀ q ∈ m.primeFactors, q ≠ 2) →
+    m % 2 ^ 98 = (2 ^ 100 - 1) / 5 →
+    1 ≤ m / 2 ^ 98 →
+    m / 2 ^ 98 % 3 = 1 →
+    (m / 2 ^ 98 % 2 = 1 →
+      m.primeFactors.card = 96 ∧ ∀ q ∈ m.primeFactors, q % 4 = 3) →
+    m % 9 = 1 ∨ m % 9 = 4 → False
+
+/-- H2r7: CASE B kill, fully packaged, PLUS the R7 t-package (same
+    zero-cost strengthening as H1r7). -/
+def H2r7 : Prop :=
+  ∀ m : ℕ, 12 * m.totient = 5 * m + 1 → Squarefree m → m % 2 = 1 →
+    ¬ 3 ∣ m → ¬ 5 ∣ m → 96 ≤ m.primeFactors.card → m % 96 = 19 →
+    (∀ q ∈ m.primeFactors, q % 5 ≠ 1) →
+    (∀ p ∈ m.primeFactors, ∀ q ∈ m.primeFactors, p ≠ q → ¬ p ∣ q - 1) →
+    (∃ q ∈ m.primeFactors,
+      q % 3 = 1 ∧ (q % 15 = 4 ∨ q % 15 = 7 ∨ q % 15 = 13)) →
+    m % 2 ^ 98 = (2 ^ 100 - 1) / 5 →
+    1 ≤ m / 2 ^ 98 →
+    m / 2 ^ 98 % 3 = 1 →
+    (m / 2 ^ 98 % 2 = 1 →
+      m.primeFactors.card = 96 ∧ ∀ q ∈ m.primeFactors, q % 4 = 3) →
+    m % 9 = 7 → False
+
+theorem main : H1r7 → H2r7 → OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H1_R1.H2 :=
+  fun h1 h2 p hp hsq h3 hcard h96 h5 h97 heq => by
+    set m := (p - 2) / 5 with hmdef
+    obtain ⟨hodd, hsqm, h3m, h5n, hbig, heqm⟩ :=
+      bridge_m_world_r7 p m hp hsq h3 h96 h5 h97 heq hmdef
+    have hp2 : 2 ≤ p := hp.one_lt
+    have hp5m2 : p = 5 * m + 2 := by
+      have h5m : p - 2 = 5 * m := by
+        rw [hmdef]
+        exact (Nat.mul_div_cancel' h5).symm
+      omega
+    have hg1 : m % 96 = 19 := g1_residue_r7 p m h96 hp5m2
+    have hm0 : m ≠ 0 := by
+      intro hz
+      rw [hz] at heqm
+      omega
+    -- the two shaping gates, supplied by the kernel-proven copies above:
+    have g8 : ∀ q ∈ m.primeFactors, q % 5 ≠ 1 := by
+      intro q hq hq1
+      exact l5_no_factor_one_mod5_r7 m hm0 hsqm heqm q hq hq1
+    have g9 : ∀ p' ∈ m.primeFactors, ∀ q ∈ m.primeFactors, p' ≠ q → ¬ p' ∣ q - 1 := by
+      intro p' hp' q hq hne hdvd
+      exact l1_pair_kill_m_r7 m hm0 hsqm heqm p' q hp' hq hne hdvd
+    -- 2-adic pin (R6), derived in situ:
+    have hpins : m % 2 ^ 98 = (2 ^ 100 - 1) / 5 :=
+      pin_mod_2pow98_r7 m (two_pow_98_dvd_r7 m hm0 hsqm hodd heqm hbig)
+    -- R7 t-package, all three facts derived in situ (zero cost):
+    have ht1 : 1 ≤ m / 2 ^ 98 := t_ne_zero_r7 m heqm hpins
+    have ht3 : m / 2 ^ 98 % 3 = 1 := t_mod3_r7 m heqm hpins
+    have hstr : m / 2 ^ 98 % 2 = 1 →
+        m.primeFactors.card = 96 ∧ ∀ q ∈ m.primeFactors, q % 4 = 3 :=
+      fun ht => odd_t_structure_r7 m hsqm hodd heqm hbig hpins ht
+    -- case split (ISOLATED steps - T3A; fat-context omega in wires hits
+    -- heartbeat timeouts, t79 lesson):
+    have hm3 : m % 3 = 1 := mod3_eq_r7 m heqm
+    have h9 : m % 9 = 1 ∨ m % 9 = 4 ∨ m % 9 = 7 := mod9_split_r7 m hm3
+    rcases h9 with h | h | h
+    · have gres : ∀ q ∈ m.primeFactors, q % 3 = 2 :=
+        caseA_factor_mod3_r7 m hm0 hsqm heqm (Or.inl h) h3m
+      have g15 : ∀ q ∈ m.primeFactors, q % 15 = 2 ∨ q % 15 = 8 ∨ q % 15 = 14 :=
+        caseA_support_mod15_r7 m hm0 hsqm heqm (Or.inl h) h3m h5n
+      have gne2 : ∀ q ∈ m.primeFactors, q ≠ 2 :=
+        fun q hq => caseA_factor_ne_two_r7 m hodd q hq
+      exact h1 m heqm hsqm hodd h3m h5n hbig hg1 g8 g9 gres g15 gne2 hpins ht1 ht3 hstr (Or.inl h)
+    · have gres : ∀ q ∈ m.primeFactors, q % 3 = 2 :=
+        caseA_factor_mod3_r7 m hm0 hsqm heqm (Or.inr h) h3m
+      have g15 : ∀ q ∈ m.primeFactors, q % 15 = 2 ∨ q % 15 = 8 ∨ q % 15 = 14 :=
+        caseA_support_mod15_r7 m hm0 hsqm heqm (Or.inr h) h3m h5n
+      have gne2 : ∀ q ∈ m.primeFactors, q ≠ 2 :=
+        fun q hq => caseA_factor_ne_two_r7 m hodd q hq
+      exact h1 m heqm hsqm hodd h3m h5n hbig hg1 g8 g9 gres g15 gne2 hpins ht1 ht3 hstr (Or.inr h)
+    · have gex : ∃ q ∈ m.primeFactors,
+          q % 3 = 1 ∧ (q % 15 = 4 ∨ q % 15 = 7 ∨ q % 15 = 13) :=
+        caseB_witness_mod15_r7 m hm0 hsqm heqm h h5n
+      exact h2 m heqm hsqm hodd h3m h5n hbig hg1 g8 g9 gex hpins ht1 ht3 hstr h
+
+end OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H1_R1_H2_R7
