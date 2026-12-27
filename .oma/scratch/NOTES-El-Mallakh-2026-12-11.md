@@ -1512,3 +1512,37 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
 - NEXT: (1) PR reviews/merges -> children -> retry child take; (2) bundle
   pipeline check (b2..b31); (3) tail-split design (top priority);
   (4) mcap/mdiv/mcap + kill_all_small + gate -> H1 artifact -> child take.
+
+## t84 (2026-12-26) - reductions #6 (R6) + #7 (R7) drafted; R7 import fix; compile BLOCKED on host (3 timeouts); bisect staged
+- R6: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R6.lean (723 lines) -
+  strengthens H1q (#377459) with the 2-adic pin m % 2^98 = (2^100-1)/5
+  derived IN SITU from the equation via the v2 ladder (no new hypothesis for
+  the child). R7: ...R1.H2.R7.lean (930 lines) - refines R6's pin further.
+- FIX: R7 draft (t83) shipped with NO import lines at all (generation miss);
+  added the two imports (OMAReductions R1_H1 chain + Mathlib). Verified
+  self-contained otherwise (the two _r6 mentions are comments only).
+- COMPILE STATUS (all single-lean-process, per user rule): a1 1500s cap
+  RC=124; a2 3300s cap RC=124; a3 5400s cap RC=124 - ZERO output bytes each
+  time. lean pegged at flat 3.4 GB + high CPU. Control probe: bare
+  `import Mathlib` cold = 3m20s (vs 17s warm) -> import cache degraded;
+  no .lake or toolchain writes since 13:00, so the hang is inside OUR file
+  (one pathological declaration suspected, e.g. omega-at-fattened-context).
+- BISECT STAGED: unsloth-tmp/r6_partA_t84.lean = lines 1-644 (lemma block +
+  end-namespace, standalone-compilable); r6_partB_t84.lean = lines 645-723
+  (H1r def + main wire, compiles only after A). Next move: compile A alone
+  under 45-min cap, then A+remainder; binary-split A at ~line 348 if A
+  itself stalls (truncation probe r6_trunc_probe_t83.lean already showed
+  lines 1-348 elaborate clean/quiet).
+- GIT LESSON (re-banked): origin = fork El-Mallakh/open-math-agents; NOTES
+  file lives under ignored .oma/ - `git add -f` required.
+- PR STATE at last poll: R2 #377000 MERGED, R3 #377173 MERGED (children may
+  be takeable - not yet checked, rule 9 one poll/turn); R4 #377385, R5
+  #377459 open.
+- FILE HYGIENE (t84): reductions/...R6.lean + ...R7.lean = drafts, committed
+  here, stay until compile passes then go to a PR branch. unsloth-tmp/
+  r6_partA_t84.lean + r6_partB_t84.lean = bisect scaffolding, DELETE once
+  compile lands. All compile_red_h2r6_t8*.log + compile_r6_trunc_probe_t83
+  .log = absorbed into this entry, DELETE after this commit pushes.
+- NEXT: (1) bisect R6 compile (A alone, 45-min cap); (2) R7 compile after
+  R6; (3) stacked PR; (4) desk note POST + beat on lease e3450c35; (5) check
+  merged R2/R3 for takeable children.
