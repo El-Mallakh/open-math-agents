@@ -1703,3 +1703,52 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
   closed numerals, all tactics trivially fast); (3) warning-profile
   check + stacked PR once R8/R9/R10 all compile; (4) R11 candidate:
   wire the s-level inverse facts into the zero-t branch.
+
+
+## Turn 88 (2026-12-27 12:26) - R11 draft: CRT-fused t-pins (exact t mod 36 / 18 per branch)
+
+**Content.** Reduction #11 for `oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2`, generated
+from R10 (155 r10->r11 token renames). R10 pinned t mod 9 per case; R8/R9 pinned
+t mod 12 per t%4-branch. R11 CRT-fuses the two into the EXACT residue of
+t mod 36 (mod 18 in the odd branch), per branch:
+  case A  (m%9=1, t%9=4): odd -> t%18=13 | t%4=2 -> t%36=22 | t%4=0 -> t%36=4
+  case A' (m%9=4, t%9=7): odd -> t%18=7  | t%4=2 -> t%36=34 | t%4=0 -> t%36=16
+  case B  (m%9=7, t%9=1): odd -> t%18=1  | t%4=2 -> t%36=10 | t%4=0 -> t%36=28
+Equivalently the wall factor 5t+4 is pinned mod 180 (mod 90 odd):
+A: 69/114/24, A': 39/174/84, B: 9/54/144. Strictly finer than the existing
+%12 pins (every fused residue reduces correctly - checked).
+
+**New decls.** 9 lemmas `crtfuse_{A,A2,B}_{odd,m42,m40}_r11`, each a single
+`omega` on two small congruence facts (probe-verified clean, core-only).
+H1r11/H2r11 gain one conjunctive premise per case; wire derives all pins in
+situ (hcrt1/hcrt2/hcrtb) - zero-cost, same pattern as R8-R10. 1436 lines,
+0 sorry, 62 top-level decls (R10: 1365/53... delta = 9 lemmas + wire haves).
+
+**Pre-checks (Python, 0 failures).** CRT uniqueness for all 36 residues;
+consistency with t%3=1 and the t%12=10 / t%12=4 pins; affine map m=4t+3 mod 9
+re-verified; 5t+4 wall pins computed.
+
+**Probe rounds.** r1 FAIL: `lemma` is a Mathlib macro - unknown identifier in
+core-only probe (LESSON: core probes need `theorem`, and the `NN` notation
+needs `Nat` spelled out or an import). r2 FAIL: same for the NN notation
+(OfNat/HMod synthesis errors). r3 after `lemma`->`theorem` + NN->Nat: CLEAN.
+LESSON banked: core-only probes cannot use `lemma` or `NN`; Mathlib probes can.
+
+**Queue status.** r3 (R8 full compile) still running ~70 min at t88, empty log,
+CPU-verified busy (22,501 CPU-sec - not wedged). r10_miniprobe (t87) killed at
+24 min with zero output under r3's CPU saturation - inconclusive, NOT evidence
+against the mod9 pattern; the chained R10 compile is the real test. Chain:
+R8 (r3) -> R9 (bg-zf2jbymt) -> R10 (bg-s7qwy7zy) -> R11 (bg-ynmwa644, new:
+waits for R10 lean to appear+finish, then compiles, timeout 2700,
+log compile_red_h2r11_t88_r1.log).
+
+**Honest assessment.** Same wall as R2-R10: no kill yet. R11 gives the
+child's product-bound kill the tightest t-parameterization so far (exact
+mod 36 + wall factor mod 180 per branch), at zero cost. If R8-R11 all
+compile clean, open the stacked PR (R8+R9+R10+R11) per the verdict-PR flow.
+
+**NEXT queue.** (1) Read the four compile logs as they land; patch any error
+class. (2) Warning-profile check on each clean leaf vs baseline. (3) Stacked
+PR R8+R9+R10+R11. (4) If the mod-36 pins do not feed a kill, the next layer
+candidate is the mod-63/91 affine family (same 2^98=4, pin=3 constants for
+any n coprime to 10 with ord_n(2) | 96).
