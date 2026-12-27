@@ -1583,7 +1583,13 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
   after this commit pushes. compile_red_h2r8_t85_r1_parsefail.log + _r2.log
   = absorbed into this entry, DELETE after push; _r3.log KEEP until compile
   lands.
+- LEASE CHANGE (t85): old lease e3450c35-aa03-4852-a00f-e763637236f7 hit the
+  24h wall (desk note POST -> unknown_or_old_lease; beat -> lease_too_old).
+  Re-took via GET /api/desk/next?problem=... : NEW lease
+  f2558320-8240-4fec-801b-9d5618961c81 (points 2); desk note POSTed (id
+  3252216), beat ok. Lease file .oma/leases/oeis-a254576.R1.H1.R1.H2.R1.H1
+  .R1.H2 updated.
 - NEXT: (1) r3 outcome -> on clean compile: warning-profile check, then R6+
   R7+R8 stacked PR; on timeout: bisect R8 the R6 way (partA/partB split);
   (2) check merged R2/R3 for takeable children; (3) desk note POST + beat
-  on lease e3450c35-aa03-4852-a00f-e763637236f7.
+  on lease f2558320-8240-4fec-801b-9d5618961c81.
