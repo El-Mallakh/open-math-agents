@@ -1857,3 +1857,60 @@ case-A phi%5 = 3 (R12) vs factor-product combinatorics - with all q = 2
 mod 3 and 5-free, q mod 5 in {2,3,4} and prod (q-1) = 3 mod 5 is a strong
 finite filter; (4) m % 9 = 4 branch: m = 7 mod 12 forces the mod-12 factor
 count parity (5*5=1, 5*11=7 mod 12) - fold into R14 pre-checks.
+
+## t91 (2026-12-27): reduction #14 (R14) - the t-odd branch is DEAD everywhere
+
+First branch of the standing question: t90 notes were all uploaded (desk
+note 3256974, commit be40ebcb6f7), so this turn extends THIS problem's
+chain. R14 (t91) takes the kill that was available since R8 but never
+taken - found by reading the H1 package against hg1 instead of adding
+yet another congruence.
+
+THE KILL (t-odd, both children, every case). hg1 pins m % 96 = 19, so
+m = 3 mod 4 (m4_eq_3_r14, omega). But odd_t_structure claims
+t odd -> card = 96 (EVEN) and all prime factors 3 mod 4; a product of an
+even number of 3-mod-4 primes is 3^(2k) = 9^k = 1 mod 4
+(mod4_of_all3_even_r14, card_even_r13 template). 1 = 3 mod 4 is false:
+t_odd_dead_r14. The t-odd branch has been INCONSISTENT since R8 - six
+reductions of congruence work sat on top of a dead branch.
+
+CASCADE (case A', free via R13's card-even pin): t%4=2 collapses to
+card = 96 AND some q = 1 mod 4 (the card = 97 disjunct is odd); t%4=0
+collapses to some q = 1 mod 4 (98-even all-3-mod-4 dies by the kill
+engine; card-even + all-3-mod-4 dies the same way). Case B: card = 97
+disjunct STAYS (3^97 = 3 mod 4 is consistent with m = 3 mod 4 - checked,
+no over-pin), card = 98 disjunct dies. Fused pins become exact:
+t = 16 mod 18 (A'), t = 10 mod 18 (B). Both children gain
+t % 2 = 0 and lose the odd-t implications; H1r14 also drops the
+vestigial m%9=1 premises (dead since R13).
+
+PYTHON PRE-CHECKS (t91): 15/15 PASS (3^k mod 4 table; surviving
+structures consistent; fused pins; 9 = 1 mod 4 basis). KERNEL PROBE:
+r14_mod4_probe_t91.lean - r1 ONE type error: ModEq.pow yields
+`9^k ≡ 1^k [MOD 4]`, NOT `≡ 1` - LESSON: normalize with
+`rwa [one_pow] at hh` before reading residues; r2 CLEAN.
+
+CONTENT: reductions/...R14.lean (generated from R13 with the chain's
+blind-rename convention, then 13 structural edits: header, mod-4 layer
+(5 lemmas), H1r14/H2r14 packages, wiring with in-situ derivations).
+Compile detached (slot cap: R8 + 3 chain watchers occupy the chat's
+background slots): sandbox/unsloth-tmp/r14_compile_t91.sh via
+PowerShell Start-Process -> log compile_red_h2r14_t91_r1.log.
+
+T90 CARRYOVER CLOSED: phi3 probe r2 re-run CLEAN after the omega fix
+(the rw-chain eats the `m % 9` pattern - omega takes heqm+hm9 directly);
+R13 leaf patched at the same 3 spots; R8 rerun running (bg-f7cxt5gn)
+with R9/R10/R11 watchers queued behind it.
+
+HONEST STATUS: two branch kills banked (A: m%9=1; everywhere: t-odd);
+case A' is now "t even + t = 16 mod 18 + (t%4=2 -> card=96 ∧ ∃q≡1 mod 4)
+∨ (t%4=0 -> ∃q≡1 mod 4)" - the sharpest child parameterization yet.
+NEXT: (1) read compile_red_h2r14_t91_r1.log + the R8-R12 chain logs as
+they land; warning-profile diffs vs baseline; (2) stacked PR R8-R14;
+(3) R15 candidate: the 1-mod-4 factor in case A' collides with the
+mod-15 support (q % 15 ∈ {2,8,14} -> q mod 60 ∈ {17,23,29,47,53,59},
+all of which are 1 mod 4! - CHECK: 17%4=1, 23%4=3, 29%4=1, 47%4=3,
+53%4=1, 59%4=3 - so the 1-mod-4 factors are exactly q ≡ 17/29/53
+mod 60; the product-bound kill should now run over that refined set);
+(4) consider whether the mod-4 kill subsumes any R8/R9 disjuncts
+(hygiene pass over the packages).
