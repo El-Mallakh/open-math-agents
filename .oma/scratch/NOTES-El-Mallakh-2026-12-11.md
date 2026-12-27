@@ -1797,3 +1797,63 @@ subsumed by R11 - the genuinely new content there is the mod-7 factor,
 which needs m mod 7, itself unpinned by congruences alone - so that family
 is weaker than t88's note implied; the phi%5 = 3 vs case-A factor product
 combinatorics is the sharper next candidate).
+
+## t90 (2026-12-27): reduction #13 (R13) - the phi-mod-3 layer; THE FIRST KILL
+
+Takes the first branch of the standing question: all t89 notes were uploaded
+(commit 0588f824bcd), so this turn extends THIS problem's chain. R13 is the
+first reduction in the chain that KILLS a branch outright instead of pinning.
+
+THE KILL (case A, m % 9 = 1 dead). Case-A structure says every prime factor
+of m is 2 mod 3, so each factor q - 1 = 1 mod 3 and phi(m) = prod (q - 1) is
+1 mod 3 (phi_mod3_struct_r13, via Nat.ModEq.prod_one - probe-validated).
+But 12*phi = 5m + 1 at m = 1 mod 9 forces phi = 2 mod 3
+(phi_mod3_eq_A1_r13). 1 = 2 mod 3 is False: caseA1_dead_r13. The m % 9 = 4
+row is CONSISTENT (phi = 1 mod 3 both ways, phi_mod3_eq_A2_r13) and the
+m % 9 = 7 case-B row is consistent (phi = 0 mod 3 via a 1-mod-3 prime
+factor, phi_mod3_eq_B_r13) - so the kill is EXACT, not an artifact.
+H1r13's conclusion drops `m % 9 = 1 -> False` from the child goal.
+
+FREE PINS (zero cost, derived in situ): card_even_r13 - the number of prime
+factors is EVEN (m = 2^card mod 3, m = 1 mod 3; pow-parity via Nat.ModEq.pow
+with 4 = 1 [MOD 3]); kills the card = 97 disjunct. Case-B mod-3 witness
+implication handed to H2r13.
+
+CONTENT: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R13.lean, 1603
+lines, 0 sorry, 71 lemma/theorem decls. Pattern probes: sandbox
+r13_phi3_probe_t90.lean (r1) + r13_phi3_probe_t90_r2.log (r2 CLEAN).
+
+PROBE r1 ERROR CLASSES (both banked):
+(a) The mul_mod/add_mod rw-chain NORMALIZES AWAY the literal `m % 9`
+pattern (goal shows (5*m) % 9), so `rw [..., hm9]` fails - "Did not find
+an occurrence of the pattern m % 9". LESSON: for equation-mod-n pins, feed
+heqm + the residue hypothesis to `omega` DIRECTLY (totient as opaque atom:
+12t = 45k + 6 -> t = 2 mod 3 is pure Presburger); the congrArg/rw-order
+pattern of R10-R12 is NOT needed here. Fix verified core+Mathlib:
+omega_fix_t90.lean CLEAN; probe r2 CLEAN after the same 3-spot patch in the
+R13 leaf.
+(b) A scratch file with NO import line fails to parse even plain `lemma`
+("unexpected identifier; expected command" at 1:0) while `theorem`/`example`
+pass in the same file - same binary. LESSON: every probe file starts with an
+import (Mathlib or lighter); never ship import-less scratch.
+
+LATENT CHAIN BUG FIXED: g8/g9 were defined in R3-R7 but DROPPED during
+R7->R8 generation; R8-R12 all referenced undefined identifiers. Patched the
+g8/g9 blocks into R8-R12 (5 modified files); the in-flight doomed R8
+compile was stopped (bg-k3h69txv) and R8 rerun relaunched
+(bg-f7cxt5gn, log compile_red_h2r8_t90_rerun.log). Chain watchers R9
+(bg-zf2jbymt), R10 (bg-s7qwy7zy), R11 (bg-ynmwa644) still queued behind it;
+R13 leaf compile queues after R12 per the watcher chain.
+
+MECHANICS LESSON: schtasks /RUN registration of the rerun watcher showed
+state "Ready" and never fired - use the background tool slot (or nohup
+detached from a live terminal) for compile watchers.
+
+HONEST STATUS: no full-chain kill yet - the case-A m%9=1 branch is dead, but
+m % 9 = 4 (case A) and m % 9 = 7 (case B) survive with phi-mod-3/5 pins.
+NEXT queue: (1) R8 rerun + R9/R10/R11/R12 chained compiles - read logs,
+warning-profile diffs vs baseline; (2) stacked PR R8-R13; (3) R14 candidate:
+case-A phi%5 = 3 (R12) vs factor-product combinatorics - with all q = 2
+mod 3 and 5-free, q mod 5 in {2,3,4} and prod (q-1) = 3 mod 5 is a strong
+finite filter; (4) m % 9 = 4 branch: m = 7 mod 12 forces the mod-12 factor
+count parity (5*5=1, 5*11=7 mod 12) - fold into R14 pre-checks.

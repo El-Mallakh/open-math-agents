@@ -1033,6 +1033,15 @@ theorem main : H1r8 → H2r8 → OMA.R_oeis_a254576_R1_H1_R1_H2_R1_H1_R1.H2 :=
       intro hz
       rw [hz] at heqm
       omega
+    -- the two shaping gates, supplied by the kernel-proven copies above
+    -- (RESTORED t90: the R7->R8 generation dropped these blocks; g8/g9 were
+    -- undefined identifiers in every call site of `main`):
+    have g8 : ∀ q ∈ m.primeFactors, q % 5 ≠ 1 := by
+      intro q hq hq1
+      exact l5_no_factor_one_mod5_r8 m hm0 hsqm heqm q hq hq1
+    have g9 : ∀ p' ∈ m.primeFactors, ∀ q ∈ m.primeFactors, p' ≠ q → ¬ p' ∣ q - 1 := by
+      intro p' hp' q hq hne hdvd
+      exact l1_pair_kill_m_r8 m hm0 hsqm heqm p' q hp' hq hne hdvd
     -- 2-adic pin (R6), derived in situ:
     have hpins : m % 2 ^ 98 = (2 ^ 100 - 1) / 5 :=
       pin_mod_2pow98_r8 m (two_pow_98_dvd_r8 m hm0 hsqm hodd heqm hbig)
