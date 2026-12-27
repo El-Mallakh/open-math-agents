@@ -1752,3 +1752,48 @@ class. (2) Warning-profile check on each clean leaf vs baseline. (3) Stacked
 PR R8+R9+R10+R11. (4) If the mod-36 pins do not feed a kill, the next layer
 candidate is the mod-63/91 affine family (same 2^98=4, pin=3 constants for
 any n coprime to 10 with ord_n(2) | 96).
+
+## t89 (2026-12-27): reduction #12 (R12) - the 5-adic layer; probe CLEAN first try
+
+All t88 notes were uploaded (commit fb98723ee63, desk note 3255532), so this
+turn took the first branch: another reduction for THIS problem. R12 opens the
+one prime of the coprime-to-30 world no earlier reduction pinned: 5.
+
+KEY ARITHMETIC (ord_125(2) = 100, exact): 2^100 = 1 mod 125, so
+125 | 2^100 - 1 and the wall pin (2^100 - 1)/5 = 0 mod 25. With
+m = 2^98 * t + pin and 2^98 = 19 mod 25 (4 mod 5): m = 4*t mod 5 is a
+bijection of Z/5, so the existing hypothesis 5-free-of-m forces 5-free-of-t;
+and the equation mod 5 forces phi(m) = 3 mod 5 (2x = 1 in Z/5, unique x = 3).
+Also verified: pin NOT 0 mod 125 (2^100 % 625 != 1) - the mod-25 depth is
+exact; case-A reachability sanity (phi%5 = 3 not contradicted by q%5 in
+{2,3,4} factors - no false pin handed to the child).
+
+CONTENT: 4 new lemmas (pin_mod25_r12, two_pow_98_mod25_r12, m_mod5_r12,
+t_not_dvd5_r12, totient_mod5_r12 - five counting the trivial ones), H1r12 /
+H2r12 = parent PLUS `¬ 5 ∣ m / 2^98` and `m.totient % 5 = 3`; both derived
+IN SITU in the wire (hdecomp + add_mod/mul_mod + norm_num + omega), so the
+child pays nothing. This completes the prime ladder: 2-adic (R6-R9),
+3-adic (R10-R11), 5-adic (R12).
+
+PYTHON PRE-CHECKS (t89): 10 checks, 0 failures (see R12 header).
+KERNEL PROBE (t89): r12_5adic_probe_t89.lean - CLEAN FIRST TRY, core-only.
+New lesson banked: the Lean 4 KERNEL has GMP-accelerated Nat literal ops
+(add/sub/mul/div/mod/pow), so 2^100-scale literal facts are `rfl`-able in
+core-only probes even though `decide` times out (lesson t87 (a)) - probe
+the CONTENT with rfl, keep norm_num in the real files.
+
+MECHANICS: R12 full compile queued behind the chain via detached watcher
+(sandbox/unsloth-tmp/r12_chain_compile_t89.sh; launched with schtasks
+/RUN because background tool slots were occupied and nohup & gets reaped
+on terminal exit - new lesson). Watcher polls for R11 lean to appear +
+finish, then compiles R12 with log compile_red_h2r12_t89_r1.log.
+
+HONEST STATUS: no kill yet - R12 is zero-cost like R8-R11; the kill still
+lives in the m % 9 = 1/4/7 conclusions. NEXT: (1) read compile logs as the
+chain lands (R8 running since 11:16, then R9/R10/R11/R12 chained); (2)
+warning-profile diffs; (3) stacked PR R8-R12; (4) next layer if pins stall:
+mod-63/91 family (NOTE t89 correction: for n | 63 the mod-9 part is already
+subsumed by R11 - the genuinely new content there is the mod-7 factor,
+which needs m mod 7, itself unpinned by congruences alone - so that family
+is weaker than t88's note implied; the phi%5 = 3 vs case-A factor product
+combinatorics is the sharper next candidate).
