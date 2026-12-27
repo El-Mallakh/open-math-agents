@@ -1914,3 +1914,70 @@ all of which are 1 mod 4! - CHECK: 17%4=1, 23%4=3, 29%4=1, 47%4=3,
 mod 60; the product-bound kill should now run over that refined set);
 (4) consider whether the mod-4 kill subsumes any R8/R9 disjuncts
 (hygiene pass over the packages).
+
+## t92 (2026-12-27): reduction #15 (R15) - the refined support layer + the 2-adic phi pin
+
+Standing question, third ask: t91 notes were all uploaded (desk note
+3257345, commit bd55a42fdaa), so this turn extends THIS problem's chain
+again. R15 (t92) is the setup reduction for the product-bound kill.
+
+THE HEADLINER - the 2-adic phi pin (phi_v2_pin_r15): the wall
+decomposition gives 12*phi(m) = 5m + 1 = 2^98 * (5t + 4) EXACTLY (because
+5 * pin = 2^100 - 1, so the +1 lands on 2^100). Hence v2(phi) = 96 +
+v2(5t + 4). In the t = 2 mod 4 branch v2(5t+4) = 1, and 3 | 5t + 4 holds
+in BOTH cases (A': t = 7 mod 9 -> 5t+4 = 39; B: t = 1 mod 9 -> 9), so
+phi(m) = 2^97 * odd, i.e. **phi(m) % 2^98 = 2^97** - v2(phi) is EXACTLY
+97 there. Proof chain (all omega on ground-literal decomposition +
+explicit odd/3-div witnesses): 12 phi = 2^98(5t+4); 5t+4 = 2s, s odd;
+3 phi = 2^97 s; s = 3u; phi = 2^97 u; u odd. Read against the structure
+claims this is the tightest 2-adic statement in the chain: card = 96 +
+sum v2(q-1) = 97 forces exactly ONE factor q = 5 mod 8 and 95 factors
+= 3 mod 4 in that sub-branch.
+
+REFINEMENTS (zero cost, all derived in situ by the wire):
+- GLOBAL SUPPORT (A'): mod-15 gate + oddness -> q mod 60 in {17,23,29,
+  47,53,59} for EVERY prime factor (support_mod60_r15).
+- WITNESS SHARPENING: both R14 "some q = 1 mod 4" witnesses become exact
+  residues: A' -> q mod 60 in {17,29,53} (witness_mod60_r15); B -> q mod
+  20 in {9,13,17} via the new 5-free-phi support q % 5 in {2,3,4}
+  (support_mod5_r15: phi%5=3 kills q=5 mod 5=1 via 5 | q-1 | phi through
+  the squarefree Euler product, and q = 5 via 5 | m; witness_mod20_r15).
+- factor_odd_r15: prime factors of an odd m are odd (eq_two_or_odd +
+  omega on 2 | m).
+- The special prime in A' t=2 mod 4 satisfies q mod 120 in {29, 53, 77}
+  (5 mod 8 AND mod-60 support - pre-check #12); R16 targets exactly this.
+
+PYTHON PRE-CHECKS (t92): 17/17 PASS - phi-pin identity 12 phi = 2^98(5t+4)
+on 300 random t = 7 mod 9 / t = 2 mod 4 witnesses (12 phi = 5m+1 AND
+phi % 2^98 = 2^97 AND u odd all verified); 3 | 5t+4 from t mod 9 in both
+cases; support-set identities; mod-120 special set {29,53,77}; v2 budget
+95*1 + 2 = 97; t%9=7 + t even -> m%9=4 sample consistency.
+
+KERNEL PROBE: r15_refine_probe_t92.lean, 5 patterns (nested-modulus omega
+CRT links P1-P3; the phi-pin omega chain P4; Euler-product 5-support P5
+with factor oddness). Compile running detached (chat slots full: R8
+rerun + R14 + watchers); CHAINED auto-compile r15_chain_t92.sh fires the
+R15 leaf compile the moment the probe returns RC=0 (status file
+unsloth-tmp/r15_chain_t92_status.txt).
+
+CONTENT: reductions/...R15.lean - generated from R14 by the chain's
+blind-rename convention (sed r14->r15, _R14->_R15; 183 renames, zero
+lowercase r14 leftovers), then 9 structural edits: header (3), R15 lemma
+layer (6 lemmas), H1r15/H2r15 packages (witness sharpening + 2 new
+premises each: the phi-pin implication and the support), wire A'/B
+branches with in-situ derivations + updated calls. 1850 lines, 0 sorry.
+Premise/call argument order verified against both def blocks by hand.
+
+HONEST STATUS: no new FULL kill this turn - R15 sharpens every surviving
+claim to an exact residue (nothing left dangling at "1 mod 4"), and the
+phi-pin converts the 2-adic structure from inequalities into an equality
+(v2(phi) = 97 exact). The product-bound kill over the refined set (q mod
+120 in {29,53,77} for the special prime; 6-residue support elsewhere) is
+R16. NEXT queue: (1) read compile logs as they land (probe r1 -> chained
+R15 r1; R14 r1; R8 rerun; R9-R12 watchers), warning-profile diffs vs
+baseline; (2) stacked PR R8-R15; (3) R16 = the product-bound kill: with
+v2(phi) = 97 exact and the 6-residue support, run the modular
+incompatibility over phi = prod (q-1) - the first candidate is a mod-16
+count argument (95 factors 2 mod 4 + one 4 mod 8 gives phi = 2^97 * odd
+with a KNOWN odd part mod 2 - check against phi % 32 pinned by 5t+4);
+(4) hygiene: check whether R15's exact pins subsume any R8/R9 disjuncts.

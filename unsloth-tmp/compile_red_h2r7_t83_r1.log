@@ -1,0 +1,14 @@
+C:\Users\George\Documents\Unsloth Studio\Projects\Math-problems-863f7f93\open-math-agents\reductions\oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R7.lean:1:0: error: failed to read file 'c:\Users\George\.elan\toolchains\leanprover--lean4---v4.33.1\lib\lean\Init\Data\Nat\Div\Basic.olean.private'
+R7 r1 RC=1
+[retry R7 attempt 1 2026-12-26T12:14:48-05:00]
+warning: mathlib: repository 'C:\fc\formal-conjectures\.lake/packages\mathlib' has local changes
+error: failed to read file 'c:\Users\George\.elan\toolchains\leanprover--lean4---v4.33.1\lib\lean\Init\WF.olean.private'
+[R7 attempt 1 RC=1 2026-12-26T12:14:49-05:00]
+[retry R7 attempt 2 2026-12-26T12:14:49-05:00]
+warning: mathlib: repository 'C:\fc\formal-conjectures\.lake/packages\mathlib' has local changes
+error: failed to read file 'c:\Users\George\.elan\toolchains\leanprover--lean4---v4.33.1\lib\lean\Init\Meta.olean.private'
+[R7 attempt 2 RC=1 2026-12-26T12:14:49-05:00]
+[retry R7 attempt 3 2026-12-26T12:14:49-05:00]
+info: mathlib: URL has changed; you might need to delete 'C:\fc\formal-conjectures\.lake/packages\mathlib' manually
+error: external command 'git' exited with code 3221225773
+[R7 attempt 3 RC=1 2026-12-26T12:14:49-05:00]
