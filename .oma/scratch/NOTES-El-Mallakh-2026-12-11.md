@@ -1593,3 +1593,59 @@ Leaf: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2 (lease b67815e5). Executing t70 NEXT 
   R7+R8 stacked PR; on timeout: bisect R8 the R6 way (partA/partB split);
   (2) check merged R2/R3 for takeable children; (3) desk note POST + beat
   on lease f2558320-8240-4fec-801b-9d5618961c81.
+
+## t86 (2026-12-27) - reduction #9 (R9) drafted: zero-t1 collapse CLOSES R7's parameterization; latent pow_dvd_pow off-by-one found+fixed in R7/R8
+- R9: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R9.lean (1,327 lines,
+  48 declarations, zero sorry/axiom/native_decide, docstring balance 48/48,
+  namespace balance 0, no CRLF, generated programmatically from R8 with
+  _r8->_r9 renames + credit preservation). Closes the LAST open branch of
+  R7's 2-adic parameterization: t = 0 mod 4 (t = 4*s) deepens the wall to
+  12*phi(m) = 2^100*(5*s+1); the w-parity trichotomy (zero_t_structure_r9):
+    (omega = 98 & s even & all q = 3 mod 4) OR
+    (99 <= omega & s odd & all q = 3 mod 4) OR
+    (exceptional q = 1 mod 4).
+  KEY MATHEMATICAL CORRECTION vs the t85 seed note: v2(5*s+1) is NOT 1 for
+  s odd (s=3 -> v=16, v2=4) - it is UNBOUNDED along s odd, so there is NO
+  card upper bound in the s odd sub-branch; the pinned content is exactly
+  the trichotomy (w even -> witness; w odd -> omega >= 99; s even -> omega
+  = 98 exactly). New T3A keys: all3mod4_key_A_r9 (a%4=3, a%15 in {2,8,14}
+  -> a%60 in {23,47,59}), all3mod4_key_B_r9 ({4,7,13} -> {7,19,43}); free
+  facts t_mod12_zero_r9 (t=0 mod 4 & t=1 mod 3 -> t=4 mod 12), s_mod3_r9,
+  six_dvd_five_s_r9. H1r9/H2r9 = append-only (2 new premises each); wire
+  derives all in situ (hevt0/hevt12z), 3 call sites extended. With R7+R8,
+  EVERY t residue mod 4 is now 2-adically collapsed.
+- LATENT BUG FOUND (kernel-probe discipline caught it): the upper-bound
+  kill steps in R7:751, R8:750, R8:917 asserted 2^99 | 2^card (resp.
+  2^100) from 97 <= card (resp. 98) - FALSE at the boundary; the correct
+  chain is 2^99 | 2^(card+2) via pow_dvd_pow + the factorization
+  12*(2^card*w) = 2^(card+2)*(3*w) (rw [pow_add]; ring; witness 3*w).
+  Fixed in R7 (1 site) and R8 (2 sites) this turn. LESSON (banked): a
+  bound k | 2^card needs k <= card EXACTLY - when the LHS carries a
+  12 = 3*2^2 prefactor, route through 2^(card+2), never through 2^card.
+- PYTHON PRE-CHECK LESSON (banked): my first pre-check run FAILED 625
+  checks because I had assumed v2(5s+1)=1 for s odd - the pre-check earned
+  its keep (it caught the math error BEFORE any kernel work, per protocol).
+- KERNEL PROBES (t86, core-only, fast): r9_omega_probe_t86.lean - all 9
+  omega steps elaborate clean (incl. T = 4*(T/4) division identity and the
+  mod-60 keys). r9_sig_probe_t86.lean - Nat.mul_left_cancel takes 0 < a,
+  NOT a != 0 (R8's existing pattern is correct; the != 0 variant errors).
+  LESSONS (banked): (a) `lemma` is a Mathlib macro - import-free probe
+  files must use `theorem`; (b) CRLF: python open() text mode on Windows
+  writes \r\n -> lean r1 parse-fail; always newline="\n".
+- COMPILE STATUS: r3 (R8, 5400s cap) still running, 0 bytes at poll;
+  R9 compile CHAINED behind it (single-window rule): bg task
+  bg-zf2jbymt, polls for the R8 lean.exe to exit then runs R9 under a
+  2700s cap, log unsloth-tmp/compile_red_h2r9_t86_r1.log. NOTE: r3 is
+  compiling the PRE-FIX R8 text (lean read the file at start); the fix
+  lands in the next round regardless.
+- GIT: R7/R8 fixes + R9 draft + probes committed on oma/handoff-2026-12-11.
+- FILE HYGIENE (t86): reductions/...R9.lean = draft (stays until compile
+  passes, then PR branch). unsloth-tmp/r9_stage1.lean.txt = sandbox
+  staging, sandbox-only (not in repo). Probes r9_omega_probe_t86.lean +
+  r9_sig_probe_t86.lean copied into repo unsloth-tmp, DELETE after this
+  entry is absorbed (lessons banked above). poll_r8_t86.ps1 +
+  r9_chain_compile_t86.sh = sandbox scaffolding, delete after compile.
+- NEXT: (1) r3 outcome + R9 chain-compile outcome -> warning-profile
+  check -> R6+R7+R8+R9 stacked PR (base = R5 branch); (2) check merged
+  R2/R3 for takeable children (rule 9 poll); (3) desk note + beat on
+  lease f2558320-8240-4fec-801b-9d5618961c81.

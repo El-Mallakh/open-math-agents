@@ -748,9 +748,12 @@ theorem odd_t_structure_r7 (m : ℕ) (hsq : Squarefree m) (hm2 : m % 2 = 1)
       rcases Nat.lt_or_gt.of_ne hne with h | h
       · omega
       · omega
-    have h99 : 2 ^ 99 ∣ 2 ^ m.primeFactors.card := Nat.pow_dvd_pow 2 hgt
+    have h99 : 2 ^ 99 ∣ 2 ^ (m.primeFactors.card + 2) := Nat.pow_dvd_pow 2 (by omega)
+    have e2c : (2 : ℕ) ^ (m.primeFactors.card + 2) = 2 ^ m.primeFactors.card * 4 := by
+      rw [pow_add]; ring
     have h99' : 2 ^ 99 ∣ 12 * (2 ^ m.primeFactors.card * ∏ q ∈ m.primeFactors, (q - 1) / 2) :=
-      Nat.dvd_trans h99 ⟨12 * ∏ q ∈ m.primeFactors, (q - 1) / 2, by ring⟩
+      Nat.dvd_trans h99 ⟨3 * ∏ q ∈ m.primeFactors, (q - 1) / 2, by
+        rw [e2c]; ring⟩
     rw [heq2] at h99'
     have e99 : (2 : ℕ) ^ 99 = 2 ^ 98 * 2 := by norm_num
     rw [e99] at h99'
