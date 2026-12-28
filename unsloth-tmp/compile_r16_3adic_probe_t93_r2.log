@@ -1,0 +1,27 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/r16_3adic_probe_t93.lean:81:42: error: Application type mismatch: The argument
+  hp
+has type
+  p ∈ {q ∈ m.primeFactors | ¬q % 3 = 2}
+of sort `Prop` but is expected to have type
+  ?m.313
+of sort `Type ?u.179` in the application
+  Finset.mem_of_mem_filter hp
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/unsloth-tmp/r16_3adic_probe_t93.lean:99:4: error: Tactic `assumption` failed
+
+m : ℕ
+hsq : Squarefree m
+hmg : m % 3 = 1
+hne3 : ∀ q ∈ m.primeFactors, q ≠ 3
+hpm : ∏ p ∈ m.primeFactors, p = m
+hsplit : (∏ p ∈ m.primeFactors with p % 3 = 2, p) * ∏ p ∈ m.primeFactors with ¬p % 3 = 2, p = m
+hme2 : ∏ p ∈ m.primeFactors with p % 3 = 2, p ≡ 2 ^ {q ∈ m.primeFactors | q % 3 = 2}.card [MOD 3]
+hme1 : ∏ p ∈ m.primeFactors with ¬p % 3 = 2, p ≡ 1 [MOD 3]
+e1 : 2 ^ {q ∈ m.primeFactors | q % 3 = 2}.card * 1 = 2 ^ {q ∈ m.primeFactors | q % 3 = 2}.card
+h :
+  (∏ p ∈ m.primeFactors with p % 3 = 2, p) * ∏ p ∈ m.primeFactors with ¬p % 3 = 2, p ≡
+    2 ^ {q ∈ m.primeFactors | q % 3 = 2}.card [MOD 3]
+⊢ (∏ p ∈ m.primeFactors with p % 3 = 2, p) * ∏ p ∈ m.primeFactors with ¬p % 3 = 2, p ≡
+    2 ^
+      {q ∈ ((∏ p ∈ m.primeFactors with p % 3 = 2, p) * ∏ p ∈ m.primeFactors with ¬p % 3 = 2, p).primeFactors |
+          q % 3 = 2}.card [MOD
+    3]

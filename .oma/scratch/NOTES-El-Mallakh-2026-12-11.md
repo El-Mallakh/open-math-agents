@@ -1981,3 +1981,45 @@ incompatibility over phi = prod (q-1) - the first candidate is a mod-16
 count argument (95 factors 2 mod 4 + one 4 mod 8 gives phi = 2^97 * odd
 with a KNOWN odd part mod 2 - check against phi % 32 pinned by 5t+4);
 (4) hygiene: check whether R15's exact pins subsume any R8/R9 disjuncts.
+
+## t93 (2026-12-27): R16 (case-B 3-adic layer) built - parity law proved; the product-bound kill is IMPOSSIBLE (banked negative result)
+COMPILE BOARD RECOVERY: the 12:00-13:30 memory wall killed everything scheduled in t91/t92:
+R15-probe + R14 timed out (RC=124), R8 wrapper died silently, R9 RC=124, R10/R11 never
+launched. Relaunched serial queue (bg-xw3s9ea3: R14 running, 7200s cap) + corrected
+R15 probe->leaf chain (bg-skxr6fpb; first queue script had a doubled-`..` path bug - R15
+was skipped by it, chain rewritten). Rule banked: <=3 concurrent lean jobs on this box.
+
+PYTHON PRE-CHECKS 12/12 PASS - incl. the turn's big NEGATIVE RESULT: the product-bound
+kill promised at t92 is mathematically IMPOSSIBLE. phi/m = prod(1-1/q) must exceed
+5/12 ~ 0.4167, but the refined A' support ({23,47,59} mod 60 = 3 of 16 units) has
+positive Dirichlet density, so prod(1-1/q) is UNBOUNDED over 96-subsets; even the
+smallest-prime configuration gives 0.7915 (sum 1/q = 0.23 vs the 0.8755 needed).
+Banked: do NOT re-attempt product kills on positive-density supports; kills need
+divergent reciprocal supports (finite supports only).
+
+KERNEL PROBE r16_3adic_probe_t93.lean CLEAN at r3. Error classes banked as lessons:
+(1) omega dies on negated `q % 5 != 1` hypotheses (normalize to `q % 5 = 2 \/ ...`
+    before omega); (2) `rw [<- hsplit] at h` rewrites INSIDE m.primeFactors too -
+    ascribe the target with a typed have; (3) Nat.ModEq.prod needs an ascribed typed
+    have before the anonymous constructor.
+
+R16 CONTENT: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R16.lean - 2027 lines,
+0 sorry, blind-rename (217 renames, zero r15 leftovers) + 6 structural edits, anchors
+verified unique pre-edit. Headline NEW machinery:
+- parity_B_r16 - THE PARITY LAW: squarefree m = 1 mod 3, 3-free =>
+  #{q | m, q = 2 mod 3} is EVEN. Proof: filter/complement product split +
+  ModEq.prod + the card-even engine. This is the structural reason case B exists.
+- Witness pins sharpen: the B 3-adic witness q is now pinned q mod 60 in
+  {7,13,19,37,43,49} (strictly stronger than the old q mod 15 pin - it REPLACES
+  that premise in H2r16), and q mod 60 in {7,19,43} in the t = 2 mod 4 / card = 97
+  branch.
+- H2r16 gains both pins as new premises; H1r16 unchanged (A' has no new 3-adic
+  content - honest, stated in header); wire derives all three in situ
+  (gex60 / hparity / hw97).
+
+STATUS: R16 compile NOT yet launched (this turn ended on assembly + static checks:
+0 sorry, no probe-identifier leaks, wire anchors present). NEXT queue: (1) compile
+R16 behind the running jobs; (2) read R14 / R15-chain logs as they land (warning-
+profile diffs vs baseline); (3) stacked PR R8-R16; (4) R17 = the conditional v3
+layer: v3(5t+4) >= 3 iff c = 0 mod 3 (pre-checked t93, banked); (5) owner switched
+lanes to Erdos827...R1.H3.R1.H1 (new leaf, 1pt) - a254576 chain goes quiet.
