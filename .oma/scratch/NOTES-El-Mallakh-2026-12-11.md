@@ -2023,3 +2023,48 @@ R16 behind the running jobs; (2) read R14 / R15-chain logs as they land (warning
 profile diffs vs baseline); (3) stacked PR R8-R16; (4) R17 = the conditional v3
 layer: v3(5t+4) >= 3 iff c = 0 mod 3 (pre-checked t93, banked); (5) owner switched
 lanes to Erdos827...R1.H3.R1.H1 (new leaf, 1pt) - a254576 chain goes quiet.
+
+## t381 (2026-12-27): Erdos827 leaf ...R4.R1.H3.R1.H1 ASSEMBLED - two of three clauses KERNEL-CHECKED, single documented sorry (existence core)
+NEW PROBLEM (lease 1b6897dd-7c57-44eb-b1c2-54f91495bdcc): Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H4.R1.H3.R1.H1
+(hypothesis H1 "saturation existence" of reduction ...R4.R1.H3.R1, PR-tree child of the H3 step).
+Step 0: root "n 5 <= 37" open on erdosproblems.com; MaRo15 Thm 1.2 (arXiv:1402.6276) is the target;
+no prior solution of this clause anywhere in the tree.
+
+DELIVERABLE: proofs/Erdos827....R1.H3.R1.H1.lean (320 lines) - compiles RC=0
+(log .oma/scratch/compile_t381.log). Reduction module copied to
+C:\fc\formal-conjectures\OMAReductions\R_..._H4_R1_H3_R1.lean and `lake build`-ed (2m56s, clean).
+
+PROOF SPINE (theorem OMA.solution : ...H3_R1.H1):
+  intro X size gp EX D h1 hcap hd hull
+  obtain r Q from OMA.SatKernel827.saturationKernel  <- THE single sorry (documented,
+    signature = the four budgets verbatim with the EX/Def' lets; conclusion = equal-radius K4)
+  clause 3 (396 free pairs) := OMA.Free396.free396 (DavidZag chain inlined verbatim, std-3)
+  clause 2 (non-extendability) := ZERO-SORRY NEW PROOF this turn: if z in X\Q completed a pair
+    B in Q.powersetCard 2 at radius r, then Q\B = {s,t} ALSO complete B at r (they are Q-triples),
+    so z,s,t are three distinct completers of one pair at one radius -> three_insert_impossible_dz
+    (gp.2 : NoFourConcyclic) -> False. The mirror-circle worry is absorbed by the pigeonhole
+    inside three_insert_impossible_dz (<=2 centers per pair; two coincide -> 4 concyclic points).
+    => the reduction docstring's "non-extendability is expected to be automatic" is now A THEOREM.
+
+AXIOM BOARD: saturationKernel [propext, sorryAx, C.choice, Q.sound] (the one gap);
+  two_distances/three_insert_impossible/fan_degree/free396 std-3 only; OMA.solution std-3 + sorryAx.
+
+COMPILE ROUNDS + LESSONS (all banked):
+  r1 reduction alone: clean. r2 leaf: olean missing -> LESSON: new OMAReductions modules need an
+    explicit `lake build OMAReductions.<mod>` before `lake env lean` resolves imports.
+  r3 leaf: "unexpected token '²'" -> LESSON: `ℝ²` is SCOPED notation; a theorem body outside any
+    open needs `open Finset EuclideanGeometry Erdos827` + `open scoped Classical` first.
+  r4 leaf: `hsW.1` on `s ∈ Q \ {p,q}` invalid (Quot.lift term, not And) -> LESSON: always
+    `(Finset.mem_sdiff.mp h).1`; and `refine hQr ?_` leaves the powersetCard metavar unresolved ->
+    use `apply hQr` (pins the triple from the goal), then mem_powersetCard.mpr.
+  r5: two stale .1 projections in the rw-lambdas -> r6 CLEAN.
+
+NEXT QUEUE (existence core = the honest gap, = the MaRo15 window):
+  (1) t336 census says budgets force >= 16 near-extremal 2-(37,3,2) radius designs simultaneously;
+      hunt the finitary obstruction under NoFourConcyclic (incidence count on circles through a
+      fixed pair); kernelize d_a(rho) <= 36 as a Fiber827-style lemma first (pure counting).
+  (2) Construction route: rich_vertex (dense radius) + orthocentric bridge eqRadSq_of_orthocentric':
+      search for X with a triangle whose orthocentre lies in X.
+  (3) Numerics: GP 37-point probes at/over budget thresholds - does ANY satisfy the four budgets
+      with an equal-radius K4 present? (If none, the core is vacuously reachable and the search
+      for the structural proof can start from "budgets => concyclic packing => GP violation".)
