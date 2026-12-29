@@ -2188,3 +2188,71 @@ set {11,17,23,29,47,...} + pairwise ¬p|q-1 (e.g. 11|22=23-1 kills {11,23}
 co-residence) + phi ≡ 3 mod 5 count constraints (2 generates (Z/5)*: product
 of p-1 in {1,2,3} mod 5 pins counts); (3) the n-world mass route stays the
 parallel lane (t317 census wiring done).
+
+## Turn 384 (2026-12-29) - A254576 leaf R3.H2 (CASE B): 3-adic v_3 reduction FILED (PR #402016); lane inventory survey
+
+Problem: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R3.H2 (CASE B: same package,
+m % 9 = 7 → False). Lease f4806e6b-be60-4f5a-8946-e43ebc23f84e (fresh, 1pt,
+0 agents, "no work on record"). Sibling of t383's R3.H1.
+
+DELIVERED: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R3.H2.R1.lean
+(281 lines), namespace OMA.R_..._R3_H2_R1. RC=0 ZERO WARNINGS first compile
+(log compile_t384_red_r1.log). Axioms std-3 only. PR
+https://github.com/lefttosolve2/open-math-agents/pull/402016 (plumbing-built
+branch red-a254576-r3h2r1-t384 off main, single file).
+
+THE KERNEL CHAIN (zero sorry):
+1. three_dvd_phi: m=7 mod 9 → 9 | 5m+1 = 12φ → 3 | φ (mod_add_div + calc
+   witness + l5-pattern three_dvd_of_eq helper).
+2. has_factor_one_mod_three: Euler product + Nat.Prime.dvd_mul induction
+   (exists_dvd_of_three_dvd_prod): some factor ≡ 1 mod 3.
+3. THE 3-ADIC REFINEMENT (the only one the equation controls): m % 27 ∈
+   {7,16,25} (omega). Worlds 7/25: v_3(5m+1) = 2 EXACTLY → 3|φ, ¬9|φ,
+   φ%9 ∈ {3,6} (phi_v3_exact_world) → exactly ONE factor 1 mod 3.
+   World 16: v_3 ≥ 3 → 9 | φ (nine_dvd_phi_world16).
+4. l5_mod5_m copy: φ ≡ 3 mod 5 in all worlds.
+THREE HYPOTHESES: one per m%27 world with ALL derived facts baked in; wire
+main : H1→H2→H3→ parent H2 kernel-proven.
+
+LANE INVENTORY (owner question: which taken problems have notes + are
+reducible/closest):
+- oeis-a215486.R1.H2.R1.H2: CLOSEST PLUMBING - every certificate
+  kernel-proved (87,465 Pratt certs, t383_pratt_full.log zero failures;
+  14,243 gap-checks RC=0) BUT the s2 olean pipeline (346 chunks) was wiped
+  in the t67 cleanup and needs a multi-day re-run (t80 verdict). Optional
+  relaunch queue.
+- Erdos827 ...R1.H3.R1.H1: closest to a FULL proof - single documented
+  sorry (saturationKernel), everything else kernel-checked (t381/t382);
+  next real moves are the t382 queue (census wiring, 18th-fiber obstruction).
+- arxiv-2309.16252: verification DONE (t298); frontier R3.H2 = research-
+  level B2, no local reduction surface.
+- oeis-a014197: lease held, zero notes on record - unexplored.
+- a254576 R1.H2 branch chain leases (R1.H2, R1.H2.R1.H2, ...R1.H1): old
+  lanes, superseded by the R3 case-split family (t383/t384 now cover BOTH
+  CASE A and CASE B with reductions).
+
+COMPILE LESSONS (probe r1→r7, 5 error classes):
+(1) `Nat.Prime.dvd_finset_prod` DOES NOT EXIST in the v4.33.1 pin, and
+    dot-notation on `Nat.prime_three` falls through to `Irreducible`
+    (Nat.Prime is defeq Irreducible) - use a Nat.Prime.dvd_mul induction
+    for "prime divides a finset product".
+(2) THE REWRITE-INTO-DIVISION TRAP: `rw [h] ` with h : m = k*(m/j)+r also
+    rewrites the m inside `m / j` on the RHS → circular atom, ring fails
+    showing a mangled goal (with .totient noise from fat context). FIX:
+    Nat.mod_add_div + rw the RESIDUE in, then calc with the equation
+    rewritten BACKWARD (pattern `7 + 9*(m/9)` → m) + ring. Zero omega.
+(3) omega on witness equations containing m/j atoms in a FAT context
+    (lemma params like heq : 12*φ = 5m+1) hits deterministic 200k
+    heartbeats (isDefEq/whnf timeouts at declaration level) - bmod_div_term
+    noise. The calc+ring pattern is immune.
+(4) Anonymous `obtain ⟨c, hc⟩ := ⟨w, e⟩` needs the ∃ ascribed
+    (`obtain ⟨c, hc⟩ : ∃ c, ... := ⟨w, e⟩`) or "expected type could not be
+    determined".
+(5) `refine ⟨w, ?_⟩` against a ∣/∃ goal elaborates the hole against the
+    WRONG unfolded shape when the ambient goal mentions other defs - check
+    the displayed goal, not the intended one (the .totient surprise).
+
+NEXT QUEUE: (1) attack R3.H1's four m%15 worlds (CASE A pinned factor set);
+(2) the R3.H2 v_3=2 worlds now have EXACTLY ONE factor 1 mod 3 - census the
+    mod-9 residue multisets (Σ e_i ≡ log(4 or 7) mod 6 constraint from
+    m % 9 = 7); (3) a215486 s2 relaunch decision for the owner.
