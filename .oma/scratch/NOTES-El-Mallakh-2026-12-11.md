@@ -2121,3 +2121,70 @@ COMPILE ROUNDS + LESSONS (all banked):
   before mem_sigma/mem_filter projections; (15) refine anonymous-constructor nesting must match
   the And-tree shape (⟨?_, ⟨?_, ?_⟩⟩ for A∧(B∧C)); (16) goals hiding under a def (fiberOf...fst)
   need a `show` to iota-reduce before rw fires.
+
+## Turn 383 (2026-12-29) - A254576 leaf R3.H1 (CASE A): reduction to 4 residue worlds, m%9=1 branch KERNEL-KILLED
+
+Problem: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R3.H1 (step H1 of R3 = CASE A:
+12*phi(m)=5m+1, m odd squarefree, 3,5∤m, ω(m)≥96, m%96=19, no-factor-1-mod-5,
+pairwise L1, m%9=1 ∨ m%9=4 → False). Lease 211b9fde-2044-415c-91a9-4a426ecd0ba6
+(fresh; 1pt, 0 teammates). Prior work: @RodimusGPT handed back "too hard", left
+the m%9=1 mod-9 kill as a DONE hand-note and the size-attack dead end.
+
+DELIVERED: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R3.H1.R1.lean
+(285 lines), namespace OMA.R_..._R3_H1_R1. Compiles RC=0 ZERO WARNINGS FIRST
+TRY (log compile_t383_red_r1.log, 0 bytes). Axiom profile: std-3 only
+(main + caseA1_kill: propext, Classical.choice, Quot.sound).
+
+THE KERNEL CHAIN (new, all zero-sorry):
+1. m % 3 = 1 from the equation (m_mod_three, l6_m_mod_12 pattern).
+2. twelve_phi_mod9 / not_three_dvd_phi: v_3(5m+1) = 1 in CASE A (m≡1: 5m+1≡6
+   mod 9; m≡4: ≡3 mod 9), v_3(12)=1, so v_3(phi(m))=0 - 3 NEVER divides phi.
+   (l5-pattern: explicit mod_add_div decomposition + omega key; raw omega on
+   equation-derived congruences FAILS - see lessons.)
+3. factors_two_mod_three: phi = prod (p-1) (phi_eq_prod_pred copy); p ≡ 1 mod 3
+   would give 3 | p-1 | phi via Finset.dvd_prod_of_mem. p ≠ 3 (¬3|m), so every
+   factor is 2 mod 3.
+4. prod_mod_three_of_all_one (new Finset induction lemma: Nat.mul_mod + omega
+   keys): phi ≡ 1 mod 3 in CASE A (phi_mod_three_eq_one_caseA).
+5. caseA1_kill: m ≡ 1 mod 9 forces phi ≡ 2 mod 3, contradicting (4). THE
+   m%9=1 BRANCH IS CLOSED - RodimusGPT's DONE note, now a theorem.
+6. m_mod_fifteen: m%3=1 + 5∤m => m%15 ∈ {1,4,7,13} (one omega, CRT fragment).
+
+THE FOUR HYPOTHESES H1..H4: the m%9=4 core, one per m%15=j world, each carrying
+the FULL parent premise set PLUS the two derived CASE A facts (factors 2 mod 3;
+phi ≡ 3 mod 5, l5_mod5_m copy). Wire main : H1→H2→H3→H4→ parent H1 kernel-proven
+(unfold parent H1; A1 branch -> caseA1_kill; A4 branch -> omega CRT split).
+
+STATUS: the wall is unchanged (global product identity at ω≥96; census 482k+
+zero survivors). CASE A's factor world is now sharply pinned: primes 2 mod 3,
+not 1 mod 5, not 3 => factors in {11,17,23,29,47,53,59,83,89,107,113,...}.
+Pre-check: zero solutions of 12*phi(m)=5m+1 up to 2e7 (phi sieve). The 4 worlds
+are pairwise CRT-compatible with all known local gates; this reduction
+PARALLELIZES, does not dissolve.
+
+PYTHON PRE-CHECKS: phi-sieve to 2e7, zero equation solutions; residue claims
+checked by hand (v_3, mod-9 map, CRT m≡211 mod 288 for the 19/4 pair).
+
+COMPILE LESSONS (probe r1 -> r2, 3 error classes):
+(1) `decide` on a goal with free variables (Finset.prod ∅ g with g a free
+    binder) - use `simp` (prod_empty);
+(2) rw chains ending in a literal identity ((1*1)%3=1) close by rfl - a
+    trailing `decide` then hits "No goals to be solved";
+(3) omega CANNOT derive congruences FROM equations with coefficients
+    (12*phi=5m+1 => m%3=1): bmod_div_term counterexample noise. The parent's
+    l5/l6 pattern is mandatory: e1 decomposition (mod_add_div, by omega),
+    h1 = (lhs)%n pinned by rewriting, hz = divisor-term %n = 0 via
+    Nat.mod_eq_zero_of_dvd, rw [Nat.add_mod, hz, Nat.zero_add, Nat.mod_mod],
+    then a bounded omega key. omega DOES close direct residue computations
+    ((5m+1)%9=6 from m%9=1) and CRT disjunctions.
+(4) Tooling: python tool writes from sandbox cwd (sibling of open-math-agents)
+    - re-confirmed; lake env lean needs the absolute path; run from
+    C:\fc\formal-conjectures. New OMAReductions module R_..._R3 copied into
+    the FCF tree + `lake build OMAReductions.R_..._R3` first (9.1s).
+
+NEXT QUEUE: (1) submit the reduction as a PR on lefttosolve2/open-math-agents
+(gh auth check - push may be blocked); (2) attack the m%9=4 worlds: the factor
+set {11,17,23,29,47,...} + pairwise ¬p|q-1 (e.g. 11|22=23-1 kills {11,23}
+co-residence) + phi ≡ 3 mod 5 count constraints (2 generates (Z/5)*: product
+of p-1 in {1,2,3} mod 5 pins counts); (3) the n-world mass route stays the
+parallel lane (t317 census wiring done).
