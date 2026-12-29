@@ -2068,3 +2068,56 @@ NEXT QUEUE (existence core = the honest gap, = the MaRo15 window):
   (3) Numerics: GP 37-point probes at/over budget thresholds - does ANY satisfy the four budgets
       with an equal-radius K4 present? (If none, the core is vacuously reachable and the search
       for the structural proof can start from "budgets => concyclic packing => GP violation".)
+
+## t382 (2026-12-29): pair-pencil module KERNEL-CLEAN (RC=0, 0 warn) - the root constant 34 = the GP cap 2*17, theorem-proved
+DELIVERABLE: unsloth-tmp/pairpencil827_t382.lean (606 lines, 24 declarations, ZERO sorry in code) -
+namespace OMA.PairPencil827, compiles clean via `lake env lean` from C:\fc\formal-conjectures
+(log .oma/scratch/compile_t382_probe_r5.log; r1-r4 error logs kept as evidence).
+
+WHAT IT PROVES (the t336 follow-up (2) incidence count, fully kernelled):
+- Part 0 (splice, @DavidZag/t333 lineage): two_distances_dz, no_four_on_circle, pair_radius_fiber
+  (<=2 completers of a pair at one radius; three would be four concyclic points).
+- Part 1: radius_unique_at_insert + radius_unique - LINEAGE COPY from
+  R_Erdos827_erdos_827_variants_n_five_le_R2.lean (private there): a 3-point set carries at
+  most one radius. Corollaries: fiber_disjoint (fibers at distinct radii disjoint),
+  fullFibers_radius_unique (each full fiber has a unique radius).
+- Part 2: fullFibers X a b = the 2-subsets {c,c'} of X\{a,b} completing {a,b} at one common
+  radius. fullFibers_disjoint (shared point -> three completers at one radius -> 4 concyclic);
+  **fullFibers_card_le_17**: disjoint full fibers pack two-at-a-time into 35 points -> <=17
+  per pair (sigma/injOn counting; the odd-card parity is exactly why 34, not 35).
+- Part 3: defCount X B = the root statement's Def'-term count for pair B. **defCount_le_34**:
+  the map (T,U) -> (third-point fiber, ordering slot) is INJECTIVE from counted pairs into
+  fullFibers.sigma id, so count <= 2*17 = 34: the Nat subtraction `34 - count` in the root
+  H1/H2 statements NEVER TRUNCATES under general position. Corollaries: census_identity
+  (sum counts + sum Def'-terms = 666*34 exactly), def'_le_22644 (Def' <= 22644 unconditionally).
+  thirdPoint/eq_insert_thirdPoint: T = insert (thirdPoint B T) B for B subset T, |T|=3,|B|=2.
+
+STATUS vs the leaf (...R1.H3.R1.H1, lease 1b6897dd): the per-pair cap (17) vs the t336 census
+demand (>=16 near-extremal designs) still leaves the narrow window (16,17) open - the cap alone
+does NOT close saturationKernel. But every Def'-term is now pinned: no truncation, exact census,
+Def' <= 22644 - the budgets can be manipulated as EQUALITIES now. NEXT: (a) upgrade "near-extremal"
+to "full fiber at every pair" via EX-budget convexity slack (per-radius cap 31968, t338);
+(b) cross-pair obstruction forcing an 18th fiber (per-pair budget exhausted at 34 of 35 points);
+(c) wire defCount_le_34/census_identity into the leaf's budget arithmetic.
+
+COMPILE ROUNDS + LESSONS (all banked):
+- r1 (23 err): (1) Lean4 section variables auto-include ONLY when they occur in the statement -
+  proof-only uses need `include`/`omit`; (2) `include` is STICKY for all later declarations in
+  the section (poisoned mem_P/notMem_pair/fullFibers_card with extra args) - pair with `omit`;
+  (3) `include` after a docstring = parse error ("expected 'lemma'") - put it ABOVE the docstring;
+  (4) `fun _ => ·` in argument position breaks parsing (swallows the next `.image`); use
+  `fun s => s`; (5) newline-then-`.filter` parses as function application - use explicit
+  `Finset.filter p s` or keep dot-chains on one line; (6) `({a, b} ⊆ ·)` with un-ascribed {a,b}
+  = ambiguous HasSubset failure - ascribe `({a, b} : Finset ℝ²)`; (7) Finset.card_sdiff takes NO
+  subset argument here ((s\t).card = s.card - (t∩s).card; use inter_eq_left.mpr hB);
+  (8) ExistsUnique.choose_spec is a CONJUNCTION (.1 = membership) and ExistsUnique.unique takes
+  TWO membership proofs (h.unique hx hz : x = z); (9) nsmul_eq_mul on Nat leaves a Nat.cast -
+  append Nat.cast_id; (10) noncomputable section needs its own `end` before `end <namespace>`.
+- r2 (7 err): (11) rcases-with-rfl on `y = z` SUBSTITUTES z OUT of the context - later bullets
+  lose z/w/w'; prove pair-membership via insert_subset_iff instead; (12) rw side-condition goals
+  from chained card_insert rewrites arrive in REVERSE order - pre-prove the notMem facts as
+  separate haves and pass them explicitly; (13) Finset.disjoint_left's binder is strict-implicit
+  (⦃a⦄): use `hd hx'` (NOT `hd x hx'`); (14) Set-membership hp needs `rw [Finset.mem_coe]`
+  before mem_sigma/mem_filter projections; (15) refine anonymous-constructor nesting must match
+  the And-tree shape (⟨?_, ⟨?_, ?_⟩⟩ for A∧(B∧C)); (16) goals hiding under a def (fiberOf...fst)
+  need a `show` to iota-reduce before rw fires.
