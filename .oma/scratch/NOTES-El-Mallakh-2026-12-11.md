@@ -2256,3 +2256,45 @@ NEXT QUEUE: (1) attack R3.H1's four m%15 worlds (CASE A pinned factor set);
 (2) the R3.H2 v_3=2 worlds now have EXACTLY ONE factor 1 mod 3 - census the
     mod-9 residue multisets (Σ e_i ≡ log(4 or 7) mod 6 constraint from
     m % 9 = 7); (3) a215486 s2 relaunch decision for the owner.
+
+## Turn 385 (2026-12-29) - A014197 (Carmichael) lane: 504-club reduction FILED for R1.H2.R1.H2; clean world KERNEL-CLOSED
+
+Owner ask: "oeis-a014197". Lane state: root 35pt (reported-solved-elsewhere under review, not
+given; old root lease fef3a38e left held), R1 (loopstudioapp #66456) = uniqueness switches force
+1806^2 | x; H2 (17pt, hafidh561 split #131958): switch primes (16 listed, p-1 {2,3,7,43}-supported)
+all at-least-squared -> partner exists. Child R1.H2.R1.H1 PROVED (p exactly-once -> y=(p-1)x/p,
+@dogaozden mechanism). Open grandchild R1.H2.R1.H2 (8pt) taken: lease a71c14d7-18de-46c6-8427-90f0375d4dd7.
+
+DELIVERED: reductions/oeis-a014197.R1.H2.R1.H2.R1.lean (169 lines), namespace
+OMA.R_oeis_a014197_R1_H2_R1_H2_R1. RC=0 ZERO WARNINGS (logs r1-r5). Axioms std-3 only.
+
+THE 504 CLUB (kernel-proved): phi(1764) = phi(19*29) = phi(3*7*43) = 504 (the 903 identity is a
+docstring curiosity). CLEAN WORLD KILLED: 27,343,19,29 never divide x -> x = 1764*m with m
+42-,19-,29-free -> y = 551*m: phi(y) = 18*28*phi(m) = 504*phi(m) = phi(1764)*phi(m) = phi(x),
+y != x (551 != 1764, m > 0). clean_world + partner_551, zero sorry.
+
+TWO HYPOTHESES (exhaustive classical split, wire kernel-proven):
+- H1: deep world 27 | x or 343 | x.
+- H2: gated world v_3 = v_7 = 2 exactly and 19 | x or 29 | x (gate forces squared in-context).
+
+NUMERIC PROBE (phi-sieve to 1.2e7): partners abundant - 71..121 per representative x =
+2^2*3^b*7^c*43^d (b,c in {2,3}, d in {1,2}). Verified phi-exact block swaps from the fiber data:
+2^2*3^2*7^2 <-> 19*29 (504); 2^2*3^2*7^2*43^2 <-> 127*173*43 (910224); 2^2*3^3*7^2*43 <->
+19*29*127 (63504). The wall is UNIFORMITY across (v_3,v_7,v_43,w), not existence.
+
+COMPILE LESSONS (r1-r5): (1) curl of raw.githubusercontent %2F URL wrote a 0-BYTE file silently -
+lake build "succeeded" on the empty module; ALWAYS wc -c a downloaded module before building
+(fixed by writing the file from the transcript copy). (2) obtain/rcases CONSUMES the source
+hypothesis - a later `clear` of it fails "unknown identifier". (3) Fat context with the 16-prime
+List-membership gate hgate breaks omega/ring (deterministic 200k AND 800k heartbeats) - extract
+heavy branches into standalone lemmas with slim contexts + `clear` (t79 lesson, now with a
+List-hypothesis instance). (4) edit_file old_string matching INSIDE a `/--` docstring leaves a
+stray `/` that opens `/-` - unterminated comment; match docstring edits from the `/`.
+(5) API pin facts: Nat.totient_mul (Coprime m n -> (m*n).totient = ...); Nat.Prime.coprime_iff_not_dvd;
+Nat.Coprime.pow_left; Nat.coprime_mul_iff_left (NOT Coprime.mul_right - that combines the RIGHT args);
+tiny decide for phi(4,9,19,29,49) + multiplicativity chains beat any big-filter decide.
+
+NEXT QUEUE: (1) attack the deep world (27|x or 343|x): the fiber data suggests per-(v_3,v_7)
+swap families; (2) the gated world: 19|x -> 19^2|x - try the 2^2*3^2*7^2*43^2 <-> 127*173*43
+swap when 127,173 free, else deeper; (3) owner: relaunch a215486 s2? (4) watch the root's
+solved-elsewhere report.
