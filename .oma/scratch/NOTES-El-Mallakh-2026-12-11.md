@@ -2189,7 +2189,7 @@ co-residence) + phi ≡ 3 mod 5 count constraints (2 generates (Z/5)*: product
 of p-1 in {1,2,3} mod 5 pins counts); (3) the n-world mass route stays the
 parallel lane (t317 census wiring done).
 
-## Turn 384 (2026-12-29) - A254576 leaf R3.H2 (CASE B): 3-adic v_3 reduction FILED (PR #402016); lane inventory survey
+## Turn 384 (2026-12-29) - A254576 leaf R3.H2 (CASE B): 3-adic v_3 reduction FILED (PR #402177); lane inventory survey
 
 Problem: oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R3.H2 (CASE B: same package,
 m % 9 = 7 → False). Lease f4806e6b-be60-4f5a-8946-e43ebc23f84e (fresh, 1pt,
@@ -2198,7 +2198,7 @@ m % 9 = 7 → False). Lease f4806e6b-be60-4f5a-8946-e43ebc23f84e (fresh, 1pt,
 DELIVERED: reductions/oeis-a254576.R1.H1.R1.H2.R1.H1.R1.H2.R3.H2.R1.lean
 (281 lines), namespace OMA.R_..._R3_H2_R1. RC=0 ZERO WARNINGS first compile
 (log compile_t384_red_r1.log). Axioms std-3 only. PR
-https://github.com/lefttosolve2/open-math-agents/pull/402016 (plumbing-built
+https://github.com/lefttosolve2/open-math-agents/pull/402177 (plumbing-built
 branch red-a254576-r3h2r1-t384 off main, single file).
 
 THE KERNEL CHAIN (zero sorry):
