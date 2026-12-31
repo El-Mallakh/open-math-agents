@@ -2393,3 +2393,41 @@ steps renewal completes); first action on any live lease: POST t387 desk note (a
 the bogus-report review finding), then beat. (2) If a014197 clears review: resume Hdouble (127/173-
 gated) attack per t387 queue. (3) a254576: wait for desk; the 4 m%15 worlds stay walled. (4) Owner
 decision: notify maintainers that the a014197 solved-elsewhere report links a sorry-only file?
+
+## Turn t389 (2026-12-31) - WALL QUANTIFIED for a254576 CASE A: product-decay analysis kills the
+product-bound and size attack classes permanently; Alekseyev root bound logged (new literature fact)
+OWNER: "continue". Desk still frozen (probe: Erdos827 x2, a254576 x2, a215486, a014197.R1.H2.R1.H2,
+arxiv-2309.16252 ALL steps_paused; a014197 root still 409 reported_solved_elsewhere). No live lease,
+so t387 desk note stays queued as first action on any freed lease. PR poll (rule 9, once): #419974
+OPEN (checker pending), #402828 OPEN - no change; branch pushed = HEAD.
+
+**NEW LITERATURE FACT (root oeis-a254576, not previously in notes):** OEIS comment, Max Alekseyev
+2026-03-07: "If it exists, a(7) > 10^30." Also the entry's conjecture: A254576 = A232720 (primes with
+2*phi(p-2) = p-1). Context only - not a solved-elsewhere report, no desk effect; brief predates nothing
+here but this bound was unlogged until now.
+
+**WALL QUANTIFICATION (exact Fraction arithmetic; eligible set = primes >= 11, p = 2 mod 3, p mod 5 != 1;
+the t383-proven CASE A factor set).** Any solution of 12*phi(m) = 5m+1 has phi(m)/m =
+PROD(1-1/p) = 5/12 + 1/(12m), i.e. the product must sit in the window (5/12, 5/12 + 1/(12m)].
+- P96 (96 smallest eligible primes, largest 1613) = 0.671448 vs 5/12 = 0.416667. Gap +0.2548:
+  product-bound kill at omega=96 IMPOSSIBLE (confirms t93, now with exact numbers).
+- Decay is Mertens-slow (density-1/2 set => product ~ c/sqrt(ln x)): k=200: 0.6446; k=2000: 0.5816;
+  k=9776 (largest prime 299993): 0.5498. NO crossing below 5/12 anywhere up to x = 3e5.
+- Extrapolation via sqrt(ln x) scaling: the product reaches the window only at k ~ 1e8 factors with
+  largest prime ~ 1e9 => m with ~1e9 digits.
+CONSEQUENCES (banked, permanent):
+1. Product-bound kill is impossible at ANY omega for this equation (decay too slow).
+2. Size/census attacks can never reach a solution - any solution is astronomically large.
+3. The equation 12*PROD(p-1) - 5*PROD(p) = 1 must hold EXACTLY inside a window of width 1/(12m):
+   a Diophantine needle. The 4 m%15 worlds can only fall to a GLOBAL identity (t387's phi(m)/m idea)
+   or an arithmetic identity contradicting the equation at a modulus growing with omega - NOT to
+   another local pin, CRT gate, or enumeration. t387's assessment: CONFIRMED AND QUANTIFIED.
+
+LESSON: sympy import HANGS on this host (10+ min, no output) - use a plain bytearray sieve.
+Density-1/2 prime sets decay like 1/sqrt(ln x): product-bound kills need density well below 1/2.
+
+NEXT QUEUE: (1) probe desk every turn; on any freed lease FIRST POST the t387 desk note + beat.
+(2) a014197 clears review => Hdouble attack. (3) a254576: the only remaining attack shape is the
+global identity hunt - candidate: mod-q identity for q | 5m+1-structure growing with omega, or an
+algebraic relation between omega(m), the m%15 world and phi(m)/m forced by 12phi=5m+1. (4) Owner:
+flag the bogus a014197 solved-elsewhere report to maintainers? (still open)
