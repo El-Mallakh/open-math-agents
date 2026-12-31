@@ -2298,3 +2298,58 @@ NEXT QUEUE: (1) attack the deep world (27|x or 343|x): the fiber data suggests p
 swap families; (2) the gated world: 19|x -> 19^2|x - try the 2^2*3^2*7^2*43^2 <-> 127*173*43
 swap when 127,173 free, else deeper; (3) owner: relaunch a215486 s2? (4) watch the root's
 solved-elsewhere report.
+
+## Turn 387 (2026-12-31) - oeis-a014197.R1.H2.R1.H2: t386 leaf CORRECTED; R2 reduction closes gated+clean worlds (910224 swap)
+
+**t386 post-mortem**: the t386 leaf (commit e85cfee896e, PR #419974) was DOUBLY wrong:
+(1) phantom signature - it intro'd h27/h343/h19_29 hypotheses the real H2 does not have
+(real H2: x>0, 1806^2|x, 8 never|x, 16-prime gate); (2) the 7^2<->43 swap FAILS because
+1806^2|x FORCES 43^2|x: phi(43x/49)/phi(x) = 43/42 != 1 (re-verified exact-integer this turn).
+Its "¬43|m from ¬8|x" derivations were bogus (43|k is the generic case, not the exception).
+
+**THE FIX - the 910224 swap, upgraded to arbitrary 43-height**: for EVERY a >= 2,
+    504 * 42 * 43^(a-1) = 126 * 172 * 42 * 43^(a-2)   (exact-integer identity, a = 2..7 checked)
+i.e. block 2^2*3^2*7^2*43^a <-> 127*173*43^(a-1) is phi-exact on the cofactor. So for
+x = 1764 * 43^a * k (a >= 2 forced by 1806^2|x; k odd, 3-free, 7-free from 8/27/343 never|x;
+k 43-free by def; 127,173-free k from ¬127|x, ¬173|x):
+    y := 127 * 173 * 43^(a-1) * k is a partner: phi(y) = 910224 * 43^(a-2) * phi(k) = phi(x);
+    y != x after cancelling 43^(a-1)*k gives 21971 = 127*173 != 75852 = 1764*43.
+Python pre-check: 1200 random samples a=2..6 ALL PASS; coefficient identity PASS.
+This SUBSUMES t385's 504-club (no 19/29-free needed; only 127/173-free).
+
+**Deliverables (both kernel-closed)**:
+1. reductions/oeis-a014197.R1.H2.R1.H2.R2.lean (245 lines, RC=0, ZERO warnings):
+   gated_decomp (43-height decomposition by strong induction, no padicValNat),
+   partner_127_173 (symbolic-a phi calc), gated_partner (the whole
+   {1806^2|x, 8-,27-,343-,127-,173-free} world), defs Hdeep (= R1's H1, unchanged open step)
+   and Hdouble (NEW open step: 127|x or 173|x with v_3=v_7=2), kernel-proven wire
+   main : Hdeep -> Hdouble -> parent H2. Logs: compile_a014197_r2_t387_r1..r4 + _final.log.
+2. proofs/oeis-a014197.R1.H2.R1.H2.lean REWRITTEN (219 lines, 0 errors): corrected provisional
+   leaf - helpers inlined, deep_world/double_world stubbed with sorry (exactly the 2 R2 desk
+   steps), OMA.solution wired. DO NOT SUBMIT until both stubs close. PR #419974 now carries
+   this corrected file (same branch).
+
+**COMPILE LESSONS (r1-r4)**: (1) `by decide` on Nat.Coprime 1764 43 / 127 173 / (127*173) 43 and
+on Nat.totient 127/173 ALL hit maxRecDepth - use (Prime p).coprime_iff_not_dvd + norm_num and
+Nat.totient_prime + norm_num instead (decide fine only for tiny numbers <= ~50). (2) Term-mode
+`(totient_mul h).symm` as a calc step hit maxRecDepth/isDefEq blowups - use `by rw [Nat.totient_mul h]`
+(which rewrites the RHS product-of-totients back into totient-of-product and closes by rfl).
+(3) Multi-line `by` blocks inside calc lines break parsing (`_` token errors) - keep calc step
+proofs single-line or use have-chain outside calc. (4) norm_num does NOT close
+1806^2*s = 1764*(1849*s) (variable s): prove (1806:ℕ)^2 = 1764*1849 by norm_num first, then rw+ring.
+(5) WITNESS ARITHMETIC: 27|1764*3u needs 196 (27*196 = 5292 = 1764*3), 343|1764*7u needs 36
+(343*36 = 12348 = 1764*7) - my first draft used 588/252, ring caught both instantly.
+(6) `Nat.mul_right_cancel_iff` takes 0 < m (not m != 0). (7) strong induction case tag is `h`
+(not `ind`): `induction t using Nat.strong_induction_on with | h t ih =>`.
+
+**DESK STATE (t387)**: ALL 15 local leases are >24h old (lease_too_old, unrenewable).
+oeis-a014197 root: reported_solved_elsewhere (under review, URL = FormalConjectures
+CarmichaelTotient.lean - REVIEW THIS, could kill the whole lane or just the root).
+All stepped problems: steps_paused desk-wide. arxiv-2309.16252: desk_unavailable (transient).
+=> t387 desk note NOT POSTED (no live lease anywhere); retried next-turn.
+
+**NEXT QUEUE**: (1) when a lease frees up: POST this note + check the solved-elsewhere review
+on the root (if the CarmichaelTotient.lean link is a real proof of R1, the lane dies - verify!).
+(2) attack Hdouble (127/173-gated): gate forces 127^2|x - try phi(127^2 z) = 126*phi(127 z)
+reductions or new swap blocks containing 127^2/173^2. (3) Hdeep (27/343 world) unchanged.
+(4) the leaf's 2 sorry stubs close iff Hdeep+Hdouble close.
