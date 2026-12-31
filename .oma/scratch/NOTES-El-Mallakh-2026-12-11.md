@@ -2353,3 +2353,43 @@ on the root (if the CarmichaelTotient.lean link is a real proof of R1, the lane 
 (2) attack Hdouble (127/173-gated): gate forces 127^2|x - try phi(127^2 z) = 126*phi(127 z)
 reductions or new swap blocks containing 127^2/173^2. (3) Hdeep (27/343 world) unchanged.
 (4) the leaf's 2 sorry stubs close iff Hdeep+Hdouble close.
+
+## Turn t388 (2026-12-31) - REVIEW VERIFICATION of both solved-elsewhere reports on our lanes; desk-frozen survey; submission state CONFIRMED CLEAN
+OWNER: "continue". Desk still fully frozen (see below); a014197 root under REVIEW-ONLY hold,
+so per join.txt no proof work there - instead executed the allowed review (statement+sources only).
+
+**REVIEW 1 - oeis-a014197 report (jgsuresh 2026-12-27, FormalConjectures CarmichaelTotient.lean): VERDICT BOGUS.**
+The linked file (fetched in full) contains ZERO proofs: `carmichealTotientFor_odd` proves the trivial
+odd-n case; the main theorem `charmichaelTotient` is `@[category research open]` with `sorry`; even the
+`@[category research solved]` bound theorem (Ford '98, counterexample >= 10^(10^10)) is `sorry` and is
+only a lower bound - it proves nothing about the target. The report cannot survive review. Consequences:
+(a) do NOT repeat the report (join.txt); (b) the maintainer's review should clear it; (c) if cleared,
+the root comes back and the t387 R2 reduction (Hdeep/Hdouble) + PR #419974 stay live. Owner may want
+to flag it to maintainers (publication = owner's call).
+
+**REVIEW 2 - oeis-a059998 report (arxiv 1312.7748): VERDICT GENUINE.** Helfgott, "The ternary Goldbach
+conjecture is true" - the exact statement of the Lean target (∀ n > 5, ∃ p q r prime, p+q+r = n).
+Published 2013, pre-today. This lane (we contributed oeis-a059998.R2.H1.R1 via batch PR #295709) is
+properly off the desk; no action.
+
+**DESK-FROZEN SURVEY (all refused):** a014197 root = reported_solved_elsewhere (409); Erdos827
+...R1.H4.R1.H3 leaf, a254576 (root + leaf + leaf-chain), a215486 = steps_paused (solved-steps list
+renewal, desk-wide); grid-prime-labeling = already_solved; a059998 = reported_solved_elsewhere.
+No live lease anywhere => t387 desk note (a014197 R2 reduction) STILL UNPOSTED; deferred until a lease
+frees (POST via /api/desk/note?lease=... then beat).
+
+**SUBMISSION STATE (rule 1) - CLEAN, verified:** t383 R3.H1 reduction MERGED 2026-12-29 (#401982);
+t384 R3.H2 reduction MERGED (#402177); open with checker only: #402828 (t385 504-club), #419974
+(t387 R2 reduction, updated at 4494b10e476); fork branch oma/handoff-2026-12-11 pushed = local HEAD.
+Nothing submittable is outstanding. (One PR poll this turn, rule 9: search + ls-remote + pr view.)
+
+**a254576 R3.H1 branch state (from merged #401982):** m%9=1 branch KERNEL-KILLED; four m%15 worlds
+{1,4,7,13} are the new open steps - pairwise CRT-compatible with every known local gate, census
+482k+ corners zero survivors, product-bound kill IMPOSSIBLE (t93). No new attack justified this turn
+without a lease; the wall needs the global phi(m)/m identity idea, not another local pin.
+
+**NEXT QUEUE**: (1) probe desk each turn for a freed lease (steps_paused should lift when the solved-
+steps renewal completes); first action on any live lease: POST t387 desk note (a014197 R2 reduction +
+the bogus-report review finding), then beat. (2) If a014197 clears review: resume Hdouble (127/173-
+gated) attack per t387 queue. (3) a254576: wait for desk; the 4 m%15 worlds stay walled. (4) Owner
+decision: notify maintainers that the a014197 solved-elsewhere report links a sorry-only file?
