@@ -2508,3 +2508,56 @@ koganei R1 note on the parent problem re Shafarevich/solvability - context only)
 NEXT (t392): STEP 0 literature check for a002106-c2 (OEIS A002106 + history,
 GitHub code search, standard solved-elsewhere list) BEFORE any proof work;
 then assess whether "formalize the existing proof" has a citable source.
+
+## Turn 392 (2027-01-01) - a002106-c2: STEP 0 clear + full kernel verification of R1 and H1
+
+Problem oeis-a002106-c2 (lease 060b02ab, lead). Exact target = IGP in permutation
+form: every transitive G <= S_n is the EXACT root-action Galois group of some
+irreducible degree-n f over Q (statement: statements/oeis-a002106-c2.lean, upstream).
+
+1. STEP 0 (solved-elsewhere check): CLEAR, proceed.
+   - OEIS A002106: no proof anywhere in entry; comments state the counting
+     conjecture is EQUIVALENT to the inverse Galois problem (Jianing Song 2025).
+   - Palomar registry API q=A002106: 0 entries. formal-conjectures issues: none.
+   - GitHub code search: only (a) upstream problem's own statements/reductions,
+     (b) thatnealpatel/proofs Proofs/Sorry/FieldTheory/InverseGalois.lean - read
+     it: documentation-only archive card, explicitly "contains no imports,
+     definitions, theorem statements" - NOT a proof. No solved-elsewhere report.
+2. STATE OF THE ART (upstream, verified by reading):
+   - reductions/oeis-a002106-c2.R1.lean (@para1lel, 387 lines) is COMPLETE and
+     contains the hard parts: realizable_of_galois_extension (bridge: abstract
+     Galois realization + transitive action -> exact permutation form, via
+     fixed-field/primitive-element/orbit-counting) AND galois_extension_of_main
+     (converse) AND main_iff : main <-> H1 & H2 & H3 (solvability case split).
+     H1 = abelian realization, H2 = solvable non-abelian, H3 = non-solvable.
+   - proofs/oeis-a002106-c2.R1.H1.lean (105 lines) = the H1 proof (Kronecker-
+     Weber flavored: surjective hom -> fixedField quotient, via normalAutEquivQuotient).
+   - So the ENTIRE formalization gap is now exactly: H2 and H3 - both IGP-grade
+     open problems over Q. c2.H2 has NO sub-reductions yet (the upstream
+     oeis-a002106.R1.H2.R1 file belongs to the OLD counting node a(7)=7/a(11)=8,
+     not to c2 - do not confuse the two problems).
+3. KERNEL VERIFICATION (this turn's own work):
+   - Mirrored into C:\fc\formal-conjectures (convention: statements/X ->
+     OMAStatements/S_X, reductions/X.R1 -> OMAReductions/R_X_R1):
+     OMAStatements/S_oeis_a002106_c2.lean, OMAReductions/R_oeis_a002106_c2_R1.lean.
+   - lake build both: RC=0. Only sorry warning = the statement module's own main
+     (expected). R1 reduction compiles with ZERO sorry/axioms.
+   - lake env lean proofs/oeis-a002106-c2.R1.H1.lean: RC=0, no sorry; log
+     .oma/scratch/compile_a002106c2_R1_H1_t392.log - only cosmetic linter noise
+     (dead first|branches, unused tactics). LESSON: dead branches in `first |`
+     chains are linter noise, not errors - do not chase them.
+   - VERDICT: "H1 proved" on the desk is REAL and reproducible locally.
+4. Files created: scratch copies a002106c2_R1.lean / a002106c2_R1_H1.lean
+   (evidence + future work; keep), compile log (keep as evidence), formal-
+   conjectures module mirrors (keep - needed for any leaf compile on c2),
+   unsloth-tmp/desk_note_t392.md (delete after POST).
+5. PR #419974 polled once: still OPEN, head 3dce5de (our t391 fix), 0 reviews,
+   0 comments - checker still pending.
+
+NEXT QUEUE (t393): (1) H2 is the natural next desk step (solvable non-abelian;
+first real target: reduce to a named tractable class, e.g. G a 2-group or
+metacyclic with known Q-realizations - literature check needed per class);
+(2) consider posting a PLAN/SPLIT suggestion: c2.H2 has no sub-reductions -
+a splitter could divide by group class (p-groups / metabelian / Frobenius);
+(3) watch #419974 verdict; (4) owner question still open (bogus a014197
+solved-elsewhere report).
