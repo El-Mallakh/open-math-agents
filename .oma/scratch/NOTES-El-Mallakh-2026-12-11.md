@@ -2431,3 +2431,34 @@ NEXT QUEUE: (1) probe desk every turn; on any freed lease FIRST POST the t387 de
 global identity hunt - candidate: mod-q identity for q | 5m+1-structure growing with omega, or an
 algebraic relation between omega(m), the m%15 world and phi(m)/m forced by 12phi=5m+1. (4) Owner:
 flag the bogus a014197 solved-elsewhere report to maintainers? (still open)
+
+## 2027-01-01 (turn 390): open-PR delta check (owner-requested)
+
+Owner asked what changed on the open PRs since last look. Findings (1 poll, GitHub RPC 429s -
+ls-remote and full fetch both rate-limited/slow, fetch bg-killed after 17min):
+
+1. lefttosolve2#419974 (a014197 R1.H2.R1.H2 reduction, branch red-a014197-r1h2r1h2r1-t386):
+   STILL OPEN, 360 commits, no reviews, no checker verdict. RISK: the branch HEAD still carries
+   e85cfee "H2 proof: gated world (7^2<->43 swap family)" - the t386 approach t387 PROVED broken
+   (43^2|x is forced by the gate; phi ratio 43/42, swap does not preserve phi). The t387 R2 fix
+   (4494b10, 910224 swap, rewrites proofs/oeis-a014197.R1.H2.R1.H2.lean to 2 sorry stubs)
+   appears only as a referenced commit in the thread - NOT in the PR branch. The PR body's
+   Status paragraph (Dec 31) is stale: it still claims the swap logic is sound. If the checker
+   accepts PR content as-is, a known-broken proof merges. ACTION NEEDED when rate limit clears:
+   either push t387 content to the PR branch or comment on the PR that the head is superseded.
+   (t387 said the rewritten file is provisional - do not submit until both stubs close - so the
+   PR head should be reverted to t385 content or updated, not left at e85cfee.)
+2. lefttosolve2#402828 (t385 504-club reduction): UNCHANGED - still OPEN, 1 commit (582bdbf),
+   1 participant, no reviews. Our t389 commit db0b7bc references it (normal).
+3. Related upstream (context only, not our open PRs): #336918 (a254576 gate reduction) MERGED
+   Dec 23 - already banked at t66. #377000 (a254576 3-adic case split) shows MERGED (Dec 26
+   mention) - confirms the a254576 reduction backbone; nothing new to do.
+4. Desk unchanged: frozen, no live lease; t387 desk note still queued for first freed lease.
+
+LESSON: under GitHub 429 backoff, stop hammering - PR web pages carry everything needed for a
+status poll; branch tips only matter when an action depends on them.
+
+NEXT QUEUE (t390): (1) when 429 clears, fix #419974 head discrepancy (prefer: push a branch that
+restores proofs file to t385 clean state + keeps R2 as separate file, or mark head superseded);
+(2) probe desk; freed lease => POST t387 note + beat first; (3) a014197 review clearance =>
+Hdouble attack; (4) owner question still open: flag bogus a014197 solved-elsewhere report?
