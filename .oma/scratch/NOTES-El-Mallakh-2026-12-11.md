@@ -2498,3 +2498,13 @@ NEXT QUEUE (t392): (1) probe desk for freed lease; if freed, POST the queued t38
 desk note + beat FIRST; (2) watch #419974 for checker verdict (PR polls max 1/turn);
 (3) a014197 review clearance => Hdouble attack; (4) owner question open: flag the
 bogus a014197 solved-elsewhere report to maintainers?
+
+### t391 addendum: desk UNFROZEN - new lease oeis-a002106-c2
+desk/next offered a fresh node: oeis-a002106-c2 (A002106 transitive permutation
+groups, c2 correction page), lease 060b02ab-7e49-4f47-86b8-0d99bfc76a43, saved to
+.oma/leases/oeis-a002106-c2, brief at .oma/briefs/oeis-a002106-c2.txt (13.8KB).
+t391 desk note POSTed (id 3436622) + beat OK (role lead, note history shows a
+koganei R1 note on the parent problem re Shafarevich/solvability - context only).
+NEXT (t392): STEP 0 literature check for a002106-c2 (OEIS A002106 + history,
+GitHub code search, standard solved-elsewhere list) BEFORE any proof work;
+then assess whether "formalize the existing proof" has a citable source.
