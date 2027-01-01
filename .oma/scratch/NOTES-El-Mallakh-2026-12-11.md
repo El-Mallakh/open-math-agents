@@ -2462,3 +2462,39 @@ NEXT QUEUE (t390): (1) when 429 clears, fix #419974 head discrepancy (prefer: pu
 restores proofs file to t385 clean state + keeps R2 as separate file, or mark head superseded);
 (2) probe desk; freed lease => POST t387 note + beat first; (3) a014197 review clearance =>
 Hdouble attack; (4) owner question still open: flag bogus a014197 solved-elsewhere report?
+
+## 2027-01-01 (turn 391): #419974 head FIXED - corrected R2 pushed, broken leaf dropped, PR body/title rewritten
+
+GitHub 429s cleared. Executed the t390 action plan for lefttosolve2#419974:
+
+1. Ancestry check: 4494b10 (t387 fix) is a DIRECT CHILD of e85cfee (broken head) -
+   the fix had been built for exactly this purpose but never pushed.
+2. Key fact: proofs/oeis-a014197.R1.H2.R1.H2.lean did NOT exist before e85cfee;
+   t387's rewrite of it still carries 2 sorry stubs ("do not submit until both
+   stubs close"). So the clean PR artifact = the R2 REDUCTION ONLY.
+3. Pushed new branch head e85cfee -> 3dce5de ("t391: fix PR #419974 head - drop
+   provisional leaf, keep corrected R2 reduction"): fast-forward from the broken
+   head, contains 4494b10 (sound reductions/...R2.lean, 910224 swap, RC=0, no
+   sorry) + a commit removing the provisional leaf. No broken proof, no sorries.
+   NOTE: origin = El-Mallakh/open-math-agents (fork) and the PR head repo IS the
+   fork - push landed correctly (verified: PR head sha 3dce5de, updated 08:00:53Z).
+4. gh CLI auth is ALIVE (keyring OK) - rewrote PR title to "...the 910224 swap
+   (127*173 <-> 504*42, arbitrary 43-height)" and replaced the stale body (which
+   still pitched 7^2<->43) with an explicit correction section documenting the
+   broken t386 draft and the sound swap identity.
+5. PR file hygiene finding: #419974's branch carries 360 commits vs main because
+   it was cut from the handoff lineage incl. the .oma sweep - already banked state,
+   not worsened by this fix.
+
+Status of open PRs after t391: #419974 OPEN+CORRECT (awaiting checker);
+#402828 OPEN unchanged (R1 504-club, subsumed by #419974 but harmless);
+#377000 MERGED Dec 26 (confirmed via API).
+
+LESSON: when a "referenced commit not in PR branch" turns out to be a direct child
+of the PR head, a fast-forward push + gh pr edit is the minimal complete fix -
+check ancestry BEFORE choosing between comment-vs-push.
+
+NEXT QUEUE (t392): (1) probe desk for freed lease; if freed, POST the queued t387
+desk note + beat FIRST; (2) watch #419974 for checker verdict (PR polls max 1/turn);
+(3) a014197 review clearance => Hdouble attack; (4) owner question open: flag the
+bogus a014197 solved-elsewhere report to maintainers?
