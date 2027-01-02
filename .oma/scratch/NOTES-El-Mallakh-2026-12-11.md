@@ -2616,3 +2616,25 @@ NEXT (t395): (1) rewrite leaf proofs/oeis-a014197.R1.H2.R1.H2.lean to R3 wiring 
 only), compile once; (2) 13^3-block or 37-world swap search (numpy sieve, cheap); (3) poll PRs once.
 Files: reductions/oeis-a014197.R1.H2.R1.H2.R3.lean (KEEP - the deliverable, also in PR branch + handoff
 branch), compile log (KEEP as evidence), desk note temp (DELETED already).
+
+## t395 (2027-01-02) - leaf rewired to R3; stubs now EXACTLY the open problem
+- DONE (1): leaf proofs/oeis-a014197.R1.H2.R1.H2.lean rewritten 219 -> 54 lines. Imports
+  OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R3; OMA.solution := R3.main deep_world thirteen_world.
+  All t387 910224-swap machinery (gated_decomp/partner_127_173/gated_partner) retired from the leaf.
+  Stubs deep_world/thirteen_world are literally R3's Hdeep/Hthirteen statements. NOT submittable yet.
+- Build: `lake build OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R3` in /c/fc/formal-conjectures (9.2s,
+  cache warm, exit 0). Then `lake env lean <leaf>`: RC=0, ONLY 2 intentional sorry warnings (deep_world,
+  thirteen_world) + benign dupNamespace linter note. Log: .oma/scratch/compile_a014197_leaf_t395.log.
+  Lesson: to compile a leaf that imports a reduction module, the module must be STAGED at
+  /c/fc/formal-conjectures/OMAReductions/<module>.lean AND `lake build`ed there once (olean), then the
+  leaf compiles in seconds. Staged R3 file already present (CRLF diff only, content identical).
+- Desk: note 3468149 posted on lease 53e76595 + beat ok (under 12-note cap).
+- PR poll: #436885 (R3) open from t394; no other submissions from us pending.
+- ONE lean window used all turn (build 9s + leaf compile 13s). CPU untouched otherwise.
+NEXT (t396): (1) cheap numpy swap-block search for the 37-world (gate forces 37^2|x; look for
+  phi-equal block B with 37^2*block <-> alt, cofactor-coprime, respecting 1806^2|x and 8-never);
+  (2) probe 53-branch: 53 is not a switch prime so 53^1 allowed - check if small 53-swaps exist
+  (phi(53)=52=4*13: 4*13 block vs 53 needs coprimality with 13^2|x... likely blocked; document);
+  (3) poll PRs once (#436885, plus old #419974/#402828).
+Files: leaf (KEEP - deliverable-in-progress), compile_a014197_leaf_t395.log (KEEP as evidence),
+desk-note temp (DELETED already).
