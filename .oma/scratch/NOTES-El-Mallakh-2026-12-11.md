@@ -3773,3 +3773,76 @@ NEXT queue (t409+):
 (3) R2/R3/R4/R5 corners of resid134 (the remaining four).
 (4) The eight 2029/24337/157 disjuncts of HthirteenDeep7p + deep4_world.
 (5) PR poll once per turn; #441343/#441344 filed this turn.
+
+## Turn 409 (2027-01-02) - R15 ASSEMBLY COMPLETE (RC=0 zero-sorry zero-warning): r1_kill_kdeep (parameterized A'-at-j=e-1 kill, ALL k >= 2) + primeq4 kernel-primed + the A4 j=4 fallback kill + the e=4/r3 instantiation example
+
+### (2) FIRST: A' probe j=28..44 (Python Miller-Rabin, deterministic)
+- j=40 PRIME: q = 57138599372380536620329763159349447404684867207797 (52 digits)
+  -> k>=3 e-coverage widens to e in {4, 9, 13, 18, 28, 41}.
+- j in {28,29,30,31,...,39,41,...,44} COMPOSITE.
+- LESSON (aa): 52-digit A' prime is Python-verified ONLY - norm_num trial
+  division scales ~sqrt(n) and sqrt(5.7e51) ~ 7.6e25 is hopeless; kernel
+  route needs native_decide or a Pratt certificate (t410+ decision point).
+  Do NOT attempt primej40 via norm_num.
+
+### (1) R15 assembly - t409_r15_assembly.lean (KEEP, 307 lines, 22 decls)
+- DESIGN CHANGE vs the t408 queue: the standalone 2-absorbed r1_kill_r3
+  (y = 2^(s-1)*3^c*13^e*r3*C) was DROPPED. Root cause: splitting 2^(s-1) off
+  the 2^s side needs Coprime (2^(s-1)) (3^c*13^e*C), i.e. knowledge of v2(C) -
+  no hC2 binder exists (lesson (z) cut it). Its unique coverage (k=2, q3|C,
+  q4|C, e-1 composite) is not worth an unprovable binder. LESSON (ab):
+  any swap shape that re-cuts the 2-power needs v2(C); keep the group atom
+  2^s*3^c*C INTACT on both sides (the (z) trick) or die.
+- r1_kill_kdeep (s c e k C p1) (hp1 : p1 prime) (hph : p1 - 1 = 13183*12*13^(e-1))
+  (he : 1 <= e) (hk : 2 <= k) (hC13) (hC13183) (hCp1) : the FULL existential
+  with x = 2^s*3^c*13^e*13183^k*C, y = 2^s*3^c*p1*13183^(k-1)*C. Covers ALL
+  k >= 2 (k=2 instantiates at p1 = r3 when e = 4; the j-prime ladder for k>=3).
+  Core identity phi(p1 * 13183^(k-1)) = phi(13^e * 13183^k) via hph +
+  phi13183pow + h13p; y != x by double cancellation -> 13183 | p1 absurd
+  (omega kills 158196*s + 1 = 13183*n directly - no Nat.dvd_sub needed).
+- primeq4 : Nat.Prime 4963282197667 KERNEL-PRIMED (norm_num, maxRecDepth
+  1e6, maxHeartbeats 8e8; the 2m35s compile was ~all primeq4).
+- core_swap_r1_j4 (e >= 5) + r1_kill_k2_j4 (k=2, e >= 5, ¬q4|C): the A4
+  fallback; t408 ports coprime13pow + n13183_group re-declared locally.
+- INSTANTIATION example: e=4, p1=r3, primer3 + norm_num hph -> the kdeep
+  wiring is proven end-to-end at the leaf's actual gate shape.
+- LESSON (ac): Nat.mul_left_cancel_iff / Nat.mul_right_cancel_iff in v4.33.1
+  take 0 < a (NOT a ≠ 0); Nat.totient_prime_pow leaves a *(p-1) residue that
+  ring closes; `rw [show k = k-1+1]` rewrites BOTH sides - scope with
+  `conv => lhs; rw [...]` before pow_succ; phi13183pow (k-1) produces
+  k-1-1 syntactically - state follow-up pow identities in k-1-1 form.
+
+### Compile rounds (one window, sequential)
+r1: 2 errors (h2p missing ring; cancel-iff ≠0 vs 0<) -> r2: 1 error (conv)
+-> r3: RC=0, 0-byte log, 14s (kdeep alone) -> r4 (stage C): RC=0, 0-byte log,
+2m35s (primeq4). Logs compile_t409_asm_r1..r4.log KEPT as evidence.
+
+### PR poll (1x)
+- #441343 (R13), #441344 (R14) still OPEN, no verdicts. Repo confirmed:
+  the PRs live on lefttosolve2/open-math-agents (NOT formal-conjectures -
+  the google-deepmind 404s were the wrong host repo; PR numbers there are
+  ~13.5k). LESSON (ad): poll lefttosolve2/open-math-agents for the red-*
+  stack.
+
+### The R1 case tree as it now stands (kernel-backed pieces in [ ])
+- k=2: ¬q3|C -> r1_kill_k2 [t408]; ¬q4|C ∧ e>=5 -> r1_kill_k2_j4 [t409];
+  e=4: kdeep@r3 [t409 example]; residual: q3|C ∧ q4|C (∧ e=4 handled) - THIN.
+- k>=3: kdeep at j = e-1 prime: e in {4,9,13,18,28} kernel-primed ladder
+  (r3 + j=8/12/17/27 primality STILL NEEDS kernel proofs - norm_num feasible
+  for j=8 (~1.3e14, minutes) but NOT j>=12; j=40 Python-only).
+- Honest residual gate: [q3|C ∨ q4|C] ∪ [k>=3 ∧ (e-1 non-prime ∨ p1|C)].
+
+Hygiene: t409_r15_assembly.lean KEEP (R15 staging, committed); compile logs
+r1-r4 KEEP (evidence); no new deletions (j-probe was inline Python).
+
+NEXT queue (t410+):
+(1) Kernel-primality route decision for the ladder: norm_num for j=8 (one
+    ~4min round); j=12/17/27/40 need native_decide probes (trusting-mode
+    check: does the leaf gate admit native_decide? probe in a scratch file)
+    or Pratt certificates via pow_mod chains.
+(2) resid134-R1 case-tree lemma + new gate Hresid134R1free + leaf rewire
+    (the k=2 half is fully kernel-backed now; wire it first, ladder halves
+    behind per-j decidability hypotheses if needed).
+(3) R2/R3/R4/R5 corners of resid134.
+(4) The eight 2029/24337/157 disjuncts of HthirteenDeep7p + deep4_world.
+(5) PR poll once per turn (lefttosolve2/open-math-agents).

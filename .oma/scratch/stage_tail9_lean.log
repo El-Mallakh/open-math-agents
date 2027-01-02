@@ -1,0 +1,15 @@
+INTERNAL PANIC: out of memory
+C:/fc/formal-conjectures/scratch_stage/h1_wire_tail_t56.lean:839:30: warning: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_cons, List.not_mem_nil, or_false] at hb
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:/fc/formal-conjectures/scratch_stage/h1_wire_tail_t56.lean:1049:30: warning: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_cons, List.not_mem_nil, or_false] at hb
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

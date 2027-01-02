@@ -1,0 +1,29 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t409_r15_assembly.lean:160:53: error: unsolved goals
+s c e k C p1 : ℕ
+hp1 : Nat.Prime p1
+hph : p1 - 1 = 13183 * 12 * 13 ^ (e - 1)
+he : 1 ≤ e
+hk : 2 ≤ k
+hC : 1 ≤ C
+hC13 : ¬13 ∣ C
+hC13183 : ¬13183 ∣ C
+hCp1 : ¬p1 ∣ C
+p1p1 : p1 = 13183 * 12 * 13 ^ (e - 1) + 1
+hp1ge : 158197 ≤ p1
+h13183np1 : ¬13183 ∣ p1
+p1ndvdG : ¬p1 ∣ 2 ^ s * 3 ^ c * C
+g1 : (2 ^ s * 3 ^ c * C).Coprime p1
+n13183G : ¬13183 ∣ 2 ^ s * 3 ^ c * C
+g2 : (2 ^ s * 3 ^ c * C).Coprime (13183 ^ (k - 1))
+g12 : (2 ^ s * 3 ^ c * C).Coprime (p1 * 13183 ^ (k - 1))
+n13G : ¬13 ∣ 2 ^ s * 3 ^ c * C
+g3 : (2 ^ s * 3 ^ c * C).Coprime (13 ^ e)
+g4 : (2 ^ s * 3 ^ c * C).Coprime (13183 ^ k)
+g34 : (2 ^ s * 3 ^ c * C).Coprime (13 ^ e * 13183 ^ k)
+core : (p1 * 13183 ^ (k - 1)).totient = (13 ^ e * 13183 ^ k).totient
+h : 2 ^ s * 3 ^ c * C * (p1 * 13183 ^ (k - 1)) = 2 ^ s * 3 ^ c * C * (13 ^ e * 13183 ^ k)
+hG : 0 < 2 ^ s * 3 ^ c * C
+hy : 2 ^ s * 3 ^ c * p1 * 13183 ^ (k - 1) * C = 2 ^ s * 3 ^ c * C * (p1 * 13183 ^ (k - 1))
+hx : 2 ^ s * 3 ^ c * 13 ^ e * 13183 ^ k * C = 2 ^ s * 3 ^ c * C * (13 ^ e * 13183 ^ k)
+h1 : p1 * 13183 ^ (k - 1) = 13 ^ e * 13183 ^ k
+⊢ 13183 ^ (k - 1) * 13183 = 13183 ^ (k - 1 + 1 - 1) * 13183

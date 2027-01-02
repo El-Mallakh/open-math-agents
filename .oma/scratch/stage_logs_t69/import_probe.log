@@ -1,0 +1,1 @@
+OMA.MasterC0.master (i : ℕ) : i ∈ List.range 400 → OMA.MasterC0.P i

@@ -1,0 +1,68 @@
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:204:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:644:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:684:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a ^ 1
+in the target expression
+  2 ^ (b + 1) * 2 = 2 ^ (b + 1) * 2
+
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h3n : ¬3 ∣ x
+this : Fact (Nat.Prime 2)
+hx0 : x ≠ 0
+hm : 2 ≤ padicValNat 2 x
+C : ℕ
+hxC : x = 2 ^ padicValNat 2 x * C
+h2C : ¬2 ∣ C
+h3C : ¬3 ∣ C
+c2 : Nat.Coprime 2 C
+c3 : Nat.Coprime 3 C
+hcB : (2 ^ padicValNat 2 x).Coprime C
+hcT : (3 * 2 ^ (padicValNat 2 x - 1)).Coprime C
+hphi : (2 ^ padicValNat 2 x).totient = (3 * 2 ^ (padicValNat 2 x - 1)).totient
+b : ℕ
+hb : padicValNat 2 x = b + 2
+h : 3 * 2 ^ (b + 1) = 2 ^ (b + 2)
+e0 : b + 2 - 1 = b + 1
+⊢ 2 ^ (b + 1) * 2 = 2 ^ (b + 1) * 2
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:686:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  3 * ?m
+in the target expression
+  2 ^ (b + 1) * ?m.439 = 2 ^ (b + 1) * ?m.440
+
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h3n : ¬3 ∣ x
+this : Fact (Nat.Prime 2)
+hx0 : x ≠ 0
+hm : 2 ≤ padicValNat 2 x
+C : ℕ
+hxC : x = 2 ^ padicValNat 2 x * C
+h2C : ¬2 ∣ C
+h3C : ¬3 ∣ C
+c2 : Nat.Coprime 2 C
+c3 : Nat.Coprime 3 C
+hcB : (2 ^ padicValNat 2 x).Coprime C
+hcT : (3 * 2 ^ (padicValNat 2 x - 1)).Coprime C
+hphi : (2 ^ padicValNat 2 x).totient = (3 * 2 ^ (padicValNat 2 x - 1)).totient
+b : ℕ
+hb : padicValNat 2 x = b + 2
+h : 3 * 2 ^ (b + 1) = 2 ^ (b + 1) * 2
+e0 : b + 2 - 1 = b + 1
+⊢ 2 ^ (b + 1) * ?m.439 = 2 ^ (b + 1) * ?m.440

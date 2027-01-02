@@ -1,0 +1,8 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t408_r15_core.lean:141:6: error: Application type mismatch: The argument
+  Nat.Coprime.pow_right 2 ((Nat.Prime.coprime_iff_not_dvd prime13183).mpr hnc183)
+has type
+  Nat.Coprime 13183 ((2 ^ s * 3 ^ c * C) ^ 2)
+but is expected to have type
+  (13183 ^ 2).Coprime (2 ^ s * 3 ^ c * C)
+in the application
+  Nat.coprime_comm.mp (Nat.Coprime.pow_right 2 ((Nat.Prime.coprime_iff_not_dvd prime13183).mpr hnc183))
