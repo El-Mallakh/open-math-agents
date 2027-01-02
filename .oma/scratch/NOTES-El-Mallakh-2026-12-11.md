@@ -3247,3 +3247,120 @@ compile_probe_t403.log (KEEP - probes, re-runnable), staged
 /c/fc/formal-conjectures/OMAReductions/R_...R11.lean + its olean
 (build artifacts, KEEP for leaf compiles), sandbox/axcheck_t403.lean
 (DELETE anytime - axiom output is banked above).
+
+## Turn 404 (2027-01-02) - R12: the PARITY SHRINK + corner kills; stub 12 -> 10 disjuncts; R5/R6 GONE
+
+Problem: oeis-a014197.R1.H2.R1.H2 (Carmichael partner worlds). Lease
+53e76595-9e6f-4850-b0d2-761c6ec2a91f.
+
+THE KILL (pure structural realisation, zero search risk): t403's
+residuals R5 [2029^2, 13^3||x, 157-never, ¬4∣x] and R6 [..., ¬4∣x,
+7∣x] both carry ¬4∣x - but S6/S7 (partner_double/partner_half) close
+EVERY ¬4∣x world by a parity case split (¬2∣x -> y = 2x; 2||x ->
+y = x/2). t403's routing sim parked them as residuals without trying
+the parity closures. HthirteenDeep5 (12 disjuncts) shrinks to
+HthirteenDeep6 (10): R5/R6 vanish; R1/R4 sharpen with ∧ 4∣x.
+
+PROBES (.oma/scratch/t404_probe.py + _v2 + _v3, re-runnable, ALL PASS):
+* B-absorption unitary hunt over the sharp (4∣x) worlds: W1 (R1':
+  13||x, 157||x, 1873|x) probe-DEAD at absorption depth 2 (12 bases,
+  supports {2,13,157,1873} and {2,13,157,24337}).
+* TWO NEW symbolic phi-twin families found (verified a = 2..10,
+  c = 1..6 as exact integers BEFORE kernelization):
+  W2a: φ(2^a·3^c·13³·157) = φ(2^(a+2)·3^(c+1)·13⁴) ∀a≥2,c≥1
+       (ratio 316368/316368 - the banked S4 core φ(13³)·φ(157) =
+       φ(13⁴)·φ(12); the t401 "missing-factor" class AGAIN visible
+       in the ratio: 2028·156 = 12·26364);
+  W2b: φ(2^a·7·13³·157) = φ(2^(a-1)·157·24337) ∀a≥2 (24337 is a
+       never-prime of the R2 world; 157 absorbed exactly).
+* R3 2-adic block: F1 φ(2^a·3) = φ(2^(a+1)); L2 φ(2²·3²) = φ(13);
+  F2 φ(2^a·3^c) = φ(2^(a-2)·13·3^(c-1)) (a≥3, c≥2, 13 = never-prime).
+  c = 1 closes ∀a≥2; c = 2 closes ∀a≥2 (a=2 -> L2, a≥3 -> F2);
+  c ≥ 3 closes for a≥3. Open corner: (v2 = 2, v3 ≥ 3) - v2-analysis
+  (banked): no twin over {2,3,13,157,24337} exists there.
+* W4 frontier (t405): F3 (c=1: T = 2^(a+1)·13^e), e=1 c≥2
+  (T = 2^(a+2)·3^(c+1)), e=2 c≥2 (T = 2^a·3^c·157 - the S1 lift!),
+  e=3 c=2 (a=2 -> 24337; a≥3 -> 2^(a-2)·3·24337), e=3 c≥3 a≥3
+  (T = 2^(a-2)·3^(c-1)·24337) - all verified; open corner
+  (v2 = 2, e = 3, c ≥ 3).
+
+R12 (reductions/oeis-a014197.R1.H2.R1.H2.R12.lean, 800 lines, RC=0
+zero sorry ZERO WARNINGS after 8 rounds; logs
+compile_a014197_r12_t404_r1..r8.log):
+* phi_f1/phi_l2/phi_f2/phi_w2a/phi_w2b - the five φ-family lemmas
+  (probe patterns verbatim).
+* split23 + r3_f1/swap_f2/swap_l2 + r3_c_le_2/r3_a_ge_3/r3_partner -
+  the R3 corner kill (r3_partner : 8∣x ∨ ¬27∣x -> partner).
+* swapW2a (4∣x, 3∣x, 13³||x, 157||x -> partner, NO gate) and
+  swapW2b (4∣x, 7||x, 13³||x, 157||x, ¬24337 -> partner) with full
+  multi-prime padicValNat/exactness split plumbing.
+* HthirteenDeep6 (10 disjuncts) + shrink (H6 -> H5, the parity
+  routing) + main12.
+* r1-r7 error classes (LESSONS BANKED):
+  (a) the OMEGA-DIVERGENCE TRAP (the big one): omega scans the WHOLE
+      context - with ¬49∣x, ¬13⁴∣x, ¬157²∣x, ¬24337∣x + several ¬p∣C
+      hypotheses in scope, its residue case analysis diverges
+      (800k heartbeats, deterministic timeout). Fix: pure terms -
+      Nat.sub_add_cancel (Nat.le_of_succ_le ha2) instead of
+      `show ... by omega`. Diagnosed by mini-file bisection (sorry
+      after hcT -> fast; hne alone -> timeout). NEVER put omega near
+      large-modulus divisibility hypotheses.
+  (b) dot-notation `.pow_left _` on a PARENTHESISED coprime chain
+      with `_` placeholders mis-elaborates ("Function expected");
+      and `.pow_left` on the NEXT LINE parses as applying the field
+      to the previous term - keep `((...).pow_left _)` single-line
+      AND wrapped when passed as a mul_left argument.
+  (c) `totient_prime_pow` SPAWNS (k-1)-FORM EXPONENTS: normalise all
+      arithmetic sub-exponents with show-rws AFTER the rewrite chain,
+      then pow_add, then ring; concrete φ goals need norm_num not ring.
+  (d) `show x = (x-1)+k` rewrites hit EVERY occurrence including
+      inside x-1 (self-reference class) - conv_rhs-scope them.
+  (e) nested `▸` chains (hC2 ▸ (hC1 ▸ h)) fail motive inference -
+      stepwise `have hd : _ ∣ block := by rw [← hC]; exact h` instead.
+  (f) padicValNat p=3 witnesses need the 2^pv2 factor: x =
+      3^(pv3+1)·(2^pv2·u), not 3^(pv3+1)·u.
+  (g) `(padicValNat_dvd_iff_le).not.mp h` with literal 8/27 needs
+      explicit (n := 3) + a ¬-form `have` (¬3 ≤ pv, not pv < 3).
+  (h) mul_left_cancel needs the SAME association on both sides -
+      ring-normalise first (h3 step in swap_f2 hne).
+  (i) swapW2a hcT has THREE factors (2,3,13) not four - the hcB
+      4-level chain copy was a type error.
+  (j) h7C1n (¬7∣C1) was FALSE (v7(C1) = 1!) - deleted; only ¬7∣C2
+      holds. Sanity-gate every "obvious" negation against the
+      valuation.
+  (k) set_option between docstring and lemma = the banked parse bug;
+      `set_option ... in` goes ABOVE the docstring.
+  (l) the LAST disjunct of an n-disjunct Or-chain gets NO Or.inl
+      (Or.inr^(n-1) + the conjunction directly).
+* Axiom check: all 16 new top decls = [propext, Classical.choice,
+  Quot.sound] (sandbox/axcheck_t404.lean).
+
+LEAF rewired (proofs/oeis-a014197.R1.H2.R1.H2.lean, 181 -> 192
+lines): imports R12; thirteen_deep5_world REPLACED by
+thirteen_deep6_world (ten disjuncts, sorry line 166); solution =
+R8.main8 deep4_world (R11.thirteen8_of_deep5 (R12.shrink
+thirteen_deep6_world)). RC=0; warning profile identical to the t403
+baseline (2 intentional sorries + benign dupNamespace; normalized
+diff empty modulo path-separator cosmetics).
+
+RESIDUALS after R12 (ten): the old six (13^4; 24337; 157^2; the
+157^2-and-342733 corner; the 342733^2 corner; the 1873 corner) +
+R1' [2029², ¬24337, 13||x, 157||x, 1873|x, 4|x] (probe-dead at
+absorption depth 2) + R2corner [2029², ¬24337, 13³||x, 157||x, 4|x,
+¬3|x, 49|x] + R3corner [2029², ¬24337, ¬13, ¬157, 4∧¬8, 3∧27|x] +
+R4' [2029², ¬24337, ¬13⁴, 13|x, 3|x, ¬157, 4|x].
+
+NEXT (t405): (1) W4 families (probe-verified!) -> kernelize, killing
+everything in R4' except (v2=2, 13³||x, 27|x); (2) the 157²/342733²
+corners with 24337-absorbed bases / gate pairs (unitary-dead at
+depth 1 per t403); (3) R1' deeper absorption (1873^3, 43/342733
+gated - likely dead, park); (4) poll PRs once.
+
+FILES: reductions/...R12.lean (KEEP - deliverable + PR), leaf
+(KEEP), compile_a014197_r12_t404_r1..r8.log +
+compile_a014197_leaf_t404.log + compile_probe_t404*.log (KEEP -
+evidence), .oma/scratch/t404_probe*.py + probe_t404.lean (KEEP -
+re-runnable), sandbox/axcheck_t404.lean (DELETE anytime - output
+banked above), mini_w2b*.lean + R12_p1..p4.txt + R12_full.lean +
+R12_draft_part1.lean + norm_*.log (DELETE - build/diag intermediates,
+superseded by reductions/R12).
