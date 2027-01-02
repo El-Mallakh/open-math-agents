@@ -1,4 +1,4 @@
-import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R4
+import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R5
 
 /-!
 # Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R3, t395)
@@ -11,7 +11,13 @@ Target: H2 of reduction R1.H2.R1 (@hafidh561, PR #131958): x > 0,
 that divides x does so at least squared -> partner y != x with phi(y) = phi(x).
 (Carmichael's totient conjecture.)
 
-STATUS (t396): rewired onto kernel-verified reduction #4
+STATUS (t397): rewired onto kernel-verified reduction #5
+(reductions/oeis-a014197.R1.H2.R1.H2.R5.lean, t397), which adds SWAP-5
+(B = 157*169 = 26533, phi = 24336, q = 24337 prime) on top of R4 and
+shrinks the 13-world residual to the four-disjunct HthirteenDeep2:
+13^4 | x, or (2029 | x and 13^3 | x), or 24337 | x, or 157^2 | x.
+
+Status history (t396): rewired onto kernel-verified reduction #4
 (reductions/oeis-a014197.R1.H2.R1.H2.R4.lean, t396, RC=0, zero sorry), which
 supersedes reduction #3's Hthirteen via SWAP-3/SWAP-4 (phi 169 = 156,
 q = 157 prime; phi 2197 = 2028, q = 2029 prime): every x with 13^2 || x or
@@ -49,15 +55,16 @@ lemma deep_world (x : ℕ) (hx : 0 < x) (hd : 1806 ^ 2 ∣ x) (h8 : ¬ 8 ∣ x)
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
-/-- OPEN (R4 desk step HthirteenDeep): the ONE bare residual after SWAP-3/SWAP-4.
-Statement matches OMA.R_oeis_a014197_R1_H2_R1_H2_R4.HthirteenDeep exactly:
-no 1806^2, no 8-never, no gate, no 37/53 branches. -/
-lemma thirteen_deep_world (x : ℕ) (hx : 0 < x)
-    (h : 157 ∣ x ∨ 2029 ∣ x ∨ 13 ^ 4 ∣ x) :
+/-- OPEN (R5 desk step HthirteenDeep2): the four-disjunct bare residual after
+SWAP-3/4/5. Statement matches
+OMA.R_oeis_a014197_R1_H2_R1_H2_R5.HthirteenDeep2 exactly: no 1806^2,
+no 8-never, no gate, no 37/53 branches. -/
+lemma thirteen_deep2_world (x : ℕ) (hx : 0 < x)
+    (h : 13 ^ 4 ∣ x ∨ 2029 ∣ x ∧ 13 ^ 3 ∣ x ∨ 24337 ∣ x ∨ 157 ^ 2 ∣ x) :
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
 theorem OMA.solution : OMA.R_oeis_a014197_R1_H2_R1.H2 :=
-  OMA.R_oeis_a014197_R1_H2_R1_H2_R4.main deep_world thirteen_deep_world
+  OMA.R_oeis_a014197_R1_H2_R1_H2_R5.main deep_world thirteen_deep2_world
 
 end OMA.R_oeis_a014197_R1_H2_R1_H2
