@@ -1,0 +1,56 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R13.lean:615:29: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h3 : 3 ∣ x
+h13 : 13 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157n : ¬157 ∣ x
+hx0 : x ≠ 0
+this✝² : Fact (Nat.Prime 2)
+this✝¹ : Fact (Nat.Prime 3)
+this✝ : Fact (Nat.Prime 7)
+this : Fact (Nat.Prime 13)
+ha2 : 2 ≤ padicValNat 2 x
+hc1 : 1 ≤ padicValNat 3 x
+he1 : 1 ≤ padicValNat 13 x
+hnot4 : ¬4 ≤ padicValNat 13 x
+he3 : padicValNat 13 x ≤ 3
+C1 : ℕ
+hC1 : x = 2 ^ padicValNat 2 x * C1
+h2C1 : ¬2 ∣ C1
+hp3 : 3 ^ padicValNat 3 x ∣ x
+hc32 : (3 ^ padicValNat 3 x).Coprime (2 ^ padicValNat 2 x)
+hp3d1 : 3 ^ padicValNat 3 x ∣ 2 ^ padicValNat 2 x * C1
+C2 : ℕ
+hC2 : C1 = 3 ^ padicValNat 3 x * C2
+h3C2 : ¬3 ∣ C2
+hc132 : (13 ^ padicValNat 13 x).Coprime (2 ^ padicValNat 2 x)
+h13d1 : 13 ^ padicValNat 13 x ∣ C1
+hc133 : (13 ^ padicValNat 13 x).Coprime (3 ^ padicValNat 3 x)
+C3 : ℕ
+hC3 : C2 = 13 ^ padicValNat 13 x * C3
+h13C3 : ¬13 ∣ C3
+hc72 : (7 ^ padicValNat 7 x).Coprime (2 ^ padicValNat 2 x)
+h7d1 : 7 ^ padicValNat 7 x ∣ C1
+hc73 : (7 ^ padicValNat 7 x).Coprime (3 ^ padicValNat 3 x)
+h7d2 : 7 ^ padicValNat 7 x ∣ C2
+hc713 : (7 ^ padicValNat 7 x).Coprime (13 ^ padicValNat 13 x)
+C : ℕ
+hC4 : C3 = 7 ^ padicValNat 7 x * C
+h7C : ¬7 ∣ C
+h2C2 : ¬2 ∣ C2
+h2C3 : ¬2 ∣ C3
+h2C : ¬2 ∣ C
+h3C3 : ¬3 ∣ C3
+h3C : ¬3 ∣ C
+h13C : ¬13 ∣ C
+hxC : x = 2 ^ padicValNat 2 x * 3 ^ padicValNat 3 x * 7 ^ padicValNat 7 x * 13 ^ padicValNat 13 x * C
+⊢ C * 2 ^ padicValNat 2 x * 3 ^ padicValNat 3 x * 7 ^ padicValNat 7 x * 13 ^ padicValNat 13 x =
+    C * (2 ^ padicValNat 2 x * 3 ^ padicValNat 3 x * 7 ^ padicValNat 7 x * 13 ^ padicValNat 13 x)

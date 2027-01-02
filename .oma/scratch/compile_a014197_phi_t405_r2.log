@@ -1,0 +1,20 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t405_phi_probe.lean:261:2: error: No goals to be solved
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t405_phi_probe.lean:325:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  b + 2 - 1
+in the target expression
+  2 ^ (b + 2) * (2 - 1) * (3 ^ (d + 1) * 2) * (7 ^ h * (7 - 1)) * (13 ^ 2 * (13 - 1)) =
+    2 ^ (b + 1 - 1) * (2 - 1) * (3 ^ (d + 1 - 1) * 2) * (7 ^ h * (7 - 1)) * (13 ^ (2 - 1) * (13 - 1)) * (157 - 1)
+
+b d h : ℕ
+ha : 3 ≤ b + 3
+hc : 2 ≤ d + 2
+hg : 1 ≤ h + 1
+hL1 : (2 ^ (b + 3) * 3 ^ (d + 2) * 7 ^ (h + 1)).Coprime (13 ^ 3)
+hL2 : (2 ^ (b + 3) * 3 ^ (d + 2)).Coprime (7 ^ (h + 1))
+hL3 : (2 ^ (b + 3)).Coprime (3 ^ (d + 2))
+hR1 : (2 ^ (b + 1) * 3 ^ (d + 1) * 7 ^ (h + 1) * 13 ^ 2).Coprime 157
+hR2 : (2 ^ (b + 1) * 3 ^ (d + 1) * 7 ^ (h + 1)).Coprime (13 ^ 2)
+hR3 : (2 ^ (b + 1) * 3 ^ (d + 1)).Coprime (7 ^ (h + 1))
+hR4 : (2 ^ (b + 1)).Coprime (3 ^ (d + 1))
+⊢ 2 ^ (b + 2) * (2 - 1) * (3 ^ (d + 1) * 2) * (7 ^ h * (7 - 1)) * (13 ^ 2 * (13 - 1)) =
+    2 ^ (b + 1 - 1) * (2 - 1) * (3 ^ (d + 1 - 1) * 2) * (7 ^ h * (7 - 1)) * (13 ^ (2 - 1) * (13 - 1)) * (157 - 1)

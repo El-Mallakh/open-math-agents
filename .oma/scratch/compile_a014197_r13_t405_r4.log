@@ -1,0 +1,7 @@
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R13.lean:617:38: warning: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_assoc, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -3364,3 +3364,137 @@ re-runnable), sandbox/axcheck_t404.lean (DELETE anytime - output
 banked above), mini_w2b*.lean + R12_p1..p4.txt + R12_full.lean +
 R12_draft_part1.lean + norm_*.log (DELETE - build/diag intermediates,
 superseded by reductions/R12).
+
+## Turn 405 (2027-01-02) - R13: the R4' 7-SPLIT + the R2corner kill; stub 10 -> 9 disjuncts
+
+Problem: oeis-a014197.R1.H2.R1.H2 (Carmichael partner worlds). Lease
+ff1e03d5-725e-4bda-866f-289f3961a301. (Completes the interrupted t405:
+46 exploration probes existed uncommitted; their conclusions are banked
+below and the numbered probes deleted as superseded.)
+
+THE KILLS:
+
+1. R2corner [2029^2, ¬24337, ¬13^4, 13^3||x, 157||x, 4|x, ¬3|x, 49|x]
+   GONE via G1: phi(2^a·7^k·13³·157) = phi(2^(a-1)·3·7^k·13³·157)
+   (a >= 2, k >= 2) - uniform in k = v7(x); the twin's 3 is the
+   world-never-prime (¬3|x), so the cofactor discipline (T's primes
+   fully-valued in B, or world-excluded) holds with NO gate.
+
+2. R4' 7-SPLIT. The cofactor discipline is the t405 organizing lesson:
+   the 7-introducing families are safe exactly when 7∤x (7 in T must not
+   divide the cofactor C, whose primes are x's primes).
+   - 7∤x side: F3 (c=1: 2^a·3·13^e <-> 2^(a+1)·13^e, a>=2, e>=1) and
+     F11 UNIFIED (a >= 2, c >= 2, e >= 1: 2^a·3^c·13^e <->
+     2^(a-1)·3^(c-1)·7·13^e) - absorbs G6 (a=2,e=1), F10a (a=2,e=2),
+     F10b (a=2,e=3). The a=2 instances of F11 were verified separately
+     before unification (a=2 works: phi(2^(a-1)) = 2^(a-2) needs only
+     a >= 2).
+   - 7|x side (fold g = v7(x) >= 1 into B): G8 (e=1, a>=2, c>=1, g>=1:
+     2^a·3^c·7^g·13 <-> 2^(a+2)·3^(c+1)·7^g); G9 (e=2, a>=1, c>=1,
+     g>=1: 2^a·3^c·7^g·13² <-> 2^a·3^c·7^g·157 - the S1-core lift
+     phi(13²) = phi(157) = 156; closes the WHOLE e=2 world, absorbs the
+     old G14 cell (e=2, c=1)); G7 (e=3, a>=3, c>=2, g>=1:
+     2^a·3^c·7^g·13³ <-> 2^(a-2)·3^(c-1)·7^g·13²·157 - the 157 is
+     world-excluded, the 13² in T sits inside B's full 13³ valuation).
+   - Residual R4'' = [2029², ¬24337, ¬13⁴, 13³|x, 3|x, ¬157, 4|x, 7|x,
+     (¬8|x ∨ ¬9|x)] - the (v2=2 ∨ v3=1) corner of the e=3 7|x world:
+     safe-prime DEAD (157/24337 poison the 13-exponent; 19/37 are not
+     world-excluded so they may divide C; folding them into B is
+     circular - T = B forced).
+
+3. R3corner STAYS (negative result banked): the (v2=2, v3>=3) corner
+   has NO twin over the safe primes {2,3,13,157,24337}: 13¹/157/24337
+   each poison the 13-exponent (target 13⁰: phi(13) = 12 ok but then the
+   2/3-exponents mismatch or T = B circular; 156/24336 carry 13/13²);
+   pure 2^j·3^d twins are circular or 2-exponent-off by construction.
+   The t405 G4/G5 twins (19·3^(c-2), 2^(a-2)·37·3^(c-2)) are
+   arithmetically valid but 19/37 violate the cofactor discipline - the
+   same failure class that parked R1' (probe 44). The 19|x fold is
+   circular (phi(19) = 2·3² forces a 3-exponent overshoot).
+
+HthirteenDeep7 = NINE disjuncts (old six + R1' + R3corner + R4'').
+R2corner gone; R4' sharpened to R4''.
+
+R13 (reductions/oeis-a014197.R1.H2.R1.H2.R13.lean, 935 lines, RC=0
+zero sorry ZERO WARNINGS; phi-probe 3 rounds + main 4 rounds):
+* phi_g1/phi_f3/phi_f11/phi_g8/phi_g9/phi_g7 - the six NEW families,
+  probe-verified in .oma/scratch/t405_phi_probe.lean (RC=0) BEFORE the
+  main file, per the standing lesson.
+* swapR2corner - G1 plumbing (2/7 padicValNat extraction, 13³/157 exact
+  blocks, ¬3∣C from ¬3|x).
+* swapR4 - the 7-split: full 2/3/7/13 extraction; e ∈ {1,2,3} by
+  divisibility case-splits (13²∣x / 13³∣x / 8∣x / 9∣x - NO omega near
+  the ¬13⁴/¬157 hyps, the omega-divergence trap is still live); the
+  residual output carries 7∣x so shrink13 can form the R4'' tuple.
+* HthirteenDeep7 + shrink13 (Deep7 → Deep6) + main13.
+* Axiom check: all 10 new top decls = [propext, Classical.choice,
+  Quot.sound] (sandbox/axcheck_t405.lean).
+
+LEAF rewired (proofs/oeis-a014197.R1.H2.R1.H2.lean, 192 -> 209 lines):
+imports R13; thirteen_deep6_world REPLACED by thirteen_deep7_world
+(nine disjuncts, sorry lines 177/201); solution = R8.main8 deep4_world
+(R11.thirteen8_of_deep5 (R12.shrink (R13.shrink13
+thirteen_deep7_world))). RC=0; warning profile BYTE-IDENTICAL to the
+t404 baseline (2 intentional sorries + benign dupNamespace).
+
+R13/phi-probe error classes (LESSONS BANKED):
+(a) pow_left raises the LEFT/base argument (Coprime a b -> Coprime (a^n)
+    b); pow_right raises the right. Coprime (p^m) q = (Coprime p q).
+    .pow_left m. The mixup cost 8 type errors in the probe r1.
+(b) After subst a := b+k, the RHS base is SYNTACTICALLY 2^(b+k-1):
+    normalize with an early `rw [show (b+k-1:ℕ) = ... by omega]` BEFORE
+    the coprime chains, or the chains never match ("did not find an
+    occurrence").
+(c) rw AUTO-CLOSES via defeq-rfl: g9's goal closed at pow_one (13·12 and
+    157-1 are both literals -> 156) - a trailing `ring` then dies with
+    "No goals to be solved". Check whether the rw-list already closed.
+(d) `rw [hxC]` inside a Dvd-witness proof rewrites x INSIDE the
+    padicValNat exponents (self-reference class) - conv_lhs-scope it.
+(e) ring FAILED on a pure re-association goal with power atoms
+    (C·2^a·3^c·7^g·13^e = C·(2^a·3^c·7^g·13^e)); the deterministic
+    ac-closer is `simp only [mul_assoc, mul_comm]` (mul_left_comm
+    triggers the unused-simp-arg lint when not needed).
+(f) Coprime.mul_left chains: n factors need exactly n-1 nodes; one
+    extra nesting = a partially-applied function ("has type
+    Coprime ?m C -> ...").
+(g) Top-level `·` bullets must sit at the SAME column as the by_cases
+    that created them; a column-0 bullet escapes the by block
+    ("unexpected token '·'; expected command") and cascades "unsolved
+    goals" at the by_cases site.
+(h) Derived non-divisibility chains to the RIGHT predecessor: ¬2∣C goes
+    via h2C3 (2∣C -> 2∣C3), not h7C.
+(i) hCx (C ∣ x) witness: conv_lhs => rw [hxC]; simp only [mul_assoc,
+    mul_comm].
+
+PRE-CHECKS: .oma/scratch/t405_families_final.py - all six families as
+exact integers over grids (G1 a=2..8 k=2..5; F3/F11 a=2..8, c=2..5,
+e=1..3; G8 a=2..7 c=1..5 g=1..4; G9 a=1..7 c=1..5 g=1..4; G7 a=3..7
+c=2..5 g=1..4): TOTAL FAILURES 0. Re-runnable.
+
+HYGIENE: the 46 numbered exploration probes (.oma/scratch/
+t405_probe1..46.py from the interrupted session) DELETED as superseded -
+their conclusions are banked above and in t405_r4p_analysis.py (the R4'
+coverage matrix, KEEP). base404.txt/cur405.txt deleted (diagnostics).
+
+RESIDUALS after R13 (nine): the old six (13^4; 24337; 157²; the
+157²-and-342733 corner; the 342733² corner; the 1873 corner) + R1'
+[2029², ¬24337, 13||x, 157||x, 1873|x, 4|x] + R3corner [2029², ¬24337,
+¬13, ¬157, 4∧¬8, 3∧27|x] + R4'' [2029², ¬24337, ¬13⁴, 13³∣x, 3∣x,
+¬157, 4∣x, 7∣x, ¬8∨¬9].
+
+NEXT (t406): (1) the old six are the TERMINAL/base residuals (probe-40
+analysis: they are the stub's real content) - the 13^4|x world is the
+shallowest attack surface (unitary hunt at absorption depth >= 3 over
+the banked cores); (2) R1'/R3corner/R4'' - one systematic deeper
+absorption pass each (likely dead after the t405 negative results;
+park); (3) poll PRs once; (4) consider sending R13 via the batch-PR
+route (the file is deliverable-grade: RC=0, zero sorry, axioms clean).
+
+FILES: reductions/...R13.lean (KEEP - deliverable + PR), leaf (KEEP),
+.oma/scratch/t405_phi_probe.lean + t405_families_final.py +
+t405_r4p_analysis.py (KEEP - re-runnable), compile_a014197_phi_t405_
+r1..r3.log + compile_a014197_r13_t405_r1..r4.log +
+compile_a014197_r13_t405_final.log + compile_a014197_leaf_t405.log +
+axcheck_t405_out.log (KEEP - evidence), sandbox/axcheck_t405.lean
+(DELETE anytime - output banked above), t405_probe1..46.py (DELETED -
+superseded), base404.txt/cur405.txt (DELETED - diagnostics).
