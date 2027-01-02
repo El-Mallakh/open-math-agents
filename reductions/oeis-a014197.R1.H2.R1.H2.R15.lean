@@ -4,6 +4,9 @@
 -- t412 revision: r4_kill / r4_corner_kill + resid134rest2 - the R4 corner
 -- (27|x, ¬81|x, 19|x, ¬19^2|x) dies to the smooth twin
 -- 2^a*3^3*19 <-> 2^(a+1)*3^5; H8 D1 now references resid134rest2).
+-- t413 revision: r3_37_kill / r3_corner_kill - the R3 37-branch with ¬37^2|x
+-- dies to the smooth twin 2^a*3^2*37 <-> 2^(a+2)*3^4 (the 7^g stays inside
+-- the D atom); resid134rest2's R3 disjunct strengthened to (49|x ∨ 37^2|x)).
 -- KEEP: committed reduction deliverable (mirrors to
 -- /c/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean).
 -- Merges the kernel-verified R15 staging content (t408 core + t409 assembly,
@@ -771,6 +774,211 @@ lemma r4_corner_kill (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
   · rw [hxFinal]
     exact hyphi
 
+-- The R3 37-branch kill (t413): the smooth twin 2^a*3^2*37 <-> 2^(a+2)*3^4.
+-- Key identity (a >= 1): phi(2^(a+2))*phi(3^4) = 2^(a+1)*54 = 2^(a-1)*216
+--   = phi(2^a)*phi(3^2)*phi(37), since 4*54 = 216 = 6*36.
+-- The 37 appears EXACTLY ONCE (¬37|D spells h=1); y = 2^(a+2)*3^4*13^e*D.
+-- The 7^g (corner: 7|x) stays INSIDE the D atom - no separate 7-extraction
+-- needed, no ¬7|D hypothesis. NO new primes. y != x unconditional:
+-- cancellation gives 2^2*3^2 = 37, i.e. 36 = 37, false.
+-- phi(13^e*D) is an ATOM on both sides (no he1/hg1 needed - lesson (z)).
+-- Python grid 200/200 + boundary g=1/a=2/e=4 (t413 precheck).
+lemma r3_37_kill (a e : ℕ) (D : ℕ)
+    (ha1 : 1 ≤ a)
+    (hD2 : ¬ 2 ∣ D) (hD3 : ¬ 3 ∣ D) (hD37 : ¬ 37 ∣ D)
+    (hD : 1 ≤ D) :
+    ∃ y : ℕ, 0 < y ∧ y ≠ 2 ^ a * 3 ^ 2 * 13 ^ e * 37 * D ∧
+      y.totient = (2 ^ a * 3 ^ 2 * 13 ^ e * 37 * D).totient := by
+  have prime37 : Nat.Prime 37 := by norm_num
+  -- 2 \ 3^4 and 2 \ 3^2 (2 is SMALL: lesson (ao))
+  have n2_3 : ¬ 2 ∣ 3 ^ 4 := fun h =>
+    absurd (prime2.dvd_of_dvd_pow h) (by norm_num)
+  have n2_3' : ¬ 2 ∣ 3 ^ 2 := fun h =>
+    absurd (prime2.dvd_of_dvd_pow h) (by norm_num)
+  have hcop2_3y : Nat.Coprime (2 ^ (a + 2)) (3 ^ 4) :=
+    (prime2.coprime_iff_not_dvd.mpr n2_3).pow_left (a + 2)
+  have hcop2_3x : Nat.Coprime (2 ^ a) (3 ^ 2) :=
+    (prime2.coprime_iff_not_dvd.mpr n2_3').pow_left a
+  -- 37 \ 2^a * 3^2 (37 >= 5: le_of_dvd absurdity valid)
+  have n37G : ¬ 37 ∣ 2 ^ a * 3 ^ 2 := by
+    intro h
+    rw [prime37.dvd_mul] at h
+    rcases h with h | h
+    · exact absurd (Nat.le_of_dvd (by norm_num) (prime37.dvd_of_dvd_pow h))
+        (by norm_num)
+    · exact absurd (Nat.le_of_dvd (by norm_num) (prime37.dvd_of_dvd_pow h))
+        (by norm_num)
+  have hcop37G : Nat.Coprime (2 ^ a * 3 ^ 2) 37 :=
+    Nat.coprime_comm.mp (prime37.coprime_iff_not_dvd.mpr n37G)
+  -- 13 \ 2^(a+2) * 3^4 and 13 \ 2^a * 3^2 * 37
+  have n23_13 : ¬ 13 ∣ 2 ^ (a + 2) * 3 ^ 4 := by
+    intro h
+    rw [prime13.dvd_mul] at h
+    rcases h with h | h
+    · exact absurd (Nat.le_of_dvd (by norm_num) (prime13.dvd_of_dvd_pow h))
+        (by norm_num)
+    · exact absurd (Nat.le_of_dvd (by norm_num) (prime13.dvd_of_dvd_pow h))
+        (by norm_num)
+  have hc23_13e : Nat.Coprime (2 ^ (a + 2) * 3 ^ 4) (13 ^ e) :=
+    Nat.coprime_comm.mp
+      ((prime13.coprime_iff_not_dvd.mpr n23_13).pow_left e)
+  have n2337_13 : ¬ 13 ∣ 2 ^ a * 3 ^ 2 * 37 := by
+    intro h
+    rw [prime13.dvd_mul] at h
+    rcases h with h | h
+    · rw [prime13.dvd_mul] at h
+      rcases h with h | h
+      · exact absurd (Nat.le_of_dvd (by norm_num) (prime13.dvd_of_dvd_pow h))
+          (by norm_num)
+      · exact absurd (Nat.le_of_dvd (by norm_num) (prime13.dvd_of_dvd_pow h))
+          (by norm_num)
+    · exact absurd h (by norm_num)  -- 13 | 37 false (literal; lesson (ao))
+  have hc2337_13e : Nat.Coprime (2 ^ a * 3 ^ 2 * 37) (13 ^ e) :=
+    Nat.coprime_comm.mp
+      ((prime13.coprime_iff_not_dvd.mpr n2337_13).pow_left e)
+  -- D-side coprimality (lesson (as): Nat.Coprime.mul_left for the (2^m*3^n) D)
+  have hc23D : Nat.Coprime (2 ^ (a + 2) * 3 ^ 4) D :=
+    Nat.Coprime.mul_left ((prime2.coprime_iff_not_dvd.mpr hD2).pow_left (a + 2))
+      ((prime3.coprime_iff_not_dvd.mpr hD3).pow_left 4)
+  have hc23_13e_D : Nat.Coprime (2 ^ (a + 2) * 3 ^ 4) (13 ^ e * D) :=
+    coprime_mul_right hc23_13e hc23D
+  have hc23D_x : Nat.Coprime (2 ^ a * 3 ^ 2) D :=
+    Nat.Coprime.mul_left ((prime2.coprime_iff_not_dvd.mpr hD2).pow_left a)
+      ((prime3.coprime_iff_not_dvd.mpr hD3).pow_left 2)
+  have hc37D : Nat.Coprime 37 D :=
+    prime37.coprime_iff_not_dvd.mpr hD37
+  have hc2337D : Nat.Coprime (2 ^ a * 3 ^ 2 * 37) D :=
+    Nat.Coprime.mul_left hc23D_x hc37D
+  have hc2337_13e_D : Nat.Coprime (2 ^ a * 3 ^ 2 * 37) (13 ^ e * D) :=
+    coprime_mul_right hc2337_13e hc2337D
+  -- CORE (smooth twin): phi(2^(a+2))*phi(3^4) = phi(2^a)*phi(3^2)*phi(37)
+  have h34 : Nat.totient (3 ^ 4) = 54 := by
+    rw [Nat.totient_prime_pow prime3 (by norm_num)]
+    norm_num
+  have h32 : Nat.totient (3 ^ 2) = 6 := by
+    rw [Nat.totient_prime_pow prime3 (by norm_num)]
+    norm_num
+  have h37t : Nat.totient 37 = 36 := by decide
+  have core : Nat.totient (2 ^ (a + 2)) * Nat.totient (3 ^ 4)
+      = Nat.totient (2 ^ a) * Nat.totient (3 ^ 2) * Nat.totient 37 := by
+    rw [h2p (a + 2) (by omega), h2p a ha1, h34, h32, h37t]
+    -- lesson (ap)/(at): h2p leaves 2^(a+2-1); normalize the exponent atom
+    rw [show a + 2 - 1 = a + 1 by omega]
+    -- goal: 2^(a+1) * 54 = 2^(a-1) * 6 * 36
+    have hpow : 2 ^ (a + 1) = 2 ^ (a - 1) * 4 := by
+      have h1 : a + 1 = (a - 1) + 2 := by omega
+      rw [h1, pow_add]
+      norm_num
+    rw [hpow]
+    ring
+  refine ⟨2 ^ (a + 2) * 3 ^ 4 * 13 ^ e * D, by positivity, ?_, ?_⟩
+  · -- y != x: cancel 2^a*3^2*13^e*D -> 2^2*3^2 = 37 absurd
+    intro h
+    have hA : 0 < 2 ^ a * 3 ^ 2 * 13 ^ e * D := by positivity
+    have hy' : 2 ^ (a + 2) * 3 ^ 4 * 13 ^ e * D
+        = (2 ^ 2 * 3 ^ 2) * (2 ^ a * 3 ^ 2 * 13 ^ e * D) := by
+      have hpow : 2 ^ (a + 2) = 2 ^ a * 2 ^ 2 := by rw [pow_add]
+      rw [hpow]
+      ring
+    have hx' : 2 ^ a * 3 ^ 2 * 13 ^ e * 37 * D
+        = 37 * (2 ^ a * 3 ^ 2 * 13 ^ e * D) := by ring
+    rw [hy', hx'] at h
+    have h1 : 2 ^ 2 * 3 ^ 2 = 37 :=
+      (Nat.mul_right_cancel_iff hA).mp h
+    have hne : ¬ (2 ^ 2 * 3 ^ 2 = 37) := by norm_num
+    exact hne h1
+  · -- phi y = phi x via the smooth-twin core identity
+    have hy : 2 ^ (a + 2) * 3 ^ 4 * 13 ^ e * D
+        = (2 ^ (a + 2) * 3 ^ 4) * (13 ^ e * D) := by ring
+    have hx : 2 ^ a * 3 ^ 2 * 13 ^ e * 37 * D
+        = (2 ^ a * 3 ^ 2 * 37) * (13 ^ e * D) := by ring
+    rw [hy, Nat.totient_mul hc23_13e_D, hx, Nat.totient_mul hc2337_13e_D,
+      Nat.totient_mul hcop2_3y, Nat.totient_mul hcop37G, Nat.totient_mul hcop2_3x,
+      core]
+
+-- The R3 37-branch corner: 9|x, ¬27|x, 37|x, ¬37^2|x (37 exactly once) ->
+-- partner. extract2313 + c=2 (padicValNat_dvd_iff_le) + 37|C exactly once
+-- (C = 37*D, ¬37|D) + r3_37_kill. The corner's 7|x needs NO extraction (the
+-- 7^g stays inside the D atom).
+lemma r3_corner_kill (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
+    (h9 : 9 ∣ x) (hn27 : ¬ 27 ∣ x) (h37 : 37 ∣ x) (hn37sq : ¬ 37 ^ 2 ∣ x) :
+    ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
+  obtain ⟨a, c, e, C, ha2, _he4, _, hc_eq, _, hxC, hC2, hC3, _hC13⟩ :=
+    OMA.R_oeis_a014197_R1_H2_R1_H2_R14.extract2313 x hx h4 h134
+  have hx0 : x ≠ 0 := Nat.ne_of_gt hx
+  have prime37 : Nat.Prime 37 := by norm_num
+  -- c = 2 (9|x -> 2 <= padicValNat 3 x = c; ¬27|x -> c < 3)
+  have hc2 : c = 2 := by
+    have hge : 2 ≤ c := by
+      have h9' : 3 ^ 2 ∣ x := h9
+      have h3 : 2 ≤ padicValNat 3 x :=
+        (padicValNat_dvd_iff_le (p := 3) hx0).mp h9'
+      rwa [← hc_eq] at h3
+    have hlt : c < 3 := by
+      have hn27' : ¬ 3 ^ 3 ∣ x := hn27
+      have h3' : ¬ 3 ≤ padicValNat 3 x :=
+        (padicValNat_dvd_iff_le (p := 3) hx0).not.mp hn27'
+      rw [← hc_eq] at h3'
+      exact Nat.lt_of_not_ge h3'
+    exact Nat.le_antisymm (Nat.lt_succ_iff.mp (show c < 2 + 1 from hlt)) hge
+  -- 37 | C (37 ≠ 2, 3, 13)
+  have h37C : 37 ∣ C := by
+    have h37x : 37 ∣ 2 ^ a * 3 ^ c * 13 ^ e * C := by rwa [hxC] at h37
+    rw [prime37.dvd_mul] at h37x
+    rcases h37x with h | h
+    · rw [prime37.dvd_mul] at h
+      rcases h with h | h
+      · rw [prime37.dvd_mul] at h
+        rcases h with h | h
+        · exact absurd (Nat.le_of_dvd (by norm_num)
+            (prime37.dvd_of_dvd_pow h)) (by norm_num)
+        · exact absurd (Nat.le_of_dvd (by norm_num)
+            (prime37.dvd_of_dvd_pow h)) (by norm_num)
+      · exact absurd (Nat.le_of_dvd (by norm_num)
+          (prime37.dvd_of_dvd_pow h)) (by norm_num)
+    · exact h
+  -- C = 37 * D with ¬37 | D (else 37^2 | C | x)
+  obtain ⟨D, hCD⟩ := h37C
+  have hnD37 : ¬ 37 ∣ D := by
+    intro h
+    have h37sqC : 37 ^ 2 ∣ C := by
+      obtain ⟨k, hk⟩ := h
+      use k
+      rw [hCD, hk]
+      ring
+    have hCx : C ∣ x := by
+      use 2 ^ a * 3 ^ c * 13 ^ e
+      rw [hxC]
+      ring
+    exact hn37sq (dvd_trans h37sqC hCx)
+  have hDpos : 1 ≤ D := by
+    have hC0 : C ≠ 0 := by
+      intro h
+      rw [h] at hxC
+      simp at hxC
+      exact hx0 hxC
+    have hD0 : D ≠ 0 := by
+      intro hD0
+      rw [hD0] at hCD
+      simp at hCD
+      exact hC0 hCD
+    exact Nat.pos_of_ne_zero hD0
+  -- freeness of D transfers from C = 37*D
+  have hD2 : ¬ 2 ∣ D := fun h => hC2 (by rw [hCD]; exact dvd_mul_of_dvd_right h 37)
+  have hD3 : ¬ 3 ∣ D := fun h => hC3 (by rw [hCD]; exact dvd_mul_of_dvd_right h 37)
+  -- x = 2^a * 3^2 * 13^e * 37 * D, then r3_37_kill
+  have hxFinal : x = 2 ^ a * 3 ^ 2 * 13 ^ e * 37 * D := by
+    conv_lhs => rw [hxC]
+    rw [hc2, hCD]
+    ring
+  obtain ⟨y, hy0, hyne, hyphi⟩ :=
+    r3_37_kill a e D (Nat.le_trans (by norm_num : 1 ≤ 2) ha2) hD2 hD3 hnD37 hDpos
+  refine ⟨y, hy0, ?_, ?_⟩
+  · intro h
+    exact hyne (h.trans hxFinal)
+  · rw [hxFinal]
+    exact hyphi
+
 -- =================== INSTANTIATION CHECKS (wiring proof) ===================
 -- k >= 2 at e = 4 with p1 = r3 (kernel-primed): the kdeep instantiation shape
 -- the leaf will use. hph is a norm_num identity: 347556612 = 13183*12*13^3.
@@ -817,9 +1025,13 @@ def resid134rest (x : ℕ) : Prop :=
 -- surviving R4 residual is 27|x, ¬81|x, 19^2|x (the f >= 2 twin search is
 -- open; the "13-bump" twin 2^(a-2)*3^2*13*19^f is standalone-valid for
 -- a >= 3 but its 13 MERGES with x's 13^e when embedded - see r4_kill).
+-- t413: the R3 37-branch with ¬37^2|x dies to r3_corner_kill (the smooth
+-- twin 2^a*3^2*37 <-> 2^(a+2)*3^4, y = 2^(a+2)*3^4*13^e*D - the 7^g stays
+-- inside the D atom, no new primes, y != x iff 36 != 37). The surviving R3
+-- residual is 9|x, ¬27|x, 7|x, (49|x ∨ 37^2|x).
 def resid134rest2 (x : ℕ) : Prop :=
   13183 ∣ x ∧ ¬ 13183 ^ 2 ∣ x ∧ 7 ∣ x ∧ 79 ∣ x
-  ∨ 9 ∣ x ∧ ¬ 27 ∣ x ∧ 7 ∣ x ∧ (49 ∣ x ∨ 37 ∣ x)
+  ∨ 9 ∣ x ∧ ¬ 27 ∣ x ∧ 7 ∣ x ∧ (49 ∣ x ∨ 37 ^ 2 ∣ x)
   ∨ 27 ∣ x ∧ ¬ 81 ∣ x ∧ 19 ^ 2 ∣ x
   ∨ (13 ^ 6 ∣ x ∨ (13 ^ 5 ∣ x ∧ 342733 ∣ x)) ∧ (¬ 3 ∣ x ∨ 81 ∣ x)
     ∧ ¬ 13183 ∣ x
@@ -1023,10 +1235,22 @@ theorem shrink15 (h : HthirteenDeep8) :
         unfold resid134rest2
         tauto
       exact h x hx (Or.inl ⟨h134x, h4x, Or.inr hr2⟩)
-    · have hr3 : resid134rest2 x := by
-        unfold resid134rest2
-        tauto
-      exact h x hx (Or.inl ⟨h134x, h4x, Or.inr hr3⟩)
+    · -- R3: 9|x, ¬27|x, 7|x, (49|x ∨ 37|x). The 37-branch with ¬37^2 dies
+      -- to r3_corner_kill; 49 and 37^2 feed resid134rest2 (refined R3).
+      obtain ⟨h9, hn27, h7, hdisj⟩ := hR3
+      rcases hdisj with h49 | h37
+      · -- 49 | x: residual
+        have hr3 : resid134rest2 x := by
+          unfold resid134rest2
+          tauto
+        exact h x hx (Or.inl ⟨h134x, h4x, Or.inr hr3⟩)
+      · -- 37 | x: ¬37^2 -> r3_corner_kill; 37^2 -> residual
+        by_cases h37sq : 37 ^ 2 ∣ x
+        · have hr3 : resid134rest2 x := by
+            unfold resid134rest2
+            tauto
+          exact h x hx (Or.inl ⟨h134x, h4x, Or.inr hr3⟩)
+        · exact r3_corner_kill x hx h4x h134x h9 hn27 h37 h37sq
     · -- R4: 27|x, ¬81|x, 19|x. ¬19^2 -> r4_corner_kill; 19^2 -> resid134rest2.
       obtain ⟨h27, hn81, h19⟩ := hR4
       by_cases h19sq : 19 ^ 2 ∣ x

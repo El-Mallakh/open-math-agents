@@ -4079,3 +4079,57 @@ NEXT queue (t413+):
 (4) The eight 2029/24337/157 disjuncts + deep4_world (R8 Hdeep).
 (5) Pratt-ladder route for k>=3 IF needed.
 (6) PR poll once per turn (lefttosolve2/open-math-agents): #441343/#441344.
+
+## Turn 413 (2027-01-02) - R3 37-branch h=1 KILLED (smooth twin 2^a*3^2*37 <-> 2^(a+2)*3^4; 7^g stays in the D atom - NO separate 7-extraction): r3_37_kill + r3_corner_kill; resid134rest2-R3 refined to (49 ∨ 37^2); R15 RC=0 in ONE round; leaf re-verified at baseline
+
+### The corner + the twin (queue item 1 from t412)
+resid134 R3 37-branch, h=1 slice (37 EXACTLY ONCE, ¬37|D). SMOOTH twin:
+  phi(2^a * 3^2 * 37) = 2^(a-1)*216 = phi(2^(a+2) * 3^4)   (4*54 = 216 = 6*36)
+kills it: witness y = 2^(a+2)*3^4*13^e*D. KEY SIMPLIFICATION (lesson (ay)):
+the twin only STRIPS the 37, so the rest (7^g * 13^e * D) stays as ONE ATOM -
+NO separate 7-extraction, NO g/hg1/hD7 hypotheses at all (r3_37_kill binds
+only a, e, D). D = 7^g*D_orig carries the corner's 7|x automatically. NO new
+primes; phi(13^e*D) an ATOM on both sides (so no he1 needed - lesson (z)).
+y != x unconditional: cancellation gives 2^2*3^2 = 37, i.e. 36 = 37, false.
+Residual: 37^2|x (h >= 2) and the 49|x branch (g >= 2, no smooth twin found).
+
+### Kernel (R15, ONE round - the pattern library is reliable)
+- NEW r3_37_kill (f/h=1 smooth-twin kill, no g) + r3_corner_kill (extract2313
+  -> c=2 via padicValNat_dvd_iff_le -> 37|C exactly once -> r3_37_kill; the
+  corner's 7|x needs NO extraction).
+- resid134rest2 R3 disjunct REFINED: (49|x ∨ 37|x) -> (49|x ∨ 37^2|x). H8-D1
+  unchanged (references resid134rest2); shrink15-R3 rewired: rcases 49/37;
+  37 by_cases 37^2: ¬ -> r3_corner_kill (partner); + -> resid134rest2. Leaf
+  UNCHANGED (stub burden strictly smaller).
+- r1 = RC=0 ZERO-WARNING (one round!). The r4_kill skeleton + ALL t411/t412
+  lessons applied pre-emptively: Nat.Coprime.mul_left (as), exponent-normalize
+  before pow-successor (ap/at), NO omega in pow-laden contexts (av: c=2 via
+  le_antisymm + Nat.lt_of_not_ge; 1<=D via D≠0 + pos_of_ne_zero; 1<=a via
+  Nat.le_trans), unfold+tauto for resid134rest2 membership (aw), unused
+  binders dropped (ax/z: no he1/hg1/hD7). Leaf re-verified RC=0, profile
+  IDENTICAL to baseline (2 stub sorries 185/204 + dupNamespace, 13s).
+- LESSON (ay): ATOM-GROUPING - when a smooth twin strips exactly one prime
+  factor (37 here), keep the remaining cofactor (7^g * 13^e * D) as a SINGLE
+  atom: no per-prime extraction, no freeness hypotheses for the kept primes,
+  phi(cofactor) identical on both sides. The cleanest formulation yet; r3_37
+  _kill is strictly stronger than a g-parameterized version.
+
+### Python prechecks
+- R3-37-h1 twin grid 200/200 (phi-equal + y!=x) + boundary g=1/a=2/e=4 OK.
+- Core sanity: phi(4*9*7*37) = phi(16*81*7) = 2592 (a=2) and phi(8*9*7*37)
+  = phi(32*81*7) (a=3) ✓.
+
+Hygiene: compile_t413_r15_r1.log (RC=0), compile_a014197_h2_t413.log (leaf
+baseline) KEPT. No deletions (Python inline). R15.lean + mirror re-synced.
+
+PR poll (1x): #441343 (R13), #441344 (R14) still OPEN, no verdicts.
+
+NEXT queue (t414+):
+(1) R4-19^2 residual (f >= 2) twin search: carrier 229 (phi(229) = 228 =
+    2^2*3*19) for the a=2/f=2 cell etc. - constrained search, or accept.
+(2) R3-49 branch (g >= 2): no smooth twin yet; try 13-bump / 2-absorption
+    variants or the q_e = 24*13^(e-1)+1 family (e=7 prime, 9-digit).
+(3) R2 (13183*7*79) / R5 (13^6 | 13^5*342733) deep carrier searches.
+(4) The eight 2029/24337/157 disjuncts + deep4_world (R8 Hdeep).
+(5) Pratt-ladder route for k>=3 IF needed.
+(6) PR poll once per turn (lefttosolve2/open-math-agents): #441343/#441344.
