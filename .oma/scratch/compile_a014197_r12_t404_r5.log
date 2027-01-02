@@ -1,0 +1,59 @@
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:518:6: error: Application type mismatch: The argument
+  (Nat.Prime.coprime_iff_not_dvd ?m.1199).mpr h157C
+has type
+  Nat.Coprime 157 C
+but is expected to have type
+  (13 ^ 4).Coprime C
+in the application
+  Nat.Coprime.mul_left
+    (Nat.Coprime.mul_left
+      (Nat.Coprime.mul_left
+        (Nat.Coprime.pow_left (padicValNat 2 x + 1) ((Nat.Prime.coprime_iff_not_dvd ?m.1167).mpr h2C)) ?m.1185)
+      ?m.1196)
+    ((Nat.Prime.coprime_iff_not_dvd ?m.1199).mpr h157C)
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:517:8: error: Application type mismatch: The argument
+  Nat.Coprime.pow_left ?m.1195
+    ((Nat.Prime.coprime_iff_not_dvd
+          (Mathlib.Meta.NormNum.isNat_prime_2 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 13)) (Eq.refl true)
+            (Mathlib.Meta.NormNum.isNat_minFac_4 (Mathlib.Meta.NormNum.IsNat.raw_refl 13)
+              (Mathlib.Meta.NormNum.minFacHelper_3 (Eq.refl 5) (Eq.refl false)
+                (Mathlib.Meta.NormNum.minFacHelper_0 13 (Eq.refl true) (Eq.refl 1)))
+              (Eq.refl false)))).mpr
+      h13C)
+has type
+  (13 ^ ?m.1195).Coprime C
+but is expected to have type
+  (3 ^ (padicValNat 3 x + 1)).Coprime C
+in the application
+  Nat.Coprime.mul_left
+    (Nat.Coprime.mul_left
+      (Nat.Coprime.pow_left (padicValNat 2 x + 1)
+        ((Nat.Prime.coprime_iff_not_dvd
+              (Mathlib.Meta.NormNum.isNat_prime_2 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) (Eq.refl true)
+                (Mathlib.Meta.NormNum.isNat_minFac_2 (Mathlib.Meta.NormNum.IsNat.raw_refl 2) (Eq.refl 0)))).mpr
+          h2C))
+      ?m.1185)
+    (Nat.Coprime.pow_left ?m.1195
+      ((Nat.Prime.coprime_iff_not_dvd
+            (Mathlib.Meta.NormNum.isNat_prime_2 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 13)) (Eq.refl true)
+              (Mathlib.Meta.NormNum.isNat_minFac_4 (Mathlib.Meta.NormNum.IsNat.raw_refl 13)
+                (Mathlib.Meta.NormNum.minFacHelper_3 (Eq.refl 5) (Eq.refl false)
+                  (Mathlib.Meta.NormNum.minFacHelper_0 13 (Eq.refl true) (Eq.refl 1)))
+                (Eq.refl false)))).mpr
+        h13C))
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:674:10: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:678:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:548:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:727:8: error: (kernel) unknown constant 'OMA.R_oeis_a014197_R1_H2_R1_H2_R12.swapW2b'

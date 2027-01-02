@@ -1,0 +1,273 @@
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:201:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:202:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:216:4: error: Function expected at
+  Nat.Coprime.pow_right ?m.183 (Nat.Coprime.pow_left ?m.180 ?m.177)
+but this term has type
+  (3 ^ ?m.180).Coprime (2 ^ ?m.183)
+
+Note: Expected a function because this term is being applied to the argument
+  .dvd_of_dvd_mul_left
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:223:10: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h3 : 3 ∣ x
+this✝ : Fact (Nat.Prime 2)
+this : Fact (Nat.Prime 3)
+hx0 : x ≠ 0
+C1 : ℕ
+hC1 : x = 2 ^ padicValNat 2 x * C1
+h2C1 : ¬2 ∣ C1
+hp3 : 3 ^ padicValNat 3 x ∣ x
+C : ℕ
+hC : C1 = 3 ^ padicValNat 3 x * C
+u : ℕ
+hu : C = 3 * u
+⊢ u * 2 ^ padicValNat 2 x * 3 ^ padicValNat 3 x * 3 = u * 3 ^ padicValNat 3 x * 3
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:228:53: error: Application type mismatch: The argument
+  h2C1
+has type
+  ¬2 ∣ C1
+but is expected to have type
+  ¬2 ∣ C
+in the application
+  And.intro h2C1
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:242:4: error: Type mismatch
+  (Nat.Prime.coprime_iff_not_dvd ?m.102).mpr h2C
+has type
+  Nat.Coprime 2 C
+but is expected to have type
+  (2 ^ padicValNat 2 x).Coprime C
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:269:4: error: Type mismatch
+  (Nat.Prime.coprime_iff_not_dvd ?m.133).mpr h2C
+has type
+  Nat.Coprime 2 C
+but is expected to have type
+  (2 ^ padicValNat 2 x).Coprime C
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:271:4: error: Type mismatch
+  (Nat.Prime.coprime_iff_not_dvd ?m.150).mpr h3C
+has type
+  Nat.Coprime 3 C
+but is expected to have type
+  (3 ^ padicValNat 3 x).Coprime C
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:277:6: error: Application type mismatch: The argument
+  Nat.Coprime.pow_left ?m.218 hc3
+has type
+  ((3 ^ padicValNat 3 x) ^ ?m.218).Coprime C
+but is expected to have type
+  (3 ^ (padicValNat 3 x - 1)).Coprime C
+in the application
+  Nat.Coprime.mul_left (Nat.Coprime.mul_left ?m.215 hc13C) (Nat.Coprime.pow_left ?m.218 hc3)
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:316:4: error: Type mismatch
+  (Nat.Prime.coprime_iff_not_dvd ?m.160).mpr h2C
+has type
+  Nat.Coprime 2 C
+but is expected to have type
+  (2 ^ 2).Coprime C
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:318:4: error: Type mismatch
+  (Nat.Prime.coprime_iff_not_dvd ?m.182).mpr h3C
+has type
+  Nat.Coprime 3 C
+but is expected to have type
+  (3 ^ 2).Coprime C
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:339:12: error: Type mismatch
+  (Iff.not (padicValNat_dvd_iff_le (Nat.ne_of_gt hx))).mp ?m.109
+has type
+  ¬?m.102 ≤ padicValNat 2 x
+but is expected to have type
+  padicValNat 2 x < 3
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:339:71: error: Application type mismatch: The argument
+  h8
+has type
+  ¬8 ∣ x
+but is expected to have type
+  ¬2 ^ ?m.102 ∣ x
+in the application
+  (Iff.not (padicValNat_dvd_iff_le (Nat.ne_of_gt hx))).mp h8
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:369:10: error: Type mismatch
+  (Iff.not (padicValNat_dvd_iff_le (Nat.ne_of_gt hx))).mp ?m.72
+has type
+  ¬?m.65 ≤ padicValNat 3 x
+but is expected to have type
+  padicValNat 3 x < 3
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:369:69: error: Application type mismatch: The argument
+  h27n
+has type
+  ¬27 ∣ x
+but is expected to have type
+  ¬3 ^ ?m.65 ∣ x
+in the application
+  (Iff.not (padicValNat_dvd_iff_le (Nat.ne_of_gt hx))).mp h27n
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:382:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:383:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:400:4: error: Function expected at
+  Nat.Coprime.pow_right ?m.220 (Nat.Coprime.pow_left ?m.217 ?m.214)
+but this term has type
+  (3 ^ ?m.217).Coprime (2 ^ ?m.220)
+
+Note: Expected a function because this term is being applied to the argument
+  .dvd_of_dvd_mul_left
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:407:10: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h3 : 3 ∣ x
+h13tu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+hx0 : x ≠ 0
+this✝ : Fact (Nat.Prime 2)
+this : Fact (Nat.Prime 3)
+ha2 : 2 ≤ padicValNat 2 x
+hc1 : 1 ≤ padicValNat 3 x
+C1 : ℕ
+hC1 : x = 2 ^ padicValNat 2 x * C1
+h2C1 : ¬2 ∣ C1
+hp3 : 3 ^ padicValNat 3 x ∣ x
+C2 : ℕ
+hC2 : C1 = 3 ^ padicValNat 3 x * C2
+u : ℕ
+hu : C2 = 3 * u
+⊢ u * 2 ^ padicValNat 2 x * 3 ^ padicValNat 3 x * 3 = u * 3 ^ padicValNat 3 x * 3
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:417:30: error: invalid `▸` notation, expected result type of cast is 
+  13 ^ 3 ∣ 2 ^ padicValNat 2 x * 3 ^ padicValNat 3 x * C2
+however, the equality 
+  hC2
+of type 
+  C1 = 3 ^ padicValNat 3 x * C2
+does not contain the expected result type on either the left or the right hand side
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:434:31: error: invalid `▸` notation, expected result type of cast is 
+  157 ∣ 2 ^ padicValNat 2 x * 3 ^ padicValNat 3 x * 13 ^ 3 * C3
+however, the equality 
+  hC3
+of type 
+  C2 = 13 ^ 3 * C3
+does not contain the expected result type on either the left or the right hand side
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:463:10: error: Application type mismatch: The argument
+  fun n => Nat.Coprime.pow_left n ((Nat.Prime.coprime_iff_not_dvd ?m.838).mpr h2C)
+has type
+  ∀ (n : ℕ), (2 ^ n).Coprime C
+but is expected to have type
+  Nat.Coprime ?m.833 ?m.834
+in the application
+  Nat.Coprime.mul_left fun n => Nat.Coprime.pow_left n ((Nat.Prime.coprime_iff_not_dvd ?m.838).mpr h2C)
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:473:12: error: Application type mismatch: The argument
+  Nat.Coprime.pow_left
+has type
+  ∀ (n : ℕ), Nat.Coprime ?m.931 ?m.932 → (?m.931 ^ n).Coprime ?m.932
+but is expected to have type
+  Nat.Coprime ?m.923 C
+in the application
+  Nat.Coprime.mul_left ((Nat.Prime.coprime_iff_not_dvd ?m.926).mpr h2C) Nat.Coprime.pow_left
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:605:67: error: unexpected token 'have'; expected ')', ',' or ':'
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:535:41: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h7 : 7 ∣ x
+h7cu : ¬49 ∣ x
+h13tu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h24n : ¬24337 ∣ x
+hx0 : x ≠ 0
+this : Fact (Nat.Prime 2)
+ha2 : 2 ≤ padicValNat 2 x
+C1 : ℕ
+hC1 : x = 2 ^ padicValNat 2 x * C1
+h2C1 : ¬2 ∣ C1
+h7C1 : 7 ∣ C1
+u : ℕ
+hu : C1 = 7 * u
+⊢ u * 2 ^ padicValNat 2 x * 7 = u * 2 ^ padicValNat 2 x * 49
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:544:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C2
+in the target expression
+  2 ^ padicValNat 2 x * C1
+
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h7 : 7 ∣ x
+h7cu : ¬49 ∣ x
+h13tu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h24n : ¬24337 ∣ x
+hx0 : x ≠ 0
+this : Fact (Nat.Prime 2)
+ha2 : 2 ≤ padicValNat 2 x
+C1 : ℕ
+hC1 : x = 2 ^ padicValNat 2 x * C1
+h2C1 : ¬2 ∣ C1
+h7C1n : ¬7 ∣ C1
+C2 : ℕ
+hC2 : C1 = 7 * C2
+u : ℕ
+hu : C2 = 7 * u
+| 2 ^ padicValNat 2 x * C1
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:552:30: error: invalid `▸` notation, expected result type of cast is 
+  13 ^ 3 ∣ 2 ^ padicValNat 2 x * 7 * C2
+however, the equality 
+  hC2
+of type 
+  C1 = 7 * C2
+does not contain the expected result type on either the left or the right hand side
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:719:32: error: Application type mismatch: The argument
+  Or.inl ?m.584
+has type
+  ?m.582 ∨ ?m.583
+but is expected to have type
+  2029 ^ 2 ∣ x ∧ ¬24337 ∣ x ∧ ¬13 ^ 4 ∣ x ∧ 13 ∣ x ∧ 3 ∣ x ∧ ¬157 ∣ x ∧ 4 ∣ x
+in the application
+  Or.inr (Or.inl ?m.584)
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:719:40: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined

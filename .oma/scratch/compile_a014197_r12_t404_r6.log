@@ -1,0 +1,16 @@
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:672:10: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:676:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:546:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:725:8: error: (kernel) unknown constant 'OMA.R_oeis_a014197_R1_H2_R1_H2_R12.swapW2b'

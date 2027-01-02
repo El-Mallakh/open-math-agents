@@ -1,0 +1,32 @@
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:234:18: error: Application type mismatch: The argument
+  dvd_mul_of_dvd_right h (3 ^ padicValNat 3 x)
+has type
+  2 ∣ 3 ^ padicValNat 3 x * C
+but is expected to have type
+  2 ∣ C1
+in the application
+  h2C1 (dvd_mul_of_dvd_right h (3 ^ padicValNat 3 x))
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:516:12: error: Application type mismatch: The argument
+  Nat.Coprime.pow_left
+has type
+  ∀ (n : ℕ), Nat.Coprime ?m.1172 ?m.1173 → (?m.1172 ^ n).Coprime ?m.1173
+but is expected to have type
+  Nat.Coprime ?m.1164 C
+in the application
+  Nat.Coprime.mul_left ((Nat.Prime.coprime_iff_not_dvd ?m.1167).mpr h2C) Nat.Coprime.pow_left
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:677:10: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:681:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:551:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R12.lean:730:8: error: (kernel) unknown constant 'OMA.R_oeis_a014197_R1_H2_R1_H2_R12.swapW2b'
