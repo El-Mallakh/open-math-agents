@@ -3846,3 +3846,79 @@ NEXT queue (t410+):
 (3) R2/R3/R4/R5 corners of resid134.
 (4) The eight 2029/24337/157 disjuncts of HthirteenDeep7p + deep4_world.
 (5) PR poll once per turn (lefttosolve2/open-math-agents).
+
+## Turn 410 (2027-01-02) - R1 CORNER CASE TREE KERNEL-COMPLETE (R15 RC=0 zero-sorry zero-warning, 35 decls): r1_corner discharges every 13183^2-world except the honest residR1free residual; leaf rewired to HthirteenDeep8/shrink15 (RC=0, warning profile = baseline)
+
+### What landed
+- **j=8 ladder probe (queue item 1): DEAD.** `Nat.Prime (13183*12*13^8+1)` by
+  norm_num hits kernel deep-recursion after 13m44s (.oma/scratch/
+  t410_j8_prime_probe.lean:8, compile_t410_j8_r1.log RC=1). native_decide is
+  BANNED by VERIFY.md; Pratt certificates deferred. So the A'-ladder at
+  j = e-1 in {8,12,17,27,40} stays NON-kernel-primed and the k>=3, e>=5
+  worlds are an honest residual.
+- **R15 reduction assembled** (reductions/oeis-a014197.R1.H2.R1.H2.R15.lean,
+  672 lines, 35 decls, RC=0 zero-sorry zero-warning): merges the t408 core +
+  t409 assembly staging bodies with the NEW case-tree section, all under
+  namespace OMA.R_oeis_a014197_R1_H2_R1_H2_R15.
+- **r1_corner** (the deliverable): given 13^4|x, 4|x, 13183^2|x and NOT
+  residR1free x, a phi-twin partner exists - via four kernel-proven kills:
+  k>=3 -> kdeep@r3 (e=4); k=2,e>=5,~q4 -> r1_kill_k2_j4; k=2,e=4,~r3 ->
+  kdeep@r3; k=2,~q3 -> r1_kill_k2.
+- **residR1free** (honest R1 residual): 13183^2|x AND (k=2: q3|x and
+  (e=4 -> r3|x) and (e>=5 -> q4|x)) AND (k>=3: e=4 -> r3|x).
+- **HthirteenDeep8 + shrink15**: the nine-disjunct gate with the bare
+  13183^2|x corner of resid134 replaced by residR1free; shrink15 :
+  HthirteenDeep8 -> HthirteenDeep7p uses r1_corner on the R1 corner and
+  passes R2-R5 through resid134rest (a char-exact copy of resid134's tail).
+- **Leaf rewired** (proofs/oeis-a014197.R1.H2.R1.H2.lean, 217 lines): stub
+  thirteen_deep8_world : HthirteenDeep8 (sorry, replaces thirteen_deep7p_world);
+  chain main8 deep4 (thirteen8_of_deep5 (shrink (shrink13 (shrink14
+  (shrink15 thirteen_deep8_world))))). RC=0, 0 errors, warning profile =
+  baseline (2 sorry stubs deep4_world/thirteen_deep8_world + 1 pre-existing
+  dupNamespace on OMA.solution - structural, unchanged by this turn).
+
+### Compile rounds (R15): r1=10 err, r2=5, r3=4 (omega), r4=RC=0 + LESSONS
+- (ae) norm_num primality is DEAD at j>=8 (deep recursion 13m44s); feasible
+  only up to ~j=4 (r3/q3/q4). Ladder j>=8 needs Pratt certificates.
+- (af) `conv_lhs => rw [a, b]; tac` parses as `conv_lhs => (rw [a,b]; tac)` -
+  the follow-up runs INSIDE the conv focus and misses its pattern. Split onto
+  separate lines (hit in hnC's pow_succ' step).
+- (ag) dvd_mul_of_dvd_left : a|b -> a|b*c ; dvd_mul_of_dvd_right : a|c ->
+  a|b*c. Bulletproof alternative for a|b*c: explicit witness `<<w, by ring>>`.
+- (ah) `rw [hCeq]` rewrites C1 INSIDE `padicValNat 13183 C1` on the unfocused
+  side; protect with `conv_lhs => rw [hCeq]` (hit twice: hCC1, final x-shape).
+- (ai) `Nat.Prime.pow_dvd_pow_iff` does NOT exist in v4.33.1; the hk3 block
+  using it was unused (kdeep only needs 2 <= k, already a binder) - deleted.
+- (aj) absurd is (h : a) -> (¬a) -> b; four sites, each positive-then-negative.
+- (ak) `not_imp` ambiguous (_root_ vs Classical); `_root_.not_imp` is
+  DEPRECATED -> use `Classical.not_imp`.
+- (al) `omega` whnf-TIMEOUTS inside r1_corner: it scans the whole context
+  (padicValNat/pow-laden hxC, heq). Fix: clean-context helper lemmas
+  nat_eq_four / nat_eq_two proved by omega in isolation, applied by exact.
+- (am) resid134 split R1-vs-R2..R5 made robust via `Iff.rfl` (resid134rest is
+  a char-exact tail copy), independent of rcases def-unfolding transparency.
+- (an) R15 olean is 475MB (primeq3/primeq4 norm_num primality certificates).
+  NOT a problem: .lake gitignored; lean imports lazily, so the leaf (needs
+  only HthirteenDeep8/shrink15 TYPES, not the giant proof terms) compiles in
+  14s. LESSON: olean size != import cost for type-only use. Emission typo to
+  remember: `lean -o <path>` writes olean bytes to <path> regardless of
+  extension - I wrote ...R15.lean by mistake and had to mv to ...R15.olean.
+
+### Hygiene
+- DELETE: unsloth-tmp/r15_asm.py, r15_bodyA.txt, r15_bodyB.txt, r15_newsec.lean
+  (assembly intermediates - R15.lean committed); compile_t410_r15_r2.log,
+  r3.log (superseded debugging rounds); compile_t410_r15_olean.log (0 bytes);
+  .oma/scratch/t410_j8_prime_probe.lean (probe served its purpose).
+- KEEP+commit: reductions/...R15.lean (deliverable); .oma/scratch/
+  compile_t410_r15_r1.log (first-error evidence), compile_t410_r15_r4.log
+  (final RC=0), compile_t410_j8_r1.log (ladder-dead evidence),
+  compile_a014197_h2_t410.log (leaf RC=0).
+
+NEXT queue (t411+):
+(1) residR1free residual attack: the k=2 q3|C∧q4|C (e>=5) / r3|C (e=4) worlds
+    and the k>=3 worlds - new prime-carrier families or the ladder.
+(2) R2/R3/R4/R5 corners of resid134 (resid134rest).
+(3) The eight 2029/24337/157 disjuncts + deep4_world (R8 Hdeep).
+(4) Ladder primality certificates (Pratt via pow_mod chains) IF the residual
+    attack needs them.
+(5) PR poll once per turn (lefttosolve2/open-math-agents): #441343/#441344.

@@ -1,0 +1,144 @@
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:485:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:494:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a ^ (?n + 1)
+in the target expression
+  13183 ^ padicValNat 13183 C1 * (13183 * u)
+
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h134 : 13 ^ 4 ∣ x
+hR1 : 13183 ^ 2 ∣ x
+a c e C1 : ℕ
+ha2 : 2 ≤ a
+he4 : 4 ≤ e
+_ha_eq : a = padicValNat 2 x
+_hc_eq : c = padicValNat 3 x
+he_eq : e = padicValNat 13 x
+hxC1 : x = 2 ^ a * 3 ^ c * 13 ^ e * C1
+_hC2 : ¬2 ∣ C1
+_hC3 : ¬3 ∣ C1
+hC13 : ¬13 ∣ C1
+hx0 : x ≠ 0
+hC10 : C1 ≠ 0
+hcop : (13183 ^ 2).Coprime (2 ^ a * 3 ^ c * 13 ^ e)
+h13sqC1 : 13183 ^ 2 ∣ C1
+this : Fact (Nat.Prime 13183)
+hk2 : 2 ≤ padicValNat 13183 C1
+C : ℕ
+hCeq : C1 = 13183 ^ padicValNat 13183 C1 * C
+u : ℕ
+hu : C = 13183 * u
+| 13183 ^ padicValNat 13183 C1 * (13183 * u)
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:498:6: error: Type mismatch
+  dvd_mul_of_dvd_left h ?m.576
+has type
+  13 ∣ C * ?m.576
+but is expected to have type
+  13 ∣ 13183 ^ padicValNat 13183 C1 * C
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:508:4: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h134 : 13 ^ 4 ∣ x
+hR1 : 13183 ^ 2 ∣ x
+a c e C1 : ℕ
+ha2 : 2 ≤ a
+he4 : 4 ≤ e
+_ha_eq : a = padicValNat 2 x
+_hc_eq : c = padicValNat 3 x
+he_eq : e = padicValNat 13 x
+hxC1 : x = 2 ^ a * 3 ^ c * 13 ^ e * C1
+_hC2 : ¬2 ∣ C1
+_hC3 : ¬3 ∣ C1
+hC13 : ¬13 ∣ C1
+hx0 : x ≠ 0
+hC10 : C1 ≠ 0
+hcop : (13183 ^ 2).Coprime (2 ^ a * 3 ^ c * 13 ^ e)
+h13sqC1 : 13183 ^ 2 ∣ C1
+this : Fact (Nat.Prime 13183)
+hk2 : 2 ≤ padicValNat 13183 C1
+C : ℕ
+hCeq : C1 = 13183 ^ padicValNat 13183 C1 * C
+hnC : ¬13183 ∣ C
+hC13' : ¬13 ∣ C
+hC1pos : 1 ≤ C
+⊢ C * 2 ^ a * 3 ^ c * 13 ^ e * 13183 ^ padicValNat 13183 C1 =
+    C * 2 ^ a * 3 ^ c * 13 ^ e * 13183 ^ padicValNat 13183 (C * 13183 ^ padicValNat 13183 C1)
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:518:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:522:6: error: Type mismatch
+  dvd_mul_of_dvd_left hp ?m.202
+has type
+  p ∣ C * ?m.202
+but is expected to have type
+  p ∣ 2 ^ a * 3 ^ c * 13 ^ e * 13183 ^ k * C
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:547:11: error(lean.unknownIdentifier): Unknown constant `Nat.Prime.pow_dvd_pow_iff`
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:550:65: error: Application type mismatch: The argument
+  h3
+has type
+  13183 ^ 3 ∣ x
+but is expected to have type
+  ¬¬13183 ^ 3 ∣ x
+in the application
+  absurd h h3
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:554:8: error: Ambiguous term
+  not_imp
+Possible interpretations:
+  _root_.not_imp : ¬(?m.752 → ?m.753) ↔ ?m.752 ∧ ¬?m.753
+  
+  Classical.not_imp : ¬(?m.752 → ?m.753) ↔ ?m.752 ∧ ¬?m.753
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:578:37: error: Application type mismatch: The argument
+  dvd_refl ?m.946
+has type
+  ?m.946 ∣ ?m.946
+but is expected to have type
+  13183 ^ k ∣ 2 ^ a * 3 ^ c * 13 ^ e * C
+in the application
+  dvd_mul_of_dvd_right (dvd_refl ?m.946)
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:599:39: error: Application type mismatch: The argument
+  h5
+has type
+  13 ^ 5 ∣ x
+but is expected to have type
+  ¬¬13 ^ 5 ∣ x
+in the application
+  absurd h h5
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:618:10: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:620:8: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:570:2: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+real	2m36.038s
+user	0m0.000s
+sys	0m0.000s

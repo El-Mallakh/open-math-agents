@@ -1,0 +1,5 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t410_j8_prime_probe.lean:8:6: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+
+real	13m44.156s
+user	0m0.000s
+sys	0m0.000s

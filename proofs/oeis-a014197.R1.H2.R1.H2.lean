@@ -1,4 +1,5 @@
 import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R14
+import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R15
 
 /-!
 # Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R14, t407)
@@ -191,13 +192,17 @@ lemma deep4_world (x : ℕ) (hx : 0 < x)
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
-/-- OPEN (R14 desk step HthirteenDeep7p, t407): the gate after the
-13^4-world collapse - the bare 13^4 disjunct of HthirteenDeep7 is
-replaced by (13^4 | x, 4 | x, resid134 x). The remaining gap is exactly
-the five residual corners R1-R5 of resid134 (plus the eight untouched
-2029/24337/157 disjuncts). -/
-lemma thirteen_deep7p_world :
-    OMA.R_oeis_a014197_R1_H2_R1_H2_R14.HthirteenDeep7p := by
+/-- OPEN (R15 desk step HthirteenDeep8, t410): the gate after the R1-corner
+refinement - the bare 13183^2 | x corner of resid134 is replaced by
+residR1free, the honest residual after ALL kernel kills (q3=381790938283
+family-A j=3, q4=4963282197667 family-A j=4, r3=347556613 family-A' via
+kdeep). r1_corner (R15, kernel-proven RC=0) shows 13^4|x, 4|x, 13183^2|x,
+NOT residR1free x forces a phi-twin partner, so the only open R1 worlds are
+exactly residR1free. Remaining gap: residR1free (k=2 with q3|x and the
+(e=4 -> r3|x)/(e>=5 -> q4|x) guards; k>=3 with e>=5 or r3|x) plus R2-R5 of
+resid134 and the eight untouched 2029/24337/157 disjuncts. -/
+lemma thirteen_deep8_world :
+    OMA.R_oeis_a014197_R1_H2_R1_H2_R15.HthirteenDeep8 := by
   sorry
 
 theorem OMA.solution : OMA.R_oeis_a014197_R1_H2_R1.H2 :=
@@ -206,6 +211,7 @@ theorem OMA.solution : OMA.R_oeis_a014197_R1_H2_R1.H2 :=
       (OMA.R_oeis_a014197_R1_H2_R1_H2_R12.shrink
         (OMA.R_oeis_a014197_R1_H2_R1_H2_R13.shrink13
           (OMA.R_oeis_a014197_R1_H2_R1_H2_R14.shrink14
-            thirteen_deep7p_world))))
+            (OMA.R_oeis_a014197_R1_H2_R1_H2_R15.shrink15
+              thirteen_deep8_world)))))
 
 end OMA.R_oeis_a014197_R1_H2_R1_H2
