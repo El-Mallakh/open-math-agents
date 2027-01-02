@@ -2561,3 +2561,35 @@ metacyclic with known Q-realizations - literature check needed per class);
 a splitter could divide by group class (p-groups / metabelian / Frobenius);
 (3) watch #419974 verdict; (4) owner question still open (bogus a014197
 solved-elsewhere report).
+
+## Turn 393 (2027-01-02) - a014197 step R1.H2.R1.H2 RE-OPENED (lease 53e76595); TWO new verified phi-swap blocks kill the 127/173 red herring
+OWNER: "which problem can we make most progress on?" -> lane survey: a014197 step is the ONLY lane with a live desk
+(step brief fresh 2027-01-02T07:36Z, NO pause banner, 0 agents; root still on reported_solved_elsewhere hold but
+the hold does not block steps), our PR #419974 live, and the target elementary. a002106-c2 = IGP-grade gap (t392),
+a254576 = walled (t389), Erdos827 leaf = research core, a215486 dead. Chose a014197.
+
+DESK: took lease 53e76595-9e6f-4850-b0d2-761c6ec2a91f on oeis-a014197.R1.H2.R1.H2. POSTED the t387-queued note
+(id 3466964: R2 reduction state + bogus-report review) + beats (role lead).
+
+**SWAP-1 (headline, verified 19129/19129 random Hdouble-world samples): 36 <-> 13.**
+phi(36) = phi(13) = 12. In any x with v_2=2 (from 1806^2|x + 8-not|x) and v_3=2 (t387's Hdouble world def):
+gcd(36, x/36) = 1, so for 13 not| x: y := 13*(x/36) satisfies phi(y) = 12*phi(x/36) = phi(x), y != x.
+NO condition on 127/173/43/v_7/gate-primes. => Hdouble collapses to its 13|x branch; the 910224 gated world and
+the 127/173 branch are both subsumed. (Swap validity needs v_3=2 EXACTLY - v_3>=3 worlds go to Hdeep, as t387 wired.)
+
+**SWAP-2 (first layer of the 13-world, verified 12013/12013): 4*9*13^2 <-> 2*37*53**, both phi = 1872 = 2^4*3^2*13.
+Closes v_13=2 world when 37-,53-not|x; else gate forces 37^2/53^2 (structured deeper world, t387 case-split pattern).
+Boundary: v_13 >= 3 needs a new block (phi(4*9*13^3) = 24336 != 1872).
+
+**NEGATIVE RESULT (banked): 127^b single-block wall.** numpy phi-sieve to 2e7 (1.2 s): the ONLY B with
+phi(B) = phi(127^b), b=2,3 is 2*127^b (trivial odd-doubling, unusable: 4|x here). Parity argument: v_2(phi(127^b))=1
+forces B in {q, 2q, 4q} q prime, q = 16003 = 13*1231 composite (b=2). Two-block free pairs DO exist (1650 pairs
+A=127^2*A1 <-> B with B free, e.g. 4*9*127^2 <-> 379*509, phi=192024 both) but every unitary-compatible candidate
+collides with env primes (2,3,7,43) - recorded as fallback material.
+
+NEXT: (1) write reduction R3 (Lean, one process): H2 -> Hdeep OR (v_3=2: SWAP-1 closes unless 13|x) OR 13^2-world
+with SWAP-2; file as new reductions/oeis-a014197.R1.H2.R1.H2.R3.lean + PR. (2) 13-deep core: chain the
+gate-following swaps (37-world etc.) or quantify the wall as for Hdeep. (3) PR poll (once/turn): #419974 OPEN,
+head 3dce5de, checker still pending, no verdict.
+
+COMPILE/CPU: zero Lean this turn (pure Python/numpy, ~25 s total) - owner's one-lean-window rule respected.
