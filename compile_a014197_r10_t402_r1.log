@@ -1,0 +1,9 @@
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R10.lean:58:46: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R10.lean:241:4: error: Type mismatch
+  R_oeis_a014197_R1_H2_R1_H2_R5.main hdeep (thirteen7_of_deep4 h4)
+has type
+  R_oeis_a014197_R1_H2_R1.H2
+but is expected to have type
+  R_oeis_a014197_R1.H2

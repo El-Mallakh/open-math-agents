@@ -1,0 +1,5 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a014197.R1.H2.R1.H2.lean:116:6: warning: declaration uses `sorry`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a014197.R1.H2.R1.H2.lean:130:6: warning: declaration uses `sorry`
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/proofs/oeis-a014197.R1.H2.R1.H2.lean:144:8: warning: The namespace `OMA` is duplicated in the declaration `OMA.R_oeis_a014197_R1_H2_R1_H2.OMA.solution`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`

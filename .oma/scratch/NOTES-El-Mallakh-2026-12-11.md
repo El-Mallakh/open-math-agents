@@ -3067,3 +3067,78 @@ compile_a014197_leaf_t401.log (KEEP - evidence), .oma/scratch/
 t401_probe.py (KEEP - probes, re-runnable), staged
 /c/fc/formal-conjectures/OMAReductions/R_...R9.lean + its olean (build
 artifacts, KEEP for leaf compiles).
+
+## Turn 402 (2027-01-02) - R10: SWAP-1873 closes the 1873-never slice; 1873|x worlds proven chase-blocked
+
+Problem: oeis-a014197.R1.H2.R1.H2 (Carmichael partner worlds). Lease
+53e76595-9e6f-4850-b0d2-761c6ec2a91f (8 pts). Desk checked: not solved
+elsewhere.
+
+PROBES (.oma/scratch/t402_probe.py, re-runnable, ALL PASS):
+* DFS ACCUMULATION BUG FOUND AND FIXED: the t402 controlled-set DFS
+  first passed `cur` instead of `n * cur` in the higher-power branch -
+  it "found" e=2/e=3 twins that were bogus (phi mismatch by a factor
+  13). Sanity assert phi(27)=18 catches the class. LESSON: any DFS
+  that accumulates a witness must be sanity-checked against a known
+  small case BEFORE trusting negative results.
+* After the fix: ZERO controlled twins for B4*1873^e (e=1..4, B4 =
+  2029*13^3*157*342733) and B4*24337*1873^e (e=1..3).
+* Full single-gate scan (every prime q with q-1 | phi(base), 233
+  candidates for the e=1 world): only huge gates (min 6055575553).
+  The forced-gate chase does not terminate usefully -> 1873|x is an
+  honest residual.
+* B4-based gate scan: gate-{1873} twins of phi(B4) are 13^5*1873*
+  342733 (kernelized), 13^7*1873*2029, 13^8*157*1873 (redundant).
+
+R10 (reductions/oeis-a014197.R1.H2.R1.H2.R10.lean, 247 lines, RC=0
+zero sorry zero warnings, 2 rounds; logs compile_a014197_r10_t402_r1/
+r2.log + final compile_a014197_r10_t402.log):
+* NEW TWIN: phi(13^5*1873*342733) = phi(2029*13^3*157*342733) =
+  219894898998528 (T = 238347423339337, B4 = 239865439891753).
+* swap1873_partner: world [2029 || x, 13^3 || x, 157 || x, 342733 ||
+  x, 1873 never | x] -> partner. NO 24337 hypothesis: the base
+  deliberately EXCLUDES 24337 so any 24337-power of x stays in C and
+  is harmless (swap_general needs only Coprime B C, Coprime T C, phi
+  identity). KEY STRUCTURAL LESSON: a first B5-based draft (base with
+  24337) wrongly needed Coprime (B4*24337) C - broken by 24337^2 | x.
+  When the twin avoids a prime, drop that prime from the BASE.
+* HthirteenDeep4: SEVEN disjuncts (2029^2; 13^4; 24337; 157^2;
+  157^2-and-342733 corner; 342733^2 corner; NEW honest residual
+  [2029 || x, 13^3 || x, 1873 | x]). The old bare corner's wire cases
+  now split; swap24337_partner (R9) is subsumed on this branch.
+* thirteen7_of_deep4 (wire to R5.HthirteenDeep2) + main10.
+* r1 error classes (2): (a) `by decide` on Nat.totient 1873 hits max
+  recursion depth - use Nat.totient_prime (LESSON: decide is fine for
+  totient 2029 but NOT 1873; prime rule always); (b) main10 typed
+  OMA.R_oeis_a014197_R1.H2 instead of OMA.R_oeis_a014197_R1_H2_R1.H2
+  - error prints BOTH sides identically (namespace-prefix elision);
+  LESSON: copy the exact target type from the previous reduction's
+  main lemma (R9's main9 line 403).
+* Axiom check: all 7 new top decls = [propext, Classical.choice,
+  Quot.sound].
+
+LEAF rewired (proofs/oeis-a014197.R1.H2.R1.H2.lean, 128 -> 149 lines):
+imports R10; thirteen_deep3_world REPLACED by thirteen_deep4_world
+(seven disjuncts, sorry line 142); deep4_world unchanged (sorry line
+124); solution = R8.main8 deep4_world (R10.thirteen7_of_deep4
+thirteen_deep4_world). RC=0, exactly 2 intentional sorry warnings +
+benign dupNamespace - matches baseline (compile_a014197_leaf_t402.log
+vs compile_a014197_leaf_t401.log; line shifts 100->116, 114->130,
+124->144). Olean emitted with `lake env lean -o .lake/build/lib/lean/
+OMAReductions/<mod>.olean <file>`.
+
+NEXT (t403): (1) the 2029^2 world - multiplicity labyrinth (banked
+twin 3*7*13^4*2029^2 needs 3-never/7-never which 1806^2|x FORBIDS;
+B-absorption of 2^a*3^2*7^2*43^2 forces exact-multiplicity case trees;
+probe whether any unitary twin survives the forced 3|C/7|C); (2) the
+157^2 / 342733^2 corners (wire context now richer: 2029||x, 13^3||x -
+probe B4-based twins with 157 in C); (3) the 1873 residual - park as
+honest (chase proven non-terminating); (4) Hdeep4's 163^3/52489/
+3079 residuals unchanged; (5) poll PRs once.
+
+FILES: reductions/...R10.lean (KEEP - deliverable + PR), leaf (KEEP),
+compile_a014197_r10_t402_r1/r2.log + compile_a014197_r10_t402.log +
+compile_a014197_leaf_t402.log (KEEP - evidence), .oma/scratch/
+t402_probe.py (KEEP - probes, re-runnable), staged
+/c/fc/formal-conjectures/OMAReductions/R_...R10.lean + its olean
+(build artifacts, KEEP for leaf compiles).
