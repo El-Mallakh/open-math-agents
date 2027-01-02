@@ -1,9 +1,24 @@
-import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R8
+import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R9
 
 /-!
-# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R8, t400)
+# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R9, t401)
 
 Credit: @El-Mallakh.
+
+STATUS (t401): rewired onto kernel-verified reduction #9
+(reductions/oeis-a014197.R1.H2.R1.H2.R9.lean, t401), which adds THREE new
+unitary phi-twin swaps on the 2029-world (2029 | x, 13^3 | x):
+  * SWAP-157cu: phi(157*13^4) = phi(2029*13^3) = 4112784 (banked t400);
+  * SWAP-342733 (NEW): phi(13*342733) = phi(2029*13^3) = 4112784;
+  * SWAP-24337 (NEW): phi(13^4*24337*342733) =
+    phi(2029*13^3*157*342733) = 219894898998528 (core twin
+    phi(2029*13^3*157) = phi(13^4*24337) = 641594304).
+The 2029-world closes THREE of its four sub-cases; the honest residual
+HthirteenDeep3 carries the 2029^2 world (new), the unchanged 13^4 /
+24337 / 157^2 worlds, and the (157 | x, 342733 | x) corner where every
+unitary twin has a gate prime outside the controlled set (min-gate twin
+13^5*1873*24337, gate {1873}). The open stub is upgraded from the
+four-disjunct HthirteenDeep2 to the five-disjunct HthirteenDeep3.
 
 STATUS (t400): rewired onto kernel-verified reduction #8
 (reductions/oeis-a014197.R1.H2.R1.H2.R8.lean, t400), which adds the NEW
@@ -92,16 +107,22 @@ lemma deep4_world (x : ℕ) (hx : 0 < x)
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
-/-- OPEN (R5 desk step HthirteenDeep2): the four-disjunct bare residual after
-SWAP-3/4/5. Statement matches
-OMA.R_oeis_a014197_R1_H2_R1_H2_R5.HthirteenDeep2 exactly: no 1806^2,
-no 8-never, no gate, no 37/53 branches. -/
-lemma thirteen_deep2_world (x : ℕ) (hx : 0 < x)
-    (h : 13 ^ 4 ∣ x ∨ 2029 ∣ x ∧ 13 ^ 3 ∣ x ∨ 24337 ∣ x ∨ 157 ^ 2 ∣ x) :
+/-- OPEN (R9 desk step HthirteenDeep3): the five-disjunct bare residual after
+SWAP-157cu / SWAP-342733 / SWAP-24337. Statement matches
+OMA.R_oeis_a014197_R1_H2_R1_H2_R9.HthirteenDeep3 exactly: no 1806^2,
+no 8-never, no gate. -/
+lemma thirteen_deep3_world (x : ℕ) (hx : 0 < x)
+    (h : 2029 ^ 2 ∣ x
+      ∨ 13 ^ 4 ∣ x
+      ∨ 24337 ∣ x
+      ∨ 157 ^ 2 ∣ x
+      ∨ 2029 ∣ x ∧ ¬ 2029 ^ 2 ∣ x ∧ 13 ^ 3 ∣ x ∧ ¬ 13 ^ 4 ∣ x
+        ∧ 157 ∣ x ∧ 342733 ∣ x) :
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
 theorem OMA.solution : OMA.R_oeis_a014197_R1_H2_R1.H2 :=
-  OMA.R_oeis_a014197_R1_H2_R1_H2_R8.main8 deep4_world thirteen_deep2_world
+  OMA.R_oeis_a014197_R1_H2_R1_H2_R8.main8 deep4_world
+    (OMA.R_oeis_a014197_R1_H2_R1_H2_R9.thirteen6_of_deep3 thirteen_deep3_world)
 
 end OMA.R_oeis_a014197_R1_H2_R1_H2

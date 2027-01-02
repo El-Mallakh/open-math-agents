@@ -1,0 +1,8 @@
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:406:6: error: Application type mismatch: The argument
+  thirteen6_of_deep3 h3
+has type
+  R_oeis_a014197_R1_H2_R1_H2_R5.HthirteenDeep2
+but is expected to have type
+  R_oeis_a014197_R1_H2_R1_H2_R3.Hdeep
+in the application
+  R_oeis_a014197_R1_H2_R1_H2_R5.main (thirteen6_of_deep3 h3)

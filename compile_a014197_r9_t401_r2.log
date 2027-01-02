@@ -1,0 +1,167 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:196:36: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h2029cu : ¬2029 ^ 2 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : ¬157 ∣ x
+C : ℕ
+hxC : x = 2029 * 13 ^ 3 * C
+u : ℕ
+hu : C = 13 * u
+⊢ u * 57950269 = u * 9793595461
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:238:36: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h2029cu : ¬2029 ^ 2 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h342733 : ¬342733 ∣ x
+C : ℕ
+hxC : x = 2029 * 13 ^ 3 * C
+u : ℕ
+hu : C = 13 * u
+⊢ u * 57950269 = u * 9793595461
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:296:51: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h2029cu : ¬2029 ^ 2 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h342733 : 342733 ∣ x
+h342733cu : ¬342733 ^ 2 ∣ x
+h24337 : ¬24337 ∣ x
+hc2029_13 : Nat.Coprime 2029 (13 ^ 3)
+h2029_13cu : 2029 * 13 ^ 3 ∣ x
+hc157 : Nat.Coprime 157 (2029 * 13 ^ 3)
+h157B : 2029 * 13 ^ 3 * 157 ∣ x
+hc342733 : Nat.Coprime 342733 (2029 * 13 ^ 3 * 157)
+C : ℕ
+hxC : x = 2029 * 13 ^ 3 * 157 * 342733 * C
+u : ℕ
+hu : C = 13 * u
+⊢ u * 3118250718592789 = u * 526984371442181341
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:304:31: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h2029cu : ¬2029 ^ 2 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h342733 : 342733 ∣ x
+h342733cu : ¬342733 ^ 2 ∣ x
+h24337 : ¬24337 ∣ x
+hc2029_13 : Nat.Coprime 2029 (13 ^ 3)
+h2029_13cu : 2029 * 13 ^ 3 ∣ x
+hc157 : Nat.Coprime 157 (2029 * 13 ^ 3)
+h157B : 2029 * 13 ^ 3 * 157 ∣ x
+hc342733 : Nat.Coprime 342733 (2029 * 13 ^ 3 * 157)
+C : ℕ
+hxC : x = 2029 * 13 ^ 3 * 157 * 342733 * C
+h13C : ¬13 ∣ C
+h24337C : ¬24337 ∣ C
+u : ℕ
+hu : C = 2029 * u
+⊢ u * 486686977540366837 = u * 9044699677
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:308:55: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h2029cu : ¬2029 ^ 2 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h342733 : 342733 ∣ x
+h342733cu : ¬342733 ^ 2 ∣ x
+h24337 : ¬24337 ∣ x
+hc2029_13 : Nat.Coprime 2029 (13 ^ 3)
+h2029_13cu : 2029 * 13 ^ 3 ∣ x
+hc157 : Nat.Coprime 157 (2029 * 13 ^ 3)
+h157B : 2029 * 13 ^ 3 * 157 ∣ x
+hc342733 : Nat.Coprime 342733 (2029 * 13 ^ 3 * 157)
+C : ℕ
+hxC : x = 2029 * 13 ^ 3 * 157 * 342733 * C
+h13C : ¬13 ∣ C
+h24337C : ¬24337 ∣ C
+h2029C : ¬2029 ∣ C
+u : ℕ
+hu : C = 342733 * u
+⊢ u * 82209801810420180949 = u * 28176012003890739877193617
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:312:43: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h2029cu : ¬2029 ^ 2 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h342733 : 342733 ∣ x
+h342733cu : ¬342733 ^ 2 ∣ x
+h24337 : ¬24337 ∣ x
+hc2029_13 : Nat.Coprime 2029 (13 ^ 3)
+h2029_13cu : 2029 * 13 ^ 3 ∣ x
+hc157 : Nat.Coprime 157 (2029 * 13 ^ 3)
+h157B : 2029 * 13 ^ 3 * 157 ∣ x
+hc342733 : Nat.Coprime 342733 (2029 * 13 ^ 3 * 157)
+C : ℕ
+hxC : x = 2029 * 13 ^ 3 * 157 * 342733 * C
+h13C : ¬13 ∣ C
+h24337C : ¬24337 ∣ C
+h2029C : ¬2029 ∣ C
+h342733C : ¬342733 ∣ C
+u : ℕ
+hu : C = 157 * u
+⊢ u * 37658874063005221 = u * 17250872334709
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:406:6: error: Application type mismatch: The argument
+  thirteen6_of_deep3 h3
+has type
+  R_oeis_a014197_R1_H2_R1_H2_R5.HthirteenDeep2
+but is expected to have type
+  R_oeis_a014197_R1_H2_R1_H2_R3.Hdeep
+in the application
+  R_oeis_a014197_R1_H2_R1_H2_R5.main (thirteen6_of_deep3 h3)

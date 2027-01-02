@@ -1,0 +1,17 @@
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:104:2: error: No goals to be solved
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:113:2: error: No goals to be solved
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:121:24: error(lean.unknownIdentifier): Unknown identifier `phi13`
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:116:60: error: unsolved goals
+hc : Nat.Coprime 13 342733
+⊢ Nat.totient 13 * Nat.totient 342733 = 4112784
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:133:35: error: Application type mismatch: The argument
+  h2
+has type
+  (13 ^ 3).Coprime 157
+but is expected to have type
+  Nat.Coprime 2029 ?m.120
+in the application
+  Nat.Coprime.mul_right h1 h2
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:136:2: error: No goals to be solved
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:145:2: error: No goals to be solved
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R9.lean:411:0: error: unterminated comment

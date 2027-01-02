@@ -2981,3 +2981,89 @@ compile_a014197_r8_t400_r1.log + compile_a014197_r8_t400.log +
 compile_a014197_leaf_t400.log (KEEP - evidence), .oma/scratch/
 t400_probe.py (KEEP - probes, re-runnable).
 
+
+## Turn 401 (2027-01-02) - R9: the 2029-world closes THREE of four sub-cases; two NEW unitary twins (13*342733 and 13^4*24337*342733); residual HthirteenDeep3
+
+PROBES (.oma/scratch/t401_probe.py, re-runnable, anchors + all twin claims
+assert in-script):
+* TWIN 1 (banked t400, kernelized): phi(157*13^4) = phi(2029*13^3) = 4112784.
+* TWIN 2 (NEW): phi(13*342733) = phi(2029*13^3) = 4112784. Core:
+  12*342732 = 2028^2 (342732 = 2^2*3*13^4; 342733 prime).
+* TWIN 3 (NEW): phi(13^4*24337*342733) = phi(2029*13^3*157*342733) =
+  219894898998528. Core twin: phi(2029*13^3*157) = phi(13^4*24337) =
+  641594304 (2028*2028*156 = 26364*24336; 26364 = phi(13^4), 24336 =
+  phi(24337)); lifted by common factor 342733.
+* 2029-world (2029 | x, 13^3 | x): the ONLY gate-1 odd twins of 4112784 are
+  157*13^4 and 13*342733 - both kernelized. Case tree (13^4 | x routes to
+  HthirteenDeep2 disjunct 1, so 13^3 is exact inside):
+  157-never -> CLOSE (TWIN 1); 157|x, 342733-never -> CLOSE (TWIN 2);
+  157|x, 342733|x, 157^2-never, 342733^2-never, 24337-never -> CLOSE
+  (TWIN 3); everything else -> HthirteenDeep3 residual.
+* 2029-EXACT requirement: the three swaps need 2029 || x (else 2029 | C
+  breaks gcd(B, C) = 1). 2029^2 | x is a NEW residual disjunct. Banked
+  t402 lead: 3*7*13^4*2029^2 <-> 2029^2*13^3*157 (phi = 1301794842816;
+  gates {3, 7} + the twin carries 13^4 while the world has 13^3-exact -
+  needs a world restatement or the 13^4 route).
+* RESIDUAL (2029 || x, 13^3 || x, 157 | x, 342733 | x): ZERO odd twins of
+  phi(2029*13^3*157*342733) with primes in {13, 2029, 157, 342733} -
+  swap-blocked at the unitary level (checked at every multiplicity variant:
+  2029^2, 13^4, 157^2, 342733^2 worlds all zero). With 24337 | x added,
+  min-gate twin is 13^6*1201064537089 (gate = huge prime) - the
+  forced-gate chase continues; the 1873 lead (13^5*1873*24337 <->
+  2029*13^3*157*24337) belongs to the 24337-world WITHOUT 342733.
+
+R9 (reductions/oeis-a014197.R1.H2.R1.H2.R9.lean, 408 lines, RC=0 zero
+sorry zero warnings, 4 rounds; logs compile_a014197_r9_t401_r1/r2/r3.log +
+final compile_a014197_r9_t401.log):
+* phi lemmas: phi13/phi13cu/phi13qu/phi2029/phi157/phi24337/phi342733 +
+  the seven composite phi identities (phi2029_13cu, phi157_13qu,
+  phi13_342733, phi2029_13cu_157, phi13qu_24337, phi2029_13cu_157_342733,
+  phi13qu_24337_342733).
+* swap157cu_partner / swap342733_partner / swap24337_partner (the last with
+  157-exact + 342733-exact hypotheses - NON-exact cases route to the
+  residual, they cannot satisfy gcd(B, C) = 1).
+* HthirteenDeep3: FIVE disjuncts (2029^2 | x NEW; 13^4; 24337; 157^2;
+  and the (2029 || x, 13^3 || x, 157 | x, 342733 | x) corner - NO 24337 | x
+  requirement, so the 157^2 / 342733^2 / 24337 sub-cases all land there).
+* thirteen6_of_deep3 (HthirteenDeep3 -> R5.HthirteenDeep2, the by_cases
+  chain) + main9 (HthirteenDeep3 -> R3.Hdeep -> H2 via R5.main).
+* r1 error classes (7): (a) trailing norm_num after auto-rfl-closing rw
+  chains - t400 LESSON RE-CONFIRMED, 5 sites; (b) phi13 unknown - R3's
+  lemma is NOT in scope through the R8/R7/R6 opens, added local copy;
+  (c) Coprime.mul_right vs mul_left direction (goal Coprime (a*b) c needs
+  mul_left : Coprime a c -> Coprime b c -> Coprime (a*b) c); (d) broken
+  docstring from a python string-splice swallowed the lemma name
+  ("/-- TWIN 3 full:phi2029..." - splice lesson: verify the seam).
+* r2 error class: DIVISIBILITY WITNESS ARITHMETIC - x = 2029*13^3*C with
+  C = 13*u gives x = 2029*13^4*u, witness 2029*u (I wrote 2029*13^2*u);
+  same class x3 more (2029^2 witness needs the FULL cofactor 13^3*157*
+  342733; 342733^2 witness must NOT contain 342733; 157^2 witness must
+  contain 342733 not 157). LESSON: witness = x / (modulus * u), compute
+  the quotient symbolically BEFORE writing it.
+* r3: main9 argument order (R5.main takes Hdeep FIRST, HthirteenDeep2
+  second - mirrored from R6.main6's order by mistake).
+* Axiom check: all 5 new top decls = [propext, Classical.choice, Quot.sound].
+
+LEAF rewired (proofs/oeis-a014197.R1.H2.R1.H2.lean, 107 -> 128 lines):
+imports R9; thirteen_deep2_world REPLACED by thirteen_deep3_world (five
+disjuncts, sorry line 122); deep4_world unchanged (sorry line 108);
+solution = R8.main8 deep4_world (R9.thirteen6_of_deep3 thirteen_deep3_
+world). RC=0, exactly 2 intentional sorry warnings + benign dupNamespace
+- matches baseline (compile_a014197_leaf_t401.log). Olean emitted with
+`lake env lean -o .lake/build/lib/lean/OMAReductions/<mod>.olean <file>`.
+
+NEXT (t402): (1) 2029^2 | x world: banked twin 3*7*13^4*2029^2 needs
+3-never + 7-never + a 13^4-in-twin vs 13^3-exact-world fix (route the
+13^4 part through disjunct 1?); (2) the 24337-world (HthirteenDeep3
+disjunct 3): 1873 gate-chase twin 13^5*1873*24337 <-> 2029*13^3*157*24337
+- check whether 24337-world wire context can control 1873; (3) the
+(157 | x, 342733 | x) corner residual: min-gate twin gate is the huge
+prime 1201064537089 - likely park as honest residual; (4) Hdeep4's
+163^3 / 163^2-and-7 / 52489 residuals unchanged; (5) poll PRs once.
+
+FILES: reductions/...R9.lean (KEEP - deliverable + PR), leaf (KEEP),
+compile_a014197_r9_t401_r1/r2/r3.log + compile_a014197_r9_t401.log +
+compile_a014197_leaf_t401.log (KEEP - evidence), .oma/scratch/
+t401_probe.py (KEEP - probes, re-runnable), staged
+/c/fc/formal-conjectures/OMAReductions/R_...R9.lean + its olean (build
+artifacts, KEEP for leaf compiles).
