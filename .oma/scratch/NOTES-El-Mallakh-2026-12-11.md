@@ -2701,3 +2701,55 @@ NEXT (t397): (1) Hdeep chips (cheap, same pattern): phi(27)=18, q=19 prime -> 27
     B=157*169: phi=24336, q=24337 prime? check). (3) poll PRs once.
 Files: reductions/...R4.lean (KEEP - deliverable + PR), leaf (KEEP), both t396 logs (KEEP),
 staged copy /c/fc/formal-conjectures/OMAReductions/R_...R4.lean (build artifact, KEEP).
+
+## Turn 397 (2027-01-02T09:20Z) - R5: SWAP-5 (26533 <-> 24337) shrinks the 157-world to two tiny residual disjuncts
+Continued the t396 queue (Hdeep chips + HthirteenDeep side probes). All discovery in Python
+(zero Lean cost); ONE Lean window used (R5 build 8.3s + leaf compile 13s, sequential).
+
+POSITIVE (kernel-verified in R5): SWAP-5: B = 157*169 = 26533, phi(B) = 156*156 = 24336,
+q = 24337 PRIME. Closes EVERY x with 13^2 || x, 157 | x, 157^2 never | x unless 24337 | x.
+File reductions/oeis-a014197.R1.H2.R1.H2.R5.lean (155 lines, imports R4 for
+swap_prime_partner/phi169/swap169_partner/swap2197_partner): phi26533, swap5_partner,
+HthirteenDeep2 (def), thirteen5_of_deep (HthirteenDeep2 -> R3.Hthirteen, full v13/v157
+case tree), main (Hdeep -> HthirteenDeep2 -> R1.H2). BUILD RC=0 FIRST TRY, zero sorry
+(log .oma/scratch/compile_a014197_r5_t397.log). NEW RESIDUAL (bare, 4 disjuncts):
+  HthirteenDeep2: forall x > 0, (13^4 | x) or (2029 | x and 13^3 | x) or (24337 | x)
+    or (157^2 | x) -> partner.
+Honest framing banked: HthirteenDeep2 does NOT imply / is NOT implied by R4's
+HthirteenDeep (24337-world is disjoint from 157-world) - it is strictly SMALLER in search
+space, every unitary swap family at 157/169/2029/24337 searched.
+
+NEGATIVE RESULTS (banked, exhaustive probes):
+* phi(157^2) = 24492: ONLY n with phi(n) = 24492 are {157^2, 2*157^2}. 1806^2 | x + 8-never
+  force v_2(x) = 2 -> every cofactor even -> unitary B must be odd; the only odd candidate
+  IS B. WALL - 157^2 | x is an honest residual.
+* SWAP-5 family a=2,3: q = phi(157^a*169)+1 = 3820753 / 599858065 composite - dead.
+* 2029-wall: phi(2029*2197) = 4112784 = 2^4*3^2*13^4, q = 4112785 = 5*822557. No alt block.
+* 24337-world swap-dead: 37 candidates n with phi(n) = 24336 exist (incl. 26533 - the formal
+  partner of prime 24337), but wire contexts always have 2^2*13^2 in the adversary-chosen
+  cofactor C, so Coprime B' C fails for all 37 - t396's "adversary picks the free cofactor"
+  wall again.
+* Hdeep 343-world swap-DEAD (banked for t398 planning): phi(343) = 294 -> only {343, 686};
+  phi(2401) = 2058 -> only {2401, 4802}; both = 2*block, killed by v_2(x) = 2 parity.
+* Hdeep 27-branch chip (t398 candidate): phi(27) = 18, q = 19 prime -> 27|x with 19 never |x
+  closes via SWAP-19 (B=27 unitary needs only 3-integrality; 19 | C iff 19 | x). Would
+  restate Hdeep's residual as (27 and 19) | x or 343 | x. phi(3^5)->163, phi(3^6)->487,
+  phi(3^7)->1459 all prime (Hdeep is BARE - no gate - so 163 as switch prime is a non-issue
+  inside a bare residual).
+
+LEAF rewired: proofs/oeis-a014197.R1.H2.R1.H2.lean -> imports R5, stubs = deep_world
+(unchanged) + thirteen_deep2_world (new 4-disjunct statement). lake env lean RC=0, exactly
+2 intentional sorry warnings (lines 53, 62) + benign dupNamespace (log
+compile_a014197_leaf_t397.log). Zero error rounds this turn.
+
+NEXT (t398): (1) R6 with SWAP-19 chip (27|x, 19-never|x -> partner) restating Hdeep to
+(27 and 19)|x or 343|x - small wire, reuses pattern; then (2) the 3^k ladder chips
+(3^5->163, 3^6->487, 3^7->1459) can crush v_3 >= 5 fully EXCEPT powers of 163/487/1459 -
+but each new q spawns a new tiny world; decide whether to chain or park; (3) 343-world is
+parity-dead - the only hope there is a NON-uniform argument or the 8-never/1806^2 structure;
+(4) poll PRs once.
+
+Files: reductions/...R5.lean (KEEP - deliverable + PR), leaf (KEEP), compile_a014197_r5_t397.log
++ compile_a014197_leaf_t397.log (KEEP as evidence), t397_chips.py probes are inline heredocs
+(no file), staged copy /c/fc/formal-conjectures/OMAReductions/R_...R5.lean (build artifact,
+KEEP for leaf compiles).
