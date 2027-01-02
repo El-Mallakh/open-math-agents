@@ -1,0 +1,12 @@
+⚠ [8706/8710] Replayed OMAStatements.S_oeis_a014197
+warning: OMAStatements/S_oeis_a014197.lean:27:8: declaration uses `sorry`
+⚠ [8708/8710] Replayed OMAReductions.R_oeis_a014197_R1_H2_R1
+warning: OMAReductions/R_oeis_a014197_R1_H2_R1.lean:37:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [8710/8710] Built OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R4 (8.1s)
+Build completed successfully (8710 jobs).

@@ -2638,3 +2638,59 @@ NEXT (t396): (1) cheap numpy swap-block search for the 37-world (gate forces 37^
   (3) poll PRs once (#436885, plus old #419974/#402828).
 Files: leaf (KEEP - deliverable-in-progress), compile_a014197_leaf_t395.log (KEEP as evidence),
 desk-note temp (DELETED already).
+
+## Turn 396 (2027-01-02T08:45Z) - R4: SWAP-3/4 (169<->157, 2197<->2029) crush the whole 13-world to ONE bare residual
+Continuation of t395's plan (37-world search + 53 probe). Both searches ran (Python only,
+zero Lean cost for the discovery) and BOTH forced worlds came back empty - but the
+exhaustive framing found the real weapon.
+
+NEGATIVE RESULTS (banked, exhaustive - not sieve luck):
+- Uniform unitary block swaps: for EACH forced world {2^2,3^2,7^2,43^2}+{13^3}, +{13^2,37^2},
+  +{13^2,53}: all 63x63 unitary (B,B') pairs checked; supp(B') subset of supp(B) is forced
+  (x's free cofactor is adversary-chosen), so this is a COMPLETE classification:
+  ZERO phi-equal pairs exist. No uniform block swap in any Hthirteen sub-world.
+- q = phi(world)+1 composite: 13^3-world 1845934273; 37-world 189137265409; 53-world 7383737089;
+  also 37^k (k=2..5), 53^k (k=2..6), 7^3, 7^4, 3^4, 13^4 (26365=5*5273), 13^6..13^10.
+- 13^4 wall is REAL for this method (phi(13^4)=26364: no alternative block - 13^3*q needs
+  q=14; 13^2*q*r needs (q-1)(r-1)=169 with q=r=14).
+
+POSITIVE (the headline): general SWAP PRIME pattern - B unitary in x (x = B*C, coprime),
+q prime, q - 1 = phi(B), q never | C  =>  y = q*C is a partner (phi(y) = phi(B)phi(C) = phi(x)).
+Fires on:
+- SWAP-3: B = 169, phi = 156, q = 157 prime. Closes EVERY x with 13^2 || x unless 157 | x.
+- SWAP-4: B = 2197, phi = 2028, q = 2029 prime. Closes EVERY x with 13^3 || x unless 2029 | x.
+Python pre-check: 20000/20000 random worlds, every swap case verified phi(y)=phi(x), y != x.
+
+CONSEQUENCE (R4, kernel-verified): Hthirteen's 37/53 branch structure is UNNEEDED - the
+13-world (13|x + gate => 13^2|x) case-splits on v_13 in {2, 3, >=4} and only the residual
+survives. NEW single bare residual (no 1806^2, no 8-never, no gate, no branches):
+  HthirteenDeep: forall x > 0, (157 | x or 2029 | x or 13^4 | x) => partner.
+File: reductions/oeis-a014197.R1.H2.R1.H2.R4.lean (185 lines): swap_prime_partner (general),
+swap169_partner, swap2197_partner, HthirteenDeep, thirteen_of_deep (HthirteenDeep ->
+R3.Hthirteen), main (Hdeep -> HthirteenDeep -> parent H2, via R3.main). RC=0, ZERO sorry
+(log .oma/scratch/compile_a014197_r4_t396.log; only warning = replayed upstream S_oeis_a014197).
+Leaf proofs/oeis-a014197.R1.H2.R1.H2.lean rewired (63 lines): stubs now deep_world (Hdeep)
++ thirteen_deep_world (bare HthirteenDeep); lake env lean RC=0, exactly the 2 intentional
+sorry warnings + benign dupNamespace (log compile_a014197_leaf_t396.log).
+
+COMPILE ERRORS/LESSONS (r1: 3 errors, 2 rounds to RC=0):
+- (a) `rw [phi169]` on goal `157 - 1 = Nat.totient 169` CLOSES it (rw's rfl postproc reduces
+  the literal subtraction) - a trailing `; norm_num` then dies "No goals to be solved".
+  When rewriting a phi-value into a goal with literal arithmetic, do NOT append norm_num.
+- (b) `rw [hz, mul_zero] at hx` failed: hx : 0 < x does not syntactically contain C -
+  route through the equation hxC first (`rw [hz, mul_zero] at hxC; rw [hxC] at hx`).
+- (c) to convert a hypothesis's shape (¬13^3|x -> ¬2197|x) use `rw [e2] at h13cu`, NOT
+  `rw [e2]` on a False goal.
+- edit_file relative paths land under sandbox/ - use absolute paths for repo files.
+
+DESK: note posted on lease 53e76595 + beat (see commit message).
+PRs: #436885 (R3) open; R4 PR filed this turn (branch red-a014197-r1h2r1h2r4-t396).
+
+NEXT (t397): (1) Hdeep chips (cheap, same pattern): phi(27)=18, q=19 prime -> 27-branch
+    closes unless 19|x; 19 is a SWITCH PRIME so gate then forces 361|x - structured
+    residual; phi(3^5): q=163 prime (also switch prime); phi(3^6)=487, phi(3^7)=1459 prime;
+    7-world: 343 dead (295 composite), 7^5: q=14407 prime. 3^4 wall (55=5*11, check alts).
+    (2) HthirteenDeep side: 157|x sub-world - any swap? (B=157: phi=156, q=157 trivial;
+    B=157*169: phi=24336, q=24337 prime? check). (3) poll PRs once.
+Files: reductions/...R4.lean (KEEP - deliverable + PR), leaf (KEEP), both t396 logs (KEEP),
+staged copy /c/fc/formal-conjectures/OMAReductions/R_...R4.lean (build artifact, KEEP).

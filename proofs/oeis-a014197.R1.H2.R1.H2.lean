@@ -1,4 +1,4 @@
-import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R3
+import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R4
 
 /-!
 # Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R3, t395)
@@ -11,7 +11,16 @@ Target: H2 of reduction R1.H2.R1 (@hafidh561, PR #131958): x > 0,
 that divides x does so at least squared -> partner y != x with phi(y) = phi(x).
 (Carmichael's totient conjecture.)
 
-STATUS (t395): this leaf is rewired onto the kernel-verified reduction #3
+STATUS (t396): rewired onto kernel-verified reduction #4
+(reductions/oeis-a014197.R1.H2.R1.H2.R4.lean, t396, RC=0, zero sorry), which
+supersedes reduction #3's Hthirteen via SWAP-3/SWAP-4 (phi 169 = 156,
+q = 157 prime; phi 2197 = 2028, q = 2029 prime): every x with 13^2 || x or
+13^3 || x has a partner unless 157 | x resp. 2029 | x, so the whole
+13-world collapses to the single bare residual HthirteenDeep
+(157 | x or 2029 | x or 13^4 | x -> partner), with NO 37/53 branch
+structure and no gate hypotheses at all.
+
+Status history (t395): rewired onto kernel-verified reduction #3
 (reductions/oeis-a014197.R1.H2.R1.H2.R3.lean, t394, RC=0, zero sorry), which
 supersedes the t387 wiring wholesale:
 
@@ -21,13 +30,14 @@ supersedes the t387 wiring wholesale:
   conditions at all, kernel-proven as swap1_partner in R3;
 * R3's SWAP-2 (phi 4*9*13^2 = phi 2*37*53 = 1872) kills the first layer of
   the 13-world, kernel-proven as swap2_partner in R3;
-* what remains open are exactly the two residual worlds R3.main takes as
-  hypotheses: Hdeep (27 | x or 343 | x, carried unchanged since R2) and the
-  NEW Hthirteen (13 | x with 13^3 | x, or 37 | x, or 53 | x).
+* what remained open after R3 were the two residual worlds: Hdeep
+  (27 | x or 343 | x, carried unchanged since R2) and Hthirteen (13 | x
+  with 13^3 | x, or 37 | x, or 53 | x). R4 has now crushed Hthirteen down
+  to HthirteenDeep below; Hdeep is the other open world.
 
-The two sorry stubs below are literally R3's Hdeep and Hthirteen. Do NOT
-submit this leaf until both are closed; the wire itself is done and
-kernel-checked in R3.
+The two sorry stubs below are literally R4's Hdeep and HthirteenDeep.
+Do NOT submit this leaf until both are closed; the wire itself is done and
+kernel-checked in R4.
 -/
 
 namespace OMA.R_oeis_a014197_R1_H2_R1_H2
@@ -39,17 +49,15 @@ lemma deep_world (x : ℕ) (hx : 0 < x) (hd : 1806 ^ 2 ∣ x) (h8 : ¬ 8 ∣ x)
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
-/-- OPEN (R3 desk step Hthirteen): the 13-gated residual world. Statement
-matches OMA.R_oeis_a014197_R1_H2_R1_H2_R3.Hthirteen exactly. -/
-lemma thirteen_world (x : ℕ) (hx : 0 < x) (hd : 1806 ^ 2 ∣ x) (h8 : ¬ 8 ∣ x)
-    (h27 : ¬ 27 ∣ x) (h343 : ¬ 343 ∣ x)
-    (hgate : ∀ p ∈ ([5, 13, 17, 19, 29, 37, 73, 97, 109, 113, 127, 163, 173, 193, 197, 257] : List ℕ),
-      p ∣ x → p ^ 2 ∣ x)
-    (h13 : 13 ∣ x) (h : 13 ^ 3 ∣ x ∨ 37 ∣ x ∨ 53 ∣ x) :
+/-- OPEN (R4 desk step HthirteenDeep): the ONE bare residual after SWAP-3/SWAP-4.
+Statement matches OMA.R_oeis_a014197_R1_H2_R1_H2_R4.HthirteenDeep exactly:
+no 1806^2, no 8-never, no gate, no 37/53 branches. -/
+lemma thirteen_deep_world (x : ℕ) (hx : 0 < x)
+    (h : 157 ∣ x ∨ 2029 ∣ x ∨ 13 ^ 4 ∣ x) :
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
 theorem OMA.solution : OMA.R_oeis_a014197_R1_H2_R1.H2 :=
-  OMA.R_oeis_a014197_R1_H2_R1_H2_R3.main deep_world thirteen_world
+  OMA.R_oeis_a014197_R1_H2_R1_H2_R4.main deep_world thirteen_deep_world
 
 end OMA.R_oeis_a014197_R1_H2_R1_H2
