@@ -3684,3 +3684,92 @@ phi(13183^2) = 13182 * 13183 (13183 | the phi-factor, so 13183-twins are
 self-poisoning; look for safe-prime lifts of the 13183^2 core);
 (2) R5's 13^6/342733-world via deeper K-family cores; (3) the batch-PR
 route (R14 is zero-sorry now) - post reduction #14 to the repo PR queue.
+
+## Turn 408 (2027-01-02) - R1 CORNER BROKEN: the 13183^2-world dies to three new prime-carrier swap families (q3, q4, r3) + the k>=3 A'-at-j=e-1 ladder; R13/R14 PRs filed (#441343/#441344)
+
+Continued t407 (R14 merged, leaf on HthirteenDeep7p). Queue option (3) first:
+BATCH PR ROUTE - done. Then option (1): attack R1 (13183^2 | x).
+
+### Batch PRs (the whole R1-R14 stack is now in the queue)
+- red-a014197-r1h2r1h2r13-t405 (at ac4bbad88fb2) -> PR #441343 (first attempt 502,
+  retry through; lesson: GitHub 502 on gh pr create is transient, 15s + retry).
+- red-a014197-r1h2r1h2r14-t407 (at be3dbc8bc430) -> PR #441344.
+- Poll (1x): R1-R12 PRs all OPEN (#402828, #419974, #436885, #437146, #437412,
+  #437752, #437922, #438037, #438195, #438697, #438994, #439451), no verdicts yet.
+
+### R1 DESIGN (all discovery in Python, zero Lean cost until the swap lemmas)
+The R1 corner is BARE (13183^2 | x under 13^4|x, 4|x) and the partner y is
+UNCONSTRAINED (0 < y, y != x, phi y = phi x) - a pure phi-collision problem.
+Write x = 2^s * 3^c * 13^e * 13183^k * C (s>=2, e>=4, C coprime to 2,3,13,13183).
+
+PARITY OBSTRUCTION (banked lesson (s)): phi(13183^2) = 13183 * 13182 has v2 = 1,
+and every odd prime carrier p contributes v2(p-1) >= 1 to phi(y) - so multi-prime
+carrier families are IMPOSSIBLE and the single-carrier equation is TIGHT:
+  family A  (k=2):  q - 1 = 13183 * 13182 * 13^j      [q3 = j=3: 381790938283 PRIME]
+                                              [q4 = j=4: 4963282197667 PRIME]
+  family A' (2-absorbed / k>=3): q - 1 = 13183 * 12 * 13^j
+                            [r3 = j=3: 347556613 PRIME; j=8, 12, 17, 27 PRIME;
+                             j=4..7, 9..11, 13..16, 18..26 COMPOSITE (probed)]
+  family B  (q - 1 = 13183*2*13^m): composite m=1..40 - and the k>=3 B-shape is
+    DEAD anyway by the v2 budget (see (t)).
+- (s) norm_num primality for big literals: `Nat.Prime 347556613` needs
+  `set_option maxRecDepth 1000000` (kernel DEEP RECURSION, not heartbeats -
+  r1 failed both big primes at default depth, 13s each after the fix; q3+q4
+  together 3min, RC=0 zero-warning). Trial division scales ~sqrt(n).
+- (t) K1 PEELING IS INVALID AT k>=2: the core 13^e*13183 is NOT coprime to the
+  remaining 13183^(k-1), so phi-multiplicativity fails (the 226/300 chain-FAIL
+  trace was exactly this). The k>=3 world instead reduces (v2 budget, unique
+  shape) to: y = 2^s * 3^c * 13183^(k-1) * p1 * C with p1 - 1 = 13183*12*13^(e-1)
+  - family A' at j = e-1. Coverage: e in {4, 9, 13, 18, 28} CLOSED; e in
+  {5..8, 10..12, 14..17, 19..27} OPEN (j composite, probed to 26).
+- (u) the k=2 e=4 bad case (q3 | C) dies to A' j=3 (r3): the 2-absorbed shape
+  y = 2^(s-1) * 3^c * r3 * 13^e * C works for ANY e >= 1 (the 13^e core is
+  untouched; r3 - 1 = 2 * 13183 * 13182 exactly).
+- NUMERIC VERIFICATION: good-case 200/200 (random s,c,e,C grids, phi-equal +
+  y != x), shape matrix 226/226 (k=2 A/A'/A'-bad + k>=3 A'-at-j=e-1), zero fails.
+
+### Kernel (one lean window, 2 rounds)
+t408_r15_core.lean (KEEP - R15 staging): primeq3/primeq4(primeq4 DEFERRED to
+t409)/primer3 + phiq3/phiq3fact + h13p + phi13183sq + coprime13pow + coprimeq3x
++ core_swap_r1 (the family-A j=3 identity, e >= 4) + r1_kill_k2 (the full
+EXISTENTIAL k=2 good-case kill lemma). r1: 10 errors, all class-known:
+  - (v) Nat.dvd_mul in v4.33.1 is the FACTORIZATION form
+    (k | m*n <-> exists k1 k2, ...), NOT the prime disjunction - rcases on it
+    yields a NATURAL NUMBER component (the mystery "h : ℕ" error class). The prime version
+    is hp.dvd_mul (Nat.Prime.dvd_mul). Probe-isolated in 2 rounds.
+  - (w) coprime_mul_right is a LOCAL lemma of R14 (line 282), not global -
+    re-declare per file (Nat.Coprime.mul_right).
+  - (x) totient_mul rewrite DIRECTION: split the RHS core with FORWARD
+    Nat.totient_mul hc2 (not <-); the 13^3 * 13^(e-4) merge needs the
+    ring-reassociation step first (12 sits between the powers).
+  - (y) coprime_comm/pow ORDER: flip FIRST, then power -
+    `(Nat.coprime_comm.mp (prime.coprime_iff_not_dvd.mpr h)).pow_right 2`
+    (the pre-flip pow_right hits the wrong side: Coprime 13183 (X^2) not
+    (X) (13183^2)).
+  - (z) unused-binder upgrade CONFIRMED (t314 lesson again): hs (2 <= s),
+    hC2, hC3 all unused - the group atom 2^s*3^c*C is kept INTACT by the
+    totient_mul split, so the k=2 kill needs only 13-/13183-/q3-freeness of
+    C. Binders dropped -> STRONGER r1_kill_k2, zero warnings.
+
+### Final state (r4): RC=0, 0-byte log, zero sorry, zero warnings, 44s/round
+(t408_r15_core.lean: primeq3 + primer3 kernel-verified; core_swap_r1 the
+family-A j=3 identity; r1_kill_k2 the full existential k=2 good-case kill.)
+Probe files DELETED (t408_prime_probe.lean/t408_prime_probe2.lean - timing
+evidence banked in lesson (s) above); r1-r3 logs + final log KEPT as evidence.
+
+Hygiene: t408_r15_core.lean KEEP (R15 staging deliverable, committed);
+compile_t408_r15core{,_r1,_r2,_r3}.log KEEP (evidence); /tmp probes ephemeral.
+
+NEXT queue (t409+):
+(1) R15 assembly: r1_kill_r3 (A' j=3, any e >= 1, kills k=2 whenever
+    ¬r3|C - covers the e=4 bad case AND all good cases), r1_kill_kdeep
+    (parameterized A'-at-j=e-1 for k >= 3; instantiate p1 = r3 at e=4,
+    j=8 prime at e=9, j=12 at e=13, j=17 at e=18, j=27 at e=28), primeq4 +
+    the q4 j=4 bad-case lemma; then the resid134-R1 case tree:
+    [k=2: ¬q3|C -> A; ¬r3|C -> A'; ¬q4|C -> A4] / [k>=3: e-1 prime-j ladder]
+    with the honest residual = [q3|C ∧ r3|C (∧ q4|C)] ∪ [k>=3 ∧ e-1 composite
+    ∨ p1|C]. New gate Hresid134R1free; leaf rewire.
+(2) Probe A' j=28..44 (cheap Python) to widen the k>=3 e-coverage.
+(3) R2/R3/R4/R5 corners of resid134 (the remaining four).
+(4) The eight 2029/24337/157 disjuncts of HthirteenDeep7p + deep4_world.
+(5) PR poll once per turn; #441343/#441344 filed this turn.
