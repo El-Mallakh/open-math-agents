@@ -1,9 +1,19 @@
-import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R7
+import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R8
 
 /-!
-# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R6, t398)
+# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R8, t400)
 
 Credit: @El-Mallakh.
+
+STATUS (t400): rewired onto kernel-verified reduction #8
+(reductions/oeis-a014197.R1.H2.R1.H2.R8.lean, t400), which adds the NEW
+unitary phi-twin swap SWAP-163sq (phi(27*19*163^2) = phi(3^4*7*163^2) =
+8555544; core twin phi(513) = phi(567) = 324), killing the region
+27^exact 19^exact 163^2 (7-never, 163^3-never) inside Hdeep3's second
+disjunct. The open stub is now the six-disjunct Hdeep4; t400 analysis
+also shows the 52489 corner is structurally swap-blocked at the
+exact-multiplicity level (2-exponent obstruction) and the 157^2 world of
+HthirteenDeep2 is parity-dead (phi^-1(24492) has no odd twin).
 
 STATUS (t399): rewired onto kernel-verified reduction #7
 (reductions/oeis-a014197.R1.H2.R1.H2.R7.lean, t399), which adds the NEW
@@ -68,12 +78,15 @@ kernel-checked in R4.
 
 namespace OMA.R_oeis_a014197_R1_H2_R1_H2
 
-/-- OPEN (R7 desk step Hdeep3): the four-disjunct bare residual after
-SWAP-52489 and the SWAP-9237 wire. Statement matches
-OMA.R_oeis_a014197_R1_H2_R1_H2_R7.Hdeep3 exactly: no 1806^2, no 8-never,
+/-- OPEN (R8 desk step Hdeep4): the six-disjunct bare residual after
+SWAP-163sq. Statement matches
+OMA.R_oeis_a014197_R1_H2_R1_H2_R8.Hdeep4 exactly: no 1806^2, no 8-never,
 no gate. -/
-lemma deep3_world (x : ℕ) (hx : 0 < x)
-    (h : 81 ∣ x ∨ 27 ∣ x ∧ 19 ∣ x ∧ 163 ∣ x ∧ (163 ^ 2 ∣ x ∨ 52489 ∣ x)
+lemma deep4_world (x : ℕ) (hx : 0 < x)
+    (h : 81 ∣ x
+      ∨ 27 ∣ x ∧ ¬ 81 ∣ x ∧ 19 ∣ x ∧ ¬ 361 ∣ x ∧ 163 ^ 3 ∣ x
+      ∨ 27 ∣ x ∧ ¬ 81 ∣ x ∧ 19 ∣ x ∧ ¬ 361 ∣ x ∧ 163 ^ 2 ∣ x ∧ 7 ∣ x
+      ∨ 27 ∣ x ∧ 19 ∣ x ∧ 163 ∣ x ∧ 52489 ∣ x
       ∨ 27 ∣ x ∧ 361 ∣ x ∧ (19 ^ 3 ∣ x ∨ 3079 ∣ x)
       ∨ 343 ∣ x) :
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
@@ -89,6 +102,6 @@ lemma thirteen_deep2_world (x : ℕ) (hx : 0 < x)
   sorry
 
 theorem OMA.solution : OMA.R_oeis_a014197_R1_H2_R1.H2 :=
-  OMA.R_oeis_a014197_R1_H2_R1_H2_R7.main7 deep3_world thirteen_deep2_world
+  OMA.R_oeis_a014197_R1_H2_R1_H2_R8.main8 deep4_world thirteen_deep2_world
 
 end OMA.R_oeis_a014197_R1_H2_R1_H2

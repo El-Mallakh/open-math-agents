@@ -2911,17 +2911,73 @@ deep3_world (Hdeep3 statement, sorry line 75) + thirteen_deep2_world
 RC=0, exactly 2 intentional sorry warnings + benign dupNamespace
 (compile_a014197_leaf_t399.log) - matches t398 baseline profile.
 
-NEXT (t400): (1) 52489-corner: probe phi^-1(2754990144) with t399_probe
-.py, pick the twin with the fewest non-automatic gates (3^3*3889*39367
-has gates {3889, 39367} only) and wire the corner split; (2) 163^2
-corner: probe phi^-1(phi(27*19*163^2)) = phi^-1(8555544); (3) 81-world
-and 343-world: non-uniform arguments (1806^2/8-never structure) or park
-as honest residuals; (4) HthirteenDeep2 side untouched since t397 -
-probe phi^-1(26406) (phi(13^4) = 13^3*12; NOTE same value as
-phi(163^2) - check for cross-use); (5) poll PRs once.
+## Turn 400 (2027-01-02) - R8: SWAP-163sq kills the 163^2 corner's main region; 52489-corner PROVEN swap-blocked (2-exponent obstruction); 157^2 world parity-dead
 
-FILES: reductions/...R7.lean (KEEP - deliverable + PR), leaf (KEEP),
-compile_a014197_r7_t399.log + compile_a014197_leaf_t399.log (KEEP -
-evidence), .oma/scratch/t399_probe.py (KEEP - corrected DFS, re-runnable),
-staged /c/fc/formal-conjectures/OMAReductions/R_...R7.lean + its .lake
-olean (build artifacts, KEEP for leaf compiles).
+PROBES (.oma/scratch/t400_probe.py, re-runnable, anchors pass):
+* 163^2 corner phi^-1(8555544): 35 solutions, 14 odd twins of
+  13629897 = 27*19*163^2. THE KILL: 15064623 = 3^4*7*163^2 is an odd
+  phi-twin whose primes {3,7,163} are ALL controlled in the world
+  [27|x, 81-never, 19|x, 361-never, 163^2|x, 163^3-never, 7-never]
+  (7-never|x forces 7-never|C because 7 never divides 13629897).
+  Core unitary twin: phi(513) = phi(27*19) = 324 = phi(567) = phi(81*7).
+* 52489 corner phi^-1(2754990144): 706 solutions, 234 odd, min gate 1
+  (e.g. 3^9*5*52489). STRUCTURAL BLOCK at exact multiplicity: a twin
+  with primes only in the controlled set {3,19,163,52489} forces
+  b=c=d=1 (no 19/163/52489 in target 2^6*3^16) and then the 2-exponent
+  is 7 (four odd-prime phi contributions + 52488 = 2^3*3^8) vs target 6;
+  dropping 52489 gives 4 vs 6; adding 2 un-gates. Corner stays residual.
+* 163^3 world phi^-1(1394553672): 20 odd twins; the ONLY one with primes
+  in {3,19,163} is the trivial self 2221673211. Residual confirmed.
+* HthirteenDeep2 worlds (notes for t401): 157^2 parity-DEAD
+  (phi^-1(24492) has ZERO odd twins); 13^4 has 1 odd twin 39549 = 3*13183
+  (gates {3,13183}); 2029*13^3 has 11 odd twins, min-gate {157} via
+  4484077 = 157*13^4 (phi(157*13^4) = 156*26364 = 4112784 =
+  phi(2029*13^3) - a NEW unitary pair, but 157 is not controlled in
+  that world); 24337 has 14 odd twins, min-gate 2 (36513 = 3^2*4057 etc).
+* phi(13^4) = 26364 CONFIRMED != 26406 = phi(163^2): no cross-use with
+  the 13-world. Banked twin: 163^2 <-> 26407 (prime), phi = 26406.
+
+R8 (reductions/oeis-a014197.R1.H2.R1.H2.R8.lean, 221 lines, RC=0, zero
+sorry, 2 rounds; final log compile_a014197_r8_t400.log):
+* phi163sq / phi13629897 / phi15064623 (8555544 both sides),
+  swap163sq_partner (world 27^exact 19^exact 163^2 163^3-never 7-never ->
+  y = 15064623 * (x/13629897) via swap_general),
+  Hdeep4 (SIX disjuncts: 81 | 163^3-world | 163^2-and-7-world |
+  52489-corner | 27^361^(19^3 or 3079) | 343),
+  deep8_of_Hdeep4 (Hdeep4 -> Hdeep3; the killed region closes with
+  swap163sq_partner; the 361 branch reuses banked swap9237_partner),
+  main8 : Hdeep4 -> HthirteenDeep2 -> H2 via main6 . deep7_of_Hdeep3.
+* Compile round 1 error class: "No goals to be solved" at a trailing
+  norm_num after a rw chain whose last show-block ended in norm_num -
+  the rw's auto-rfl already closed 54*6*26406 = 8555544. LESSON: after
+  any rw [... show X = n from by ...] chain, do NOT append a closing
+  tactic for the arithmetic - check whether rw discharged it.
+* Mathlib patterns probed first (tmp probe RC=0, then deleted):
+  Nat.totient_prime_pow needs (hp)(k != 0); .pow_left/.pow_right on a
+  Coprime term must go through a typed have when the expected type would
+  otherwise make elaboration pick the wrong implicit (the bare
+  (h).pow_left 2 under .symm failed r1-style; explicit have works).
+
+LEAF rewired (proofs/oeis-a014197.R1.H2.R1.H2.lean, 94 -> 107 lines):
+imports R8; stub deep3_world REPLACED by deep4_world (Hdeep4 statement,
+sorry line 93) + thirteen_deep2_world (unchanged, sorry line 99);
+solution = R8.main8 deep4_world thirteen_deep2_world. RC=0, exactly 2
+intentional sorry warnings + benign dupNamespace - matches baseline
+(compile_a014197_leaf_t400.log). NOTE: olean must be emitted with
+`lake env lean -o .lake/build/lib/lean/OMAReductions/<mod>.olean <file>`
+before the leaf can import it (plain lake env lean does not write oleans).
+
+NEXT (t401): (1) 2029*13^3 world: the pair 4484077 = 157*13^4 <->
+2029*13^3 (phi = 4112784) is gated by 157 only - look for a world
+restatement where 157 is controlled (e.g. a disjunct with 157-never or
+157-exact), or find a second twin of 4112784 with primes in {2029,13};
+(2) 13^4 world twin 39549 = 3*13183 gates {3,13183} - both uncontrolled;
+(3) 24337 world: 14 odd twins all min-gate 2 - likely blocked;
+(4) Hdeep4's 163^3/163^2-and-7/52489 residuals: non-uniform arguments or
+park; (5) poll PRs once.
+
+FILES: reductions/...R8.lean (KEEP - deliverable + PR), leaf (KEEP),
+compile_a014197_r8_t400_r1.log + compile_a014197_r8_t400.log +
+compile_a014197_leaf_t400.log (KEEP - evidence), .oma/scratch/
+t400_probe.py (KEEP - probes, re-runnable).
+
