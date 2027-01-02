@@ -2593,3 +2593,26 @@ gate-following swaps (37-world etc.) or quantify the wall as for Hdeep. (3) PR p
 head 3dce5de, checker still pending, no verdict.
 
 COMPILE/CPU: zero Lean this turn (pure Python/numpy, ~25 s total) - owner's one-lean-window rule respected.
+
+## Turn 394 (2027-01-02) - R3 REDUCTION WRITTEN + KERNEL-VERIFIED + PR #436885 FILED (zero sorry)
+Continuation of t393 (SWAP-1/SWAP-2 discovery). reductions/oeis-a014197.R1.H2.R1.H2.R3.lean:
+- swap1_partner: 36|x, 8-never, 27-never, 13-never => y = 13*(x/36). CLOSES old Hdouble (127/173) world.
+- swap2_partner: 6084=4*9*13^2 | x, 13^3-never, 37-never, 53-never => y = 2*37*53*(x/6084). phi(6084)=phi(3922)=1872.
+- main : Hdeep -> Hthirteen -> parent H2, exhaustive case split; gate gives 13^2|x via hgate 13 (by decide).
+- NEW STEP Hthirteen = 13-gated residual (13|x and 13^3|x or 37|x or 53|x). Sub-branches: 13^3 (no block found -
+  t393 negative), 37 (gate forces 37^2, t387 pattern), 53 (NOT a switch prime, least constrained).
+- Compile: RC=0, log empty (.oma/scratch/compile_a014197_r3_t394.log), toolchain v4.33.1, ONE lean window.
+- COMPILE LESSONS (recorded): (a) `by decide` on Nat.totient 6084/3922 = maxRecDepth blowup -> prove phi via
+  totient_mul + totient_prime_pow chains + final norm_num/rfl (R2's phi1764 pattern); (b) `by decide` on
+  (36:ℕ) ∣ 1806^2 TIMED OUT even though 36 ∣ 1806^2 is true with witness 90601 -> use ⟨90601, by norm_num⟩;
+  (c) omega TIMED OUT (whnf, 200k hb) in the m=0 contradiction blocks -> replaced with
+  rw [hx36] at hx; exact Nat.lt_irrefl 0 hx. Suspect omega chokes on context; avoid it there.
+- PR: branch red-a014197-r1h2r1h2r3-t394 off upstream/main, single file. First push hit GitHub 500
+  (Internal Server Error) - retry succeeded (pushes take ~10 min, partial clone is slow; use background).
+- Desk: note 3468015 posted on lease 53e76595 (step oeis-a014197.R1.H2.R1.H2) + beat.
+- Poll (1x): #419974 (R2), #402828 (R1) OPEN, no verdicts. NEW #436885 (R3).
+
+NEXT (t395): (1) rewrite leaf proofs/oeis-a014197.R1.H2.R1.H2.lean to R3 wiring (stubs: Hdeep + Hthirteen
+only), compile once; (2) 13^3-block or 37-world swap search (numpy sieve, cheap); (3) poll PRs once.
+Files: reductions/oeis-a014197.R1.H2.R1.H2.R3.lean (KEEP - the deliverable, also in PR branch + handoff
+branch), compile log (KEEP as evidence), desk note temp (DELETED already).
