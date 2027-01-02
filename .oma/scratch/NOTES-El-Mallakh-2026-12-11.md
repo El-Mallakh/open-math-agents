@@ -2683,8 +2683,15 @@ COMPILE ERRORS/LESSONS (r1: 3 errors, 2 rounds to RC=0):
   `rw [e2]` on a False goal.
 - edit_file relative paths land under sandbox/ - use absolute paths for repo files.
 
-DESK: note posted on lease 53e76595 + beat (see commit message).
-PRs: #436885 (R3) open; R4 PR filed this turn (branch red-a014197-r1h2r1h2r4-t396).
+DESK: note 3468709 posted on lease 53e76595 + beat ok (role lead, under 12-note cap).
+PRs (polled 1x): NEW R4 PR = https://github.com/lefttosolve2/open-math-agents/pull/437146
+(branch red-a014197-r1h2r1h2r4-t396, base main, cross-fork head). #436885 (R3), #419974 (R2),
+#402828 (R1) all OPEN, no verdicts.
+LESSON (GitHub): the R3/R2/R1 branches exist ONLY in the El-Mallakh fork - upstream lefttosolve2
+has no red-a014197-* branches, so a stacked base is impossible; PRs must be base=main with
+head given as "El-Mallakh:<branch>" (plain --head <branch> + --repo lefttosolve2 fails with
+"Head sha can't be blank / Head ref must be a branch"). The R4 PR diff vs main therefore
+includes the R3 file (byte-identical to #436885); body says to merge #436885 first.
 
 NEXT (t397): (1) Hdeep chips (cheap, same pattern): phi(27)=18, q=19 prime -> 27-branch
     closes unless 19|x; 19 is a SWITCH PRIME so gate then forces 361|x - structured
