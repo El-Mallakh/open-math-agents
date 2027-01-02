@@ -1,9 +1,24 @@
-import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R13
+import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R14
 
 /-!
-# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R13, t405)
+# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R14, t407)
 
 Credit: @El-Mallakh.
+
+STATUS (t407): rewired onto kernel-verified reduction #14
+(reductions/oeis-a014197.R1.H2.R1.H2.R14.lean, t406+t407, RC=0
+zero-sorry zero-warning): the 13^4-WORLD COLLAPSE. Given 13^4 | x and
+4 | x (deep134_split, 20 branches), either x lands in one of the five
+residual corners resid134 (R1 13183^2 | x; R2 13183||x, 7|x, 79|x;
+R3 9||x, 7|x, (49|x or 37|x); R4 27||x, 19|x; R5 (13^6|x or
+(13^5|x and 342733|x)), (3-never or 81|x), 13183-never), or a partner
+exists via one of ten unitary swaps (the doubling swap D, C0e4
+13^4<->3*13183, C0e5/C4e5 13^5<->342733, C4e4 13^4<->2*13183, C1
+3-freeze, C2 7<->9, C2b 63<->37, C3 19<->27, K1 13^e*13183<->
+7*13^(e+3) or 79*13^(e+2)); the neg4|x world closes by doubling_partner.
+The new gate HthirteenDeep7p replaces the bare 13^4 disjunct by
+(13^4 | x, 4 | x, resid134 x); the remaining gap is exactly the five
+residual corners.
 
 STATUS (t405): rewired onto kernel-verified reduction #13
 (reductions/oeis-a014197.R1.H2.R1.H2.R13.lean, t405), the R4' 7-SPLIT +
@@ -176,34 +191,21 @@ lemma deep4_world (x : ℕ) (hx : 0 < x)
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
-/-- OPEN (R13 desk step HthirteenDeep7): the NINE-disjunct bare residual
-after the t405 7-split + R2corner kill. Statement matches
-OMA.R_oeis_a014197_R1_H2_R1_H2_R13.HthirteenDeep7 exactly: no 1806^2,
-no 8-never, no gate. -/
-lemma thirteen_deep7_world (x : ℕ) (hx : 0 < x)
-    (h : 13 ^ 4 ∣ x
-      ∨ 24337 ∣ x
-      ∨ 157 ^ 2 ∣ x
-      ∨ 2029 ∣ x ∧ ¬ 2029 ^ 2 ∣ x ∧ 13 ^ 3 ∣ x ∧ ¬ 13 ^ 4 ∣ x
-        ∧ 157 ^ 2 ∣ x ∧ 342733 ∣ x
-      ∨ 2029 ∣ x ∧ ¬ 2029 ^ 2 ∣ x ∧ 13 ^ 3 ∣ x ∧ ¬ 13 ^ 4 ∣ x
-        ∧ 342733 ^ 2 ∣ x
-      ∨ 2029 ∣ x ∧ ¬ 2029 ^ 2 ∣ x ∧ 13 ^ 3 ∣ x ∧ ¬ 13 ^ 4 ∣ x
-        ∧ 1873 ∣ x
-      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ 13 ∣ x ∧ ¬ 13 ^ 2 ∣ x
-        ∧ 157 ∣ x ∧ ¬ 157 ^ 2 ∣ x ∧ 1873 ∣ x ∧ 4 ∣ x
-      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ ¬ 13 ∣ x ∧ ¬ 157 ∣ x
-        ∧ 4 ∣ x ∧ ¬ 8 ∣ x ∧ 3 ∣ x ∧ 27 ∣ x
-      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ ¬ 13 ^ 4 ∣ x ∧ 13 ^ 3 ∣ x
-        ∧ 3 ∣ x ∧ ¬ 157 ∣ x ∧ 4 ∣ x ∧ 7 ∣ x
-        ∧ (¬ 8 ∣ x ∨ ¬ 9 ∣ x)) :
-    ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
+/-- OPEN (R14 desk step HthirteenDeep7p, t407): the gate after the
+13^4-world collapse - the bare 13^4 disjunct of HthirteenDeep7 is
+replaced by (13^4 | x, 4 | x, resid134 x). The remaining gap is exactly
+the five residual corners R1-R5 of resid134 (plus the eight untouched
+2029/24337/157 disjuncts). -/
+lemma thirteen_deep7p_world :
+    OMA.R_oeis_a014197_R1_H2_R1_H2_R14.HthirteenDeep7p := by
   sorry
 
 theorem OMA.solution : OMA.R_oeis_a014197_R1_H2_R1.H2 :=
   OMA.R_oeis_a014197_R1_H2_R1_H2_R8.main8 deep4_world
     (OMA.R_oeis_a014197_R1_H2_R1_H2_R11.thirteen8_of_deep5
       (OMA.R_oeis_a014197_R1_H2_R1_H2_R12.shrink
-        (OMA.R_oeis_a014197_R1_H2_R1_H2_R13.shrink13 thirteen_deep7_world)))
+        (OMA.R_oeis_a014197_R1_H2_R1_H2_R13.shrink13
+          (OMA.R_oeis_a014197_R1_H2_R1_H2_R14.shrink14
+            thirteen_deep7p_world))))
 
 end OMA.R_oeis_a014197_R1_H2_R1_H2

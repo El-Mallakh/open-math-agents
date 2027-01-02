@@ -3611,3 +3611,76 @@ WIP header) - start with B (extract2313 equations, fixes ~12) then A
 (3) rewire the leaf to thirteen_deep7p_world (the new 9-disjunct stub);
 (4) leaf compile + warning-profile diff; (5) ritual; (6) consider the
 batch-PR route for R14 once it is zero-sorry.
+
+## Turn 407 (2027-01-02) - R14 COMPLETE: Stage 2 case tree RC=0 zero-sorry zero-warning; merged into reductions R14.lean; leaf rewired to the HthirteenDeep7p gate (the 13^4-world is collapsed)
+
+Deliverable: reductions/oeis-a014197.R1.H2.R1.H2.R14.lean is now 931 lines,
+RC=0, ZERO sorry, ZERO warnings (t407 r4, .oma/scratch/compile_t407_r4.log
+0 bytes), and it BUILDS in the real lake pipeline (copied to
+/c/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R14.lean,
+`lake build OMAReductions.R_..._R14` OK). Contents: Stage 1 (t406: cores,
+core_swap, extract2313) + Stage 2 (t407: resid134, deep134_split - the
+20-branch 13^4-world case tree, doubling_partner, the HthirteenDeep7p
+gate, shrink14, main14).
+
+Leaf: proofs/oeis-a014197.R1.H2.R1.H2.lean rewired R13 -> R14 (t407).
+The bare nine-disjunct sorry thirteen_deep7_world is REPLACED by
+thirteen_deep7p_world : HthirteenDeep7p (the gate whose 13^4-disjunct is
+(13^4|x, 4|x, resid134 x)); solution chains main8 deep4_world (thirteen8_of_deep5
+(shrink (shrink13 (shrink14 thirteen_deep7p_world)))). Leaf compile RC=0,
+warning profile IDENTICAL to the t405 baseline (2 sorry warnings at the two
+OPEN gates + the pre-existing dupNamespace linter; sorry decl lines 192/201).
+
+Compile rounds: r1 41 errors (0 warn, 16 s); r2 8 errors (20 min - the
+poison-omega grind); r3 2 errors (15 s); r4 RC=0 (15 s).
+
+Error-class resolutions (all 41 banked in t406 fixed):
+- B (12): extract2313 extended to return a = padicValNat 2 x, c = padicValNat 3 x,
+  e = padicValNat 13 x (rfl proofs - the witnesses already were those); every
+  value-derivation now `rw [he_eq]/[hc_eq]; exact (padicValNat_dvd_iff_le ...).mp/.not.mp`.
+- A (19): wrong-target coprimality rebuilt - the pattern is
+  `Nat.Coprime.mul_left` needs BOTH args coprime to the TARGET (e.g.
+  ((norm_num : Coprime 2 13).pow_left a).pow_right e : Coprime (2^a) (13^e));
+  cop_pow-prime hypotheses (Coprime (p^k) C) only fit C-targets;
+  C0e4's hB needed mul_left not coprime_mul_right (direction: k | (m*n) vs (m*n) | ...).
+- C (4): the four R5 residual exits pass hk1 : ¬13183 ∣ x (k=0 branch),
+  not the C-derived ¬13183 ∣ C.
+- D (4): doubling_partner - `rw [hm, hu]` DOES need the trailing ring
+  (2*(2*u) = 4*u is not rfl); `have : x = 0 := by rw [hm, h0]` closes by rfl
+  (ring after = "No goals"); second branch one_mul is NOT .symm; the m≠x
+  bullet rebuilt as omega + rw-at-hyp + Nat.lt_irrefl.
+- E (2): the two `show a+1-1 = a by omega` steps hit the POISONED-CONTEXT
+  omega trap again (13^4|x etc. in context) -> replaced by the TERM
+  `Nat.add_sub_cancel a 1`; C1's hphi rw list needed that term too.
+
+NEW LESSONS (t407):
+(n) The poison-omega trap is CONTEXT-WIDE and survives t406's fixes: ANY
+omega anywhere under a 13^4|x-style hyp grinds to the 2.4M-heartbeat cap
+even on `a+1-1 = a`. Term proofs (Nat.add_sub_cancel) are the safe route.
+The 20-minute r2 vs 15-second r3/r4 compile times are the fingerprint.
+(o) `Nat.Coprime.mul_left h1 h2` proves Coprime (m*n) k from Coprime m k,
+Coprime n k - BOTH hypotheses must name the SAME target k. Passing a
+coprime-between-factors fact (Coprime (2^a) (3^c)) is the recurring bug.
+(p) `X |>.pow_right e` applies to the mpr RESULT: prove ¬q ∣ 13 (concrete!)
+and let pow_right build the exponent; `¬q ∣ 13^e` with e a variable is
+unprovable by norm_num and pow_right then double-powers.
+(q) rw-closes-by-rfl is empirical, not guessable: 2*0 = 0 closes (mul by
+literal 0), 2*(2*u) = 4*u does NOT (variable stuck). When in doubt keep
+ring; the "No goals" error means the PREVIOUS tactic closed it.
+(r) extract2313's return carries the padicValNat equations (rfl) - use
+`rw [he_eq]` to transport padicValNat_dvd_iff_le across witnesses; never
+re-derive from divisibility hypotheses directly.
+
+Hygiene: t406_r14_stage2_WIP.lean + t407_build.lean DELETED (fully merged
+into the committed R14.lean - drift risk otherwise); r1-r4 logs +
+t407_errors_r1.txt kept as evidence; t406_probe.lean / t406_families_final.py
+kept (re-runnable pre-check evidence).
+
+NEXT queue (t408+): the remaining gap is EXACTLY the five resid134 corners
+R1-R5 (13183^2; 13183||x+7+79; 9||x+7+(49|37); 27||x+19; deep-13 worlds)
+plus the eight untouched 2029/24337/157 disjuncts and deep4_world (R8).
+Options: (1) attack R1 (13183^2 | x) - needs new twin families around
+phi(13183^2) = 13182 * 13183 (13183 | the phi-factor, so 13183-twins are
+self-poisoning; look for safe-prime lifts of the 13183^2 core);
+(2) R5's 13^6/342733-world via deeper K-family cores; (3) the batch-PR
+route (R14 is zero-sorry now) - post reduction #14 to the repo PR queue.
