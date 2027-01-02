@@ -2832,3 +2832,96 @@ Files: reductions/...R6.lean (KEEP - deliverable + PR), leaf (KEEP),
 compile_a014197_r6_t398.log + compile_a014197_leaf_t398.log (KEEP as
 evidence), staged copies /c/fc/formal-conjectures/OMAReductions/R_...R6.lean
 + its .lake olean (build artifacts, KEEP for leaf compiles).
+
+## Turn 399 (2027-01-02) - R7: SWAP-52489 (NEW unitary twin) + SWAP-9237 wired; Hdeep2 -> Hdeep3; v_19>=3 and 3079 worlds PROVEN swap-dead
+
+Problem: oeis-a014197.R1.H2.R1.H2 (Carmichael gated world), lease
+53e76595-9e6f-4850-b0d2-761c6ec2a91f. One Lean window, sequential compiles.
+
+NEW KERNEL TOOL (reductions/oeis-a014197.R1.H2.R1.H2.R7.lean, 207 lines,
+RC=0 zero sorry, 3 rounds):
+* phi83619 : totient 83619 = 52488 (83619 = 27*19*163, multiplicative).
+* prime52489 : Nat.Prime 52489 := by norm_num (5-digit primality: norm_num
+  handles it fine, no recursion issue).
+* phi52489 : totient 52489 = 52488 (totient_prime; 52489-1 reduces by rfl).
+* swap52489_partner: v_3 = 3, v_19 = 1, 163 | x, 163^2 never | x,
+  52489 never | x -> partner y = 52489 * (x/83619) via swap_general with
+  the unitary twin. Hypothesis set mirrors swap9237_partner's shape.
+* Hdeep3 (def, bare 4-disjunct):
+    81 | x
+      or (27 and 19 and 163 and (163^2 or 52489)) | x
+      or (27 and 361 and (19^3 or 3079)) | x
+      or 343 | x
+* deep7_of_Hdeep3 : Hdeep3 -> R6.Hdeep2 (wire; case spine on Hdeep2's
+  4-way hypothesis, each branch feeds Hdeep3 a valid premise or closes
+  with swap9237_partner / swap52489_partner).
+* main7 : Hdeep3 -> R5.HthirteenDeep2 -> parent H2 (via R6.main6).
+
+T399 NEGATIVE RESULTS (Python, exhaustive inv-phi; corrected DFS):
+* v_19 >= 3 world (B = 27*19^3 = 185193, phi = 116964):
+  phi^-1(116964) = {185193, 370386} ONLY -> NO odd twin -> the
+  (27 and 361 and 19^3) disjunct is swap-dead at its base. HONEST.
+* 3079-prime world: phi^-1(3078) = {3079, 6158} -> no odd twin ->
+  the (3079) piece is swap-dead at the prime level. HONEST.
+* 163-world phi^-1(52488): 41 solutions, 17 odd. 52489 (PRIME) wired.
+  Other odd twins banked for t400 gated splits: 19*2917, 3^3*2917,
+  3*19*1459, 3^2*7*1459, 3^4*7*163, 3^6*7*19, 109*487, 37*1459, ...
+* t398's "123444" target was BOGUS (phi^-1(123444) = {} - not a totient
+  of anything). Correct v_19>=3 target is 116964. Retire 123444.
+* v_19 = 4 world (phi(27*19^4) = 2222316): odd twins EXIST (2222317
+  prime, 7*370387, 3^2*370387) but NO wiring available: the residual
+  disjunct covers all v_19 >= 3 at once and the v_19 = 3 base is
+  swap-dead. Parked.
+* 52489-corner (B = 83619*52489, phi = 52488^2 = 2754990144): HUNDREDS
+  of odd twins (recon). In that corner world 3, 19, 163, 52489 are all
+  automatically non-dividing the cofactor (gcd(B2, C) = 1), so twins
+  whose non-automatic gate set is minimal are the t400 targets, e.g.
+  3^3*3889*39367 (gates: 3889, 39367 only). Re-run t399_probe.py with
+  the corner target to regenerate the list.
+
+PYTHON/DFS LESSONS (t399_probe.py, in .oma/scratch - committed):
+* The inv-phi DFS had TWO bugs, both fixed: (1) t398's recursive DFS hit
+  the recursion limit at prime index ~1000 -> explicit stack; (2) NEW:
+  the skip-branch push was INSIDE the `while t_rem % (p-1) == 0` loop,
+  so a prime whose (p-1) does not divide t_rem killed the whole branch
+  (symptom: phi^-1(6156) = [] instead of {9237, 9747, ...}). Skip push
+  must be OUTSIDE the loop. LESSON: after any DFS rewrite, sanity-check
+  against known anchors FIRST: inv_phi(18) = {19,27,38,54},
+  inv_phi(6156) odd subset = {9237, 9747} (t398 banked).
+* Candidate primes for phi(n) = t are exactly p with (p-1) | t; build
+  from the FULL divisor list (t399 first run built it from {1} - caught
+  because phi^-1 returned 0 solutions for a target with a known solution).
+
+COMPILE ERRORS/LESSONS (R7, 3 rounds to RC=0):
+- r1: `intro x hx hd h8 h` on deep7_of_Hdeep3 - introN failed, no
+  binders left. LESSON: Hdeep2 is BARE (3 binders: x, hx, 4-way hyp).
+  deep6's 5-intro spine belongs to R3.Hdeep's shape (extra 1806^2 /
+  8-never binders); do not copy spines across wire directions.
+- r2: h27 : 81 | x vs expected 27 | x - the wire DIRECTION was inverted:
+  deep6 maps Hdeep2-hyp -> R3.Hdeep-goal; deep7 maps Hdeep3-hyp ->
+  Hdeep2-goal, so the rcases must split Hdeep2's FOUR-way hypothesis
+  (h81 | hA | hB | h343) and each branch feeds Hdeep3 OR closes with a
+  swap lemma. LESSON: when reversing a wire direction, re-derive the
+  spine from the hypothesis shape, never mirror the old proof.
+- r3: RC=0, empty log (compile_a014197_r7_t399.log).
+
+LEAF rewired: proofs/oeis-a014197.R1.H2.R1.H2.lean -> imports R7, stub
+deep3_world (Hdeep3 statement, sorry line 75) + thirteen_deep2_world
+(unchanged, sorry line 86), solution line 91 = R7.main7. lake env lean
+RC=0, exactly 2 intentional sorry warnings + benign dupNamespace
+(compile_a014197_leaf_t399.log) - matches t398 baseline profile.
+
+NEXT (t400): (1) 52489-corner: probe phi^-1(2754990144) with t399_probe
+.py, pick the twin with the fewest non-automatic gates (3^3*3889*39367
+has gates {3889, 39367} only) and wire the corner split; (2) 163^2
+corner: probe phi^-1(phi(27*19*163^2)) = phi^-1(8555544); (3) 81-world
+and 343-world: non-uniform arguments (1806^2/8-never structure) or park
+as honest residuals; (4) HthirteenDeep2 side untouched since t397 -
+probe phi^-1(26406) (phi(13^4) = 13^3*12; NOTE same value as
+phi(163^2) - check for cross-use); (5) poll PRs once.
+
+FILES: reductions/...R7.lean (KEEP - deliverable + PR), leaf (KEEP),
+compile_a014197_r7_t399.log + compile_a014197_leaf_t399.log (KEEP -
+evidence), .oma/scratch/t399_probe.py (KEEP - corrected DFS, re-runnable),
+staged /c/fc/formal-conjectures/OMAReductions/R_...R7.lean + its .lake
+olean (build artifacts, KEEP for leaf compiles).
