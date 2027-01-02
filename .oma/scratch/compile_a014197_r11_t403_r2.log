@@ -1,0 +1,129 @@
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:114:6: error: Application type mismatch: The argument
+  ?m.30
+has type
+  ¬157 ∣ 13
+but is expected to have type
+  ¬13 ∣ 157
+in the application
+  (Nat.Prime.coprime_iff_not_dvd ?m.19).mpr ?m.30
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:204:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:290:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:335:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:338:4: error: Application type mismatch: The argument
+  fun n => Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.441).mpr ?m.452))
+has type
+  ∀ (n : ℕ), Nat.Coprime 157 (2029 ^ n)
+but is expected to have type
+  Nat.Coprime 157 (2029 ^ padicValNat 2029 x)
+in the application
+  swap2029_world x (13 ^ 2) 157 (padicValNat 2029 x) C hx hxC hcB hcT hphi hcD fun n =>
+    Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.441).mpr ?m.452))
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:399:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:402:4: error: Application type mismatch: The argument
+  fun n => Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.522).mpr ?m.533))
+has type
+  ∀ (n : ℕ), Nat.Coprime 1873 (2029 ^ n)
+but is expected to have type
+  Nat.Coprime 1873 (2029 ^ padicValNat 2029 x)
+in the application
+  swap2029_world x (13 * 157) 1873 (padicValNat 2029 x) C hx hxC hcB hcT hphi hcD fun n =>
+    Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.522).mpr ?m.533))
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:464:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:468:4: error: Application type mismatch: The argument
+  fun n => Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.661).mpr ?m.672))
+has type
+  ∀ (n : ℕ), Nat.Coprime 24337 (2029 ^ n)
+but is expected to have type
+  Nat.Coprime 24337 (2029 ^ padicValNat 2029 x)
+in the application
+  swap2029_world x (13 ^ 2 * 157) 24337 (padicValNat 2029 x) C hx hxC hcB hcT hphi hcD fun n =>
+    Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.661).mpr ?m.672))
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:542:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:570:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13cu : ¬13 ^ 2 ∣ x
+h3n : ¬3 ∣ x
+h7n : ¬7 ∣ x
+hcD : Nat.Coprime 13 (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * 13 * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+u : ℕ
+hu : C = 3 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 39 = u * 2029 ^ padicValNat 2029 x * 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:577:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13cu : ¬13 ^ 2 ∣ x
+h3n : ¬3 ∣ x
+h7n : ¬7 ∣ x
+hcD : Nat.Coprime 13 (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * 13 * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+h3C : ¬3 ∣ C
+u : ℕ
+hu : C = 7 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 91 = u * 2029 ^ padicValNat 2029 x * 7
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:599:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:636:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:671:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  padicValNat 2 x
+in the target expression
+  False
+
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h3n : ¬3 ∣ x
+this : Fact (Nat.Prime 2)
+hx0 : x ≠ 0
+hm : 2 ≤ padicValNat 2 x
+C : ℕ
+hxC : x = 2 ^ padicValNat 2 x * C
+h2C : ¬2 ∣ C
+h3C : ¬3 ∣ C
+c2 : Nat.Coprime 2 C
+c3 : Nat.Coprime 3 C
+hcB : (2 ^ padicValNat 2 x).Coprime C
+hcT : (3 * 2 ^ (padicValNat 2 x - 1)).Coprime C
+hphi : (2 ^ padicValNat 2 x).totient = (3 * 2 ^ (padicValNat 2 x - 1)).totient
+b : ℕ
+hb : padicValNat 2 x = b + 2
+h : 3 * 2 ^ (padicValNat 2 x - 1) = 2 ^ padicValNat 2 x
+⊢ False

@@ -1,0 +1,702 @@
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:57:41: error(lean.unknownIdentifier): Unknown constant `OMA.R_oeis_a014197_R1_H2_R1_H2_R10.swap157cu_partner`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:82:43: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:104:6: error: Application type mismatch: The argument
+  ?m.30
+has type
+  ¬157 ∣ 13
+but is expected to have type
+  ¬13 ∣ 157
+in the application
+  (Nat.Prime.coprime_iff_not_dvd ?m.19).mpr ?m.30
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:196:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact (Nat.Prime 2029)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:204:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact (Nat.Prime 2029)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:205:12: error: unsolved goals
+x D : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+hD : D ∣ x
+hcD : D.Coprime (2029 ^ padicValNat 2029 x)
+hx0 : x ≠ 0
+hm : 2 ≤ padicValNat 2029 x
+hpow : 2029 ^ padicValNat 2029 x ∣ x
+C : ℕ
+hxC : x = 2029 ^ padicValNat 2029 x * D * C
+u : ℕ
+hu : C = 2029 * u
+⊢ D * u * 2029 ^ padicValNat 2029 x * 2029 =
+    D * u * 2029 ^ padicValNat 2029 (D * u * 2029 ^ padicValNat 2029 x * 2029) * 2029
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:235:6: error: Application type mismatch: The argument
+  ?m.68
+has type
+  ¬157 ∣ 13
+but is expected to have type
+  ¬13 ∣ 157
+in the application
+  (Nat.Prime.coprime_iff_not_dvd ?m.57).mpr ?m.68
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:246:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13n : ¬13 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+hc13_157 : Nat.Coprime 13 157
+h157dvd : 157 ∣ x
+hcD : Nat.Coprime 157 (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * 157 * C
+h2029C : ¬2029 ∣ C
+u : ℕ
+hu : C = 13 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 2041 = u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 2041) * 2041
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:251:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13n : ¬13 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+hc13_157 : Nat.Coprime 13 157
+h157dvd : 157 ∣ x
+hcD : Nat.Coprime 157 (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * 157 * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+u : ℕ
+hu : C = 157 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 24649 = u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 24649) * 24649
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:272:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:292:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13du : 13 ^ 2 ∣ x
+h13cu : ¬13 ^ 3 ∣ x
+h157n : ¬157 ∣ x
+hcD : (13 ^ 2).Coprime (2029 ^ padicValNat 2029 x)
+h13dvd : 13 ^ 2 ∣ x
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * 13 ^ 2 * C
+h2029C : ¬2029 ∣ C
+u : ℕ
+hu : C = 13 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 2197 = u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 2197) * 2197
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:297:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13du : 13 ^ 2 ∣ x
+h13cu : ¬13 ^ 3 ∣ x
+h157n : ¬157 ∣ x
+hcD : (13 ^ 2).Coprime (2029 ^ padicValNat 2029 x)
+h13dvd : 13 ^ 2 ∣ x
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * 13 ^ 2 * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+u : ℕ
+hu : C = 157 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 26533 = u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 26533) * 26533
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:313:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:316:4: error: Application type mismatch: The argument
+  fun n => Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.433).mpr ?m.444))
+has type
+  ∀ (n : ℕ), Nat.Coprime 157 (2029 ^ n)
+but is expected to have type
+  Nat.Coprime 157 (2029 ^ padicValNat 2029 x)
+in the application
+  swap2029_world x (13 ^ 2) 157 (padicValNat 2029 x) C hx hxC hcB hcT hphi hcD fun n =>
+    Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.433).mpr ?m.444))
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:327:6: error: Application type mismatch: The argument
+  ?m.87
+has type
+  ¬157 ∣ 13
+but is expected to have type
+  ¬13 ∣ 157
+in the application
+  (Nat.Prime.coprime_iff_not_dvd ?m.76).mpr ?m.87
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:342:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13cu : ¬13 ^ 2 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h1873n : ¬1873 ∣ x
+hc13_157 : Nat.Coprime 13 157
+h13157 : 13 * 157 ∣ x
+hcD : (13 * 157).Coprime (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * (13 * 157) * C
+h2029C : ¬2029 ∣ C
+u : ℕ
+hu : C = 13 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 26533 = u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 26533) * 26533
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:347:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13cu : ¬13 ^ 2 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h1873n : ¬1873 ∣ x
+hc13_157 : Nat.Coprime 13 157
+h13157 : 13 * 157 ∣ x
+hcD : (13 * 157).Coprime (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * (13 * 157) * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+u : ℕ
+hu : C = 157 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 320437 = u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 320437) * 320437
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:352:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13cu : ¬13 ^ 2 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h1873n : ¬1873 ∣ x
+hc13_157 : Nat.Coprime 13 157
+h13157 : 13 * 157 ∣ x
+hcD : (13 * 157).Coprime (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * (13 * 157) * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+h157C : ¬157 ∣ C
+u : ℕ
+hu : C = 1873 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 3822793 =
+    u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 3822793) * 3822793
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:371:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:374:4: error: Application type mismatch: The argument
+  fun n => Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.510).mpr ?m.521))
+has type
+  ∀ (n : ℕ), Nat.Coprime 1873 (2029 ^ n)
+but is expected to have type
+  Nat.Coprime 1873 (2029 ^ padicValNat 2029 x)
+in the application
+  swap2029_world x (13 * 157) 1873 (padicValNat 2029 x) C hx hxC hcB hcT hphi hcD fun n =>
+    Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.510).mpr ?m.521))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:400:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13du : 13 ^ 2 ∣ x
+h13cu : ¬13 ^ 3 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h24337n : ¬24337 ∣ x
+hc13_157 : (13 ^ 2).Coprime 157
+hB : 13 ^ 2 * 157 ∣ x
+hcD : (13 ^ 2 * 157).Coprime (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * (13 ^ 2 * 157) * C
+h2029C : ¬2029 ∣ C
+u : ℕ
+hu : C = 13 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 344929 = u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 344929) * 344929
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:405:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13du : 13 ^ 2 ∣ x
+h13cu : ¬13 ^ 3 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h24337n : ¬24337 ∣ x
+hc13_157 : (13 ^ 2).Coprime 157
+hB : 13 ^ 2 * 157 ∣ x
+hcD : (13 ^ 2 * 157).Coprime (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * (13 ^ 2 * 157) * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+u : ℕ
+hu : C = 157 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 4165681 =
+    u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 4165681) * 4165681
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:410:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13du : 13 ^ 2 ∣ x
+h13cu : ¬13 ^ 3 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h24337n : ¬24337 ∣ x
+hc13_157 : (13 ^ 2).Coprime 157
+hB : 13 ^ 2 * 157 ∣ x
+hcD : (13 ^ 2 * 157).Coprime (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * (13 ^ 2 * 157) * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+h157C : ¬157 ∣ C
+u : ℕ
+hu : C = 24337 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 645733621 =
+    u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 645733621) * 645733621
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:430:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:434:4: error: Application type mismatch: The argument
+  fun n => Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.649).mpr ?m.660))
+has type
+  ∀ (n : ℕ), Nat.Coprime 24337 (2029 ^ n)
+but is expected to have type
+  Nat.Coprime 24337 (2029 ^ padicValNat 2029 x)
+in the application
+  swap2029_world x (13 ^ 2 * 157) 24337 (padicValNat 2029 x) C hx hxC hcB hcT hphi hcD fun n =>
+    Nat.Coprime.pow_right n (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd ?m.649).mpr ?m.660))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:461:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h3n : ¬3 ∣ x
+h7n : ¬7 ∣ x
+hc13_157 : (13 ^ 3).Coprime 157
+hB : 13 ^ 3 * 157 ∣ x
+hcD : (13 ^ 3 * 157).Coprime (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * (13 ^ 3 * 157) * C
+h2029C : ¬2029 ∣ C
+u : ℕ
+hu : C = 13 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 4484077 =
+    u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 4484077) * 4484077
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:466:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h3n : ¬3 ∣ x
+h7n : ¬7 ∣ x
+hc13_157 : (13 ^ 3).Coprime 157
+hB : 13 ^ 3 * 157 ∣ x
+hcD : (13 ^ 3 * 157).Coprime (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * (13 ^ 3 * 157) * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+u : ℕ
+hu : C = 157 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 54153853 =
+    u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 54153853) * 54153853
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:471:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h3n : ¬3 ∣ x
+h7n : ¬7 ∣ x
+hc13_157 : (13 ^ 3).Coprime 157
+hB : 13 ^ 3 * 157 ∣ x
+hcD : (13 ^ 3 * 157).Coprime (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * (13 ^ 3 * 157) * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+h157C : ¬157 ∣ C
+u : ℕ
+hu : C = 3 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 1034787 =
+    u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 1034787) * 1034787
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:476:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu : ¬13 ^ 4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h3n : ¬3 ∣ x
+h7n : ¬7 ∣ x
+hc13_157 : (13 ^ 3).Coprime 157
+hB : 13 ^ 3 * 157 ∣ x
+hcD : (13 ^ 3 * 157).Coprime (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * (13 ^ 3 * 157) * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+h157C : ¬157 ∣ C
+h3C : ¬3 ∣ C
+u : ℕ
+hu : C = 7 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 2414503 =
+    u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 2414503) * 2414503
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:500:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:521:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13cu : ¬13 ^ 2 ∣ x
+h3n : ¬3 ∣ x
+h7n : ¬7 ∣ x
+hcD : Nat.Coprime 13 (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * 13 * C
+h2029C : ¬2029 ∣ C
+u : ℕ
+hu : C = 13 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 169 = u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 169) * 169
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:526:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13cu : ¬13 ^ 2 ∣ x
+h3n : ¬3 ∣ x
+h7n : ¬7 ∣ x
+hcD : Nat.Coprime 13 (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * 13 * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+u : ℕ
+hu : C = 3 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 39 = u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 39) * 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:531:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h2sq : 2029 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13cu : ¬13 ^ 2 ∣ x
+h3n : ¬3 ∣ x
+h7n : ¬7 ∣ x
+hcD : Nat.Coprime 13 (2029 ^ padicValNat 2029 x)
+C : ℕ
+hm : 2 ≤ padicValNat 2029 x
+hxC : x = 2029 ^ padicValNat 2029 x * 13 * C
+h2029C : ¬2029 ∣ C
+h13C : ¬13 ∣ C
+h3C : ¬3 ∣ C
+u : ℕ
+hu : C = 7 * u
+⊢ u * 2029 ^ padicValNat 2029 x * 91 = u * 2029 ^ padicValNat 2029 (u * 2029 ^ padicValNat 2029 x * 91) * 7
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:551:7: error(lean.unknownIdentifier): Unknown constant `Nat.pow_ne_zero`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:597:10: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h3n : ¬3 ∣ x
+hx0 : x ≠ 0
+hm : 2 ≤ padicValNat 2 x
+C : ℕ
+hxC : x = 2 ^ padicValNat 2 x * C
+u : ℕ
+hu : C = 2 * u
+⊢ u * 2 ^ padicValNat 2 x * 2 = u * 2 ^ padicValNat 2 (u * 2 ^ padicValNat 2 x * 2) * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:602:6: error: unsolved goals
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h3n : ¬3 ∣ x
+hx0 : x ≠ 0
+hm : 2 ≤ padicValNat 2 x
+C : ℕ
+hxC : x = 2 ^ padicValNat 2 x * C
+h2C : ¬2 ∣ C
+u : ℕ
+hu : C = 3 * u
+⊢ u * 2 ^ padicValNat 2 x * 3 = u * 2 ^ padicValNat 2 (u * 2 ^ padicValNat 2 x * 3) * 3
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:614:15: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  padicValNat 2 x = b + 2
+
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h3n : ¬3 ∣ x
+hx0 : x ≠ 0
+hm : 2 ≤ padicValNat 2 x
+C : ℕ
+hxC : x = 2 ^ padicValNat 2 x * C
+h2C : ¬2 ∣ C
+h3C : ¬3 ∣ C
+c2 : Nat.Coprime 2 C
+c3 : Nat.Coprime 3 C
+hcB : (2 ^ padicValNat 2 x).Coprime C
+hcT : (3 * 2 ^ (padicValNat 2 x - 1)).Coprime C
+hphi : (2 ^ padicValNat 2 x).totient = (3 * 2 ^ (padicValNat 2 x - 1)).totient
+b : ℕ
+h✝ : padicValNat 2 x = b + 2
+⊢ 3 * 2 ^ (padicValNat 2 x - 1) ≠ 2 ^ padicValNat 2 x
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:750:18: error: unsolved goals
+case neg
+h : HthirteenDeep5
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu' : ¬13 ^ 4 ∣ x
+h2sq : 2029 ^ 2 ∣ x
+h157sq' : ¬157 ^ 2 ∣ x
+h24337' : ¬24337 ∣ x
+h3 : ¬3 ∣ x
+h4 : ¬4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13du : 13 ^ 2 ∣ x
+h13tu : 13 ^ 3 ∣ x
+h7 : ¬7 ∣ x
+⊢ ∃ y, 0 < y ∧ y ≠ x ∧ y.totient = x.totient
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:749:16: error: unsolved goals
+case neg
+h : HthirteenDeep5
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu' : ¬13 ^ 4 ∣ x
+h2sq : 2029 ^ 2 ∣ x
+h157sq' : ¬157 ^ 2 ∣ x
+h24337' : ¬24337 ∣ x
+h3 : ¬3 ∣ x
+h4 : ¬4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13du : 13 ^ 2 ∣ x
+h13tu : ¬13 ^ 3 ∣ x
+⊢ ∃ y, 0 < y ∧ y ≠ x ∧ y.totient = x.totient
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:748:14: error: unsolved goals
+case neg
+h : HthirteenDeep5
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu' : ¬13 ^ 4 ∣ x
+h2sq : 2029 ^ 2 ∣ x
+h157sq' : ¬157 ^ 2 ∣ x
+h24337' : ¬24337 ∣ x
+h3 : ¬3 ∣ x
+h4 : ¬4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h13 : 13 ∣ x
+h13du : ¬13 ^ 2 ∣ x
+⊢ ∃ y, 0 < y ∧ y ≠ x ∧ y.totient = x.totient
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:745:12: error: unsolved goals
+case neg
+h : HthirteenDeep5
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu' : ¬13 ^ 4 ∣ x
+h2sq : 2029 ^ 2 ∣ x
+h157sq' : ¬157 ^ 2 ∣ x
+h24337' : ¬24337 ∣ x
+h3 : ¬3 ∣ x
+h4 : ¬4 ∣ x
+h157 : 157 ∣ x
+h157cu : ¬157 ^ 2 ∣ x
+h13 : ¬13 ∣ x
+⊢ ∃ y, 0 < y ∧ y ≠ x ∧ y.totient = x.totient
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:744:10: error: unsolved goals
+case neg
+h : HthirteenDeep5
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu' : ¬13 ^ 4 ∣ x
+h2sq : 2029 ^ 2 ∣ x
+h157sq' : ¬157 ^ 2 ∣ x
+h24337' : ¬24337 ∣ x
+h3 : ¬3 ∣ x
+h4 : ¬4 ∣ x
+h157 : ¬157 ∣ x
+⊢ ∃ y, 0 < y ∧ y ≠ x ∧ y.totient = x.totient
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:684:4: error: unsolved goals
+case neg
+h : HthirteenDeep5
+x : ℕ
+hx : 0 < x
+h2029 : 2029 ∣ x
+h13cu : 13 ^ 3 ∣ x
+h13qu' : ¬13 ^ 4 ∣ x
+h2sq : ¬2029 ^ 2 ∣ x
+⊢ ∃ y, 0 < y ∧ y ≠ x ∧ y.totient = x.totient
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:677:56: error: unsolved goals
+case inr.inr.inl
+h : HthirteenDeep5
+x : ℕ
+hx : 0 < x
+h24337 : 24337 ∣ x
+⊢ ∃ y, 0 < y ∧ y ≠ x ∧ y.totient = x.totient
+
+case inr.inr.inr
+h : HthirteenDeep5
+x : ℕ
+hx : 0 < x
+h157sq : 157 ^ 2 ∣ x
+⊢ ∃ y, 0 < y ∧ y ≠ x ∧ y.totient = x.totient
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:754:65: error: unexpected token ')'; expected command
+C:\fc\formal-conjectures\OMAReductions\R_oeis_a014197_R1_H2_R1_H2_R11.lean:820:4: error: Type mismatch
+  R_oeis_a014197_R1_H2_R1_H2_R5.main hdeep (thirteen8_of_deep5 h5)
+has type
+  R_oeis_a014197_R1_H2_R1.H2
+but is expected to have type
+  R_oeis_a014197_R1.H2
