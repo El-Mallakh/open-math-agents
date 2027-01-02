@@ -3498,3 +3498,116 @@ compile_a014197_r13_t405_final.log + compile_a014197_leaf_t405.log +
 axcheck_t405_out.log (KEEP - evidence), sandbox/axcheck_t405.lean
 (DELETE anytime - output banked above), t405_probe1..46.py (DELETED -
 superseded), base404.txt/cur405.txt (DELETED - diagnostics).
+
+## Turn 406 (2027-01-02) - R14 Stage 1: the new 13183/342733 cores + core_swap + extraction; the 13^4-world collapse DESIGNED, omega root-cause FIXED, 41 type errors banked for t407
+
+Problem: oeis-a014197.R1.H2.R1.H2 (Carmichael partner worlds). Lease
+re-took this turn (t405 hit the 12-note cap): released ff1e03d5..., re-
+took 1f5223af-8fef-4e20-b1d6-d790c9ab4e5a (8 pts, fresh budget). Beat OK.
+
+THE DISCOVERY (exhaustive inverse-totient + twin scan, this turn):
+the bare residual disjunct `13^4 | x` - the shallowest attack surface of
+the nine-disjunct stub - almost entirely COLLAPSES. Two new star cores:
+
+  phi(13^4)       = phi(3 * 13183)  = 26364     (13183 prime)
+  phi(13^5)       = phi(342733)     = 342732    (342733 prime - already
+                                                 a stub disjunct prime!)
+  phi(13^e*13183) = phi(7 * 13^(e+3))           (13182 = 6*13^3)
+  phi(13^e*13183) = phi(79 * 13^(e+2))          (13182 = 78*13^2)
+  phi(9*7) = phi(37) = 36; phi(7)=phi(9)=6; phi(19)=phi(27)=18;
+  phi(4*13183) = phi(13^4).
+
+STAGE 1 DELIVERED (reductions/oeis-a014197.R1.H2.R1.H2.R14.lean, 263
+lines, RC=0 zero-sorry ZERO WARNINGS; phi-probe 4 rounds):
+* the cores above (probe-verified in .oma/scratch/t406_probe.lean RC=0
+  BEFORE the main file, per the standing lesson);
+* `core_swap` - the master unitary-swap partner lemma (x = A*C,
+  phi A = phi B, A,B each coprime to C, A != B  =>  y = B*C);
+* `extract2313` - the padicValNat 2/3/13 extraction (R13 pattern);
+* `coprime_2313`, `coprime_mul_right`, `cop_pow`, `dvd_of_dvd_mul_right_of`.
+
+THE COLLAPSE (DESIGN, .oma/scratch/t406_families_final.py re-runnable:
+9720-family-grid 0 failures; 1728-cell coverage map -> 792 close,
+936 residual): given 13^4|x and 4|x, either x lands in one of five
+residual corners (resid134) or a partner exists via one of ten unitary
+swaps:
+  D   (a<=1)  doubling phi(2n)=phi(n);
+  C0e4 (c=0,e=4) 13^4 <-> 3*13183;   C0e5 (c=0,e=5) 13^5 <-> 342733;
+  C4e4 (c>=4,e=4) 13^4 <-> 2*13183 (2-shift);  C4e5 (c>=4,e=5) 13^5 <-> 342733;
+  C1 (c=1) 3-freeze (2-shift);  C2 (c=2) 7<->9;  63x37 (c=2,7||x,37-never)
+  63<->37;  C3 (c=3) 19<->27;  K1 (k=1) 13^e*13183 <-> 7*13^(e+3) or
+  79*13^(e+2).
+  resid134 = R1 13183^2|x | R2 13183||x,7|x,79|x | R3 9||x,7|x,
+  (49|x or 37|x) | R4 27||x,19|x | R5 (13^6|x or (13^5|x and
+  342733|x)),(3-never or 81|x),13183-never.
+
+STAGE 2 (the case tree) WRITTEN but BANKED INCOMPLETE
+(.oma/scratch/t406_r14_stage2_WIP.lean, 693 lines): deep134_split (the
+20-branch case tree), doubling_partner, HthirteenDeep7p / shrink14 /
+main14 wiring. Structurally complete; the hard ROOT-CAUSE performance
+bug is FIXED but 41 type errors remain (pre-existing, masked by timeouts).
+
+THE OMEGA ROOT-CAUSE (the hard bug, FIXED - LESSON BANKED):
+`omega` whnf-times-out SPECIFICALLY when a large-composite divisibility
+hypothesis (13^4|x, 13^5|x, 13183^2|x, ...) is in its local context.
+Micro-verified: a 3-line lemma `omega`-ing `m = 0` from `¬0<m` with
+`13^4 ∣ x` in context times out EVEN at 4M heartbeats; the same lemma
+with `clear h134` first compiles instantly; `¬4 ∣ x` (negated, small)
+is fine. This poisoned every omega in deep134_split + doubling_partner
+(the 25-min r5 "timeout" was omega grinding, not the case tree). FIX:
+every omega value-derivation (he5/he4'/hc0..hc3) and the 1<=e / 1<=a
+side-conditions converted to explicit Nat.le_antisymm /
+Nat.lt_succ_iff.mp(Nat.not_le.mp ..) / Nat.sub_add_cancel /
+Nat.le_trans (all micro-verified RC=0 in t406_expl_test); doubling_
+partner's UNUSED 13^4|x binder dropped (it only needs ¬4|x). ZERO
+timeouts remain after the fix.
+
+REMAINING (t407): 41 type errors, five classes (full map in the WIP
+header):
+  A (~19) hphi coprimality used `cop_pow prime hC2 ..` (Coprime (2^a) C)
+     where distinct-prime Coprime (2^a) (13^e)/(19)/(7)/(37)/(342733)/
+     (13183) is needed - rebuild from (Coprime p q).pow_left/.pow_right.
+  B (~12) extract2313 returns witnesses a,c,e WITHOUT a=padicValNat 2 x
+     etc., so `padicValNat_dvd_iff_le : 5 <= padicValNat 13 x` !=
+     `5 <= e` - extend its return with the three equations (the witnesses
+     already ARE those), capture in the obtain, rw before use.
+  C (~3)  R5 residuals pass h13183C : ¬13183|C where ¬13183|x needed
+     -> use hk1 (the k=0 hyp).
+  D (~3)  doubling_partner refine/omega triple assembly (No goals /
+     unsolved / one_mul orientation) - rebuild explicitly.
+  E (~4)  misc (rewrite 2^a not found after the h2a subst, etc.).
+
+R14 compile rounds (logs kept): phi-probe r1-r4 (RC=0 at r4); r14 r1-r3
+(the cop_pow/pow_left/mul-order/extraction fixes), r4-r7 (the omega
+timeout grind - root-caused), r8 (41 type errors post-omega-fix),
+stage1_final (RC=0). 
+
+LESSONS BANKED this turn:
+(j) omega whnf-times-out with a large-composite `p^k ∣ x` hyp in context
+    (even at 4M heartbeats); `clear` it first or use explicit Nat
+    arithmetic. Negated/small-dvd hyps are fine.
+(k) cop_pow (Coprime (p^k) n from ¬p∣n) is for block-vs-TAIL coprimality;
+    block-vs-block (e.g. (2^a*3^c) vs 13^e) needs distinct-prime
+    (Coprime p q).pow_left/.pow_right, NOT the tail-nondivisibility hyps.
+(l) an existential `obtain` DISCARDS the witness definitions - if the
+    witnesses are padicValNat p x and later steps need that identity, the
+    extraction lemma must RETURN the equations explicitly.
+(m) a monolithic 20-branch theorem compiles pathologically slow when one
+    tactic class (omega) blows up; the per-tactic heartbeat cap turns a
+    finishable grind into a 25-min timeout. Root-cause the tactic, don't
+    just raise maxHeartbeats.
+
+FILES: reductions/...R14.lean (KEEP - Stage 1 deliverable, RC=0),
+.oma/scratch/t406_r14_stage2_WIP.lean (KEEP - the case tree + t407 error
+map), t406_probe.lean + t406_families_final.py (KEEP - re-runnable
+evidence), phi_t406_r1..r4 + r14_t406_r1..r4,r6..r8 + stage1_final logs
+(KEEP - evidence). Micro-tests (t406_dbl/omega/expl_test.lean), fill
+snippets, t406_stage2_full.lean, t406_ph_table.pkl, tmp_t406_next.json
+(DELETED - superseded/diagnostic). r5 log (DELETED - 0-byte timeout).
+
+NEXT (t407): (1) fix the 41 R14 Stage 2 errors (classes A-E, map in the
+WIP header) - start with B (extract2313 equations, fixes ~12) then A
+(hphi coprimality, ~19) then C/D/E; (2) recompile R14 to RC=0 zero-sorry;
+(3) rewire the leaf to thirteen_deep7p_world (the new 9-disjunct stub);
+(4) leaf compile + warning-profile diff; (5) ritual; (6) consider the
+batch-PR route for R14 once it is zero-sorry.

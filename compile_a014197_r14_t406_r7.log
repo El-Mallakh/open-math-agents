@@ -1,0 +1,36 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:397:51: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:327:2: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (2400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:316:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:835:28: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:837:6: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (1200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:842:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (1200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:826:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:875:8: error: (kernel) unknown constant 'OMA.R_oeis_a014197_R1_H2_R1_H2_R14.deep134_split'

@@ -1,0 +1,13 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t406_probe.lean:141:46: error: unsolved goals
+a e : ℕ
+ha : 1 ≤ a
+he : 1 ≤ e
+hc213 : Coprime 2 13
+h21 : (2 ^ (a + 1)).Coprime (13 ^ e)
+h22 : (2 ^ a * 3).Coprime (13 ^ e)
+h23 : (2 ^ a).Coprime 3
+hp2a1 : φ (2 ^ (a + 1)) = 2 ^ a
+hp2a : φ (2 ^ a) = 2 ^ (a - 1)
+hexp : a = a - 1 + 1
+⊢ 2 * 2 ^ (a - 1) = 2 ^ (a - 1 + 1 - 1) * 2
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/.oma/scratch/t406_probe.lean:145:2: error: No goals to be solved

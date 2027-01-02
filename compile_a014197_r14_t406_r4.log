@@ -1,0 +1,75 @@
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:265:70: error: unsolved goals
+n : ℕ
+hn : 1 ≤ n
+⊢ 2 ^ (n - 1) * (2 - 1) = 2 ^ (n - 1)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:275:14: error: Application type mismatch: The argument
+  dvd_mul_of_dvd_left h q
+has type
+  p ∣ n * q
+but is expected to have type
+  p ∣ q * n
+in the application
+  hq (dvd_mul_of_dvd_left h q)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:289:6: error: Application type mismatch: The argument
+  Nat.Coprime.pow_right a ((Nat.Prime.coprime_iff_not_dvd p2).mpr h2)
+has type
+  Nat.Coprime 2 (C ^ a)
+but is expected to have type
+  (2 ^ a).Coprime C
+in the application
+  Nat.Coprime.mul_left (Nat.Coprime.pow_right a ((Nat.Prime.coprime_iff_not_dvd p2).mpr h2))
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:316:8: error: Type mismatch
+  Nat.Coprime.mul_left
+    (Nat.Coprime.mul_left
+      (Nat.Coprime.pow_right a
+        ((Nat.Prime.coprime_iff_not_dvd prime13183).mpr
+          (Mathlib.Meta.NormNum.isNat_dvd_false (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 13183))
+            (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) (Eq.refl (Nat.succ 1)))))
+      ?m.269)
+    ?m.283
+has type
+  (13183 * ?m.242 * ?m.239).Coprime (2 ^ a)
+but is expected to have type
+  Nat.Coprime 13183 (2 ^ a * 3 ^ c * 13 ^ e)
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:358:49: error: Type mismatch
+  dvd_mul_of_dvd_right h ?m.660
+has type
+  79 ∣ ?m.660 * C'
+but is expected to have type
+  79 ∣ 2 ^ a * 3 ^ c * 13 ^ e * (13183 * C')
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:379:51: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:312:2: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:301:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:814:28: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:816:6: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:821:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:805:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+C:/Users/George/Documents/Unsloth Studio/Projects/Math-problems-863f7f93/open-math-agents/reductions/oeis-a014197.R1.H2.R1.H2.R14.lean:854:8: error: (kernel) unknown constant 'OMA.R_oeis_a014197_R1_H2_R1_H2_R14.deep134_split'
