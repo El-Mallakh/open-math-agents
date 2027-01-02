@@ -4006,3 +4006,76 @@ NEXT queue (t412+):
 (3) The eight 2029/24337/157 disjuncts + deep4_world (R8 Hdeep).
 (4) Pratt-certificate route for the k>=3 ladder IF the residual needs it.
 (5) PR poll once per turn (lefttosolve2/open-math-agents): #441343/#441344.
+
+## Turn 412 (2027-01-02) - R4 CORNER KILLED (f=1 slice, unconditional smooth twin): r4_kill + r4_corner_kill + resid134rest2; H8-D1 strengthened; R15 RC=0 in 3 rounds; leaf re-verified at baseline
+
+### The corner + the twin (queue item 2 from t411)
+resid134 R4 = [27|x, ¬81|x, 19|x]. DISCOVERY: the SMOOTH twin
+  phi(2^a * 3^3 * 19) = 2^(a-1)*324 = phi(2^(a+1) * 3^5)   (162*2 = 324 = 18*18)
+kills the f=1 slice (19 EXACTLY ONCE, ¬19|D): witness y = 2^(a+1)*3^5*13^e*D.
+NO new primes (no carrier-freeness gate beyond D's own), 13^e and phi(13^e*D)
+kept INTACT as atoms, y != x unconditional (cancellation: 2*3^2 = 19, i.e.
+18 = 19, false). Residual: 19^2|x (the f >= 2 twin search is OPEN).
+DEAD ENDS banked: the "13-bump" twin 2^(a-2)*3^2*13*19^f <-> 2^a*3^3*19^f is
+standalone-valid (a >= 3) but DIES when embedded - its 13 MERGES with x's 13^e
+(multiplicativity breaks, phi ratio 936/864). The SAME merge kills R14's C3
+family (19 <-> 27) here: 27 merges with x's 3^3 (phi(3^6) = 486 != 324).
+R2/R3/R5 triaged: R3's 37-branch h=1 has a clean twin (2^a*3^2*7*37 <->
+2^(a+2)*3^4*7, phi-core 2^(a+1)*324 both sides) - DEFERRED to t413; R3-49 /
+R2 / R5 need deep carrier searches (342733<->13^5 twin fails when merged with
+13^e; 553=7*79 has no odd twin; q_e = 24*13^(e-1)+1 probe: only e=7 PRIME
+(9-digit, future norm_num candidate), e=4,5,6,8..12 composite).
+
+### Kernel (R15, one window, 3 rounds)
+- NEW r4_kill (f=1 smooth-twin kill) + r4_corner_kill (extract2313 -> c=3 via
+  padicValNat_dvd_iff_le -> 19|C exactly once -> r4_kill).
+- NEW resid134rest2 = R2 | R3 | [27|x, ¬81|x, 19^2|x] | R5 (R4 disjunct
+  strengthened to the 19^2 residual). H8-D1 now references resid134rest2;
+  shrink15-D1 rewired: rcases resid134 into R1/R2/R3/R4/R5; R4 by_cases 19^2:
+  ¬ -> r4_corner_kill (partner); + -> resid134rest2. Leaf UNCHANGED (stub
+  burden strictly smaller). resid134rest (old) kept for history.
+- r1: 11 errors -> r2: 3 errors + 2 unused-binder warnings -> r3: RC=0,
+  zero-warning, 3m22s. Leaf re-verified RC=0, profile IDENTICAL to t411
+  baseline (2 stub sorries 185/204 + dupNamespace, 13s).
+- LESSON (as): coprime_mul_right raises the RIGHT argument (same k on both
+  sides); for Coprime (2^m * 3^n) D use Nat.Coprime.mul_left (the R14
+  coprime_2313 pattern): Coprime a c -> Coprime b c -> Coprime (a*b) c.
+- LESSON (at): lesson (ap) RECURRED - h2p leaves 2^(a+1-1); ring sees a
+  different atom than 2^a. Normalize exponents (rw [show a+1-1 = a by omega])
+  BEFORE the pow-successor step.
+- LESSON (au): ¬4 ≤ c is NOT defeq to c < 4 - `rwa`/assumption fails on the
+  negated-bound goal. Use Nat.lt_of_not_ge / Nat.le_antisymm + Nat.lt_succ_iff.
+- LESSON (av): lesson (ae) RECURRED x3 - omega whnf-times-out (200000 hb) in
+  pow-laden contexts (hxC : x = 2^a*3^c*13^e*C). Replacements: c=3 via
+  le_antisymm; 1<=D via D≠0 + Nat.pos_of_ne_zero; 1<=a via
+  Nat.le_trans (by norm_num : 1<=2) ha2.
+- LESSON (aw): hand-counted Or-injections into a 4-way disjunction are
+  error-prone (3 mismatch errors). Use `unfold resid134rest2; tauto` -
+  structure-agnostic, always correct.
+- LESSON (ax): r4_kill's he4/hD13 unused (phi(13^e*D) is an ATOM on both
+  sides) - DROPPED, lemma stronger (lesson (z) recurred). r4_corner_kill's
+  he4/hC13 underscored.
+
+### Python prechecks
+- Kill-B corrected grid 200/200 (phi-equal + y!=x) + boundary a=2/e=4 OK.
+  FIRST grid run 0/200 was MY bug (y kept the 19: y = 2^(a+1)*3^5*13^e*19^f*D
+  - the twin DROPS the 19); corrected y = 2^(a+1)*3^5*13^e*D passes.
+- q_e = 24*13^(e-1)+1 (2-absorbed 13-swap carriers, R3-49/R5 futures):
+  e=7 PRIME (9 digits), rest composite e=4..12.
+
+Hygiene: compile_t412_r15_r1.log (11-error evidence), r2.log (3-error +
+warnings), r3.log (final RC=0), compile_a014197_h2_t412.log (leaf baseline)
+KEPT. No deletions (all Python inline). R15.lean + mirror re-synced.
+
+PR poll (1x): #441343 (R13), #441344 (R14) still OPEN, no verdicts.
+
+NEXT queue (t413+):
+(1) R3 37-branch h=1 kill: 2^a*3^2*7*37 <-> 2^(a+2)*3^4*7 (clean twin, hand-
+    verified; resid134rest2's R3 disjunct would strengthen to the h>=2 / 49
+    residual) - SAME pattern as r4_kill, highest-value clean win.
+(2) R4-19^2 residual twin search (f >= 2): carrier 229 (phi=228=2^2*3*19) for
+    a=2/f=2 etc. - constrained search, or accept.
+(3) R2/R5 deep carrier searches (553 no odd twin; 342733 merge-dead).
+(4) The eight 2029/24337/157 disjuncts + deep4_world (R8 Hdeep).
+(5) Pratt-ladder route for k>=3 IF needed.
+(6) PR poll once per turn (lefttosolve2/open-math-agents): #441343/#441344.

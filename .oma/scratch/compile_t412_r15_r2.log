@@ -1,0 +1,28 @@
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:573:19: warning: Variable name `he4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:574:37: warning: Variable name `hD13` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD13
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:711:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:690:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:1005:8: error: (kernel) unknown constant 'OMA.R_oeis_a014197_R1_H2_R1_H2_R15.r4_corner_kill'
+
+real	2m34.080s
+user	0m0.000s
+sys	0m0.000s
+RC=1

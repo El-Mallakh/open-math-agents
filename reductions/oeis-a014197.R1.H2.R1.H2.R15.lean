@@ -1,6 +1,9 @@
 -- R15 for oeis-a014197.R1.H2.R1.H2: the R1 CORNER CASE TREE (t410; t411
 -- revision: r1_kill_k2_absorbed + residR1free k=2 branch tightened to
--- q3|x AND r3|x AND (e>=5 -> q4|x) - see the residR1free comment below).
+-- q3|x AND r3|x AND (e>=5 -> q4|x) - see the residR1free comment below;
+-- t412 revision: r4_kill / r4_corner_kill + resid134rest2 - the R4 corner
+-- (27|x, ¬81|x, 19|x, ¬19^2|x) dies to the smooth twin
+-- 2^a*3^3*19 <-> 2^(a+1)*3^5; H8 D1 now references resid134rest2).
 -- KEEP: committed reduction deliverable (mirrors to
 -- /c/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean).
 -- Merges the kernel-verified R15 staging content (t408 core + t409 assembly,
@@ -555,6 +558,219 @@ lemma r1_kill_k2_absorbed (s c e : ℕ) (C : ℕ)
           * Nat.totient (13 ^ e) := by ring
     rw [h1, h2, core]
 
+-- The R4 corner kill (t412): the smooth twin 2^a*3^3*19 <-> 2^(a+1)*3^5.
+-- Key identity (a >= 1): phi(2^(a+1))*phi(3^5) = 2^a*162 = 2^(a-1)*324
+--   = phi(2^a)*phi(3^3)*phi(19), since 162*2 = 324 = 18*18.
+-- The 19 appears EXACTLY ONCE (¬19|D spells f=1); y = 2^(a+1)*3^5*13^e*D
+-- introduces NO new prime (no carrier-freeness gate beyond D's own).
+-- y != x unconditional: cancellation gives 2*3^2 = 19, i.e. 18 = 19, false.
+-- The 13^e core is kept INTACT (phi(13^e) an atom on both sides).
+-- NOTE: the "13-bump" twin 2^(a-2)*3^2*13*19^f <-> 2^a*3^3*19^f is valid
+-- standalone (a >= 3) but DIES when embedded: its 13 MERGES with x's 13^e
+-- (multiplicativity breaks, phi ratio 936/864). The same merge kills R14's
+-- C3 family (19 <-> 27) here (27 merges with x's 3^3). Python grid 200/200.
+-- (t412 r3: he4/hD13 DROPPED - phi(13^e * D) stays an ATOM on both sides,
+-- so neither 4 <= e nor ~13|D is needed; the lemma is stronger. Lesson (z).)
+lemma r4_kill (a e : ℕ) (D : ℕ)
+    (ha1 : 1 ≤ a)
+    (hD2 : ¬ 2 ∣ D) (hD3 : ¬ 3 ∣ D) (hD19 : ¬ 19 ∣ D)
+    (hD : 1 ≤ D) :
+    ∃ y : ℕ, 0 < y ∧ y ≠ 2 ^ a * 3 ^ 3 * 13 ^ e * 19 * D ∧
+      y.totient = (2 ^ a * 3 ^ 3 * 13 ^ e * 19 * D).totient := by
+  have prime19 : Nat.Prime 19 := by norm_num
+  -- 2 \ 3^5 and 2 \ 3^3 (2 is SMALL: lesson (ao) - the false literal 2|3)
+  have n2_3 : ¬ 2 ∣ 3 ^ 5 := fun h =>
+    absurd (prime2.dvd_of_dvd_pow h) (by norm_num)
+  have n2_3' : ¬ 2 ∣ 3 ^ 3 := fun h =>
+    absurd (prime2.dvd_of_dvd_pow h) (by norm_num)
+  have hcop2_3y : Nat.Coprime (2 ^ (a + 1)) (3 ^ 5) :=
+    (prime2.coprime_iff_not_dvd.mpr n2_3).pow_left (a + 1)
+  have hcop2_3x : Nat.Coprime (2 ^ a) (3 ^ 3) :=
+    (prime2.coprime_iff_not_dvd.mpr n2_3').pow_left a
+  -- 19 \ 2^a * 3^3 (19 >= 5: le_of_dvd absurdity valid)
+  have n19G : ¬ 19 ∣ 2 ^ a * 3 ^ 3 := by
+    intro h
+    rw [prime19.dvd_mul] at h
+    rcases h with h | h
+    · exact absurd (Nat.le_of_dvd (by norm_num) (prime19.dvd_of_dvd_pow h))
+        (by norm_num)
+    · exact absurd (Nat.le_of_dvd (by norm_num) (prime19.dvd_of_dvd_pow h))
+        (by norm_num)
+  have hcop19G : Nat.Coprime (2 ^ a * 3 ^ 3) 19 :=
+    Nat.coprime_comm.mp (prime19.coprime_iff_not_dvd.mpr n19G)
+  -- 13 \ 2^(a+1) * 3^5 and 13 \ 2^a * 3^3 * 19
+  have n23_13 : ¬ 13 ∣ 2 ^ (a + 1) * 3 ^ 5 := by
+    intro h
+    rw [prime13.dvd_mul] at h
+    rcases h with h | h
+    · exact absurd (Nat.le_of_dvd (by norm_num) (prime13.dvd_of_dvd_pow h))
+        (by norm_num)
+    · exact absurd (Nat.le_of_dvd (by norm_num) (prime13.dvd_of_dvd_pow h))
+        (by norm_num)
+  have hc23_13e : Nat.Coprime (2 ^ (a + 1) * 3 ^ 5) (13 ^ e) :=
+    Nat.coprime_comm.mp
+      ((prime13.coprime_iff_not_dvd.mpr n23_13).pow_left e)
+  have n2319_13 : ¬ 13 ∣ 2 ^ a * 3 ^ 3 * 19 := by
+    intro h
+    rw [prime13.dvd_mul] at h
+    rcases h with h | h
+    · rw [prime13.dvd_mul] at h
+      rcases h with h | h
+      · exact absurd (Nat.le_of_dvd (by norm_num) (prime13.dvd_of_dvd_pow h))
+          (by norm_num)
+      · exact absurd (Nat.le_of_dvd (by norm_num) (prime13.dvd_of_dvd_pow h))
+          (by norm_num)
+    · exact absurd h (by norm_num)  -- 13 | 19 false (literal; lesson (ao))
+  have hc2319_13e : Nat.Coprime (2 ^ a * 3 ^ 3 * 19) (13 ^ e) :=
+    Nat.coprime_comm.mp
+      ((prime13.coprime_iff_not_dvd.mpr n2319_13).pow_left e)
+  -- D-side coprimality (y and x sides)
+  -- lesson (t412): coprime_mul_right raises the RIGHT argument (same k);
+  -- for Coprime (2^m * 3^n) D use Nat.Coprime.mul_left (the R14 coprime_2313
+  -- pattern): Coprime a c -> Coprime b c -> Coprime (a*b) c.
+  have hc23D : Nat.Coprime (2 ^ (a + 1) * 3 ^ 5) D :=
+    Nat.Coprime.mul_left ((prime2.coprime_iff_not_dvd.mpr hD2).pow_left (a + 1))
+      ((prime3.coprime_iff_not_dvd.mpr hD3).pow_left 5)
+  have hc23_13e_D : Nat.Coprime (2 ^ (a + 1) * 3 ^ 5) (13 ^ e * D) :=
+    coprime_mul_right hc23_13e hc23D
+  have hc23D_x : Nat.Coprime (2 ^ a * 3 ^ 3) D :=
+    Nat.Coprime.mul_left ((prime2.coprime_iff_not_dvd.mpr hD2).pow_left a)
+      ((prime3.coprime_iff_not_dvd.mpr hD3).pow_left 3)
+  have hc19D : Nat.Coprime 19 D :=
+    prime19.coprime_iff_not_dvd.mpr hD19
+  have hc2319D : Nat.Coprime (2 ^ a * 3 ^ 3 * 19) D :=
+    Nat.Coprime.mul_left hc23D_x hc19D
+  have hc2319_13e_D : Nat.Coprime (2 ^ a * 3 ^ 3 * 19) (13 ^ e * D) :=
+    coprime_mul_right hc2319_13e hc2319D
+  -- CORE (smooth twin): phi(2^(a+1))*phi(3^5) = phi(2^a)*phi(3^3)*phi(19)
+  have h35 : Nat.totient (3 ^ 5) = 162 := by
+    rw [Nat.totient_prime_pow prime3 (by norm_num)]
+    norm_num
+  have h33 : Nat.totient (3 ^ 3) = 18 := by
+    rw [Nat.totient_prime_pow prime3 (by norm_num)]
+    norm_num
+  have h19t : Nat.totient 19 = 18 := by decide
+  have core : Nat.totient (2 ^ (a + 1)) * Nat.totient (3 ^ 5)
+      = Nat.totient (2 ^ a) * Nat.totient (3 ^ 3) * Nat.totient 19 := by
+    rw [h2p (a + 1) (by omega), h2p a ha1, h35, h33, h19t]
+    -- lesson (ap) AGAIN: h2p leaves 2^(a+1-1); ring sees a different atom
+    rw [show a + 1 - 1 = a by omega]
+    -- goal: 2^a * 162 = 2^(a-1) * 18 * 18
+    have hpow : 2 ^ a = 2 ^ (a - 1) * 2 := by
+      conv_lhs => rw [show a = (a - 1) + 1 by omega]
+      rw [pow_succ]
+    rw [hpow]
+    ring
+  refine ⟨2 ^ (a + 1) * 3 ^ 5 * 13 ^ e * D, by positivity, ?_, ?_⟩
+  · -- y != x: cancel 2^a*3^3*13^e*D -> 2*3^2 = 19 absurd
+    intro h
+    have hA : 0 < 2 ^ a * 3 ^ 3 * 13 ^ e * D := by positivity
+    have hy' : 2 ^ (a + 1) * 3 ^ 5 * 13 ^ e * D
+        = (2 * 3 ^ 2) * (2 ^ a * 3 ^ 3 * 13 ^ e * D) := by
+      have hpow : 2 ^ (a + 1) = 2 ^ a * 2 := by rw [pow_succ]
+      rw [hpow]
+      ring
+    have hx' : 2 ^ a * 3 ^ 3 * 13 ^ e * 19 * D
+        = 19 * (2 ^ a * 3 ^ 3 * 13 ^ e * D) := by ring
+    rw [hy', hx'] at h
+    have h1 : 2 * 3 ^ 2 = 19 :=
+      (Nat.mul_right_cancel_iff hA).mp h
+    have hne : ¬ (2 * 3 ^ 2 = 19) := by norm_num
+    exact hne h1
+  · -- phi y = phi x via the smooth-twin core identity
+    have hy : 2 ^ (a + 1) * 3 ^ 5 * 13 ^ e * D
+        = (2 ^ (a + 1) * 3 ^ 5) * (13 ^ e * D) := by ring
+    have hx : 2 ^ a * 3 ^ 3 * 13 ^ e * 19 * D
+        = (2 ^ a * 3 ^ 3 * 19) * (13 ^ e * D) := by ring
+    rw [hy, Nat.totient_mul hc23_13e_D, hx, Nat.totient_mul hc2319_13e_D,
+      Nat.totient_mul hcop2_3y, Nat.totient_mul hcop19G, Nat.totient_mul hcop2_3x,
+      core]
+
+-- The R4 corner: 27|x, ¬81|x, 19|x, ¬19^2|x (19 exactly once) -> partner.
+-- extract2313 + c=3 (padicValNat_dvd_iff_le, the r1_corner pattern) + 19|C
+-- exactly once (C = 19*D, ¬19|D) + r4_kill.
+lemma r4_corner_kill (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
+    (h27 : 27 ∣ x) (hn81 : ¬ 81 ∣ x) (h19 : 19 ∣ x) (hn19sq : ¬ 19 ^ 2 ∣ x) :
+    ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
+  obtain ⟨a, c, e, C, ha2, _he4, _, hc_eq, _, hxC, hC2, hC3, _hC13⟩ :=
+    OMA.R_oeis_a014197_R1_H2_R1_H2_R14.extract2313 x hx h4 h134
+  have hx0 : x ≠ 0 := Nat.ne_of_gt hx
+  have prime19 : Nat.Prime 19 := by norm_num
+  -- c = 3 (27|x -> 3 <= padicValNat 3 x = c; ¬81|x -> c < 4)
+  have hc3 : c = 3 := by
+    have hge : 3 ≤ c := by
+      have h27' : 3 ^ 3 ∣ x := h27
+      have h3 : 3 ≤ padicValNat 3 x :=
+        (padicValNat_dvd_iff_le (p := 3) hx0).mp h27'
+      rwa [← hc_eq] at h3
+    have h4' : ¬ 4 ≤ padicValNat 3 x :=
+      (padicValNat_dvd_iff_le (p := 3) hx0).not.mp hn81
+    have hlt : c < 4 := by
+      rw [← hc_eq] at h4'
+      -- lesson (ae) AGAIN: omega whnf-times-out in this pow-laden context;
+      -- ¬4 ≤ c -> c < 4 via Nat.lt_of_not_ge, c = 3 via le_antisymm.
+      exact Nat.lt_of_not_ge h4'
+    exact Nat.le_antisymm (Nat.lt_succ_iff.mp (show c < 3 + 1 from hlt)) hge
+  -- 19 | C (19 ≠ 2, 3, 13)
+  have h19C : 19 ∣ C := by
+    have h19x : 19 ∣ 2 ^ a * 3 ^ c * 13 ^ e * C := by rwa [hxC] at h19
+    rw [prime19.dvd_mul] at h19x
+    rcases h19x with h | h
+    · rw [prime19.dvd_mul] at h
+      rcases h with h | h
+      · rw [prime19.dvd_mul] at h
+        rcases h with h | h
+        · exact absurd (Nat.le_of_dvd (by norm_num)
+            (prime19.dvd_of_dvd_pow h)) (by norm_num)
+        · exact absurd (Nat.le_of_dvd (by norm_num)
+            (prime19.dvd_of_dvd_pow h)) (by norm_num)
+      · exact absurd (Nat.le_of_dvd (by norm_num)
+          (prime19.dvd_of_dvd_pow h)) (by norm_num)
+    · exact h
+  -- C = 19 * D with ¬19 | D (else 19^2 | C | x)
+  obtain ⟨D, hCD⟩ := h19C
+  have hnD19 : ¬ 19 ∣ D := by
+    intro h
+    have h19sqC : 19 ^ 2 ∣ C := by
+      obtain ⟨k, hk⟩ := h
+      use k
+      rw [hCD, hk]
+      ring
+    have hCx : C ∣ x := by
+      use 2 ^ a * 3 ^ c * 13 ^ e
+      rw [hxC]
+      ring
+    exact hn19sq (dvd_trans h19sqC hCx)
+  have hDpos : 1 ≤ D := by
+    have hC0 : C ≠ 0 := by
+      intro h
+      rw [h] at hxC
+      simp at hxC
+      exact hx0 hxC
+    -- lesson (ae) AGAIN: omega whnf-times-out in this pow-laden context;
+    -- go through D ≠ 0 + Nat.pos_of_ne_zero instead.
+    have hD0 : D ≠ 0 := by
+      intro hD0
+      rw [hD0] at hCD
+      simp at hCD
+      exact hC0 hCD
+    exact Nat.pos_of_ne_zero hD0
+  -- freeness of D transfers from C = 19*D
+  have hD2 : ¬ 2 ∣ D := fun h => hC2 (by rw [hCD]; exact dvd_mul_of_dvd_right h 19)
+  have hD3 : ¬ 3 ∣ D := fun h => hC3 (by rw [hCD]; exact dvd_mul_of_dvd_right h 19)
+  -- x = 2^a * 3^3 * 13^e * 19 * D, then r4_kill
+  have hxFinal : x = 2 ^ a * 3 ^ 3 * 13 ^ e * 19 * D := by
+    conv_lhs => rw [hxC]
+    rw [hc3, hCD]
+    ring
+  obtain ⟨y, hy0, hyne, hyphi⟩ :=
+    r4_kill a e D (Nat.le_trans (by norm_num : 1 ≤ 2) ha2) hD2 hD3 hnD19 hDpos
+  refine ⟨y, hy0, ?_, ?_⟩
+  · intro h
+    exact hyne (h.trans hxFinal)
+  · rw [hxFinal]
+    exact hyphi
+
 -- =================== INSTANTIATION CHECKS (wiring proof) ===================
 -- k >= 2 at e = 4 with p1 = r3 (kernel-primed): the kdeep instantiation shape
 -- the leaf will use. hph is a norm_num identity: 347556612 = 13183*12*13^3.
@@ -592,6 +808,19 @@ def resid134rest (x : ℕ) : Prop :=
   13183 ∣ x ∧ ¬ 13183 ^ 2 ∣ x ∧ 7 ∣ x ∧ 79 ∣ x
   ∨ 9 ∣ x ∧ ¬ 27 ∣ x ∧ 7 ∣ x ∧ (49 ∣ x ∨ 37 ∣ x)
   ∨ 27 ∣ x ∧ ¬ 81 ∣ x ∧ 19 ∣ x
+  ∨ (13 ^ 6 ∣ x ∨ (13 ^ 5 ∣ x ∧ 342733 ∣ x)) ∧ (¬ 3 ∣ x ∨ 81 ∣ x)
+    ∧ ¬ 13183 ∣ x
+
+-- resid134 minus R1 and minus the t412-killed R4 worlds: 27|x, ¬81|x, 19|x,
+-- ¬19^2|x die to r4_corner_kill (the smooth twin 2^a*3^3*19 <-> 2^(a+1)*3^5,
+-- y = 2^(a+1)*3^5*13^e*D - no new primes, y != x iff 18 != 19). The
+-- surviving R4 residual is 27|x, ¬81|x, 19^2|x (the f >= 2 twin search is
+-- open; the "13-bump" twin 2^(a-2)*3^2*13*19^f is standalone-valid for
+-- a >= 3 but its 13 MERGES with x's 13^e when embedded - see r4_kill).
+def resid134rest2 (x : ℕ) : Prop :=
+  13183 ∣ x ∧ ¬ 13183 ^ 2 ∣ x ∧ 7 ∣ x ∧ 79 ∣ x
+  ∨ 9 ∣ x ∧ ¬ 27 ∣ x ∧ 7 ∣ x ∧ (49 ∣ x ∨ 37 ∣ x)
+  ∨ 27 ∣ x ∧ ¬ 81 ∣ x ∧ 19 ^ 2 ∣ x
   ∨ (13 ^ 6 ∣ x ∨ (13 ^ 5 ∣ x ∧ 342733 ∣ x)) ∧ (¬ 3 ∣ x ∨ 81 ∣ x)
     ∧ ¬ 13183 ∣ x
 
@@ -757,7 +986,7 @@ theorem r1_corner (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
 -- residual after ALL kernel kills). Disjuncts 2-9 verbatim from HthirteenDeep7p.
 def HthirteenDeep8 : Prop :=
   ∀ x : ℕ, 0 < x →
-    (13 ^ 4 ∣ x ∧ 4 ∣ x ∧ (residR1free x ∨ resid134rest x)
+    (13 ^ 4 ∣ x ∧ 4 ∣ x ∧ (residR1free x ∨ resid134rest2 x)
      ∨ 24337 ∣ x
      ∨ 157 ^ 2 ∣ x
      ∨ 2029 ∣ x ∧ ¬ 2029 ^ 2 ∣ x ∧ 13 ^ 3 ∣ x ∧ ¬ 13 ^ 4 ∣ x
@@ -778,18 +1007,38 @@ theorem shrink15 (h : HthirteenDeep8) :
     OMA.R_oeis_a014197_R1_H2_R1_H2_R14.HthirteenDeep7p := by
   intro x hx hd
   rcases hd with h134 | h24337 | h157sq | hc4 | hc5 | hc6 | hc7 | hc8 | hc9
-  · -- D1: 13^4 | x, 4 | x, resid134 x. Split resid134 into R1 vs R2-R5.
+  · -- D1: 13^4 | x, 4 | x, resid134 x. Split resid134 into R1/R2/R3/R4/R5.
+    -- t412: the R4 kill removes 27|x, ¬81|x, 19|x, ¬19^2|x (r4_corner_kill);
+    -- the 19^2 residual feeds resid134rest2.
     obtain ⟨h134x, h4x, hres134⟩ := h134
-    have hsplit : 13183 ^ 2 ∣ x ∨ resid134rest x := by
-      have : OMA.R_oeis_a014197_R1_H2_R1_H2_R14.resid134 x ↔
-          (13183 ^ 2 ∣ x ∨ resid134rest x) := Iff.rfl
-      exact this.mp hres134
-    rcases hsplit with hR1 | hrest
+    rcases hres134 with hR1 | hR2 | hR3 | hR4 | hR5
     · -- R1: 13183^2 | x. Either residR1free (feed H8) or r1_corner kills.
       by_cases hrf : residR1free x
       · exact h x hx (Or.inl ⟨h134x, h4x, Or.inl hrf⟩)
       · exact r1_corner x hx h4x h134x hR1 hrf
-    · exact h x hx (Or.inl ⟨h134x, h4x, Or.inr hrest⟩)
+    · -- R2/R3/R5 + the R4-19^2 residual: membership in resid134rest2 via
+      -- unfold + tauto (lesson (t412): hand-counted Or-injections are
+      -- error-prone; tauto is structure-agnostic).
+      have hr2 : resid134rest2 x := by
+        unfold resid134rest2
+        tauto
+      exact h x hx (Or.inl ⟨h134x, h4x, Or.inr hr2⟩)
+    · have hr3 : resid134rest2 x := by
+        unfold resid134rest2
+        tauto
+      exact h x hx (Or.inl ⟨h134x, h4x, Or.inr hr3⟩)
+    · -- R4: 27|x, ¬81|x, 19|x. ¬19^2 -> r4_corner_kill; 19^2 -> resid134rest2.
+      obtain ⟨h27, hn81, h19⟩ := hR4
+      by_cases h19sq : 19 ^ 2 ∣ x
+      · have hr4 : resid134rest2 x := by
+          unfold resid134rest2
+          tauto
+        exact h x hx (Or.inl ⟨h134x, h4x, Or.inr hr4⟩)
+      · exact r4_corner_kill x hx h4x h134x h27 hn81 h19 h19sq
+    · have hr5 : resid134rest2 x := by
+        unfold resid134rest2
+        tauto
+      exact h x hx (Or.inl ⟨h134x, h4x, Or.inr hr5⟩)
   · exact h x hx (Or.inr (Or.inl h24337))
   · exact h x hx (Or.inr (Or.inr (Or.inl h157sq)))
   · exact h x hx (Or.inr (Or.inr (Or.inr (Or.inl hc4))))

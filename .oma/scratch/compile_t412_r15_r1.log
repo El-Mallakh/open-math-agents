@@ -1,0 +1,127 @@
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:628:6: error: Application type mismatch: The argument
+  Nat.Coprime.pow_left 5 ((Nat.Prime.coprime_iff_not_dvd prime3).mpr hD3)
+has type
+  (3 ^ 5).Coprime D
+but is expected to have type
+  (2 ^ (a + 1)).Coprime ?m.691
+in the application
+  coprime_mul_right (Nat.Coprime.pow_left (a + 1) ((Nat.Prime.coprime_iff_not_dvd prime2).mpr hD2))
+    (Nat.Coprime.pow_left 5 ((Nat.Prime.coprime_iff_not_dvd prime3).mpr hD3))
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:633:6: error: Application type mismatch: The argument
+  Nat.Coprime.pow_left 3 ((Nat.Prime.coprime_iff_not_dvd prime3).mpr hD3)
+has type
+  (3 ^ 3).Coprime D
+but is expected to have type
+  (2 ^ a).Coprime ?m.783
+in the application
+  coprime_mul_right (Nat.Coprime.pow_left a ((Nat.Prime.coprime_iff_not_dvd prime2).mpr hD2))
+    (Nat.Coprime.pow_left 3 ((Nat.Prime.coprime_iff_not_dvd prime3).mpr hD3))
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:637:30: error: Application type mismatch: The argument
+  hc19D
+has type
+  Nat.Coprime 19 D
+but is expected to have type
+  (2 ^ a * 3 ^ 3).Coprime ?m.839
+in the application
+  coprime_mul_right hc23D_x hc19D
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:655:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 ^ a
+in the target expression
+  2 ^ (a + 1 - 1) * 162 = 2 ^ (a - 1) * 18 * 18
+
+a e D : ℕ
+ha1 : 1 ≤ a
+he4 : 4 ≤ e
+hD2 : ¬2 ∣ D
+hD3 : ¬3 ∣ D
+hD13 : ¬13 ∣ D
+hD19 : ¬19 ∣ D
+hD : 1 ≤ D
+prime19 : Nat.Prime 19
+n2_3 : ¬2 ∣ 3 ^ 5
+n2_3' : ¬2 ∣ 3 ^ 3
+hcop2_3y : (2 ^ (a + 1)).Coprime (3 ^ 5)
+hcop2_3x : (2 ^ a).Coprime (3 ^ 3)
+n19G : ¬19 ∣ 2 ^ a * 3 ^ 3
+hcop19G : (2 ^ a * 3 ^ 3).Coprime 19
+n23_13 : ¬13 ∣ 2 ^ (a + 1) * 3 ^ 5
+hc23_13e : (2 ^ (a + 1) * 3 ^ 5).Coprime (13 ^ e)
+n2319_13 : ¬13 ∣ 2 ^ a * 3 ^ 3 * 19
+hc2319_13e : (2 ^ a * 3 ^ 3 * 19).Coprime (13 ^ e)
+hc23D : (2 ^ (a + 1) * 3 ^ 5).Coprime D
+hc23_13e_D : (2 ^ (a + 1) * 3 ^ 5).Coprime (13 ^ e * D)
+hc23D_x : (2 ^ a * 3 ^ 3).Coprime D
+hc19D : Nat.Coprime 19 D
+hc2319D : (2 ^ a * 3 ^ 3 * 19).Coprime D
+hc2319_13e_D : (2 ^ a * 3 ^ 3 * 19).Coprime (13 ^ e * D)
+h35 : (3 ^ 5).totient = 162
+h33 : (3 ^ 3).totient = 18
+h19t : Nat.totient 19 = 18
+hpow : 2 ^ a = 2 ^ (a - 1) * 2
+⊢ 2 ^ (a + 1 - 1) * 162 = 2 ^ (a - 1) * 18 * 18
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:703:6: error: Tactic `assumption` failed
+
+x : ℕ
+hx : 0 < x
+h4 : 4 ∣ x
+h134 : 13 ^ 4 ∣ x
+h27 : 27 ∣ x
+hn81 : ¬81 ∣ x
+h19 : 19 ∣ x
+hn19sq : ¬19 ^ 2 ∣ x
+a c e C : ℕ
+ha2 : 2 ≤ a
+he4 : 4 ≤ e
+left✝¹ : a = padicValNat 2 x
+hc_eq : c = padicValNat 3 x
+left✝ : e = padicValNat 13 x
+hxC : x = 2 ^ a * 3 ^ c * 13 ^ e * C
+hC2 : ¬2 ∣ C
+hC3 : ¬3 ∣ C
+hC13 : ¬13 ∣ C
+hx0 : x ≠ 0
+prime19 : Nat.Prime 19
+hge : 3 ≤ c
+hn81' : ¬3 ^ 4 ∣ x
+h4' : ¬4 ≤ c
+⊢ c < 4
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:742:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:685:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:1011:34: error: Application type mismatch: The argument
+  h27
+has type
+  27 ∣ x
+but is expected to have type
+  9 ∣ x
+in the application
+  And.intro h27
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:1011:39: error: Application type mismatch: The argument
+  hn81
+has type
+  ¬81 ∣ x
+but is expected to have type
+  ¬27 ∣ x
+in the application
+  And.intro hn81
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:1013:63: error: Application type mismatch: The argument
+  hR5
+has type
+  (13 ^ 6 ∣ x ∨ 13 ^ 5 ∣ x ∧ 342733 ∣ x) ∧ (¬3 ∣ x ∨ 81 ∣ x) ∧ ¬13183 ∣ x
+but is expected to have type
+  27 ∣ x ∧ ¬81 ∣ x ∧ 19 ^ 2 ∣ x ∨ (13 ^ 6 ∣ x ∨ 13 ^ 5 ∣ x ∧ 342733 ∣ x) ∧ (¬3 ∣ x ∨ 81 ∣ x) ∧ ¬13183 ∣ x
+in the application
+  Or.inr hR5
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:992:8: error: (kernel) unknown constant 'OMA.R_oeis_a014197_R1_H2_R1_H2_R15.r4_corner_kill'
+
+real	2m36.220s
+user	0m0.000s
+sys	0m0.015s
+RC=1
