@@ -1,9 +1,26 @@
-import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R12
+import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R13
 
 /-!
-# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R11, t403)
+# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R13, t405)
 
 Credit: @El-Mallakh.
+
+STATUS (t405): rewired onto kernel-verified reduction #13
+(reductions/oeis-a014197.R1.H2.R1.H2.R13.lean, t405), the R4' 7-SPLIT +
+the R2corner kill: the residual R2corner [4∣x, ¬3∣x, 49∣x] closes
+UNIFORMLY in k = v7(x) via the NEW family
+phi(2^a·7^k·13³·157) = phi(2^(a-1)·3·7^k·13³·157) (the twin's 3 is the
+world-never-prime). R4' splits on 7∣x: the 7-free half closes via
+F3 (c=1) and the UNIFIED F11 (a >= 2, c >= 2 - absorbs G6/F10a/F10b);
+the 7|x half folds g = v7(x) into B and closes via G8 (e=1), G9 (the
+S1-core lift phi(13²) = phi(157), the whole e=2 world), and G7 (e=3,
+a >= 3, c >= 2) - except the honest residual R4'' = [7∣x, 13³∣x,
+(¬8∣x ∨ ¬9∣x)] corner where every safe-prime twin is dead (19/37 are
+not world-excluded, so they may divide the cofactor C; 157/24337 poison
+the 13-exponent). The stub drops from TEN disjuncts to NINE
+(HthirteenDeep7). R3corner is unchanged (the (v2=2, v3>=3) corner is
+safe-prime-dead: the t405 G4/G5 twins use 19/37, the same
+discipline failure that parked R1').
 
 STATUS (t404): rewired onto kernel-verified reduction #12
 (reductions/oeis-a014197.R1.H2.R1.H2.R12.lean, t404), the PARITY
@@ -159,11 +176,11 @@ lemma deep4_world (x : ℕ) (hx : 0 < x)
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
-/-- OPEN (R12 desk step HthirteenDeep6): the TEN-disjunct bare residual
-after the t404 parity shrink + corner kills. Statement matches
-OMA.R_oeis_a014197_R1_H2_R1_H2_R12.HthirteenDeep6 exactly: no 1806^2,
+/-- OPEN (R13 desk step HthirteenDeep7): the NINE-disjunct bare residual
+after the t405 7-split + R2corner kill. Statement matches
+OMA.R_oeis_a014197_R1_H2_R1_H2_R13.HthirteenDeep7 exactly: no 1806^2,
 no 8-never, no gate. -/
-lemma thirteen_deep6_world (x : ℕ) (hx : 0 < x)
+lemma thirteen_deep7_world (x : ℕ) (hx : 0 < x)
     (h : 13 ^ 4 ∣ x
       ∨ 24337 ∣ x
       ∨ 157 ^ 2 ∣ x
@@ -175,18 +192,18 @@ lemma thirteen_deep6_world (x : ℕ) (hx : 0 < x)
         ∧ 1873 ∣ x
       ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ 13 ∣ x ∧ ¬ 13 ^ 2 ∣ x
         ∧ 157 ∣ x ∧ ¬ 157 ^ 2 ∣ x ∧ 1873 ∣ x ∧ 4 ∣ x
-      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ ¬ 13 ^ 4 ∣ x ∧ 13 ^ 3 ∣ x
-        ∧ 157 ∣ x ∧ ¬ 157 ^ 2 ∣ x ∧ 4 ∣ x ∧ ¬ 3 ∣ x ∧ 49 ∣ x
       ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ ¬ 13 ∣ x ∧ ¬ 157 ∣ x
         ∧ 4 ∣ x ∧ ¬ 8 ∣ x ∧ 3 ∣ x ∧ 27 ∣ x
-      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ ¬ 13 ^ 4 ∣ x ∧ 13 ∣ x
-        ∧ 3 ∣ x ∧ ¬ 157 ∣ x ∧ 4 ∣ x) :
+      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ ¬ 13 ^ 4 ∣ x ∧ 13 ^ 3 ∣ x
+        ∧ 3 ∣ x ∧ ¬ 157 ∣ x ∧ 4 ∣ x ∧ 7 ∣ x
+        ∧ (¬ 8 ∣ x ∨ ¬ 9 ∣ x)) :
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
 theorem OMA.solution : OMA.R_oeis_a014197_R1_H2_R1.H2 :=
   OMA.R_oeis_a014197_R1_H2_R1_H2_R8.main8 deep4_world
     (OMA.R_oeis_a014197_R1_H2_R1_H2_R11.thirteen8_of_deep5
-      (OMA.R_oeis_a014197_R1_H2_R1_H2_R12.shrink thirteen_deep6_world))
+      (OMA.R_oeis_a014197_R1_H2_R1_H2_R12.shrink
+        (OMA.R_oeis_a014197_R1_H2_R1_H2_R13.shrink13 thirteen_deep7_world)))
 
 end OMA.R_oeis_a014197_R1_H2_R1_H2
