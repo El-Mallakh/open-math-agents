@@ -1,9 +1,17 @@
-import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R5
+import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R6
 
 /-!
-# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R3, t395)
+# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R6, t398)
 
 Credit: @El-Mallakh.
+
+STATUS (t398): rewired onto kernel-verified reduction #6
+(reductions/oeis-a014197.R1.H2.R1.H2.R6.lean, t398), which adds SWAP-19
+(phi(27) = 18, q = 19 prime) and the first UNITARY phi-twin swaps
+(489 = 3*163 vs B = 513; 9237 = 3*3079 vs B = 9747, banked) on top of R5,
+shrinking R3's Hdeep (27 | x or 343 | x) to the four-disjunct bare
+Hdeep2: 81 | x, or (27 and 19 and 163) | x, or (27 and 361) | x,
+or 343 | x.
 
 Target: H2 of reduction R1.H2.R1 (@hafidh561, PR #131958): x > 0,
 1806^2 | x, 8 never divides x, every switch prime p in
@@ -48,10 +56,12 @@ kernel-checked in R4.
 
 namespace OMA.R_oeis_a014197_R1_H2_R1_H2
 
-/-- OPEN (R3 desk step Hdeep): the deep world - 27 | x or 343 | x.
-Statement matches OMA.R_oeis_a014197_R1_H2_R1_H2_R3.Hdeep exactly. -/
-lemma deep_world (x : ℕ) (hx : 0 < x) (hd : 1806 ^ 2 ∣ x) (h8 : ¬ 8 ∣ x)
-    (h : 27 ∣ x ∨ 343 ∣ x) :
+/-- OPEN (R6 desk step Hdeep2): the four-disjunct bare residual after
+SWAP-19 / SWAP-489. Statement matches
+OMA.R_oeis_a014197_R1_H2_R1_H2_R6.Hdeep2 exactly: no 1806^2, no 8-never,
+no gate. -/
+lemma deep2_world (x : ℕ) (hx : 0 < x)
+    (h : 81 ∣ x ∨ 27 ∣ x ∧ 19 ∣ x ∧ 163 ∣ x ∨ 27 ∣ x ∧ 361 ∣ x ∨ 343 ∣ x) :
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
@@ -65,6 +75,6 @@ lemma thirteen_deep2_world (x : ℕ) (hx : 0 < x)
   sorry
 
 theorem OMA.solution : OMA.R_oeis_a014197_R1_H2_R1.H2 :=
-  OMA.R_oeis_a014197_R1_H2_R1_H2_R5.main deep_world thirteen_deep2_world
+  OMA.R_oeis_a014197_R1_H2_R1_H2_R6.main6 deep2_world thirteen_deep2_world
 
 end OMA.R_oeis_a014197_R1_H2_R1_H2

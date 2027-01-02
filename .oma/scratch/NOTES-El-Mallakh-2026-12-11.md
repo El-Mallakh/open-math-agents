@@ -2753,3 +2753,82 @@ Files: reductions/...R5.lean (KEEP - deliverable + PR), leaf (KEEP), compile_a01
 + compile_a014197_leaf_t397.log (KEEP as evidence), t397_chips.py probes are inline heredocs
 (no file), staged copy /c/fc/formal-conjectures/OMAReductions/R_...R5.lean (build artifact,
 KEEP for leaf compiles).
+
+## Turn 398 (2027-01-02T11:05Z) - R6: SWAP-19 + first UNITARY phi-twin swaps (489, 9237) shrink Hdeep to 4 disjuncts
+Continued the t397 queue. All discovery in Python (exhaustive inverse-totient
+enumeration, zero Lean cost); ONE Lean window used (R6 build 2 rounds + olean
++ leaf compile, sequential).
+
+NEW TECHNIQUE (t398, banked): UNITARY PHI-TWIN SWAP - generalize swap_prime_partner
+from "q prime with q-1 = phi(B)" to ANY B' != B with phi(B') = phi(B), Coprime B' C.
+Kernel-lemma: R6's swap_general (handles the B'=0 edge via Nat.totient_zero +
+Nat.totient_eq_zero). This unlocks composite phi-twins like 489 = 3*163.
+
+POSITIVE (kernel-verified in R6, RC=0, zero sorry, 1 error round):
+* SWAP-19 (prime pattern): phi(27) = 18, q = 19 prime. Closes v_3(x) = 3 +
+  19-never|x. swap19_partner.
+* SWAP-489 (unitary): B = 513 = 27*19, phi = 324; 489 = 3*163 is the ONLY
+  usable odd phi-twin (phi^-1(324) odd = {489, 513, 567}; 567 = 7*81 blocked
+  by 7|C in the 1806^2 wire). Closes v_3 = 3, v_19 = 1, 163-never|x.
+  swap489_partner.
+* SWAP-9237 (unitary, BANKED TOOL not wired): B = 9747 = 27*361, phi = 6156;
+  9237 = 3*3079 (3079 prime) is the ONLY usable odd phi-twin. Closes
+  v_3 = 3, v_19 = 2, 3079-never|x. swap9237_partner. R7 can split the
+  (27 and 361) disjunct with it.
+File reductions/oeis-a014197.R1.H2.R1.H2.R6.lean (312 lines, imports R5):
+phi27/phi489/phi513/phi361/phi9747/phi9237, swap_general, swap19_partner,
+swap489_partner, swap9237_partner, Hdeep2 (def), deep6_of_Hdeep2
+(Hdeep2 -> R3.Hdeep, full v3/v19 case tree), main6
+(Hdeep2 -> HthirteenDeep2 -> R5.main -> parent H2).
+NEW RESIDUAL (bare, 4 disjuncts):
+  Hdeep2: forall x > 0, (81 | x) or (27 and 19 and 163) | x
+    or (27 and 361) | x or (343 | x) -> partner.
+Honest framing: Hdeep2 replaces R3's Hdeep STRICTLY (deep6_of_Hdeep2 is the
+wire); the 3^k ladder (3^5->163, 3^6->487, 3^7->1459) is BLOCKED at its base
+by the 81-wall and cannot be chained from Hdeep - noted in the R6 header.
+
+NEGATIVE RESULTS (banked, exhaustive inverse-totient enumeration):
+* phi^-1(18) = {19, 27, 38, 54} - 38/54 even, parity-dead (v_2(x) = 2).
+  SWAP-19 is the ONLY move in the v_3=3, 19-never world.
+* 81-WALL: phi^-1(54) = {81, 162} only -> v_3 >= 4 world parity-dead, honest
+  residual. (t396's "3^4 wall" now has the complete preimage proof.)
+* 343-WALL reconfirmed: phi^-1(294) = {343, 686}, 686 even -> parity-dead.
+* phi^-1(6156) odd = {9237, 9747} - exactly one usable move (SWAP-9237).
+* v_19 >= 3 world (B = 27*19^k, k >= 3): NOT covered by swap9237 (unitarity
+  fails); phi^-1(123444) probe exceeded CPU budget (background job, no result
+  this turn) - parked t399. Hdeep2's (27 and 361) disjunct covers coarsely.
+* Python lesson: recursive inv_phi DFS blows the recursion limit at prime
+  index ~1000 (depth = prime index); use an in-frame prime loop / explicit
+  stack. max_n = 1e6 is exhaustive for phi-targets <= ~1e5 (n/phi(n) bound).
+
+COMPILE ERRORS/LESSONS (R6 r1: 1 error, 2 rounds to RC=0):
+- (a) B' = 0 edge in swap_general: hphi : totient B = totient 0 - rewrite
+  ORDER matters: `rw [hz, Nat.totient_zero] at hphi` FIRST (turns RHS into
+  0), THEN `rw [Nat.totient_eq_zero] at hphi`. The iff totient_eq_zero does
+  not match `B.totient = Nat.totient 0` directly. LESSON: Nat.totient_eq_zero
+  rewrites `phi n = 0`, never `phi n = phi m` shapes.
+- (b) Leaf compile needs the R6 OLEAN in the lake build lib:
+  `lake env lean -o ".lake/build/lib/lean/OMAReductions/R_..._R6.olean"
+  "C:\fc\...\OMAReductions\R_..._R6.lean"` BEFORE compiling the leaf
+  (t397's R5 olean was already there; fresh R6 modules are not auto-built by
+  `lake env lean` of the leaf). LESSON: always -o-stage new reduction modules.
+
+LEAF rewired: proofs/oeis-a014197.R1.H2.R1.H2.lean -> imports R6, stubs =
+deep2_world (NEW 4-disjunct Hdeep2 statement, line 63) + thirteen_deep2_world
+(unchanged, line 72); solution line now R6.main6. lake env lean RC=0, exactly
+2 intentional sorry warnings + benign dupNamespace (log compile_a014197_leaf_t398.log).
+
+NEXT (t399): (1) wire swap9237_partner: split Hdeep2's (27 and 361) disjunct
+into (27 and 361 and ¬19^3 and ¬3079)... i.e. residual becomes
+(27∧361∧3079) | x or 19^3 | x - uses the banked tool, small wire.
+(2) probe phi^-1(123444) (v_19 >= 3 wall) with the fixed in-frame-loop DFS -
+decide 19^3 disjunct shrinkage or park. (3) probe the 163-world
+(B = 513*163 = 83619, phi = 52488) and 3079-world (B = 3079, phi = 3078)
+for phi-twins. (4) 81-world and 343-world: only non-uniform arguments remain
+- consider attacking via the 1806^2/8-never structure or park as honest
+residuals. (5) poll PRs once.
+
+Files: reductions/...R6.lean (KEEP - deliverable + PR), leaf (KEEP),
+compile_a014197_r6_t398.log + compile_a014197_leaf_t398.log (KEEP as
+evidence), staged copies /c/fc/formal-conjectures/OMAReductions/R_...R6.lean
++ its .lake olean (build artifacts, KEEP for leaf compiles).
