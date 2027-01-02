@@ -1,0 +1,75 @@
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:440:9: error: unsolved goals
+s c e C : ℕ
+hs2 : 2 ≤ s
+hC : 1 ≤ C
+hC2 : ¬2 ∣ C
+hC13 : ¬13 ∣ C
+hC13183 : ¬13183 ∣ C
+hCr3 : ¬347556613 ∣ C
+h : 2 ∣ 3 ^ c
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:502:69: error: unsolved goals
+s c e C : ℕ
+hs2 : 2 ≤ s
+hC : 1 ≤ C
+hC2 : ¬2 ∣ C
+hC13 : ¬13 ∣ C
+hC13183 : ¬13183 ∣ C
+hCr3 : ¬347556613 ∣ C
+hodd : ¬2 ∣ 3 ^ c * C
+hcops1 : (2 ^ (s - 1)).Coprime (3 ^ c * C)
+hcops : (2 ^ s).Coprime (3 ^ c * C)
+n13G : ∀ (m : ℕ), ¬13 ∣ 2 ^ m * 3 ^ c * C
+n13183G : ∀ (m : ℕ), ¬13183 ∣ 2 ^ m * 3 ^ c * C
+nr3G : ¬347556613 ∣ 2 ^ (s - 1) * 3 ^ c * C
+hc13e : ∀ (m : ℕ), (2 ^ m * 3 ^ c * C).Coprime (13 ^ e)
+hc13183sq : (2 ^ s * 3 ^ c * C).Coprime (13183 ^ 2)
+hcr3 : (2 ^ (s - 1) * 3 ^ c * C).Coprime 347556613
+hc13r3 : (13 ^ e).Coprime 347556613
+hc13_183 : (13 ^ e).Coprime (13183 ^ 2)
+hcopY : (2 ^ (s - 1) * 3 ^ c * C).Coprime (13 ^ e * 347556613)
+hcopX : (2 ^ s * 3 ^ c * C).Coprime (13 ^ e * 13183 ^ 2)
+hG' : 2 ^ (s - 1) * 3 ^ c * C = 2 ^ (s - 1) * (3 ^ c * C)
+hG : 2 ^ s * 3 ^ c * C = 2 ^ s * (3 ^ c * C)
+hpow2 : 2 ^ (s - 1) = 2 ^ (s - 2) * 2
+⊢ (C * 3 ^ c).totient * 2 ^ (s - 1 - 1) * 347556612 = (C * 3 ^ c).totient * 2 ^ (s - 2) * 347556612
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:522:41: error: unsolved goals
+s c e C : ℕ
+hs2 : 2 ≤ s
+hC : 1 ≤ C
+hC2 : ¬2 ∣ C
+hC13 : ¬13 ∣ C
+hC13183 : ¬13183 ∣ C
+hCr3 : ¬347556613 ∣ C
+hodd : ¬2 ∣ 3 ^ c * C
+hcops1 : (2 ^ (s - 1)).Coprime (3 ^ c * C)
+hcops : (2 ^ s).Coprime (3 ^ c * C)
+n13G : ∀ (m : ℕ), ¬13 ∣ 2 ^ m * 3 ^ c * C
+n13183G : ∀ (m : ℕ), ¬13183 ∣ 2 ^ m * 3 ^ c * C
+nr3G : ¬347556613 ∣ 2 ^ (s - 1) * 3 ^ c * C
+hc13e : ∀ (m : ℕ), (2 ^ m * 3 ^ c * C).Coprime (13 ^ e)
+hc13183sq : (2 ^ s * 3 ^ c * C).Coprime (13183 ^ 2)
+hcr3 : (2 ^ (s - 1) * 3 ^ c * C).Coprime 347556613
+hc13r3 : (13 ^ e).Coprime 347556613
+hc13_183 : (13 ^ e).Coprime (13183 ^ 2)
+hcopY : (2 ^ (s - 1) * 3 ^ c * C).Coprime (13 ^ e * 347556613)
+hcopX : (2 ^ s * 3 ^ c * C).Coprime (13 ^ e * 13183 ^ 2)
+core : (2 ^ (s - 1) * 3 ^ c * C).totient * Nat.totient 347556613 = (2 ^ s * 3 ^ c * C).totient * (13183 ^ 2).totient
+h : 2 ^ (s - 1) * 347556613 * (3 ^ c * 13 ^ e * C) = 2 ^ s * 13183 ^ 2 * (3 ^ c * 13 ^ e * C)
+hA : 0 < 3 ^ c * 13 ^ e * C
+hy' : 2 ^ (s - 1) * 3 ^ c * 13 ^ e * 347556613 * C = 2 ^ (s - 1) * 347556613 * (3 ^ c * 13 ^ e * C)
+hx' : 2 ^ s * 3 ^ c * 13 ^ e * 13183 ^ 2 * C = 2 ^ s * 13183 ^ 2 * (3 ^ c * 13 ^ e * C)
+h1 : 2 ^ (s - 1) * 347556613 = 2 ^ s * 13183 ^ 2
+⊢ 2 ^ (s - 1) * 2 = 2 ^ (s - 1 + 1 - 1) * 2
+OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean:531:4: error: No goals to be solved
+
+real	2m36.357s
+user	0m0.000s
+sys	0m0.000s
+RC=1

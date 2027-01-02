@@ -3922,3 +3922,87 @@ NEXT queue (t411+):
 (4) Ladder primality certificates (Pratt via pow_mod chains) IF the residual
     attack needs them.
 (5) PR poll once per turn (lefttosolve2/open-math-agents): #441343/#441344.
+
+## Turn 411 (2027-01-02) - THE T409 DROP WAS VOID: 2-absorbed r3 kill kernel-proven (r1_kill_k2_absorbed); residR1free k=2 residual TIGHTENED to q3 AND r3 AND (e>=5 -> q4); R15 RC=0 in 2 rounds; leaf re-verified at baseline profile
+
+### The discovery (re-derivation, zero new machinery)
+The t409 DESIGN NOTE dropped the 2-absorbed shape y = 2^(s-1)*3^c*13^e*r3*C
+because "splitting 2^(s-1) off the 2^s side needs knowledge of v2(C) - no
+hC2 binder exists (lesson (z) cut it)". RE-DERIVED THIS TURN: the objection
+is VOID in the r1_corner context:
+  - extractR1's underlying extract2313 DOES supply ~2|C (it was merely
+    underscore-discarded as unused); hoisted + threaded through extractR1.
+  - 4|x gives 2 <= s via extractR1's ha2 (also previously underscore-unused).
+  - C is ODD, so every coprimality side-condition of the re-cut atom
+    G' = 2^(s-1)*3^c*C holds with NO v2(C) knowledge.
+The absorption identity (s >= 2): phi(2^(s-1))*phi(r3)
+  = 2^(s-2) * (2*13183*13182) = 2^(s-1)*13183*13182 = phi(2^s)*phi(13183^2),
+since r3 - 1 = 2*13183*13182 EXACTLY. y != x unconditionally: cancellation
+reduces it to r3 = 2*13183^2, i.e. 347556613 = 347582978 - false.
+COVERAGE: kills EVERY k=2 world with ~r3|C - ANY e >= 1, NO q3/q4/e conditions
+(strictly dominates the old q3/q4/e-split tree; lesson (u) "any e" confirmed).
+
+### Python prechecks (zero Lean cost)
+- absorbed-swap grid 200/200 (phi-equal + y != x, random s in 2..8, c in 0..4,
+  e in 1..8, C = random 5..5000-prime products) + low-e boundary 3/3 (e=1,2,3).
+  BUG IN MY FIRST phi FACTOR: dropped p^(a-1) for prime powers (200 "fails"
+  were the bug, not the swap); corrected + sanity-asserted (phi(169)=156 etc).
+- family A (q-1 = 13183*13182*13^j) j=5..12: ALL COMPOSITE - no new A carriers.
+- A' (q-1 = 13183*12*13^j) j=45..60: ALL COMPOSITE - ladder picture unchanged;
+  k>=3 e-coverage stays {4, 9, 13, 18, 28, 41}.
+
+### Kernel (R15, one window, 2 rounds)
+- NEW r1_kill_k2_absorbed (~120 lines): full existential k=2 kill, witness
+  y = 2^(s-1)*3^c*13^e*r3*C. Hypotheses: hs2 (2<=s), hC (1<=C), hC2 (~2|C),
+  hC13, hC13183, hCr3. NO he, NO hC3 (unused-binder discipline (z)/(ac)).
+- residR1free k=2 branch TIGHTENED: q3|x AND (e=4 -> r3|x) AND (e>=5 -> q4|x)
+  becomes q3|x AND r3|x AND (e>=5 -> q4|x). Removed worlds: exactly
+  {k=2 AND e>=5 AND q3|C AND q4|C AND ~r3|C}. k>=3 branch unchanged.
+- extractR1 STRENGTHENED: return gains ~2|C (hCC1 hoisted, shared by the
+  2/13-freeness derivations); r1_corner obtain re-bound (ha2, hC2 now used).
+- r1_corner Case B REWIRED: by_cases hr3C : r3|C FIRST. ~ branch -> absorbed
+  kill (done). + branch -> hPf' (r3|x supplied) -> q3 kill / (Classical.not_imp
+  -> e>=5 AND ~q4) -> j4 kill. Case A hP type updated to the new conjunct
+  (vacuous proof unchanged). H8/shrink15/leaf text UNCHANGED (residR1free is
+  referenced, not inlined; stub burden strictly smaller).
+- r1: 4 errors (all in the new lemma) -> r2: RC=0, 0-byte log, 3m24s.
+  Leaf re-verified: RC=0, warning profile IDENTICAL to t410 baseline
+  (2 stub sorries at 185/204 + dupNamespace; 13s).
+- LESSON (ao): the le_of_dvd-absurd pattern (prime | p^m -> prime | p ->
+  prime <= p) only produces a contradiction for primes >= 5. For prime 2 and
+  3^c: le_of_dvd gives 2 <= 3 (TRUE). Use the false literal directly:
+  absurd (prime2.dvd_of_dvd_pow h) (by norm_num : ~ 2 | 3).
+- LESSON (ap): h2p at m = s-1 leaves 2^(s-1-1); ring treats 2^(s-1-1) and
+  2^(s-2) as DIFFERENT atoms. Normalize first: rw [show s-1-1 = s-2 by omega].
+- LESSON (aq): lesson (af) RECURRED - unscoped rw [show s = (s-1)+1 by omega]
+  rewrote BOTH sides (RHS s-1 -> s-1+1-1). Always conv_lhs-scope such rewrites.
+- LESSON (ar): `norm_num at h4` on a false literal equation then `exact h4`
+  can cascade into "No goals to be solved". Robust closer:
+  have hne : ~(347556613 = 2*13183^2) := by norm_num; exact hne h4.
+
+### The R1 corner case tree as it now stands
+- k=2: ~r3|C -> ABSORBED kill [t411, ALL e]; r3|C: ~q3 -> q3 kill; q3 AND
+  e>=5 AND ~q4 -> j4 kill; residual: q3 AND r3 AND (e>=5 -> q4) - THIN.
+- k>=3: kdeep at j = e-1 prime: e in {4, 9, 13, 18, 28} kernel-primed ladder;
+  e=4 residual r3|C; e>=5 residual (A' primes j=8/12/17/27 NOT kernel-primed,
+  j=40 Python-only; norm_num deep-recursion dead at j=8, native_decide BANNED).
+- Honest residual gate residR1free (kernel-stated, stub thirteen_deep8_world):
+  [k=2: q3 AND r3 AND (e>=5 -> q4)] UNION [k>=3: (e=4 -> r3)].
+
+Hygiene: compile_t411_r15_r1.log (first-error evidence, 4 errors),
+compile_t411_r15_r2.log (final RC=0), compile_a014197_h2_t411.log (leaf
+baseline) KEPT as evidence. No deletions (all Python inline, no probe files).
+R15.lean + mirror re-synced (header comment-only t411 note; olean from r2).
+
+PR poll (1x): #441343 (R13), #441344 (R14) still OPEN, no verdicts.
+
+NEXT queue (t412+):
+(1) residR1free k=2 residual attack: worlds are now q3 AND r3 AND (e>=5 -> q4).
+    Parity obstruction (lesson (s)) says single-carrier for the 13183^2 world;
+    family A j>=5 all composite (t411). Consider: A'-carrier swaps INSIDE the
+    k=2 residual (r3/q3 dual-carrier structures), or 2-absorbed variants with
+    OTHER A' primes (j=8 needs Pratt), or accept + move on.
+(2) R2/R3/R4/R5 corners of resid134 (resid134rest) - four untouched corners.
+(3) The eight 2029/24337/157 disjuncts + deep4_world (R8 Hdeep).
+(4) Pratt-certificate route for the k>=3 ladder IF the residual needs it.
+(5) PR poll once per turn (lefttosolve2/open-math-agents): #441343/#441344.

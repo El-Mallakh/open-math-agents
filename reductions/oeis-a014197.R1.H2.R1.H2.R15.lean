@@ -1,4 +1,6 @@
--- R15 for oeis-a014197.R1.H2.R1.H2: the R1 CORNER CASE TREE (t410).
+-- R15 for oeis-a014197.R1.H2.R1.H2: the R1 CORNER CASE TREE (t410; t411
+-- revision: r1_kill_k2_absorbed + residR1free k=2 branch tightened to
+-- q3|x AND r3|x AND (e>=5 -> q4|x) - see the residR1free comment below).
 -- KEEP: committed reduction deliverable (mirrors to
 -- /c/fc/formal-conjectures/OMAReductions/R_oeis_a014197_R1_H2_R1_H2_R15.lean).
 -- Merges the kernel-verified R15 staging content (t408 core + t409 assembly,
@@ -418,6 +420,141 @@ lemma r1_kill_k2_j4 (s c e : ℕ) (C : ℕ) (he : 5 ≤ e) (hC : 1 ≤ C)
     rw [hy, Nat.totient_mul g12, core_swap_r1_j4 e he, ← Nat.totient_mul h2grp, hx]
 
 
+-- The 2-absorbed r3 kill (t411): y = 2^(s-1)*3^c*13^e*r3*C replaces the
+-- 13183^2 core. Key identity (s >= 2): phi(2^(s-1))*phi(r3)
+--   = 2^(s-2) * (2*13183*13182) = 2^(s-1)*13183*13182
+--   = phi(2^s)*phi(13183^2), since r3 - 1 = 2*13183*13182 exactly.
+-- Covers ALL k=2 worlds with ~r3|C (ANY e, NO q3/q4 conditions): the t409
+-- "v2(C)" objection is void because extractR1 supplies ~2|C and 4|x gives
+-- 2 <= s. Python grid 200/200 + low-e boundary 3/3 (t411 precheck).
+lemma r1_kill_k2_absorbed (s c e : ℕ) (C : ℕ)
+    (hs2 : 2 ≤ s) (hC : 1 ≤ C) (hC2 : ¬ 2 ∣ C)
+    (hC13 : ¬ 13 ∣ C) (hC13183 : ¬ 13183 ∣ C)
+    (hCr3 : ¬ 347556613 ∣ C) :
+    ∃ y : ℕ, 0 < y ∧ y ≠ 2 ^ s * 3 ^ c * 13 ^ e * 13183 ^ 2 * C ∧
+      y.totient = (2 ^ s * 3 ^ c * 13 ^ e * 13183 ^ 2 * C).totient := by
+  -- 2 \ 3^c * C (odd part) -> the 2-powers are coprime to it
+  have hodd : ¬ 2 ∣ 3 ^ c * C := by
+    intro h
+    rw [prime2.dvd_mul] at h
+    rcases h with h | h
+    · -- prime 2 is SMALL: le_of_dvd gives 2 <= 3 (true!) - the contradiction
+      -- is the false literal 2 | 3 itself (t411 lesson: le_of_dvd absurdity
+      -- only works for primes >= 5 in this role).
+      exact absurd (prime2.dvd_of_dvd_pow h) (by norm_num)
+    · exact hC2 h
+  have hcops1 : Nat.Coprime (2 ^ (s - 1)) (3 ^ c * C) :=
+    (prime2.coprime_iff_not_dvd.mpr hodd).pow_left (s - 1)
+  have hcops : Nat.Coprime (2 ^ s) (3 ^ c * C) :=
+    (prime2.coprime_iff_not_dvd.mpr hodd).pow_left s
+  -- 13 \ 2^m * 3^c * C for any m
+  have n13G : ∀ (m : ℕ), ¬ 13 ∣ 2 ^ m * 3 ^ c * C := by
+    intro m h
+    rw [prime13.dvd_mul] at h
+    rcases h with h | h
+    · rw [prime13.dvd_mul] at h
+      rcases h with h | h
+      · exact absurd (Nat.le_of_dvd (by norm_num) (prime13.dvd_of_dvd_pow h))
+          (by norm_num)
+      · exact absurd (Nat.le_of_dvd (by norm_num) (prime13.dvd_of_dvd_pow h))
+          (by norm_num)
+    · exact hC13 h
+  -- 13183 \ 2^m * 3^c * C for any m
+  have n13183G : ∀ (m : ℕ), ¬ 13183 ∣ 2 ^ m * 3 ^ c * C := by
+    intro m h
+    rw [prime13183.dvd_mul] at h
+    rcases h with h | h
+    · rw [prime13183.dvd_mul] at h
+      rcases h with h | h
+      · exact absurd (Nat.le_of_dvd (by norm_num)
+          (prime13183.dvd_of_dvd_pow h)) (by norm_num)
+      · exact absurd (Nat.le_of_dvd (by norm_num)
+          (prime13183.dvd_of_dvd_pow h)) (by norm_num)
+    · exact hC13183 h
+  -- r3 \ 2^(s-1) * 3^c * C (r3 > 3 kills the 2/3 powers; hCr3 the rest)
+  have nr3G : ¬ 347556613 ∣ 2 ^ (s - 1) * 3 ^ c * C := by
+    intro h
+    rw [primer3.dvd_mul] at h
+    rcases h with h | h
+    · rw [primer3.dvd_mul] at h
+      rcases h with h | h
+      · exact absurd (Nat.le_of_dvd (by norm_num)
+          (primer3.dvd_of_dvd_pow h)) (by norm_num)
+      · exact absurd (Nat.le_of_dvd (by norm_num)
+          (primer3.dvd_of_dvd_pow h)) (by norm_num)
+    · exact hCr3 h
+  -- coprimality engines
+  have hc13e : ∀ (m : ℕ), Nat.Coprime (2 ^ m * 3 ^ c * C) (13 ^ e) := fun m =>
+    Nat.coprime_comm.mp ((prime13.coprime_iff_not_dvd.mpr (n13G m)).pow_left e)
+  have hc13183sq : Nat.Coprime (2 ^ s * 3 ^ c * C) (13183 ^ 2) :=
+    Nat.coprime_comm.mp
+      ((prime13183.coprime_iff_not_dvd.mpr (n13183G s)).pow_left 2)
+  have hcr3 : Nat.Coprime (2 ^ (s - 1) * 3 ^ c * C) 347556613 :=
+    Nat.coprime_comm.mp (primer3.coprime_iff_not_dvd.mpr nr3G)
+  have hc13r3 : Nat.Coprime (13 ^ e) 347556613 :=
+    (Nat.coprime_comm.mp (primer3.coprime_iff_not_dvd.mpr
+      (by norm_num : ¬ (347556613 : ℕ) ∣ 13))).pow_left e
+  have hc13_183 : Nat.Coprime (13 ^ e) (13183 ^ 2) :=
+    ((Nat.coprime_comm.mp (prime13183.coprime_iff_not_dvd.mpr
+      (by norm_num : ¬ (13183 : ℕ) ∣ 13))).pow_left e).pow_right 2
+  have hcopY : Nat.Coprime (2 ^ (s - 1) * 3 ^ c * C) (13 ^ e * 347556613) :=
+    coprime_mul_right (hc13e (s - 1)) hcr3
+  have hcopX : Nat.Coprime (2 ^ s * 3 ^ c * C) (13 ^ e * 13183 ^ 2) :=
+    coprime_mul_right (hc13e s) hc13183sq
+  -- CORE (2-absorbed): phi(G')*phi(r3) = phi(G)*phi(13183^2), G' = 2^(s-1)*3^c*C
+  have core : Nat.totient (2 ^ (s - 1) * 3 ^ c * C) * Nat.totient 347556613
+      = Nat.totient (2 ^ s * 3 ^ c * C) * Nat.totient (13183 ^ 2) := by
+    have hG' : 2 ^ (s - 1) * 3 ^ c * C = 2 ^ (s - 1) * (3 ^ c * C) := by ring
+    have hG : 2 ^ s * 3 ^ c * C = 2 ^ s * (3 ^ c * C) := by ring
+    rw [hG', Nat.totient_mul hcops1, h2p (s - 1) (by omega),
+      hG, Nat.totient_mul hcops, h2p s (by omega), phi_r3, phi13183sq]
+    -- h2p leaves 2^(s-1-1); ring sees it as a DIFFERENT atom than 2^(s-2)
+    rw [show s - 1 - 1 = s - 2 by omega]
+    have hpow2 : 2 ^ (s - 1) = 2 ^ (s - 2) * 2 := by
+      rw [show s - 1 = (s - 2) + 1 by omega, pow_succ]
+    rw [hpow2]
+    ring
+  refine ⟨2 ^ (s - 1) * 3 ^ c * 13 ^ e * 347556613 * C, by positivity, ?_, ?_⟩
+  · -- y != x: cancel 3^c*13^e*C, then 2^(s-1) -> r3 = 2*13183^2 absurd
+    intro h
+    have hA : 0 < 3 ^ c * 13 ^ e * C := by positivity
+    have hy' : 2 ^ (s - 1) * 3 ^ c * 13 ^ e * 347556613 * C
+        = (2 ^ (s - 1) * 347556613) * (3 ^ c * 13 ^ e * C) := by ring
+    have hx' : 2 ^ s * 3 ^ c * 13 ^ e * 13183 ^ 2 * C
+        = (2 ^ s * 13183 ^ 2) * (3 ^ c * 13 ^ e * C) := by ring
+    rw [hy', hx'] at h
+    have h1 : 2 ^ (s - 1) * 347556613 = 2 ^ s * 13183 ^ 2 :=
+      (Nat.mul_right_cancel_iff hA).mp h
+    have h2 : 2 ^ s = 2 ^ (s - 1) * 2 := by
+      -- lesson (af) AGAIN: unscoped `rw [show s = (s-1)+1]` rewrites BOTH
+      -- sides (RHS s-1 -> s-1+1-1); scope with conv_lhs.
+      conv_lhs => rw [show s = (s - 1) + 1 by omega]
+      rw [pow_succ]
+    rw [h2] at h1
+    have h3 : 2 ^ (s - 1) * 347556613 = 2 ^ (s - 1) * (2 * 13183 ^ 2) := by
+      rw [← mul_assoc]
+      exact h1
+    have h4 : 347556613 = 2 * 13183 ^ 2 :=
+      (Nat.mul_left_cancel_iff (by positivity : 0 < 2 ^ (s - 1))).mp h3
+    have hne : ¬ (347556613 = 2 * 13183 ^ 2) := by norm_num
+    exact hne h4
+  · -- phi y = phi x via the 2-absorbed core identity
+    have hy : 2 ^ (s - 1) * 3 ^ c * 13 ^ e * 347556613 * C
+        = (2 ^ (s - 1) * 3 ^ c * C) * (13 ^ e * 347556613) := by ring
+    have hx : 2 ^ s * 3 ^ c * 13 ^ e * 13183 ^ 2 * C
+        = (2 ^ s * 3 ^ c * C) * (13 ^ e * 13183 ^ 2) := by ring
+    rw [hy, Nat.totient_mul hcopY, hx, Nat.totient_mul hcopX,
+      Nat.totient_mul hc13r3, Nat.totient_mul hc13_183]
+    have h1 : Nat.totient (2 ^ (s - 1) * 3 ^ c * C)
+        * (Nat.totient (13 ^ e) * Nat.totient 347556613)
+        = (Nat.totient (2 ^ (s - 1) * 3 ^ c * C) * Nat.totient 347556613)
+          * Nat.totient (13 ^ e) := by ring
+    have h2 : Nat.totient (2 ^ s * 3 ^ c * C)
+        * (Nat.totient (13 ^ e) * Nat.totient (13183 ^ 2))
+        = (Nat.totient (2 ^ s * 3 ^ c * C) * Nat.totient (13183 ^ 2))
+          * Nat.totient (13 ^ e) := by ring
+    rw [h1, h2, core]
+
 -- =================== INSTANTIATION CHECKS (wiring proof) ===================
 -- k >= 2 at e = 4 with p1 = r3 (kernel-primed): the kdeep instantiation shape
 -- the leaf will use. hph is a norm_num identity: 347556612 = 13183*12*13^3.
@@ -434,14 +571,19 @@ example (s c k : ℕ) (C : ℕ) (hk : 2 ≤ k) (hC : 1 ≤ C)
 set_option linter.style.haveILetI false
 
 -- The honest residual of the R1 corner (13183^2 | x) after ALL kernel kills.
--- k = 2 world (13183^2||x): residual iff q3|x and (e=4 -> r3|x) and (e>=5 ->
--- q4|x).  k >= 3 world: residual iff (e=4 -> r3|x); the e>=5 worlds are
+-- k = 2 world (13183^2||x): residual iff q3|x and r3|x and (e>=5 -> q4|x).
+-- (t411: the 2-absorbed r3 kill y = 2^(s-1)*3^c*13^e*r3*C covers EVERY
+-- ~r3|C world - ANY e, no q3/q4 conditions - because r3-1 = 2*13183*13182
+-- absorbs exactly one 2: phi(2^(s-1))*phi(r3) = phi(2^s)*phi(13183^2) for
+-- s >= 2. The t409 "v2(C)" objection is void: extractR1 supplies ~2|C and
+-- 4|x gives 2 <= s. Python grid 200/200 + low-e boundary 3/3.)
+-- k >= 3 world: residual iff (e=4 -> r3|x); the e>=5 worlds are
 -- residual because the A'-ladder primes at j = e-1 in {8,12,17,27,40} are NOT
 -- kernel-primed (norm_num deep recursion; native_decide banned; Pratt deferred).
 def residR1free (x : ℕ) : Prop :=
   13183 ^ 2 ∣ x ∧
     (¬ 13183 ^ 3 ∣ x →
-      381790938283 ∣ x ∧ (¬ 13 ^ 5 ∣ x → 347556613 ∣ x) ∧
+      381790938283 ∣ x ∧ 347556613 ∣ x ∧
         (13 ^ 5 ∣ x → 4963282197667 ∣ x)) ∧
     (13183 ^ 3 ∣ x → (¬ 13 ^ 5 ∣ x → 347556613 ∣ x))
 
@@ -460,8 +602,8 @@ lemma extractR1 (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
     ∃ (a c e k : ℕ) (C : ℕ),
       2 ≤ a ∧ 4 ≤ e ∧ 2 ≤ k ∧ e = padicValNat 13 x ∧
       x = 2 ^ a * 3 ^ c * 13 ^ e * 13183 ^ k * C ∧
-      ¬ 13 ∣ C ∧ ¬ 13183 ∣ C ∧ 1 ≤ C := by
-  obtain ⟨a, c, e, C1, ha2, he4, _ha_eq, _hc_eq, he_eq, hxC1, _hC2, _hC3, hC13⟩ :=
+      ¬ 2 ∣ C ∧ ¬ 13 ∣ C ∧ ¬ 13183 ∣ C ∧ 1 ≤ C := by
+  obtain ⟨a, c, e, C1, ha2, he4, _ha_eq, _hc_eq, he_eq, hxC1, hC2c1, _hC3, hC13⟩ :=
     OMA.R_oeis_a014197_R1_H2_R1_H2_R14.extract2313 x hx h4 h134
   have hx0 : x ≠ 0 := Nat.ne_of_gt hx
   have hC10 : C1 ≠ 0 := by
@@ -498,12 +640,11 @@ lemma extractR1 (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
         conv_lhs => rw [hCeq, hu]
         rw [pow_succ']
         ring⟩
-  have hC13' : ¬ 13 ∣ C := by
-    intro h
-    have hCC1 : C ∣ C1 := ⟨13183 ^ padicValNat 13183 C1, by
-      conv_lhs => rw [hCeq]
-      ring⟩
-    exact hC13 (dvd_trans h hCC1)
+  have hCC1 : C ∣ C1 := ⟨13183 ^ padicValNat 13183 C1, by
+    conv_lhs => rw [hCeq]
+    ring⟩
+  have hC2' : ¬ 2 ∣ C := fun h => hC2c1 (dvd_trans h hCC1)
+  have hC13' : ¬ 13 ∣ C := fun h => hC13 (dvd_trans h hCC1)
   have hC1pos : 1 ≤ C := by
     apply Nat.one_le_iff_ne_zero.mpr
     intro h
@@ -513,7 +654,7 @@ lemma extractR1 (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
   exact ⟨a, c, e, padicValNat 13183 C1, C, ha2, he4, hk2, he_eq,
     by
       conv_lhs => rw [hxC1, hCeq]
-      ring, hC13', hnC, hC1pos⟩
+      ring, hC2', hC13', hnC, hC1pos⟩
 
 -- Clean-context order helpers: omega on a MINIMAL context (just the variable
 -- and its two bounds) avoids the whnf stall omega hits inside r1_corner, whose
@@ -526,7 +667,7 @@ lemma nat_eq_two (k : ℕ) (h1 : 2 ≤ k) (h2 : ¬ 3 ≤ k) : k = 2 := by omega
 theorem r1_corner (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
     (hR1 : 13183 ^ 2 ∣ x) (hres : ¬ residR1free x) :
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
-  obtain ⟨a, c, e, k, C, _ha2, he4, _hk2, heq, hxC, hC13, hC13183, hC1⟩ :=
+  obtain ⟨a, c, e, k, C, ha2, he4, _hk2, heq, hxC, hC2, hC13, hC13183, hC1⟩ :=
     extractR1 x hx h4 h134 hR1
   have hx0 : x ≠ 0 := Nat.ne_of_gt hx
   haveI : Fact (Nat.Prime 13) := ⟨prime13⟩
@@ -537,7 +678,7 @@ theorem r1_corner (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
   by_cases h3 : 13183 ^ 3 ∣ x
   · -- Case A: k >= 3. P vacuous; Q fails -> e = 4, ~r3|x -> kdeep@r3.
     have hP : (¬ 13183 ^ 3 ∣ x →
-        381790938283 ∣ x ∧ (¬ 13 ^ 5 ∣ x → 347556613 ∣ x) ∧
+        381790938283 ∣ x ∧ 347556613 ∣ x ∧
           (13 ^ 5 ∣ x → 4963282197667 ∣ x)) := fun h => absurd h3 h
     have hQf : ¬ (¬ 13 ^ 5 ∣ x → 347556613 ∣ x) := by
       intro hQ
@@ -573,19 +714,21 @@ theorem r1_corner (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
     subst hk2'
     have hQ : (13183 ^ 3 ∣ x → (¬ 13 ^ 5 ∣ x → 347556613 ∣ x)) :=
       fun h => absurd h h3
-    have hPf : ¬ (381790938283 ∣ x ∧ (¬ 13 ^ 5 ∣ x → 347556613 ∣ x) ∧
+    have hPf : ¬ (381790938283 ∣ x ∧ 347556613 ∣ x ∧
         (13 ^ 5 ∣ x → 4963282197667 ∣ x)) := by
       intro hP'
       exact hres ⟨hR1, fun _ => hP', hQ⟩
-    by_cases hq3 : 381790938283 ∣ x
-    · -- q3 | x: the (e=4 -> r3) and (e>=5 -> q4) implications must fail.
-      have hAB : ¬ ((¬ 13 ^ 5 ∣ x → 347556613 ∣ x) ∧
-          (13 ^ 5 ∣ x → 4963282197667 ∣ x)) := fun h => hPf ⟨hq3, h⟩
-      by_cases h5 : 13 ^ 5 ∣ x
-      · -- e >= 5: ~q4|x -> j4 kill.
-        have hq4 : ¬ 4963282197667 ∣ x := by
-          intro hq4x
-          exact hAB ⟨fun h => absurd h5 h, fun _ => hq4x⟩
+    by_cases hr3C : 347556613 ∣ C
+    · -- r3 | C: the (q3, e>=5 -> q4) pair must fail.
+      have hr3x : 347556613 ∣ x := dvdCx _ hr3C
+      have hPf' : ¬ (381790938283 ∣ x ∧ (13 ^ 5 ∣ x → 4963282197667 ∣ x)) :=
+        fun h => hPf ⟨h.1, hr3x, h.2⟩
+      by_cases hq3 : 381790938283 ∣ x
+      · -- q3 | x: (e>=5 -> q4) fails -> e>=5, ~q4 -> j4 kill.
+        have hB : ¬ (13 ^ 5 ∣ x → 4963282197667 ∣ x) :=
+          fun h => hPf' ⟨hq3, h⟩
+        rw [Classical.not_imp] at hB
+        obtain ⟨h5, hq4⟩ := hB
         have hq4C : ¬ 4963282197667 ∣ C := fun h => hq4 (dvdCx _ h)
         have he5' : 5 ≤ padicValNat 13 x :=
           (padicValNat_dvd_iff_le (p := 13) hx0).mp h5
@@ -595,27 +738,16 @@ theorem r1_corner (x : ℕ) (hx : 0 < x) (h4 : 4 ∣ x) (h134 : 13 ^ 4 ∣ x)
         refine ⟨y, hy0, ?_, ?_⟩
         · intro h; exact hyne (h.trans hxC)
         · rw [hxC]; exact hyphi
-      · -- e = 4: ~r3|x -> kdeep@r3.
-        have hr3 : ¬ 347556613 ∣ x := by
-          intro hr3x
-          exact hAB ⟨fun _ => hr3x, fun h => absurd h h5⟩
-        have hr3C : ¬ 347556613 ∣ C := fun h => hr3 (dvdCx _ h)
-        have he4' : e = 4 := by
-          have h5e : ¬ 5 ≤ e := fun h5e =>
-            h5 ((padicValNat_dvd_iff_le (p := 13) hx0).mpr
-              (by rw [← heq]; exact h5e))
-          exact nat_eq_four e he4 h5e
-        rw [he4'] at hxC
+      · -- ~q3 | x: the q3 kill.
+        have hq3C : ¬ 381790938283 ∣ C := fun h => hq3 (dvdCx _ h)
         obtain ⟨y, hy0, hyne, hyphi⟩ :=
-          r1_kill_kdeep a c 4 2 C 347556613 primer3 (by norm_num) (by norm_num)
-            (by norm_num) hC1 hC13 hC13183 hr3C
+          r1_kill_k2 a c e C he4 hC1 hC13 hC13183 hq3C
         refine ⟨y, hy0, ?_, ?_⟩
         · intro h; exact hyne (h.trans hxC)
         · rw [hxC]; exact hyphi
-    · -- ~q3|x: the q3 kill.
-      have hq3C : ¬ 381790938283 ∣ C := fun h => hq3 (dvdCx _ h)
+    · -- ~r3 | C: the 2-absorbed r3 kill (ALL e, no q3/q4 conditions).
       obtain ⟨y, hy0, hyne, hyphi⟩ :=
-        r1_kill_k2 a c e C he4 hC1 hC13 hC13183 hq3C
+        r1_kill_k2_absorbed a c e C ha2 hC1 hC2 hC13 hC13183 hr3C
       refine ⟨y, hy0, ?_, ?_⟩
       · intro h; exact hyne (h.trans hxC)
       · rw [hxC]; exact hyphi
