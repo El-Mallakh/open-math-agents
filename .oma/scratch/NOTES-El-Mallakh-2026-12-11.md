@@ -3142,3 +3142,108 @@ compile_a014197_leaf_t402.log (KEEP - evidence), .oma/scratch/
 t402_probe.py (KEEP - probes, re-runnable), staged
 /c/fc/formal-conjectures/OMAReductions/R_...R10.lean + its olean
 (build artifacts, KEEP for leaf compiles).
+
+## Turn 403 (2027-01-02) - R11: the 2029^2-world case tree; NINE closures kernelized; 65.6% of the world grid closes
+
+Problem: oeis-a014197.R1.H2.R1.H2 (Carmichael partner worlds). Lease
+53e76595-9e6f-4850-b0d2-761c6ec2a91f (8 pts).
+
+THE KEY STRUCTURAL REALISATION: the leaf stubs are BARE - no 1806^2,
+no 8-never, no gate hypotheses inside the stub. t401's "1806^2|x
+forbids 3-never/7-never" analysis does NOT apply at the stub level:
+the {3,7}-gated banked twin phi(3*7*13^4) = phi(13^3*157) = 316368
+is USABLE. Everything lifts by a common phi(2029^m) factor
+(m = padicValNat 2029 x), so the kernels keep phi(2029^m) SYMBOLIC
+and only prove the concrete core identities.
+
+PROBES (.oma/scratch/t403_probe.py + t403_probe_v2.py, re-runnable,
+ALL PASS):
+* Strictly-unitary hunt (primes(T) subset primes(B)) over 17 bases
+  (2029^2*13^e, *157^f, *342733^f, *24337, 2029^3, 1806-absorbed,
+  the 157^2/342733^2 corners): ZERO hits - the corners are
+  unitary-dead at this depth (banked for t404 deeper gates).
+* Single-gate scan (v2) over B = 2029^k*13^e*157^f (k=2..4, e=0..4,
+  f=0..2), gates from {2,3,7,43,1873,24337,342733}: exactly NINE
+  twins, all in the wire primes: 13*157<->1873 (1872), 13^2*157
+  <->24337 (24336), 13^3*157<->3*7*13^4 (316368, the banked one),
+  13^4*157<->13*342733 (4112784, t401 core), 157<->13^2 (156).
+  The 157^2 corner needs phi(q) = 157*156 - no small q: dead here.
+* Routing simulation over the full flag grid (e=v13 in 0..3, f=v157
+  in 0..1, gates 3/7/1873, v2 in {0,1,>=2}): EVERY world routes to
+  one of nine closures or six residuals; 126/192 close (65.6%).
+* S8 symbolic identity phi(3*2^(a-1)) = phi(2^a) (a>=2) checked
+  a = 2..39.
+
+R11 (reductions/oeis-a014197.R1.H2.R1.H2.R11.lean, 890 lines, RC=0
+zero sorry ZERO WARNINGS after the haveILetI set_option; logs
+compile_a014197_r11_t403_r1/r2/r3/r4.log + _final.log):
+* exists_split2029: x = 2029^m * D * C, m = padicValNat 2029 x >= 2,
+  2029-free C (pow_padicValNat_dvd + pow_succ_padicValNat_not_dvd).
+* swap2029_world: generic lift (phi(2029^m) cancels; R6.swap_general).
+* The nine closures: swap169_157 (S1), swap157_13du (S10),
+  swap1873_2041 (S2), swap24337_13du157 (S3), swap37_13cu157 (S4,
+  the banked twin), swap21_13 (S9), partner_double (S6, y=2x),
+  partner_half (S7, y=x/2), swap3pow2 (S8, the 2-adic swap
+  2^a <-> 3*2^(a-1) via padicValNat 2).
+* HthirteenDeep5: TWELVE disjuncts (old six + R1-R6);
+  thirteen8_of_deep5 (wire to R5.HthirteenDeep2; the 2029||x
+  branches still route through R10/R9's kernelized swaps) + main11.
+* r1 error classes (46): (a) swap157cu/swap342733_partner live in
+  R9, NOT R10 (selective open fixed); (b) `by decide` on totient 157
+  ALSO hits max recursion in this context - LESSON BANKED: prime rule
+  for ALL totients, no decide; (c) coprime_iff_not_dvd direction:
+  prime p needs ¬p∣n for Coprime p n (¬157∣13 passed where ¬13∣157
+  expected - 3 sites); (d) Fact (Nat.Prime p) instances needed
+  explicitly (haveI + set_option linter.style.haveILetI false to
+  keep the zero-warning profile); (e) THE padicValNat SELF-REFERENCE
+  TRAP: hxC : x = 2029^(padicValNat 2029 x) * D * C - a plain
+  `rw [hxC]` rewrites the x INSIDE padicValNat on the goal's RHS,
+  nesting the valuation. Fix: `conv_lhs => rw [hxC, hu]` (20 sites)
+  or set-abbreviate first. LESSON: any equation whose RHS mentions
+  padicValNat p x needs conv_lhs (or occurrence control).
+* r2: Nat.pow_ne_zero unknown (root pow_ne_zero); inline
+  `.symm.pow_right _` at swap2029_world argument positions
+  mis-elaborates to a lambda - LESSON: ascribe via a named `have`
+  before passing (5 sites converted).
+* r3: Nat.mul_left_cancel wants 0 < a, NOT a ≠ 0 (use positivity);
+  S9 witness arithmetic bug - h3C/h7C witnesses missing the 13
+  factor (goal showed 39 vs 3; the t401 witness class AGAIN:
+  witness = x/(modulus*u), D included).
+* r4: S8 hne block ordering - rw [hb] BEFORE intro h (goal becomes
+  False after intro); Nat.pow_succ already yields a^(n+1) = a^n * a
+  (no trailing pow_one step).
+* Axiom check: all 13 new top decls = [propext, Classical.choice,
+  Quot.sound].
+
+LEAF rewired (proofs/oeis-a014197.R1.H2.R1.H2.lean, 149 -> 181
+lines): imports R11; thirteen_deep4_world REPLACED by
+thirteen_deep5_world (twelve disjuncts, sorry line 151);
+deep4_world unchanged (sorry line 137); solution = R8.main8
+deep4_world (R11.thirteen8_of_deep5 thirteen_deep5_world). RC=0,
+warning profile byte-identical to the t402 baseline (2 intentional
+sorries + benign dupNamespace; normalized diff empty). Olean emitted
+with `lake env lean -o .lake/build/lib/lean/OMAReductions/<mod>.olean`.
+
+RESIDUALS R1-R6 (the 2029^2-world honest set): R1 [2029^2, 13||x,
+157||x, 1873|x] (S2 gate); R2 [2029^2, 13^3||x, 157||x, 3|x or
+7|x] (S4 gates); R3 [2029^2, 13 never, 157 never, 4|x, 3|x] (S8
+gate); R4 [2029^2, 13|x, 157 never, 3|x] (S9/S4 dead); R5 [2029^2,
+13^3||x, 157 never, 4 never] (phi^-1(2028) probe-dead: only 13^3
+itself); R6 [2029^2, 13||x, 157 never, 4 never, 7|x] (S9 gate).
+
+NEXT (t404): (1) R1-R6 gate-chase: B-absorption variants (absorb the
+gate prime's power into B: e.g. B = 2029^m*13*3^b for R4/R6, probe
+whether unitary twins survive; R3's 4|x*3|x corner); (2) the
+157^2/342733^2 corners with the richer context (unitary-dead at
+depth 1; try gate pairs / 24337-absorbed bases); (3) Hdeep4's
+163^3/52489/3079 residuals unchanged; (4) poll PRs once.
+
+FILES: reductions/...R11.lean (KEEP - deliverable + PR), leaf
+(KEEP), compile_a014197_r11_t403_r1/r2/r3/r4.log +
+compile_a014197_r11_t403_final.log + _final2.log +
+compile_a014197_leaf_t403.log (KEEP - evidence), .oma/scratch/
+t403_probe.py + t403_probe_v2.py + probe_t403.lean +
+compile_probe_t403.log (KEEP - probes, re-runnable), staged
+/c/fc/formal-conjectures/OMAReductions/R_...R11.lean + its olean
+(build artifacts, KEEP for leaf compiles), sandbox/axcheck_t403.lean
+(DELETE anytime - axiom output is banked above).

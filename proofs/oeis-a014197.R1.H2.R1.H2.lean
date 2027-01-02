@@ -1,9 +1,30 @@
-import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R10
+import OMAReductions.R_oeis_a014197_R1_H2_R1_H2_R11
 
 /-!
-# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R10, t402)
+# Leaf for step oeis-a014197.R1.H2.R1.H2: gated world (rewired to R11, t403)
 
 Credit: @El-Mallakh.
+
+STATUS (t403): rewired onto kernel-verified reduction #11
+(reductions/oeis-a014197.R1.H2.R1.H2.R11.lean, t403), which crushes
+the bare 2029^2-world of HthirteenDeep4 into a FULL case tree. The
+key structural realisation: the leaf stubs are BARE (no 1806^2 /
+8-never hypotheses), so the t401-banked {3, 7}-gated twin
+phi(3*7*13^4) = phi(13^3*157) is USABLE here. Nine kernelized
+closures (all lift by a common phi(2029^m) factor, m =
+padicValNat 2029 x):
+  S1/S10: phi(13^2) = phi(157) = 156 (unconditional on their worlds);
+  S2: phi(13*157) = phi(1873) = 1872 (gate 1873 never | x);
+  S3: phi(13^2*157) = phi(24337) = 24336 (gate 24337 never | x);
+  S4: phi(13^3*157) = phi(3*7*13^4) = 316368 (gates 3, 7 never | x);
+  S9: phi(13) = phi(21) = 12 (gates 3, 7 never | x);
+  S6/S7: phi(2m) = phi(m) odd (y = 2x / y = x/2, unconditional);
+  S8: phi(3*2^(a-1)) = phi(2^a), a >= 2 (gate 3 never | x).
+A Python routing simulation over the full flag grid verifies every
+2029^2-world routes to a closure or a residual: 126 of 192 worlds
+close (65.6%). The open stub is upgraded from the seven-disjunct
+HthirteenDeep4 to the twelve-disjunct HthirteenDeep5 (old six +
+the six honest residuals R1-R6 of the 2029^2-world).
 
 STATUS (t402): rewired onto kernel-verified reduction #10
 (reductions/oeis-a014197.R1.H2.R1.H2.R10.lean, t402), which adds the
@@ -123,13 +144,12 @@ lemma deep4_world (x : ℕ) (hx : 0 < x)
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
-/-- OPEN (R10 desk step HthirteenDeep4): the seven-disjunct bare residual
-after SWAP-1873. Statement matches
-OMA.R_oeis_a014197_R1_H2_R1_H2_R10.HthirteenDeep4 exactly: no 1806^2,
+/-- OPEN (R11 desk step HthirteenDeep5): the twelve-disjunct bare
+residual after the 2029^2-world case tree. Statement matches
+OMA.R_oeis_a014197_R1_H2_R1_H2_R11.HthirteenDeep5 exactly: no 1806^2,
 no 8-never, no gate. -/
-lemma thirteen_deep4_world (x : ℕ) (hx : 0 < x)
-    (h : 2029 ^ 2 ∣ x
-      ∨ 13 ^ 4 ∣ x
+lemma thirteen_deep5_world (x : ℕ) (hx : 0 < x)
+    (h : 13 ^ 4 ∣ x
       ∨ 24337 ∣ x
       ∨ 157 ^ 2 ∣ x
       ∨ 2029 ∣ x ∧ ¬ 2029 ^ 2 ∣ x ∧ 13 ^ 3 ∣ x ∧ ¬ 13 ^ 4 ∣ x
@@ -137,13 +157,25 @@ lemma thirteen_deep4_world (x : ℕ) (hx : 0 < x)
       ∨ 2029 ∣ x ∧ ¬ 2029 ^ 2 ∣ x ∧ 13 ^ 3 ∣ x ∧ ¬ 13 ^ 4 ∣ x
         ∧ 342733 ^ 2 ∣ x
       ∨ 2029 ∣ x ∧ ¬ 2029 ^ 2 ∣ x ∧ 13 ^ 3 ∣ x ∧ ¬ 13 ^ 4 ∣ x
-        ∧ 1873 ∣ x) :
+        ∧ 1873 ∣ x
+      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ 13 ∣ x ∧ ¬ 13 ^ 2 ∣ x
+        ∧ 157 ∣ x ∧ ¬ 157 ^ 2 ∣ x ∧ 1873 ∣ x
+      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ ¬ 13 ^ 4 ∣ x ∧ 13 ^ 3 ∣ x
+        ∧ 157 ∣ x ∧ ¬ 157 ^ 2 ∣ x ∧ (3 ∣ x ∨ 7 ∣ x)
+      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ ¬ 13 ∣ x ∧ ¬ 157 ∣ x
+        ∧ 4 ∣ x ∧ 3 ∣ x
+      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ ¬ 13 ^ 4 ∣ x ∧ 13 ∣ x
+        ∧ 3 ∣ x ∧ ¬ 157 ∣ x
+      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ ¬ 13 ^ 4 ∣ x ∧ 13 ^ 3 ∣ x
+        ∧ ¬ 157 ∣ x ∧ ¬ 4 ∣ x
+      ∨ 2029 ^ 2 ∣ x ∧ ¬ 24337 ∣ x ∧ 13 ∣ x ∧ ¬ 13 ^ 2 ∣ x
+        ∧ ¬ 157 ∣ x ∧ ¬ 4 ∣ x ∧ 7 ∣ x) :
     ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient := by
   sorry
 
 theorem OMA.solution : OMA.R_oeis_a014197_R1_H2_R1.H2 :=
   OMA.R_oeis_a014197_R1_H2_R1_H2_R8.main8 deep4_world
-    (OMA.R_oeis_a014197_R1_H2_R1_H2_R10.thirteen7_of_deep4
-      thirteen_deep4_world)
+    (OMA.R_oeis_a014197_R1_H2_R1_H2_R11.thirteen8_of_deep5
+      thirteen_deep5_world)
 
 end OMA.R_oeis_a014197_R1_H2_R1_H2
